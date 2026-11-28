@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SUPPORTED_SITE_LOCALES } from '@/i18n/locale-metadata';
+import bundledSnapshot from '@/data/about.snapshot.json';
 import { buildAboutPageModel, hasAboutPageModelMaterialChange } from './about-page-model';
 import { normalizeAboutSnapshotData } from './about-snapshot-source';
 
@@ -37,7 +38,7 @@ describe('about page model', () => {
     expect(model.sections[0]?.title).toBe('Store');
     expect(model.sections[1]?.title).toBe('Grow through exchange');
     expect(storeEntries).toEqual(['windows-store']);
-    expect(communityEntries).toEqual(['discord', 'feishu-group', 'qq-group']);
+    expect(communityEntries).toEqual(['discord', 'qq-group']);
     expect(contentEntries?.slice(0, 4)).toEqual([
       'youtube',
       'devto',
@@ -99,7 +100,7 @@ describe('about page model', () => {
     expect(model.sections[1]?.title).toBe('增进交流，共同成长');
     expect(model.sections[2]?.title).toBe('关注团队持续发布的内容');
     expect(storeIds).toEqual(['windows-store']);
-    expect(model.sections[1]?.entries.map((entry) => entry.id)).toEqual(['feishu-group', 'qq-group', 'discord']);
+    expect(model.sections[1]?.entries.map((entry) => entry.id)).toEqual(['qq-group', 'discord']);
     expect(contentIds).toEqual([
       'bilibili',
       'xiaohongshu',
@@ -149,6 +150,40 @@ describe('about page model', () => {
     expect(
       contentIds?.indexOf('facebook') ?? Number.MAX_SAFE_INTEGER,
     ).toBeGreaterThan(contentIds?.indexOf('xiaoheihe') ?? Number.MIN_SAFE_INTEGER);
+  });
+
+  it('never renders the retired feishu-group entry on any route, even when a refreshed payload still contains it', () => {
+    const fetchedSnapshot = normalizeAboutSnapshotData({
+      ...bundledSnapshot,
+      updatedAt: '2026-04-07T00:00:00.000Z',
+      entries: [
+        ...bundledSnapshot.entries,
+        {
+          id: 'feishu-group',
+          type: 'qr',
+          label: '飞书群',
+          regionPriority: 'china-first',
+          imageUrl: '/_astro/feishu.retired.png',
+          width: 778,
+          height: 724,
+          alt: 'HagiCode 飞书群二维码',
+          url: 'https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=demo',
+        },
+      ],
+    });
+
+    for (const locale of ['en', 'zh-CN'] as const) {
+      const model = buildAboutPageModel(locale, fetchedSnapshot);
+      const renderedIds = model.sections.flatMap((section) => section.entries.map((entry) => entry.id));
+
+      expect(renderedIds).not.toContain('feishu-group');
+      expect(JSON.stringify(model)).not.toContain('applink.feishu.cn');
+    }
+  });
+
+  it('accepts a snapshot payload without feishu-group as valid', () => {
+    expect(bundledSnapshot.entries.map((entry) => entry.id)).not.toContain('feishu-group');
+    expect(() => normalizeAboutSnapshotData(bundledSnapshot)).not.toThrow();
   });
 
   it('rebuilds the English page model from an injected fetched snapshot payload', () => {
@@ -216,17 +251,6 @@ describe('about page model', () => {
           regionPriority: 'china-first',
           value: '610394020',
           url: 'https://qm.qq.com/q/demo',
-        },
-        {
-          id: 'feishu-group',
-          type: 'qr',
-          label: '飞书群',
-          regionPriority: 'china-first',
-          imageUrl: '/_astro/feishu.runtime.png',
-          width: 778,
-          height: 724,
-          alt: 'HagiCode 飞书群二维码',
-          url: 'https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=demo',
         },
         {
           id: 'discord',
@@ -333,17 +357,6 @@ describe('about page model', () => {
           regionPriority: 'china-first',
           value: '610394020',
           url: 'https://qm.qq.com/q/demo',
-        },
-        {
-          id: 'feishu-group',
-          type: 'qr',
-          label: '飞书群',
-          regionPriority: 'china-first',
-          imageUrl: '/_astro/feishu.runtime-next.png',
-          width: 778,
-          height: 724,
-          alt: 'HagiCode 飞书群二维码',
-          url: 'https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=demo',
         },
         {
           id: 'discord',

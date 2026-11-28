@@ -112,13 +112,17 @@ export interface AboutPageModel {
 }
 
 const STORE_ENTRY_IDS = new Set(['windows-store']);
-const COMMUNITY_ENTRY_IDS = new Set(['qq-group', 'feishu-group', 'discord']);
+const COMMUNITY_ENTRY_IDS = new Set(['qq-group', 'discord']);
 
 /** 站点层面不展示的条目（index 数据源中仍然存在，仅过滤显示） */
-const SITE_EXCLUDED_ENTRY_IDS = new Set(['steam']);
+const SITE_EXCLUDED_ENTRY_IDS = new Set([
+  'steam',
+  // 已下线的飞书群入口。保留此 id，使上游 about.json 仍含该条目时也不会渲染；
+  // 待 repos/index 不再输出该条目后可删除。
+  'feishu-group',
+]);
 
 const ENTRY_ORDER = [
-  'feishu-group',
   'qq-group',
   'discord',
   'windows-store',

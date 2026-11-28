@@ -136,18 +136,6 @@
       "url": "https://qm.qq.com/q/ZWPYvrYRYQ"
     },
     {
-      "id": "feishu-group",
-      "type": "qr",
-      "label": "飞书群",
-      "regionPriority": "china-first",
-      "description": "newbe36524 邀请你加入飞书群。",
-      "imageUrl": "/_astro/feishu.BUPsJBbX.avif",
-      "width": 778,
-      "height": 724,
-      "alt": "HagiCode 飞书群二维码",
-      "url": "https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=238gb3f7-6820-43b8-9f1f-e0f2e704a000"
-    },
-    {
       "id": "discord",
       "type": "link",
       "label": "Discord",

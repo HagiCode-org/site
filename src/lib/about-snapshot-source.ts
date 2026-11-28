@@ -11,7 +11,6 @@ export const REQUIRED_ABOUT_ENTRY_IDS = [
   'douyin-account',
   'douyin-qr',
   'qq-group',
-  'feishu-group',
   'discord',
   'wechat-account',
 ] as const;

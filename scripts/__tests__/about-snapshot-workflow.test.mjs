@@ -71,17 +71,6 @@ const fixture = {
       url: 'https://qm.qq.com/q/ZWPYvrYRYQ',
     },
     {
-      id: 'feishu-group',
-      type: 'qr',
-      label: '飞书群',
-      regionPriority: 'china-first',
-      imageUrl: '/_astro/feishu.hash.png',
-      width: 778,
-      height: 724,
-      alt: 'HagiCode 飞书群二维码',
-      url: 'https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=demo',
-    },
-    {
       id: 'discord',
       type: 'link',
       label: 'Discord',
@@ -141,7 +130,7 @@ describe('about snapshot workflow', () => {
       kind: 'url',
       value: ABOUT_SNAPSHOT_URL,
     });
-    expect(result.payload.entries).toHaveLength(10);
+    expect(result.payload.entries).toHaveLength(9);
     expect(written.updatedAt).toBe('2026-04-20T00:00:00.000Z');
     expect(written.entries.find((entry) => entry.id === 'steam')?.url).toBe(
       'https://store.steampowered.com/app/4625540/Hagicode/',

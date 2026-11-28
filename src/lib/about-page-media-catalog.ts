@@ -63,11 +63,6 @@ const entryCopyOverrides = {
       detail: '点击链接加入 HagiCode QQ 群',
       linkText: '打开加群链接',
     },
-    'feishu-group': {
-      detail: '扫码加入 HagiCode 飞书群',
-      linkText: '打开群邀请',
-      alt: 'HagiCode 飞书群二维码',
-    },
     'windows-store': {
       label: 'Windows 商店',
       detail: 'Windows 应用商店官方上架页',

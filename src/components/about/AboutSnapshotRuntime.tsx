@@ -73,7 +73,6 @@ const platformIconAliases: Record<string, string> = {
   'douyin-account': 'douyin',
   'douyin-qr': 'douyin',
   'qq-group': 'qq',
-  'feishu-group': 'feishu',
   'wechat-account': 'wechat',
 };
 
@@ -200,21 +199,6 @@ const platformIcons: Record<string, PlatformIconDefinition> = {
     viewBox: '0 0 24 24',
     label: 'QQ',
     shapes: [{ type: 'text', x: 12, y: 14.5, value: 'QQ', fontSize: 7, fontWeight: 900, letterSpacing: '.02em', fill: 'white', textAnchor: 'middle' }],
-  },
-  feishu: {
-    tone: 'jade',
-    viewBox: '0 0 24 24',
-    label: 'Feishu',
-    shapes: [
-      {
-        type: 'path',
-        d: 'M4.5 13.6 18.7 5l-4.9 14-2.4-4.3-4.7-1.1 6.8-3.5',
-        stroke: 'white',
-        strokeWidth: 1.9,
-        strokeLinecap: 'round',
-        strokeLinejoin: 'round',
-      },
-    ],
   },
   discord: {
     tone: 'ink',

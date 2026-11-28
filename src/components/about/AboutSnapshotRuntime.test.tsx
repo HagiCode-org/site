@@ -84,17 +84,6 @@ const fetchedSnapshotFixture = normalizeAboutSnapshotData({
       url: 'https://qm.qq.com/q/demo',
     },
     {
-      id: 'feishu-group',
-      type: 'qr',
-      label: '飞书群',
-      regionPriority: 'china-first',
-      imageUrl: '/_astro/feishu.latest.png',
-      width: 778,
-      height: 724,
-      alt: 'HagiCode 飞书群二维码',
-      url: 'https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=demo',
-    },
-    {
       id: 'discord',
       type: 'link',
       label: 'Discord',
@@ -188,7 +177,8 @@ describe('AboutSnapshotRuntimeView', () => {
 
     expect(communitySection).toContain('class="handle-copy"');
     expect(communitySection).toContain('aria-label="复制: 610394020"');
-    expect(communitySection).toContain('community-card-media');
+    expect(markup).not.toContain('飞书');
+    expect(markup).not.toContain('applink.feishu.cn');
     expect(contentSection).toContain('class="scan-row"');
     expect(contentSection).toContain('class="channel-wall"');
     expect(contentSection.match(/class="scan-card"/g)).toHaveLength(2);

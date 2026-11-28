@@ -76,17 +76,6 @@ const fixture = {
       url: 'https://qm.qq.com/q/demo',
     },
     {
-      id: 'feishu-group',
-      type: 'qr',
-      label: '飞书群',
-      regionPriority: 'china-first',
-      imageUrl: '/_astro/feishu.hash.png',
-      width: 778,
-      height: 724,
-      alt: 'HagiCode 飞书群二维码',
-      url: 'https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=demo',
-    },
-    {
       id: 'discord',
       type: 'link',
       label: 'Discord',
@@ -155,7 +144,8 @@ describe('about snapshot source', () => {
     expect(snapshot.version).toBe('1.0.0');
     expect(grouped.links.length).toBeGreaterThan(0);
     expect(grouped.contacts.length).toBeGreaterThan(0);
-    expect(grouped.media.length).toBe(3);
+    expect(grouped.media.length).toBe(2);
+    expect(grouped.media.some((entry) => entry.id === 'feishu-group')).toBe(false);
     expect(grouped.links.some((entry) => entry.id === 'youtube')).toBe(true);
     expect(grouped.links.some((entry) => entry.id === 'steam')).toBe(true);
     expect(grouped.media[0]?.resolvedImageUrl.startsWith(`${ABOUT_SNAPSHOT_ORIGIN}/_astro/`)).toBe(true);
