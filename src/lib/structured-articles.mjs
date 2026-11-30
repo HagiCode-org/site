@@ -429,7 +429,6 @@ const CLI_PROFILE_ORDER = [
   'qoder',
   'kiro',
   'kimi',
-  'gemini',
   'pi',
   'omp',
   'deepagents',

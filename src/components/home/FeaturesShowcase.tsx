@@ -135,12 +135,6 @@ function SupportedCliIcon({ providerKey }: CliIconProps) {
           <path d="M15 8.5h4.5V13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );
-    case 'GeminiCli':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 4.5 14 10l5.5 2-5.5 2-2 5.5-2-5.5L4.5 12 10 10 12 4.5Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-        </svg>
-      );
     case 'PiCli':
       return (
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -201,7 +195,6 @@ const CLI_PROVIDER_KEYS: Record<string, string> = {
   qoder: 'QoderCli',
   kiro: 'KiroCli',
   kimi: 'KimiCli',
-  gemini: 'GeminiCli',
   pi: 'PiCli',
   omp: 'OmpCli',
   deepagents: 'DeepAgentsCli',
