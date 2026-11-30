@@ -52,7 +52,7 @@ Pour les travaux non triviaux, HagiCode commence par une proposition au lieu de 
 
 ### 2. CLI d'agents grand public
 
-HagiCode prend en charge Codex, Claude Code, GitHub Copilot, OpenCode, Hermes, QoderCLI, Kiro, Kimi, Gemini, Pi, DeepAgents et Codebuddy. Les équipes peuvent choisir le CLI adapté à chaque tâche.
+HagiCode prend en charge Codex, Claude Code, GitHub Copilot, OpenCode, Hermes, QoderCLI, Kiro, Kimi, Antigravity, Pi, DeepAgents et Codebuddy. Les équipes peuvent choisir le CLI adapté à chaque tâche.
 
 ### 3. Un espace de développement complet, pas seulement un panneau de chat
 

@@ -52,7 +52,7 @@ HagiCode は、単なるコード用チャットボックスとして作られ�
 
 ### 2. 主要 Agent CLI
 
-HagiCode は Codex、Claude Code、GitHub Copilot、OpenCode、Hermes、QoderCLI、Kiro、Kimi、Gemini、Pi、DeepAgents、Codebuddy をサポートします。チームは作業ごとに適した CLI を選べます。
+HagiCode は Codex、Claude Code、GitHub Copilot、OpenCode、Hermes、QoderCLI、Kiro、Kimi、Antigravity、Pi、DeepAgents、Codebuddy をサポートします。チームは作業ごとに適した CLI を選べます。
 
 ### 3. チャットペインではなく、完全な開発ワークスペース
 

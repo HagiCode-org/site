@@ -52,7 +52,7 @@ HagiCode 不是另一个代码聊天框。它把 AI 带进完整的软件开发�
 
 ### 2. 主流 Agent CLI
 
-HagiCode 支持 Codex、Claude Code、GitHub Copilot、OpenCode、Hermes、QoderCLI、Kiro、Kimi、Gemini、Pi、DeepAgents 和 Codebuddy，团队可以按任务选择合适的 CLI。
+HagiCode 支持 Codex、Claude Code、GitHub Copilot、OpenCode、Hermes、QoderCLI、Kiro、Kimi、Antigravity、Pi、DeepAgents 和 Codebuddy，团队可以按任务选择合适的 CLI。
 
 ### 3. 它是完整开发工作台，不只是聊天窗口
 

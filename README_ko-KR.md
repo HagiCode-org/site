@@ -52,7 +52,7 @@ HagiCode는 또 하나의 코드 채팅 상자로 만들어진 제품이 아닙�
 
 ### 2. 주요 Agent CLI
 
-HagiCode는 Codex, Claude Code, GitHub Copilot, OpenCode, Hermes, QoderCLI, Kiro, Kimi, Gemini, Pi, DeepAgents, Codebuddy를 지원합니다. 팀은 작업마다 알맞은 CLI를 선택할 수 있습니다.
+HagiCode는 Codex, Claude Code, GitHub Copilot, OpenCode, Hermes, QoderCLI, Kiro, Kimi, Antigravity, Pi, DeepAgents, Codebuddy를 지원합니다. 팀은 작업마다 알맞은 CLI를 선택할 수 있습니다.
 
 ### 3. 채팅 창이 아니라 완전한 개발 워크스페이스
 

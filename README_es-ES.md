@@ -52,7 +52,7 @@ Para el trabajo no trivial, HagiCode empieza con una propuesta en lugar de salta
 
 ### 2. CLI de agentes populares
 
-HagiCode es compatible con Codex, Claude Code, GitHub Copilot, OpenCode, Hermes, QoderCLI, Kiro, Kimi, Gemini, Pi, DeepAgents y Codebuddy. Los equipos pueden elegir el CLI que mejor se ajuste a cada tarea.
+HagiCode es compatible con Codex, Claude Code, GitHub Copilot, OpenCode, Hermes, QoderCLI, Kiro, Kimi, Antigravity, Pi, DeepAgents y Codebuddy. Los equipos pueden elegir el CLI que mejor se ajuste a cada tarea.
 
 ### 3. Un espacio de desarrollo completo, no solo un panel de chat
 

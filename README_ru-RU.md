@@ -52,7 +52,7 @@ HagiCode создавался не как ещё одно чат-окно для
 
 ### 2. Популярные Agent CLI
 
-HagiCode поддерживает Codex, Claude Code, GitHub Copilot, OpenCode, Hermes, QoderCLI, Kiro, Kimi, Gemini, Pi, DeepAgents и Codebuddy. Команды могут выбрать подходящий CLI для каждой задачи.
+HagiCode поддерживает Codex, Claude Code, GitHub Copilot, OpenCode, Hermes, QoderCLI, Kiro, Kimi, Antigravity, Pi, DeepAgents и Codebuddy. Команды могут выбрать подходящий CLI для каждой задачи.
 
 ### 3. Полноценное рабочее пространство разработки, а не только чат
 

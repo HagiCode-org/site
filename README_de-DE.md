@@ -52,7 +52,7 @@ Bei nicht-trivialer Arbeit startet HagiCode mit einem Vorschlag, statt sofort Da
 
 ### 2. Gängige Agent-CLIs
 
-HagiCode unterstützt Codex, Claude Code, GitHub Copilot, OpenCode, Hermes, QoderCLI, Kiro, Kimi, Gemini, Pi, DeepAgents und Codebuddy. Teams können für jede Aufgabe die passende CLI wählen.
+HagiCode unterstützt Codex, Claude Code, GitHub Copilot, OpenCode, Hermes, QoderCLI, Kiro, Kimi, Antigravity, Pi, DeepAgents und Codebuddy. Teams können für jede Aufgabe die passende CLI wählen.
 
 ### 3. Ein vollständiger Entwicklungs-Workspace, nicht nur ein Chatbereich
 
