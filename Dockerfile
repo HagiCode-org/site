@@ -1,6 +1,5 @@
 # syntax=docker/dockerfile:1
-# [INTRANET-ONLY] 仅内网可用: 构建时从局域网 NAS 上的 Nexus 拉 npm 包(192.168.50.148:30451),在外网或没有这台 NAS 的环境里构建会失败。
-# 要在外网构建,传 --build-arg NPM_REGISTRY=https://registry.npmjs.org/ 。
+# 默认走公共 npm 源: 仓库的 check:registry 不允许私有镜像地址进入已提交文件。要用局域网 NAS 的 Nexus 缓存,在 Coolify 里给应用加构建变量 NPM_REGISTRY(见 localcool 的 intranet-cache.md)。
 #
 # localcool 的静态站点 Dockerfile 模板(pnpm + Node 构建,nginx 提供)。复制到项目根目录并改名为 Dockerfile。
 # 不使用 BuildKit 缓存卷,也不依赖清理策略: 下载成本由 NAS 上的 Nexus 代理缓存承担,所有项目和所有构建共用它。
@@ -8,9 +7,11 @@
 FROM node:24-bookworm-slim AS build
 
 # npm 源。用 IP 而不是 truenas.local: 构建容器里解析不了 mDNS 名字。
-# npm 和 pnpm 都读 npm_config_registry。锁文件里默认源的包不记录下载地址,换源不需要改锁文件。
-ARG NPM_REGISTRY=http://192.168.50.148:30451/repository/npm-proxy/
+# npm 读 npm_config_registry,pnpm 读 ~/.npmrc。锁文件里默认源的包不记录下载地址,换源不需要改锁文件。
+ARG NPM_REGISTRY=https://registry.npmjs.org/
 ENV npm_config_registry=${NPM_REGISTRY}
+# pnpm 12 不读 npm_config_registry 环境变量(只读 ~/.npmrc 的 registry=),否则 pnpm install 会静默走 registry.npmjs.org。
+RUN printf 'registry=%s\n' "${NPM_REGISTRY}" > /root/.npmrc
 
 ARG PNPM_VERSION=12.16.1
 RUN npm install -g pnpm@${PNPM_VERSION}
