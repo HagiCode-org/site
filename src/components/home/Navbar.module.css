@@ -35,13 +35,7 @@
   left: 1.5rem;
   right: 1.5rem;
   height: 1px;
-  background: linear-gradient(90deg,
-    transparent 0%,
-    var(--color-primary) 20%,
-    var(--color-secondary) 50%,
-    var(--color-primary) 80%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg, transparent 0%, var(--color-primary) 20%, var(--color-secondary) 50%, var(--color-primary) 80%, transparent 100%);
   opacity: 0.3;
   transition: opacity var(--duration-normal) var(--ease-out);
 }
@@ -383,16 +377,16 @@
 }
 
 /* 打开状态下的汉堡动画 */
-.mobileMenuBtn[aria-expanded="true"] .line1 {
+.mobileMenuBtn[aria-expanded='true'] .line1 {
   top: 50%;
   transform: translateY(-50%) rotate(45deg);
 }
 
-.mobileMenuBtn[aria-expanded="true"] .line2 {
+.mobileMenuBtn[aria-expanded='true'] .line2 {
   opacity: 0;
 }
 
-.mobileMenuBtn[aria-expanded="true"] .line3 {
+.mobileMenuBtn[aria-expanded='true'] .line3 {
   bottom: 50%;
   transform: translateY(50%) rotate(-45deg);
 }

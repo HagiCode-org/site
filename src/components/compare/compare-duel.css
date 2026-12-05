@@ -381,8 +381,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    radial-gradient(22rem circle at var(--sx) var(--sy), color-mix(in srgb, var(--color-text) 6%, transparent), transparent 70%);
+  background: radial-gradient(22rem circle at var(--sx) var(--sy), color-mix(in srgb, var(--color-text) 6%, transparent), transparent 70%);
   opacity: 0;
   transition: opacity 300ms var(--ease-out-expo);
   pointer-events: none;
@@ -635,9 +634,7 @@
   padding: 1.5rem;
   border: 1px solid var(--color-border);
   border-radius: 1rem;
-  background:
-    radial-gradient(18rem circle at var(--sx) var(--sy), color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%),
-    var(--color-surface);
+  background: radial-gradient(18rem circle at var(--sx) var(--sy), color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%), var(--color-surface);
   transition: border-color 240ms var(--ease-out-expo);
 }
 

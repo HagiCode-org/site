@@ -104,17 +104,14 @@
 
 .bgAurora {
   background:
-    radial-gradient(circle at 18% 18%, var(--hero-aurora-a), transparent 28%),
-    radial-gradient(circle at 82% 14%, var(--hero-aurora-b), transparent 24%),
+    radial-gradient(circle at 18% 18%, var(--hero-aurora-a), transparent 28%), radial-gradient(circle at 82% 14%, var(--hero-aurora-b), transparent 24%),
     radial-gradient(circle at 50% 76%, var(--hero-aurora-c), transparent 26%);
   filter: blur(34px);
   opacity: 0.55;
 }
 
 .bgGrid {
-  background-image:
-    linear-gradient(var(--hero-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px);
+  background-image: linear-gradient(var(--hero-grid) 1px, transparent 1px), linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px);
   background-size: 46px 46px;
   mask-image: radial-gradient(circle at center, black 42%, transparent 92%);
   -webkit-mask-image: radial-gradient(circle at center, black 42%, transparent 92%);
@@ -124,8 +121,14 @@
 .bgPulse {
   inset: 10% 12% auto;
   height: 18rem;
-  background:
-    linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--color-primary) 12%, transparent) 20%, color-mix(in srgb, var(--color-secondary) 18%, transparent) 50%, color-mix(in srgb, var(--color-success) 12%, transparent) 78%, transparent 100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--color-primary) 12%, transparent) 20%,
+    color-mix(in srgb, var(--color-secondary) 18%, transparent) 50%,
+    color-mix(in srgb, var(--color-success) 12%, transparent) 78%,
+    transparent 100%
+  );
   filter: blur(54px);
   opacity: 0.28;
 }
@@ -764,8 +767,7 @@
   padding: clamp(1rem, 2.5vw, 1.4rem);
   border-radius: 2rem;
   border: 1px solid var(--hero-panel-border);
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--hero-panel-strong) 96%, transparent), color-mix(in srgb, var(--hero-panel) 98%, transparent));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--hero-panel-strong) 96%, transparent), color-mix(in srgb, var(--hero-panel) 98%, transparent));
   box-shadow: var(--hero-poster-shadow);
 }
 
@@ -773,8 +775,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(115deg, color-mix(in srgb, var(--color-primary) 6%, transparent), transparent 42%, transparent 62%, color-mix(in srgb, var(--color-success) 6%, transparent));
+  background: linear-gradient(115deg, color-mix(in srgb, var(--color-primary) 6%, transparent), transparent 42%, transparent 62%, color-mix(in srgb, var(--color-success) 6%, transparent));
   pointer-events: none;
 }
 

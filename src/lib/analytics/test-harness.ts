@@ -1,12 +1,12 @@
-import { act, type ReactElement } from 'react';
-import { createRoot, type Root } from 'react-dom/client';
-import { installGaEventTracking } from '@hagicode/hagilight-core/analytics-events';
-import { vi } from 'vitest';
-import { initializeWebsiteAnalytics } from './tracker';
+import { act, type ReactElement } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
+import { installGaEventTracking } from '@hagicode/hagilight-core/analytics-events'
+import { vi } from 'vite-plus/test'
+import { initializeWebsiteAnalytics } from './tracker'
 
 declare global {
   // eslint-disable-next-line no-var
-  var IS_REACT_ACT_ENVIRONMENT: boolean | undefined;
+  var IS_REACT_ACT_ENVIRONMENT: boolean | undefined
 }
 
 /**
@@ -16,46 +16,46 @@ declare global {
  * Call once per test file, from a file that runs in the jsdom environment.
  */
 export function setupGaClickHarness() {
-  globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+  globalThis.IS_REACT_ACT_ENVIRONMENT = true
 
-  const gtag = vi.fn();
-  Object.assign(globalThis, { gtag });
-  Object.assign(window, { gtag });
-  installGaEventTracking();
-  initializeWebsiteAnalytics();
+  const gtag = vi.fn()
+  Object.assign(globalThis, { gtag })
+  Object.assign(window, { gtag })
+  installGaEventTracking()
+  initializeWebsiteAnalytics()
   // jsdom does not implement navigation; keep link clicks from logging errors.
-  document.addEventListener('click', (event) => event.preventDefault(), true);
+  document.addEventListener('click', (event) => event.preventDefault(), true)
 
-  let container: HTMLDivElement | null = null;
-  let root: Root | null = null;
+  let container: HTMLDivElement | null = null
+  let root: Root | null = null
 
   return {
     gtag,
     /** Renders and flushes pending effects and resolved promises, so no state update lands outside `act`. */
     async render(element: ReactElement) {
-      container = document.createElement('div');
-      document.body.appendChild(container);
-      root = createRoot(container);
+      container = document.createElement('div')
+      document.body.appendChild(container)
+      root = createRoot(container)
       await act(async () => {
-        root?.render(element);
-      });
-      return container;
+        root?.render(element)
+      })
+      return container
     },
     click(element: Element) {
       act(() => {
-        element.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
-      });
+        element.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
+      })
     },
     cleanup() {
       act(() => {
-        root?.unmount();
-      });
-      container?.remove();
-      container = null;
-      root = null;
-      gtag.mockClear();
+        root?.unmount()
+      })
+      container?.remove()
+      container = null
+      root = null
+      gtag.mockClear()
     },
-  };
+  }
 }
 
 /** `matchMedia` is missing in jsdom but used by the theme toggle and framer-motion. */
@@ -73,5 +73,5 @@ export function stubMatchMedia() {
       removeListener: () => undefined,
       dispatchEvent: () => false,
     }),
-  });
+  })
 }

@@ -2,21 +2,21 @@
  * ThemeToggle 组件
  * 暗色/亮色主题切换按钮
  */
-import { useState, useEffect } from 'react';
-import { Sun, Moon } from 'lucide-react';
-import styles from './ThemeToggle.module.css';
-import type { HomepageThemeToggleCopy } from '@/lib/homepage-runtime-copy';
+import { useState, useEffect } from 'react'
+import { Sun, Moon } from 'lucide-react'
+import styles from './ThemeToggle.module.css'
+import type { HomepageThemeToggleCopy } from '@/lib/homepage-runtime-copy'
 
 interface ThemeToggleProps {
-  className?: string;
-  locale: string;
-  copy: HomepageThemeToggleCopy;
+  className?: string
+  locale: string
+  copy: HomepageThemeToggleCopy
 }
 
-type Theme = 'light' | 'dark' | 'lunar-new-year' | undefined;
+type Theme = 'light' | 'dark' | 'lunar-new-year' | undefined
 
 export default function ThemeToggle({ className = '', locale: _locale, copy }: ThemeToggleProps) {
-  const [theme, setTheme] = useState<Theme>(undefined);
+  const [theme, setTheme] = useState<Theme>(undefined)
 
   // 初始化主题 - 与 Starlight 同步
   useEffect(() => {
@@ -24,85 +24,73 @@ export default function ThemeToggle({ className = '', locale: _locale, copy }: T
     // 蛇年2025: 2025-01-29 至 2025-02-12 (元宵节)
     // 马年2026: 2026-02-17 至 2026-03-03 (元宵节)
     function isLunarNewYearPeriod(): boolean {
-      const now = new Date();
-      const year = now.getFullYear();
-      const month = now.getMonth() + 1; // 1-12
-      const day = now.getDate();
+      const now = new Date()
+      const year = now.getFullYear()
+      const month = now.getMonth() + 1 // 1-12
+      const day = now.getDate()
 
       // 2025年蛇年新年期间 (1月29日 - 2月12日)
       if (year === 2025) {
-        if (month === 1 && day >= 29) return true;
-        if (month === 2 && day <= 12) return true;
+        if (month === 1 && day >= 29) return true
+        if (month === 2 && day <= 12) return true
       }
       // 2026年马年新年期间 (2月17日 - 3月3日)
       if (year === 2026) {
-        if (month === 2 && day >= 17) return true;
-        if (month === 3 && day <= 3) return true;
+        if (month === 2 && day >= 17) return true
+        if (month === 3 && day <= 3) return true
       }
-      return false;
+      return false
     }
 
-    const stored = localStorage.getItem('starlight-theme') as Theme | null;
-    const system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    let initialTheme: Theme;
+    const stored = localStorage.getItem('starlight-theme') as Theme | null
+    const system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    let initialTheme: Theme
 
     if (stored) {
       // 用户已有主题偏好,使用其选择
-      initialTheme = stored;
+      initialTheme = stored
     } else {
       // 用户无主题偏好,应用智能默认
-      initialTheme = isLunarNewYearPeriod() ? 'lunar-new-year' : system;
+      initialTheme = isLunarNewYearPeriod() ? 'lunar-new-year' : system
     }
 
-    setTheme(initialTheme);
-    document.documentElement.setAttribute('data-theme', initialTheme);
+    setTheme(initialTheme)
+    document.documentElement.setAttribute('data-theme', initialTheme)
 
     // 监听 Starlight 主题变化（从其他页面切换回来时）
     const handleStorageChange = (e: StorageEvent) => {
       if (e.key === 'starlight-theme' && e.newValue) {
-        const newTheme = e.newValue as Exclude<Theme, undefined>;
-        setTheme(newTheme);
-        document.documentElement.setAttribute('data-theme', newTheme);
+        const newTheme = e.newValue as Exclude<Theme, undefined>
+        setTheme(newTheme)
+        document.documentElement.setAttribute('data-theme', newTheme)
       }
-    };
+    }
 
-    window.addEventListener('storage', handleStorageChange);
-    return () => window.removeEventListener('storage', handleStorageChange);
-  }, []);
+    window.addEventListener('storage', handleStorageChange)
+    return () => window.removeEventListener('storage', handleStorageChange)
+  }, [])
 
   // 切换主题 - 与 Starlight 同步
   const toggleTheme = () => {
-    let newTheme: Exclude<Theme, undefined>;
+    let newTheme: Exclude<Theme, undefined>
     if (theme === 'light') {
-      newTheme = 'dark';
+      newTheme = 'dark'
     } else if (theme === 'dark') {
-      newTheme = 'lunar-new-year';
+      newTheme = 'lunar-new-year'
     } else {
-      newTheme = 'light';
+      newTheme = 'light'
     }
-    setTheme(newTheme);
-    localStorage.setItem('starlight-theme', newTheme);
-    document.documentElement.setAttribute('data-theme', newTheme);
-  };
+    setTheme(newTheme)
+    localStorage.setItem('starlight-theme', newTheme)
+    document.documentElement.setAttribute('data-theme', newTheme)
+  }
 
   return (
     <button
       className={`${styles.themeToggle} ${className}`}
       onClick={toggleTheme}
-      aria-label={
-        theme === 'dark'
-            ? copy.lightMode
-            : theme === 'lunar-new-year'
-              ? copy.lunarNewYearMode
-              : copy.darkMode
-      }
-      title={
-        theme === 'dark'
-            ? copy.lightMode
-            : theme === 'lunar-new-year'
-              ? copy.lunarNewYearMode
-              : copy.darkMode
-      }
+      aria-label={theme === 'dark' ? copy.lightMode : theme === 'lunar-new-year' ? copy.lunarNewYearMode : copy.darkMode}
+      title={theme === 'dark' ? copy.lightMode : theme === 'lunar-new-year' ? copy.lunarNewYearMode : copy.darkMode}
     >
       {theme === 'light' ? (
         // Sun icon for light mode
@@ -122,5 +110,5 @@ export default function ThemeToggle({ className = '', locale: _locale, copy }: T
         <Moon className={styles.icon} />
       )}
     </button>
-  );
+  )
 }

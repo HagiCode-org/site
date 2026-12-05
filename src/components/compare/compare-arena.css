@@ -297,13 +297,7 @@
   bottom: 0.5rem;
   left: 50%;
   width: 1px;
-  background: linear-gradient(
-    180deg,
-    transparent,
-    color-mix(in srgb, var(--color-text) 22%, transparent) 14%,
-    color-mix(in srgb, var(--color-text) 22%, transparent) 86%,
-    transparent
-  );
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--color-text) 22%, transparent) 14%, color-mix(in srgb, var(--color-text) 22%, transparent) 86%, transparent);
   transform-origin: top;
   pointer-events: none;
 }

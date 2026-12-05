@@ -33,7 +33,8 @@
 
 /* pulse-badge - 推荐标签脉冲动画 */
 @keyframes pulse-badge {
-  0%, 100% {
+  0%,
+  100% {
     transform: scale(1);
     box-shadow: 0 2px 8px rgba(255, 107, 107, 0.4);
   }

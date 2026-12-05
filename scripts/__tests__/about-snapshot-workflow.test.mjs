@@ -1,15 +1,10 @@
-import { promises as fs } from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import {
-  ABOUT_SNAPSHOT_URL,
-  loadPreferredAboutSnapshot,
-  normalizeAboutSnapshotPayload,
-  updateAboutSnapshot,
-} from '../lib/about-snapshot-workflow.mjs';
+import { promises as fs } from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
+import { ABOUT_SNAPSHOT_URL, loadPreferredAboutSnapshot, normalizeAboutSnapshotPayload, updateAboutSnapshot } from '../lib/about-snapshot-workflow.mjs'
 
-const tempDirs = [];
+const tempDirs = []
 
 const fixture = {
   version: '1.0.0',
@@ -88,12 +83,12 @@ const fixture = {
       alt: 'HagiCode 微信公众号二维码',
     },
   ],
-};
+}
 
 async function createTempDir(prefix) {
-  const dir = await fs.mkdtemp(path.join(os.tmpdir(), prefix));
-  tempDirs.push(dir);
-  return dir;
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), prefix))
+  tempDirs.push(dir)
+  return dir
 }
 
 function createJsonResponse(body, status = 200) {
@@ -101,100 +96,98 @@ function createJsonResponse(body, status = 200) {
     ok: status >= 200 && status < 300,
     status,
     json: vi.fn().mockResolvedValue(body),
-  };
+  }
 }
 
 afterEach(async () => {
-  await Promise.all(tempDirs.splice(0).map((dir) => fs.rm(dir, { recursive: true, force: true })));
-});
+  await Promise.all(tempDirs.splice(0).map((dir) => fs.rm(dir, { recursive: true, force: true })))
+})
 
 describe('about snapshot workflow', () => {
   it('fetches the canonical endpoint and persists the validated snapshot', async () => {
-    const outputDir = await createTempDir('site-about-snapshot-');
-    const outputPath = path.join(outputDir, 'about.snapshot.json');
-    const fetchMock = vi.fn().mockResolvedValue(createJsonResponse(structuredClone(fixture)));
+    const outputDir = await createTempDir('site-about-snapshot-')
+    const outputPath = path.join(outputDir, 'about.snapshot.json')
+    const fetchMock = vi.fn().mockResolvedValue(createJsonResponse(structuredClone(fixture)))
 
     const result = await updateAboutSnapshot({
       fetchImpl: fetchMock,
       outputPath,
       localInputPath: path.join(outputDir, 'missing-about.json'),
-    });
-    const written = JSON.parse(await fs.readFile(outputPath, 'utf8'));
+    })
+    const written = JSON.parse(await fs.readFile(outputPath, 'utf8'))
 
     expect(fetchMock).toHaveBeenCalledWith(ABOUT_SNAPSHOT_URL, {
       headers: {
         accept: 'application/json',
       },
-    });
+    })
     expect(result.source).toEqual({
       kind: 'url',
       value: ABOUT_SNAPSHOT_URL,
-    });
-    expect(result.payload.entries).toHaveLength(9);
-    expect(written.updatedAt).toBe('2026-04-20T00:00:00.000Z');
-    expect(written.entries.find((entry) => entry.id === 'steam')?.url).toBe(
-      'https://store.steampowered.com/app/4625540/Hagicode/',
-    );
-    expect(written.entries.find((entry) => entry.id === 'douyin-qr')?.imageUrl).toBe('/_astro/douyin.hash.png');
-    expect(written.entries[0].regionPriority).toBe('international-first');
-  });
+    })
+    expect(result.payload.entries).toHaveLength(9)
+    expect(written.updatedAt).toBe('2026-04-20T00:00:00.000Z')
+    expect(written.entries.find((entry) => entry.id === 'steam')?.url).toBe('https://store.steampowered.com/app/4625540/Hagicode/')
+    expect(written.entries.find((entry) => entry.id === 'douyin-qr')?.imageUrl).toBe('/_astro/douyin.hash.png')
+    expect(written.entries[0].regionPriority).toBe('international-first')
+  })
 
   it('defaults to the canonical endpoint even when the monorepo sibling payload exists', async () => {
-    const fetchMock = vi.fn().mockResolvedValue(createJsonResponse(structuredClone(fixture)));
+    const fetchMock = vi.fn().mockResolvedValue(createJsonResponse(structuredClone(fixture)))
 
     const selected = await loadPreferredAboutSnapshot({
       fetchImpl: fetchMock,
-    });
+    })
 
     expect(fetchMock).toHaveBeenCalledWith(ABOUT_SNAPSHOT_URL, {
       headers: {
         accept: 'application/json',
       },
-    });
+    })
     expect(selected.source).toEqual({
       kind: 'url',
       value: ABOUT_SNAPSHOT_URL,
-    });
-  });
+    })
+  })
 
   it('prefers the local repos/index about payload when it is available', async () => {
-    const outputDir = await createTempDir('site-about-snapshot-local-');
-    const outputPath = path.join(outputDir, 'about.snapshot.json');
-    const localInputPath = path.join(outputDir, 'about.json');
-    const fetchMock = vi.fn();
+    const outputDir = await createTempDir('site-about-snapshot-local-')
+    const outputPath = path.join(outputDir, 'about.snapshot.json')
+    const localInputPath = path.join(outputDir, 'about.json')
+    const fetchMock = vi.fn()
 
-    await fs.writeFile(localInputPath, `${JSON.stringify(structuredClone(fixture), null, 2)}\n`, 'utf8');
+    await fs.writeFile(localInputPath, `${JSON.stringify(structuredClone(fixture), null, 2)}\n`, 'utf8')
 
     const selected = await loadPreferredAboutSnapshot({
       fetchImpl: fetchMock,
       localInputPath,
-    });
+    })
     const result = await updateAboutSnapshot({
       fetchImpl: fetchMock,
       outputPath,
       localInputPath,
-    });
+    })
 
-    expect(fetchMock).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled()
     expect(selected.source).toEqual({
       kind: 'file',
       value: localInputPath,
-    });
+    })
     expect(result.source).toEqual({
       kind: 'file',
       value: localInputPath,
-    });
-  });
+    })
+  })
 
   it('rejects invalid payloads before writing a new snapshot file', async () => {
-    const outputDir = await createTempDir('site-about-snapshot-invalid-');
-    const outputPath = path.join(outputDir, 'about.snapshot.json');
+    const outputDir = await createTempDir('site-about-snapshot-invalid-')
+    const outputPath = path.join(outputDir, 'about.snapshot.json')
     const fetchMock = vi.fn().mockResolvedValue(
       createJsonResponse({
         ...structuredClone(fixture),
         entries: fixture.entries.filter((entry) => entry.id !== 'youtube'),
       }),
-    );
+    )
 
     await expect(
       updateAboutSnapshot({
@@ -202,38 +195,30 @@ describe('about snapshot workflow', () => {
         outputPath,
         localInputPath: path.join(outputDir, 'missing-about.json'),
       }),
-    ).rejects.toThrow('missing required entries youtube');
-    await expect(fs.readFile(outputPath, 'utf8')).rejects.toThrow();
-  });
+    ).rejects.toThrow('missing required entries youtube')
+    await expect(fs.readFile(outputPath, 'utf8')).rejects.toThrow()
+  })
 
   it('validates media dimensions and asset paths during normalization', () => {
-    const normalized = normalizeAboutSnapshotPayload(structuredClone(fixture));
+    const normalized = normalizeAboutSnapshotPayload(structuredClone(fixture))
 
-    expect(normalized.entries[0].id).toBe('youtube');
-    expect(normalized.entries.find((entry) => entry.id === 'douyin-qr')?.width).toBe(1061);
+    expect(normalized.entries[0].id).toBe('youtube')
+    expect(normalized.entries.find((entry) => entry.id === 'douyin-qr')?.width).toBe(1061)
 
     expect(() =>
       normalizeAboutSnapshotPayload({
         ...structuredClone(fixture),
-        entries: fixture.entries.map((entry) =>
-          entry.id === 'wechat-account'
-            ? { ...entry, imageUrl: '/raw/wechat-account.jpg' }
-            : entry,
-        ),
+        entries: fixture.entries.map((entry) => (entry.id === 'wechat-account' ? { ...entry, imageUrl: '/raw/wechat-account.jpg' } : entry)),
       }),
-    ).toThrow('wechat-account.imageUrl');
-  });
+    ).toThrow('wechat-account.imageUrl')
+  })
 
   it('rejects payloads missing region priority markers during normalization', () => {
     expect(() =>
       normalizeAboutSnapshotPayload({
         ...structuredClone(fixture),
-        entries: fixture.entries.map((entry) =>
-          entry.id === 'discord'
-            ? { ...entry, regionPriority: undefined }
-            : entry,
-        ),
+        entries: fixture.entries.map((entry) => (entry.id === 'discord' ? { ...entry, regionPriority: undefined } : entry)),
       }),
-    ).toThrow('discord.regionPriority');
-  });
-});
+    ).toThrow('discord.regionPriority')
+  })
+})

@@ -92,7 +92,10 @@
   font-size: 1.125rem;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .installButtonWrapper--compact .sourceActionButton {
@@ -145,7 +148,7 @@
 }
 
 .sourceActionButton--accelerated {
-  background: linear-gradient(135deg, #0080FF 0%, #00CCCC 50%, #22C55E 100%);
+  background: linear-gradient(135deg, #0080ff 0%, #00cccc 50%, #22c55e 100%);
   background-size: 200% 200%;
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.25);
@@ -174,9 +177,7 @@
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.01em;
-  background:
-    radial-gradient(circle at top left, rgba(96, 165, 250, 0.22), transparent 58%),
-    linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #2563eb 100%);
+  background: radial-gradient(circle at top left, rgba(96, 165, 250, 0.22), transparent 58%), linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #2563eb 100%);
   box-shadow: 0 8px 20px rgba(29, 78, 216, 0.2);
   transition:
     transform 0.2s ease,
@@ -213,7 +214,9 @@
   border-radius: var(--install-segment-radius);
   overflow: hidden;
   box-shadow: var(--install-segment-surface-shadow);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .microsoftStoreBadgeSlot--compact {
@@ -247,7 +250,7 @@
   max-width: 100%;
   padding: 0 1.25rem;
   /* 高饱和度渐变填充背景 */
-  background: linear-gradient(135deg, #0080FF 0%, #00CCCC 50%, #22C55E 100%);
+  background: linear-gradient(135deg, #0080ff 0%, #00cccc 50%, #22c55e 100%);
   background-size: 200% 200%;
   color: #ffffff !important;
   text-decoration: none;
@@ -325,7 +328,7 @@
   box-sizing: border-box;
   flex: 0 0 auto;
   /* 高饱和度渐变填充背景 */
-  background: linear-gradient(135deg, #0080FF 0%, #00CCCC 50%, #22C55E 100%);
+  background: linear-gradient(135deg, #0080ff 0%, #00cccc 50%, #22c55e 100%);
   background-size: 200% 200%;
   border: none;
   border-left: 1px solid rgba(255, 255, 255, 0.25);
@@ -729,13 +732,13 @@
 }
 
 [data-theme='dark'] .btnDownloadMain {
-  background: linear-gradient(135deg, #0080FF 0%, #00CCCC 50%, #22C55E 100%);
+  background: linear-gradient(135deg, #0080ff 0%, #00cccc 50%, #22c55e 100%);
   background-size: 200% 200%;
   animation: install-button-gradient-wave 3s ease-in-out infinite;
 }
 
 [data-theme='dark'] .btnDropdownToggle {
-  background: linear-gradient(135deg, #0080FF 0%, #00CCCC 50%, #22C55E 100%);
+  background: linear-gradient(135deg, #0080ff 0%, #00cccc 50%, #22c55e 100%);
   background-size: 200% 200%;
   border-left-color: rgba(255, 255, 255, 0.15);
   animation: install-button-gradient-wave 3s ease-in-out infinite;
@@ -743,7 +746,7 @@
 
 [data-theme='dark'] .btnDownloadMain:hover,
 [data-theme='dark'] .btnDropdownToggle:hover {
-  background: linear-gradient(135deg, #1A90FF 0%, #10DDDD 50%, #32D55E 100%);
+  background: linear-gradient(135deg, #1a90ff 0%, #10dddd 50%, #32d55e 100%);
 }
 
 [data-theme='dark'] .dropdownMenu {
@@ -776,7 +779,7 @@
   --dropdown-badge-surface: rgba(255, 255, 255, 0.08);
   --dropdown-disabled-surface: rgba(51, 65, 85, 0.5);
   --dropdown-disabled-border: rgba(148, 163, 184, 0.3);
-  --dropdown-disabled-text: #94A3B8;
+  --dropdown-disabled-text: #94a3b8;
   --dropdown-disabled-accent: #fbbf24;
   --dropdown-utility-surface: rgba(19, 48, 71, 0.48);
   --dropdown-utility-border: rgba(34, 211, 238, 0.18);
@@ -803,7 +806,7 @@
 [data-theme='lunar-new-year'] .btnDownloadMain,
 [data-theme='lunar-new-year'] .sourceActionButton--accelerated {
   /* 新年主题 - 高饱和度红金渐变填充 */
-  background: linear-gradient(135deg, #FF1744 0%, #FF9100 50%, #FFD600 100%);
+  background: linear-gradient(135deg, #ff1744 0%, #ff9100 50%, #ffd600 100%);
   background-size: 200% 200%;
   border-color: rgba(255, 214, 102, 0.32);
   box-shadow: 0 8px 20px rgba(255, 145, 0, 0.24);
@@ -811,7 +814,7 @@
 }
 
 [data-theme='lunar-new-year'] .btnDropdownToggle {
-  background: linear-gradient(135deg, #FF1744 0%, #FF9100 50%, #FFD600 100%);
+  background: linear-gradient(135deg, #ff1744 0%, #ff9100 50%, #ffd600 100%);
   background-size: 200% 200%;
   border-left-color: rgba(255, 193, 7, 0.3);
   box-shadow: 0 8px 20px rgba(255, 145, 0, 0.24);
@@ -821,7 +824,7 @@
 [data-theme='lunar-new-year'] .btnDownloadMain:hover,
 [data-theme='lunar-new-year'] .sourceActionButton--accelerated:hover,
 [data-theme='lunar-new-year'] .btnDropdownToggle:hover {
-  background: linear-gradient(135deg, #FF2754 0%, #FFA110 50%, #FFE610 100%);
+  background: linear-gradient(135deg, #ff2754 0%, #ffa110 50%, #ffe610 100%);
   border-color: rgba(255, 226, 153, 0.42);
   box-shadow: 0 12px 24px rgba(255, 145, 0, 0.32);
 }
@@ -869,7 +872,7 @@
   --dropdown-badge-surface: rgba(255, 251, 235, 0.14);
   --dropdown-disabled-surface: rgba(120, 53, 15, 0.35);
   --dropdown-disabled-border: rgba(251, 191, 36, 0.35);
-  --dropdown-disabled-text: #FCD34D;
+  --dropdown-disabled-text: #fcd34d;
   --dropdown-disabled-accent: #fde68a;
   --dropdown-utility-surface: rgba(146, 64, 14, 0.32);
   --dropdown-utility-border: rgba(252, 211, 77, 0.24);
@@ -952,7 +955,6 @@
   .installButtonWrapper--compact .btnDownloadMain,
   .installButtonWrapper--compact .sourceActionButton,
   .installButtonWrapper--compact .storeShortcut,
-
   .installButtonWrapper--compact .sourceActionButton {
     padding: 0 0.75rem;
   }

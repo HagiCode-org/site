@@ -1,6 +1,6 @@
 .related-comparisons {
-  --related-fg: var(--color-text-strong, #F8FAFC);
-  --related-muted: var(--color-text-muted, #E2E8F0);
+  --related-fg: var(--color-text-strong, #f8fafc);
+  --related-muted: var(--color-text-muted, #e2e8f0);
   --related-surface: rgba(15, 23, 42, 0.85);
   --related-border: rgba(0, 128, 255, 0.18);
 
@@ -10,8 +10,8 @@
   color: var(--related-fg);
 }
 
-[data-theme="light"] .related-comparisons {
-  --related-fg: var(--color-text-strong-light, #0F172A);
+[data-theme='light'] .related-comparisons {
+  --related-fg: var(--color-text-strong-light, #0f172a);
   --related-muted: var(--color-text-muted-light, #475569);
   --related-surface: rgba(255, 255, 255, 0.85);
   --related-border: rgba(0, 0, 0, 0.1);
@@ -53,19 +53,21 @@
   font-weight: 500;
   line-height: 1.3;
   text-decoration: none;
-  transition: border-color 0.2s, color 0.2s;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
 }
 
 .related-comparisons__link:hover,
 .related-comparisons__link:focus-visible {
-  border-color: var(--color-primary-cyan, #00CCCC);
-  color: var(--color-primary-cyan, #00CCCC);
+  border-color: var(--color-primary-cyan, #00cccc);
+  color: var(--color-primary-cyan, #00cccc);
 }
 
-[data-theme="light"] .related-comparisons__link:hover,
-[data-theme="light"] .related-comparisons__link:focus-visible {
-  color: var(--color-primary-blue, #0080FF);
-  border-color: var(--color-primary-blue, #0080FF);
+[data-theme='light'] .related-comparisons__link:hover,
+[data-theme='light'] .related-comparisons__link:focus-visible {
+  color: var(--color-primary-blue, #0080ff);
+  border-color: var(--color-primary-blue, #0080ff);
 }
 
 .related-comparisons__cta {
@@ -96,13 +98,15 @@
   align-items: center;
   padding: 12px 24px;
   border-radius: var(--rounded-lg, 12px);
-  background: linear-gradient(135deg, #0080FF 0%, #00CCCC 100%);
-  color: #FFFFFF;
+  background: linear-gradient(135deg, #0080ff 0%, #00cccc 100%);
+  color: #ffffff;
   font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.3;
   text-decoration: none;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 
 .related-comparisons__cta-button:hover,

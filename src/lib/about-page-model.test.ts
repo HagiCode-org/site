@@ -1,53 +1,48 @@
-import { describe, expect, it } from 'vitest';
-import { SUPPORTED_SITE_LOCALES } from '@/i18n/locale-metadata';
-import bundledSnapshot from '@/data/about.snapshot.json';
-import { buildAboutPageModel, hasAboutPageModelMaterialChange } from './about-page-model';
-import { normalizeAboutSnapshotData } from './about-snapshot-source';
+import { describe, expect, it } from 'vite-plus/test'
+import { SUPPORTED_SITE_LOCALES } from '@/i18n/locale-metadata'
+import bundledSnapshot from '@/data/about.snapshot.json'
+import { buildAboutPageModel, hasAboutPageModelMaterialChange } from './about-page-model'
+import { normalizeAboutSnapshotData } from './about-snapshot-source'
 
 describe('about page model', () => {
   it('resolves about page copy for every supported locale', () => {
     for (const locale of SUPPORTED_SITE_LOCALES) {
-      const model = buildAboutPageModel(locale);
+      const model = buildAboutPageModel(locale)
 
-      expect(model.seo.title).toBeTruthy();
-      expect(model.seo.description).toBeTruthy();
-      expect(model.header.title).toBeTruthy();
-      expect(model.sections[0]?.title).toBeTruthy();
-      expect(model.sections[1]?.title).toBeTruthy();
-      expect(model.sections[2]?.title).toBeTruthy();
+      expect(model.seo.title).toBeTruthy()
+      expect(model.seo.description).toBeTruthy()
+      expect(model.header.title).toBeTruthy()
+      expect(model.sections[0]?.title).toBeTruthy()
+      expect(model.sections[1]?.title).toBeTruthy()
+      expect(model.sections[2]?.title).toBeTruthy()
     }
-  });
+  })
 
   it('builds the English about route with international entries first while keeping all entries visible', () => {
-    const model = buildAboutPageModel('en');
-    const storeEntries = model.sections[0]?.entries.map((entry) => entry.id);
-    const communityEntries = model.sections[1]?.entries.map((entry) => entry.id);
-    const contentEntries = model.sections[2]?.entries.map((entry) => entry.id);
-    const youtubeEntry = model.sections[2]?.entries.find((entry) => entry.id === 'youtube');
-    const windowsStoreEntry = model.sections[0]?.entries.find((entry) => entry.id === 'windows-store');
-    const steamEntry = model.sections[0]?.entries.find((entry) => entry.id === 'steam');
-    const discordEntry = model.sections[1]?.entries.find((entry) => entry.id === 'discord');
+    const model = buildAboutPageModel('en')
+    const storeEntries = model.sections[0]?.entries.map((entry) => entry.id)
+    const communityEntries = model.sections[1]?.entries.map((entry) => entry.id)
+    const contentEntries = model.sections[2]?.entries.map((entry) => entry.id)
+    const youtubeEntry = model.sections[2]?.entries.find((entry) => entry.id === 'youtube')
+    const windowsStoreEntry = model.sections[0]?.entries.find((entry) => entry.id === 'windows-store')
+    const steamEntry = model.sections[0]?.entries.find((entry) => entry.id === 'steam')
+    const discordEntry = model.sections[1]?.entries.find((entry) => entry.id === 'discord')
 
-    expect(steamEntry).toBeUndefined();
+    expect(steamEntry).toBeUndefined()
 
-    expect(model.routePath).toBe('/en-US/about/');
-    expect(model.alternatePath).toBe('/zh-CN/about/');
-    expect(model.seo.canonicalUrl).toBe('https://www.hagicode.com/en-US/about/');
-    expect(model.header.title).toBe('Grow through exchange');
-    expect(model.sections.map((section) => section.id)).toEqual(['store', 'community', 'content']);
-    expect(model.sections[0]?.title).toBe('Store');
-    expect(model.sections[1]?.title).toBe('Grow through exchange');
-    expect(storeEntries).toEqual(['windows-store']);
-    expect(communityEntries).toEqual(['discord', 'qq-group']);
-    expect(contentEntries?.slice(0, 4)).toEqual([
-      'youtube',
-      'devto',
-      'x',
-      'linkedin',
-    ]);
-    expect(contentEntries).toContain('bilibili');
-    expect(contentEntries).not.toContain('steam');
-    expect(contentEntries).not.toContain('windows-store');
+    expect(model.routePath).toBe('/en-US/about/')
+    expect(model.alternatePath).toBe('/zh-CN/about/')
+    expect(model.seo.canonicalUrl).toBe('https://www.hagicode.com/en-US/about/')
+    expect(model.header.title).toBe('Grow through exchange')
+    expect(model.sections.map((section) => section.id)).toEqual(['store', 'community', 'content'])
+    expect(model.sections[0]?.title).toBe('Store')
+    expect(model.sections[1]?.title).toBe('Grow through exchange')
+    expect(storeEntries).toEqual(['windows-store'])
+    expect(communityEntries).toEqual(['discord', 'qq-group'])
+    expect(contentEntries?.slice(0, 4)).toEqual(['youtube', 'devto', 'x', 'linkedin'])
+    expect(contentEntries).toContain('bilibili')
+    expect(contentEntries).not.toContain('steam')
+    expect(contentEntries).not.toContain('windows-store')
     expect(windowsStoreEntry).toMatchObject({
       kind: 'link',
       kindLabel: 'Store',
@@ -55,14 +50,14 @@ describe('about page model', () => {
       detail: 'Official Microsoft Store listing',
       linkText: 'Open listing',
       href: 'https://apps.microsoft.com/detail/9N3PM0N3SVDW',
-    });
-    expect(contentEntries).toContain('douyin-account');
-    expect(contentEntries).toContain('douyin-qr');
+    })
+    expect(contentEntries).toContain('douyin-account')
+    expect(contentEntries).toContain('douyin-qr')
     expect(discordEntry).toMatchObject({
       kind: 'link',
       detail: 'Official community server',
       linkText: 'Open invite',
-    });
+    })
     expect(youtubeEntry).toMatchObject({
       kind: 'link',
       label: 'YouTube',
@@ -74,33 +69,29 @@ describe('about page model', () => {
         icon: 'youtube',
         badgeLabel: 'Official channel',
       },
-    });
-    expect(contentEntries).not.toContain('douyin');
-    expect(
-      contentEntries?.findIndex((entry) => entry === 'facebook'),
-    ).toBeLessThan(
-      contentEntries?.findIndex((entry) => entry === 'bilibili') ?? Number.MAX_SAFE_INTEGER,
-    );
-  });
+    })
+    expect(contentEntries).not.toContain('douyin')
+    expect(contentEntries?.findIndex((entry) => entry === 'facebook')).toBeLessThan(contentEntries?.findIndex((entry) => entry === 'bilibili') ?? Number.MAX_SAFE_INTEGER)
+  })
 
   it('builds the localized Chinese about route with china-first entries first and the Douyin combo card', () => {
-    const model = buildAboutPageModel('zh-CN');
-    const storeIds = model.sections[0]?.entries.map((entry) => entry.id);
-    const contentIds = model.sections[2]?.entries.map((entry) => entry.id);
-    const windowsStoreEntry = model.sections[0]?.entries.find((entry) => entry.id === 'windows-store');
-    const douyinEntry = model.sections[2]?.entries.find((entry) => entry.id === 'douyin');
-    const wechatEntry = model.sections[2]?.entries.find((entry) => entry.id === 'wechat-account');
+    const model = buildAboutPageModel('zh-CN')
+    const storeIds = model.sections[0]?.entries.map((entry) => entry.id)
+    const contentIds = model.sections[2]?.entries.map((entry) => entry.id)
+    const windowsStoreEntry = model.sections[0]?.entries.find((entry) => entry.id === 'windows-store')
+    const douyinEntry = model.sections[2]?.entries.find((entry) => entry.id === 'douyin')
+    const wechatEntry = model.sections[2]?.entries.find((entry) => entry.id === 'wechat-account')
 
-    expect(model.routePath).toBe('/zh-CN/about/');
-    expect(model.alternatePath).toBe('/en-US/about/');
-    expect(model.seo.canonicalUrl).toBe('https://www.hagicode.com/zh-CN/about/');
-    expect(model.header.title).toBe('增进交流，共同成长');
-    expect(model.sections.map((section) => section.id)).toEqual(['store', 'community', 'content']);
-    expect(model.sections[0]?.title).toBe('商店');
-    expect(model.sections[1]?.title).toBe('增进交流，共同成长');
-    expect(model.sections[2]?.title).toBe('关注团队持续发布的内容');
-    expect(storeIds).toEqual(['windows-store']);
-    expect(model.sections[1]?.entries.map((entry) => entry.id)).toEqual(['qq-group', 'discord']);
+    expect(model.routePath).toBe('/zh-CN/about/')
+    expect(model.alternatePath).toBe('/en-US/about/')
+    expect(model.seo.canonicalUrl).toBe('https://www.hagicode.com/zh-CN/about/')
+    expect(model.header.title).toBe('增进交流，共同成长')
+    expect(model.sections.map((section) => section.id)).toEqual(['store', 'community', 'content'])
+    expect(model.sections[0]?.title).toBe('商店')
+    expect(model.sections[1]?.title).toBe('增进交流，共同成长')
+    expect(model.sections[2]?.title).toBe('关注团队持续发布的内容')
+    expect(storeIds).toEqual(['windows-store'])
+    expect(model.sections[1]?.entries.map((entry) => entry.id)).toEqual(['qq-group', 'discord'])
     expect(contentIds).toEqual([
       'bilibili',
       'xiaohongshu',
@@ -121,7 +112,7 @@ describe('about page model', () => {
       'linkedin',
       'facebook',
       'product-hunt',
-    ]);
+    ])
     expect(douyinEntry).toMatchObject({
       kind: 'combo',
       label: '抖音',
@@ -129,28 +120,26 @@ describe('about page model', () => {
       linkText: '打开抖音二维码',
       imageUrl: expect.stringContaining('https://index.hagicode.com/_astro/'),
       alt: 'HagiCode 抖音二维码',
-    });
+    })
     expect(wechatEntry).toMatchObject({
       kind: 'media',
       detail: '扫码查看 HagiCode 微信公众号',
       linkText: '打开二维码',
       alt: 'HagiCode 微信公众号二维码',
-    });
-    expect(contentIds).not.toContain('douyin-account');
-    expect(contentIds).not.toContain('douyin-qr');
-    expect(contentIds).toContain('youtube');
+    })
+    expect(contentIds).not.toContain('douyin-account')
+    expect(contentIds).not.toContain('douyin-qr')
+    expect(contentIds).toContain('youtube')
     expect(windowsStoreEntry).toMatchObject({
       kindLabel: '商店',
       label: 'Windows 商店',
       detail: 'Windows 应用商店官方上架页',
       linkText: '打开商店页',
       href: 'https://apps.microsoft.com/detail/9N3PM0N3SVDW',
-    });
-    expect(model.sections[0]?.entries.find((entry) => entry.id === 'steam')).toBeUndefined();
-    expect(
-      contentIds?.indexOf('facebook') ?? Number.MAX_SAFE_INTEGER,
-    ).toBeGreaterThan(contentIds?.indexOf('xiaoheihe') ?? Number.MIN_SAFE_INTEGER);
-  });
+    })
+    expect(model.sections[0]?.entries.find((entry) => entry.id === 'steam')).toBeUndefined()
+    expect(contentIds?.indexOf('facebook') ?? Number.MAX_SAFE_INTEGER).toBeGreaterThan(contentIds?.indexOf('xiaoheihe') ?? Number.MIN_SAFE_INTEGER)
+  })
 
   it('never renders the retired feishu-group entry on any route, even when a refreshed payload still contains it', () => {
     const fetchedSnapshot = normalizeAboutSnapshotData({
@@ -170,21 +159,21 @@ describe('about page model', () => {
           url: 'https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=demo',
         },
       ],
-    });
+    })
 
     for (const locale of ['en', 'zh-CN'] as const) {
-      const model = buildAboutPageModel(locale, fetchedSnapshot);
-      const renderedIds = model.sections.flatMap((section) => section.entries.map((entry) => entry.id));
+      const model = buildAboutPageModel(locale, fetchedSnapshot)
+      const renderedIds = model.sections.flatMap((section) => section.entries.map((entry) => entry.id))
 
-      expect(renderedIds).not.toContain('feishu-group');
-      expect(JSON.stringify(model)).not.toContain('applink.feishu.cn');
+      expect(renderedIds).not.toContain('feishu-group')
+      expect(JSON.stringify(model)).not.toContain('applink.feishu.cn')
     }
-  });
+  })
 
   it('accepts a snapshot payload without feishu-group as valid', () => {
-    expect(bundledSnapshot.entries.map((entry) => entry.id)).not.toContain('feishu-group');
-    expect(() => normalizeAboutSnapshotData(bundledSnapshot)).not.toThrow();
-  });
+    expect(bundledSnapshot.entries.map((entry) => entry.id)).not.toContain('feishu-group')
+    expect(() => normalizeAboutSnapshotData(bundledSnapshot)).not.toThrow()
+  })
 
   it('rebuilds the English page model from an injected fetched snapshot payload', () => {
     const fetchedSnapshot = normalizeAboutSnapshotData({
@@ -270,27 +259,27 @@ describe('about page model', () => {
           alt: 'HagiCode 微信公众号二维码',
         },
       ],
-    });
+    })
 
-    const runtimeModel = buildAboutPageModel('en', fetchedSnapshot);
+    const runtimeModel = buildAboutPageModel('en', fetchedSnapshot)
 
     expect(runtimeModel.snapshot).toEqual({
       version: '1.0.0',
       updatedAt: '2026-04-05T00:00:00.000Z',
-    });
+    })
     expect(runtimeModel.sections[0]?.entries.find((entry) => entry.id === 'windows-store')).toMatchObject({
       kindLabel: 'Store',
       href: 'https://apps.microsoft.com/detail/9N3PM0N3SVDW',
-    });
-    expect(runtimeModel.sections[0]?.entries.find((entry) => entry.id === 'steam')).toBeUndefined();
+    })
+    expect(runtimeModel.sections[0]?.entries.find((entry) => entry.id === 'steam')).toBeUndefined()
     expect(runtimeModel.sections[2]?.entries.find((entry) => entry.id === 'douyin-qr')).toMatchObject({
       kind: 'media',
       imageUrl: 'https://index.hagicode.com/_astro/douyin.runtime.png',
-    });
-  });
+    })
+  })
 
   it('rebuilds the Chinese page model from an injected fetched snapshot while preserving the Douyin combo logic', () => {
-    const baselineModel = buildAboutPageModel('zh-CN');
+    const baselineModel = buildAboutPageModel('zh-CN')
     const fetchedSnapshot = normalizeAboutSnapshotData({
       version: '1.0.0',
       updatedAt: '2026-04-06T00:00:00.000Z',
@@ -376,27 +365,27 @@ describe('about page model', () => {
           alt: 'HagiCode 微信公众号二维码',
         },
       ],
-    });
+    })
 
-    const runtimeModel = buildAboutPageModel('zh-CN', fetchedSnapshot);
-    const contentIds = runtimeModel.sections[2]?.entries.map((entry) => entry.id);
-    const douyinEntry = runtimeModel.sections[2]?.entries.find((entry) => entry.id === 'douyin');
+    const runtimeModel = buildAboutPageModel('zh-CN', fetchedSnapshot)
+    const contentIds = runtimeModel.sections[2]?.entries.map((entry) => entry.id)
+    const douyinEntry = runtimeModel.sections[2]?.entries.find((entry) => entry.id === 'douyin')
 
-    expect(contentIds).toContain('douyin');
-    expect(contentIds).not.toContain('douyin-account');
-    expect(contentIds).not.toContain('douyin-qr');
+    expect(contentIds).toContain('douyin')
+    expect(contentIds).not.toContain('douyin-account')
+    expect(contentIds).not.toContain('douyin-qr')
     expect(douyinEntry).toMatchObject({
       kind: 'combo',
       imageUrl: 'https://index.hagicode.com/_astro/douyin.runtime-next.png',
       href: 'https://www.douyin.com/user/demo',
-    });
-    expect(runtimeModel.sections[0]?.entries.map((entry) => entry.id)).toEqual(['windows-store']);
+    })
+    expect(runtimeModel.sections[0]?.entries.map((entry) => entry.id)).toEqual(['windows-store'])
     expect(runtimeModel.sections[0]?.entries.find((entry) => entry.id === 'windows-store')).toMatchObject({
       kindLabel: '商店',
       label: 'Windows 商店',
-    });
-    expect(runtimeModel.sections[0]?.entries.find((entry) => entry.id === 'steam')).toBeUndefined();
-    expect(runtimeModel.snapshot.updatedAt).toBe('2026-04-06T00:00:00.000Z');
-    expect(hasAboutPageModelMaterialChange(baselineModel, runtimeModel)).toBe(true);
-  });
-});
+    })
+    expect(runtimeModel.sections[0]?.entries.find((entry) => entry.id === 'steam')).toBeUndefined()
+    expect(runtimeModel.snapshot.updatedAt).toBe('2026-04-06T00:00:00.000Z')
+    expect(hasAboutPageModelMaterialChange(baselineModel, runtimeModel)).toBe(true)
+  })
+})

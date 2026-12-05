@@ -132,12 +132,12 @@ main.homepage section div.container,
 }
 
 /* 背景装饰元素保持全宽 */
-.homepage > section > [class*="bg"],
-.homepage > section > [class*="floating"],
-.homepage > section > [class*="hud"],
-.homepage > section > [class*="techOrb"],
-.homepage > section > [class*="bgMesh"],
-.homepage > section > [class*="bgGradient"] {
+.homepage > section > [class*='bg'],
+.homepage > section > [class*='floating'],
+.homepage > section > [class*='hud'],
+.homepage > section > [class*='techOrb'],
+.homepage > section > [class*='bgMesh'],
+.homepage > section > [class*='bgGradient'] {
   max-width: none !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -180,20 +180,12 @@ main.homepage section div.container,
 
 /* 新年主题扫描线效果 - 金色 */
 [data-theme='lunar-new-year'] .homepage .tech-scanlines::before {
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(255, 193, 7, 0.05) 2px,
-    rgba(255, 193, 7, 0.05) 4px
-  );
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 193, 7, 0.05) 2px, rgba(255, 193, 7, 0.05) 4px);
 }
 
 /* 新年主题网格背景 - 金色细线 */
 [data-theme='lunar-new-year'] .homepage .tech-grid-bg {
-  background-image:
-    linear-gradient(rgba(255, 193, 7, 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 193, 7, 0.12) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(255, 193, 7, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 193, 7, 0.12) 1px, transparent 1px);
 }
 
 /* 新年主题装饰纹样 - 云纹（首页特定） */
@@ -208,22 +200,12 @@ main.homepage section div.container,
 
 /* 新年主题光晕背景 */
 [data-theme='lunar-new-year'] .homepage .bgGlow {
-  background: radial-gradient(
-    ellipse at center top,
-    rgba(229, 57, 53, 0.25) 0%,
-    rgba(255, 193, 7, 0.15) 30%,
-    transparent 70%
-  );
+  background: radial-gradient(ellipse at center top, rgba(229, 57, 53, 0.25) 0%, rgba(255, 193, 7, 0.15) 30%, transparent 70%);
 }
 
 /* 新年主题浮动元素颜色 */
 [data-theme='lunar-new-year'] .homepage .techOrb {
-  background: radial-gradient(
-    circle,
-    rgba(255, 236, 179, 0.5) 0%,
-    rgba(255, 193, 7, 0.3) 40%,
-    transparent 70%
-  );
+  background: radial-gradient(circle, rgba(255, 236, 179, 0.5) 0%, rgba(255, 193, 7, 0.3) 40%, transparent 70%);
   box-shadow:
     0 0 40px rgba(255, 193, 7, 0.4),
     0 0 80px rgba(229, 57, 53, 0.25);
@@ -241,17 +223,17 @@ main.homepage section div.container,
 [data-theme='lunar-new-year'] .homepage .hudTopRight::before,
 [data-theme='lunar-new-year'] .homepage .hudBottomLeft::after,
 [data-theme='lunar-new-year'] .homepage .hudBottomRight::after {
-  background: linear-gradient(135deg, #FFECB3 0%, #FFC107 100%);
+  background: linear-gradient(135deg, #ffecb3 0%, #ffc107 100%);
 }
 
 /* 新年主题链接样式 */
 [data-theme='lunar-new-year'] .homepage a {
-  color: #FFECB3;
+  color: #ffecb3;
   text-shadow: 0 0 10px rgba(255, 193, 7, 0.4);
 }
 
 [data-theme='lunar-new-year'] .homepage a:hover {
-  color: #FFF9C4;
+  color: #fff9c4;
   text-shadow: 0 0 20px rgba(255, 193, 7, 0.7);
 }
 
@@ -265,19 +247,19 @@ main.homepage section div.container,
 }
 
 [data-theme='lunar-new-year'] ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #FFC107 0%, #E53935 100%);
+  background: linear-gradient(180deg, #ffc107 0%, #e53935 100%);
   border-radius: 5px;
   border: 2px solid #3d1212;
 }
 
 [data-theme='lunar-new-year'] ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #FFD54F 0%, #EF5350 100%);
+  background: linear-gradient(180deg, #ffd54f 0%, #ef5350 100%);
 }
 
 /* 新年主题选择样式 */
 [data-theme='lunar-new-year'] ::selection {
   background: rgba(255, 193, 7, 0.4);
-  color: #FFECB3;
+  color: #ffecb3;
 }
 
 /* ==========================================================================

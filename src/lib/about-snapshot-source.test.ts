@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vite-plus/test'
 import {
   ABOUT_SNAPSHOT_URL,
   ABOUT_SNAPSHOT_ORIGIN,
@@ -8,7 +8,7 @@ import {
   hasAboutSnapshotMaterialChange,
   normalizeAboutSnapshotData,
   partitionAboutEntries,
-} from './about-snapshot-source';
+} from './about-snapshot-source'
 
 const fixture = {
   version: '1.0.0',
@@ -93,27 +93,23 @@ const fixture = {
       alt: 'HagiCode 微信公众号二维码',
     },
   ],
-};
+}
 
 describe('about snapshot source', () => {
   it('normalizes bundled media entries into absolute asset URLs', () => {
-    const data = normalizeAboutSnapshotData(structuredClone(fixture));
-    const mediaEntry = data.entries.find((entry) => entry.id === 'douyin-qr');
-    const steamEntry = data.entries.find((entry) => entry.id === 'steam');
+    const data = normalizeAboutSnapshotData(structuredClone(fixture))
+    const mediaEntry = data.entries.find((entry) => entry.id === 'douyin-qr')
+    const steamEntry = data.entries.find((entry) => entry.id === 'steam')
 
-    expect(mediaEntry?.type).toBe('qr');
+    expect(mediaEntry?.type).toBe('qr')
     expect(steamEntry).toMatchObject({
       type: 'link',
       url: 'https://store.steampowered.com/app/4625540/Hagicode/',
       regionPriority: 'international-first',
-    });
-    expect(
-      mediaEntry && 'resolvedImageUrl' in mediaEntry
-        ? mediaEntry.resolvedImageUrl
-        : null,
-    ).toBe(`${ABOUT_SNAPSHOT_ORIGIN}/_astro/douyin.hash.png`);
-    expect(data.entries.find((entry) => entry.id === 'youtube')?.regionPriority).toBe('international-first');
-  });
+    })
+    expect(mediaEntry && 'resolvedImageUrl' in mediaEntry ? mediaEntry.resolvedImageUrl : null).toBe(`${ABOUT_SNAPSHOT_ORIGIN}/_astro/douyin.hash.png`)
+    expect(data.entries.find((entry) => entry.id === 'youtube')?.regionPriority).toBe('international-first')
+  })
 
   it('rejects payloads missing the required public entries', () => {
     expect(() =>
@@ -121,43 +117,39 @@ describe('about snapshot source', () => {
         ...structuredClone(fixture),
         entries: fixture.entries.filter((entry) => entry.id !== 'youtube'),
       }),
-    ).toThrow('missing required entries youtube');
-  });
+    ).toThrow('missing required entries youtube')
+  })
 
   it('rejects payloads missing a region priority marker', () => {
     expect(() =>
       normalizeAboutSnapshotData({
         ...structuredClone(fixture),
-        entries: fixture.entries.map((entry) =>
-          entry.id === 'discord'
-            ? { ...entry, regionPriority: undefined }
-            : entry,
-        ),
+        entries: fixture.entries.map((entry) => (entry.id === 'discord' ? { ...entry, regionPriority: undefined } : entry)),
       }),
-    ).toThrow('discord.regionPriority');
-  });
+    ).toThrow('discord.regionPriority')
+  })
 
   it('keeps a bundled snapshot ready for page rendering and grouping', () => {
-    const snapshot = getBundledAboutSnapshot();
-    const grouped = partitionAboutEntries(snapshot.entries);
+    const snapshot = getBundledAboutSnapshot()
+    const grouped = partitionAboutEntries(snapshot.entries)
 
-    expect(snapshot.version).toBe('1.0.0');
-    expect(grouped.links.length).toBeGreaterThan(0);
-    expect(grouped.contacts.length).toBeGreaterThan(0);
-    expect(grouped.media.length).toBe(2);
-    expect(grouped.media.some((entry) => entry.id === 'feishu-group')).toBe(false);
-    expect(grouped.links.some((entry) => entry.id === 'youtube')).toBe(true);
-    expect(grouped.links.some((entry) => entry.id === 'steam')).toBe(true);
-    expect(grouped.media[0]?.resolvedImageUrl.startsWith(`${ABOUT_SNAPSHOT_ORIGIN}/_astro/`)).toBe(true);
-  });
+    expect(snapshot.version).toBe('1.0.0')
+    expect(grouped.links.length).toBeGreaterThan(0)
+    expect(grouped.contacts.length).toBeGreaterThan(0)
+    expect(grouped.media.length).toBe(2)
+    expect(grouped.media.some((entry) => entry.id === 'feishu-group')).toBe(false)
+    expect(grouped.links.some((entry) => entry.id === 'youtube')).toBe(true)
+    expect(grouped.links.some((entry) => entry.id === 'steam')).toBe(true)
+    expect(grouped.media[0]?.resolvedImageUrl.startsWith(`${ABOUT_SNAPSHOT_ORIGIN}/_astro/`)).toBe(true)
+  })
 
   it('loads the canonical payload with runtime-safe fetch options', async () => {
     const fetcher = vi.fn().mockResolvedValue({
       ok: true,
       json: vi.fn().mockResolvedValue(structuredClone(fixture)),
-    });
+    })
 
-    const snapshot = await fetchCanonicalAboutSnapshot(fetcher as typeof fetch);
+    const snapshot = await fetchCanonicalAboutSnapshot(fetcher as typeof fetch)
 
     expect(fetcher).toHaveBeenCalledWith(
       ABOUT_SNAPSHOT_URL,
@@ -167,45 +159,41 @@ describe('about snapshot source', () => {
           accept: 'application/json',
         }),
       }),
-    );
-    expect(snapshot.updatedAt).toBe(fixture.updatedAt);
+    )
+    expect(snapshot.updatedAt).toBe(fixture.updatedAt)
     expect(snapshot.entries.find((entry) => entry.id === 'wechat-account')).toMatchObject({
       type: 'qr',
       resolvedImageUrl: `${ABOUT_SNAPSHOT_ORIGIN}/_astro/wechat.hash.jpg`,
-    });
-  });
+    })
+  })
 
   it('detects freshness and image URL changes between bundled and fetched payloads', () => {
-    const current = normalizeAboutSnapshotData(structuredClone(fixture));
+    const current = normalizeAboutSnapshotData(structuredClone(fixture))
     const candidate = normalizeAboutSnapshotData({
       ...structuredClone(fixture),
       updatedAt: '2026-04-03T00:00:00.000Z',
-      entries: fixture.entries.map((entry) =>
-        entry.id === 'wechat-account'
-          ? { ...entry, imageUrl: '/_astro/wechat.next.jpg' }
-          : entry,
-      ),
-    });
+      entries: fixture.entries.map((entry) => (entry.id === 'wechat-account' ? { ...entry, imageUrl: '/_astro/wechat.next.jpg' } : entry)),
+    })
 
-    const summary = getAboutSnapshotMaterialChangeSummary(current, candidate);
+    const summary = getAboutSnapshotMaterialChangeSummary(current, candidate)
 
-    expect(summary.freshnessChanged).toBe(true);
-    expect(summary.entriesChanged).toBe(true);
-    expect(summary.imageUrlsChanged).toBe(true);
-    expect(summary.changedEntryIds).toContain('wechat-account');
-    expect(hasAboutSnapshotMaterialChange(current, candidate)).toBe(true);
-  });
+    expect(summary.freshnessChanged).toBe(true)
+    expect(summary.entriesChanged).toBe(true)
+    expect(summary.imageUrlsChanged).toBe(true)
+    expect(summary.changedEntryIds).toContain('wechat-account')
+    expect(hasAboutSnapshotMaterialChange(current, candidate)).toBe(true)
+  })
 
   it('treats identical canonical payloads as a no-op', () => {
-    const current = normalizeAboutSnapshotData(structuredClone(fixture));
-    const candidate = normalizeAboutSnapshotData(structuredClone(fixture));
+    const current = normalizeAboutSnapshotData(structuredClone(fixture))
+    const candidate = normalizeAboutSnapshotData(structuredClone(fixture))
 
     expect(getAboutSnapshotMaterialChangeSummary(current, candidate)).toEqual({
       freshnessChanged: false,
       entriesChanged: false,
       imageUrlsChanged: false,
       changedEntryIds: [],
-    });
-    expect(hasAboutSnapshotMaterialChange(current, candidate)).toBe(false);
-  });
-});
+    })
+    expect(hasAboutSnapshotMaterialChange(current, candidate)).toBe(false)
+  })
+})

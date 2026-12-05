@@ -10,17 +10,14 @@
   overflow-x: clip;
   background:
     radial-gradient(circle at 14% 18%, color-mix(in srgb, var(--color-primary) 16%, transparent), transparent 32%),
-    radial-gradient(circle at 88% 72%, color-mix(in srgb, var(--color-secondary) 14%, transparent), transparent 34%),
-    var(--color-background);
+    radial-gradient(circle at 88% 72%, color-mix(in srgb, var(--color-secondary) 14%, transparent), transparent 34%), var(--color-background);
 }
 
 .productOverviewVideo::before {
   content: '';
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(var(--color-border-light) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-border-light) 1px, transparent 1px);
+  background-image: linear-gradient(var(--color-border-light) 1px, transparent 1px), linear-gradient(90deg, var(--color-border-light) 1px, transparent 1px);
   background-size: 64px 64px;
   opacity: 0.18;
   pointer-events: none;
@@ -64,8 +61,7 @@
 .contentPanel {
   min-width: 0;
   border: 1px solid color-mix(in srgb, var(--color-border) 78%, transparent);
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--color-surface-glass) 92%, white 8%), color-mix(in srgb, var(--color-surface) 90%, transparent 10%));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-surface-glass) 92%, white 8%), color-mix(in srgb, var(--color-surface) 90%, transparent 10%));
   box-shadow:
     0 28px 78px rgba(15, 23, 42, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
@@ -75,8 +71,7 @@
 
 [data-theme='dark'] .videoShell,
 [data-theme='dark'] .contentPanel {
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--color-surface-glass) 92%, #020617 8%), color-mix(in srgb, var(--color-surface) 96%, #020617 4%));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-surface-glass) 92%, #020617 8%), color-mix(in srgb, var(--color-surface) 96%, #020617 4%));
   box-shadow:
     0 30px 86px rgba(2, 6, 23, 0.54),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);

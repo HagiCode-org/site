@@ -34,26 +34,21 @@
   border-radius: 1.1rem;
   border: 1px solid rgba(102, 192, 244, 0.28);
   background:
-    radial-gradient(circle at top left, rgba(102, 192, 244, 0.2), transparent 48%),
-    linear-gradient(135deg, rgba(23, 26, 33, 0.96) 0%, rgba(27, 40, 56, 0.96) 58%, rgba(42, 71, 94, 0.96) 100%);
+    radial-gradient(circle at top left, rgba(102, 192, 244, 0.2), transparent 48%), linear-gradient(135deg, rgba(23, 26, 33, 0.96) 0%, rgba(27, 40, 56, 0.96) 58%, rgba(42, 71, 94, 0.96) 100%);
   box-shadow: 0 16px 34px rgba(12, 18, 28, 0.28);
   text-decoration: none;
   overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .steamRow::after {
   content: none;
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    115deg,
-    transparent 18%,
-    transparent 40%,
-    rgba(255, 255, 255, 0.12) 50%,
-    transparent 62%,
-    transparent 84%
-  );
+  background: linear-gradient(115deg, transparent 18%, transparent 40%, rgba(255, 255, 255, 0.12) 50%, transparent 62%, transparent 84%);
   transform: translateX(-140%);
   pointer-events: none;
 }
@@ -101,8 +96,7 @@
   justify-content: space-between;
   border-color: rgba(84, 186, 255, 0.28);
   background:
-    radial-gradient(circle at top left, rgba(0, 120, 215, 0.2), transparent 48%),
-    linear-gradient(135deg, rgba(4, 28, 55, 0.96) 0%, rgba(0, 90, 158, 0.96) 58%, rgba(13, 148, 241, 0.94) 100%);
+    radial-gradient(circle at top left, rgba(0, 120, 215, 0.2), transparent 48%), linear-gradient(135deg, rgba(4, 28, 55, 0.96) 0%, rgba(0, 90, 158, 0.96) 58%, rgba(13, 148, 241, 0.94) 100%);
 }
 
 .windowsStoreRowBadge {
@@ -170,7 +164,7 @@
   position: relative;
 }
 
-.platformButton[aria-expanded="true"] {
+.platformButton[aria-expanded='true'] {
   z-index: 8;
 }
 
@@ -342,7 +336,10 @@
   white-space: normal;
   word-break: break-word;
   overflow-wrap: anywhere;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .sourceActionButtonStandalone {
@@ -362,7 +359,7 @@
 }
 
 .sourceActionButton--accelerated {
-  background: linear-gradient(135deg, #0080FF 0%, #00CCCC 50%, #22C55E 100%);
+  background: linear-gradient(135deg, #0080ff 0%, #00cccc 50%, #22c55e 100%);
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.25);
   box-shadow: 0 8px 20px rgba(0, 128, 255, 0.18);
@@ -402,13 +399,16 @@
   border-radius: 0 0.8rem 0.8rem 0;
   border: none;
   border-left: 1px solid rgba(255, 255, 255, 0.25);
-  background: linear-gradient(135deg, #0080FF 0%, #00CCCC 50%, #22C55E 100%);
+  background: linear-gradient(135deg, #0080ff 0%, #00cccc 50%, #22c55e 100%);
   color: #ffffff;
   cursor: pointer;
   font: inherit;
   font-weight: 600;
   font-size: 0.9375rem;
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .btnDropdownToggle:hover {
@@ -440,7 +440,7 @@
   transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.btnDropdownToggle[aria-expanded="true"] svg {
+.btnDropdownToggle[aria-expanded='true'] svg {
   transform: rotate(180deg);
 }
 
@@ -466,7 +466,7 @@
   position: relative;
   overflow: hidden;
   padding: 0.1875rem 0.5rem;
-  background: linear-gradient(135deg, #22C55E, #16A34A);
+  background: linear-gradient(135deg, #22c55e, #16a34a);
   color: #ffffff;
   font-size: 0.625rem;
   font-weight: 700;
@@ -537,8 +537,9 @@
   opacity: 0;
   visibility: hidden;
   transform: translateY(-8px);
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1),
-              visibility 0s linear 0.25s;
+  transition:
+    all 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s linear 0.25s;
   pointer-events: none;
 }
 
@@ -546,8 +547,9 @@
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1),
-              visibility 0s linear 0s;
+  transition:
+    all 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s linear 0s;
   pointer-events: auto;
 }
 
@@ -642,8 +644,9 @@
 
 .dropdownItem:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px #0080FF,
-              inset 0 0 0 2px #ffffff;
+  box-shadow:
+    0 0 0 2px #0080ff,
+    inset 0 0 0 2px #ffffff;
 }
 
 .dropdownItemLabel {
@@ -771,7 +774,7 @@
   background: #f8fbff;
   border: 1px solid rgba(0, 128, 255, 0.2);
   border-radius: 0.625rem;
-  color: #0080FF;
+  color: #0080ff;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
@@ -781,17 +784,17 @@
 .dropdownHistoryBtn:hover {
   background: #eff6ff;
   border-color: rgba(0, 128, 255, 0.35);
-  color: #0066CC;
+  color: #0066cc;
   box-shadow: none;
 }
 
 .dropdownHistoryBtn:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px #0080FF;
+  box-shadow: 0 0 0 2px #0080ff;
 }
 
 .dropdownHistoryBtn svg {
-  color: #0080FF;
+  color: #0080ff;
   width: 1rem;
   height: 1rem;
 }
@@ -885,12 +888,12 @@
 }
 
 .modalIconGradient {
-  background: linear-gradient(135deg, #0080FF, #00CCCC);
+  background: linear-gradient(135deg, #0080ff, #00cccc);
   box-shadow: 0 8px 24px rgba(0, 128, 255, 0.3);
 }
 
 .modalIconSuccess {
-  background: linear-gradient(135deg, #22C55E, #16A34A);
+  background: linear-gradient(135deg, #22c55e, #16a34a);
   box-shadow: 0 8px 24px rgba(34, 197, 94, 0.3);
 }
 
@@ -947,7 +950,7 @@
 }
 
 .input:focus {
-  border-color: var(--color-primary, #0080FF);
+  border-color: var(--color-primary, #0080ff);
   box-shadow: 0 0 0 3px rgba(0, 128, 255, 0.15);
 }
 
@@ -963,7 +966,7 @@
   gap: 0.5rem;
   width: 100%;
   padding: 0.875rem 1.5rem;
-  background: linear-gradient(135deg, #0080FF, #00CCCC);
+  background: linear-gradient(135deg, #0080ff, #00cccc);
   border: none;
   border-radius: 0.75rem;
   color: #ffffff;
@@ -996,7 +999,7 @@
 }
 
 .modalTerms a {
-  color: var(--color-primary, #0080FF);
+  color: var(--color-primary, #0080ff);
   text-decoration: none;
 }
 
@@ -1010,7 +1013,7 @@
 }
 
 .modalSuccess .modalDescription strong {
-  color: var(--color-primary, #0080FF);
+  color: var(--color-primary, #0080ff);
 }
 
 .loadingSpinner {
@@ -1067,22 +1070,25 @@
 
 /* 主要按钮 - 暗色主题 */
 [data-theme='dark'] .platformButtonPrimary .btnDownloadMain {
-  background: linear-gradient(135deg, #0080FF 0%, #00CCCC 50%, #22C55E 100%);
-  box-shadow: 0 4px 16px rgba(0, 128, 255, 0.3),
-              0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+  background: linear-gradient(135deg, #0080ff 0%, #00cccc 50%, #22c55e 100%);
+  box-shadow:
+    0 4px 16px rgba(0, 128, 255, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset;
 }
 
 [data-theme='dark'] .platformButtonPrimary .btnDownloadMain:hover {
   background-position: 100% 50%;
-  box-shadow: 0 8px 24px rgba(0, 128, 255, 0.4),
-              0 0 0 1px rgba(255, 255, 255, 0.15) inset,
-              0 0 32px rgba(0, 204, 204, 0.3);
+  box-shadow:
+    0 8px 24px rgba(0, 128, 255, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.15) inset,
+    0 0 32px rgba(0, 204, 204, 0.3);
 }
 
 [data-theme='dark'] .platformButtonPrimary .btnDropdownToggle {
-  background: linear-gradient(135deg, #0080FF 0%, #00CCCC 50%, #22C55E 100%);
-  box-shadow: 0 4px 16px rgba(0, 128, 255, 0.3),
-              0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+  background: linear-gradient(135deg, #0080ff 0%, #00cccc 50%, #22c55e 100%);
+  box-shadow:
+    0 4px 16px rgba(0, 128, 255, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset;
 }
 
 [data-theme='dark'] .platformButtonPrimary .btnDropdownToggle:hover {
@@ -1094,22 +1100,25 @@
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.15);
   color: #ffffff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2),
-              0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset;
 }
 
 [data-theme='dark'] .platformButtonSecondary .btnDownloadMain:hover {
   background: rgba(255, 255, 255, 0.12);
   border-color: rgba(0, 128, 255, 0.5);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3),
-              0 0 0 1px rgba(0, 128, 255, 0.15) inset;
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(0, 128, 255, 0.15) inset;
 }
 
 [data-theme='dark'] .platformButtonSecondary .btnDropdownToggle {
   background: rgba(255, 255, 255, 0.08);
   border-left-color: rgba(255, 255, 255, 0.15);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2),
-              0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset;
 }
 
 [data-theme='dark'] .platformButtonSecondary .btnDropdownToggle:hover {
@@ -1157,18 +1166,18 @@
 [data-theme='dark'] .dropdownHistoryBtn {
   background: #132033;
   border-color: rgba(0, 128, 255, 0.3);
-  color: #00CCCC;
+  color: #00cccc;
 }
 
 [data-theme='dark'] .dropdownHistoryBtn:hover {
   background: #163047;
   border-color: rgba(0, 128, 255, 0.5);
-  color: #00CCCC;
+  color: #00cccc;
   box-shadow: none;
 }
 
 [data-theme='dark'] .dropdownHistoryBtn svg {
-  color: #00CCCC;
+  color: #00cccc;
 }
 
 [data-theme='dark'] .platformTable thead th {
@@ -1231,22 +1240,25 @@
 
 /* 主要按钮 - 新年主题 */
 [data-theme='lunar-new-year'] .platformButtonPrimary .btnDownloadMain {
-  background: linear-gradient(135deg, #FF1744 0%, #FF9100 50%, #FFD600 100%);
-  box-shadow: 0 4px 16px rgba(255, 23, 68, 0.3),
-              0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+  background: linear-gradient(135deg, #ff1744 0%, #ff9100 50%, #ffd600 100%);
+  box-shadow:
+    0 4px 16px rgba(255, 23, 68, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset;
 }
 
 [data-theme='lunar-new-year'] .platformButtonPrimary .btnDownloadMain:hover {
   background-position: 100% 50%;
-  box-shadow: 0 8px 24px rgba(255, 23, 68, 0.4),
-              0 0 0 1px rgba(255, 255, 255, 0.15) inset,
-              0 0 32px rgba(255, 145, 0, 0.3);
+  box-shadow:
+    0 8px 24px rgba(255, 23, 68, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.15) inset,
+    0 0 32px rgba(255, 145, 0, 0.3);
 }
 
 [data-theme='lunar-new-year'] .platformButtonPrimary .btnDropdownToggle {
-  background: linear-gradient(135deg, #FF1744 0%, #FF9100 50%, #FFD600 100%);
-  box-shadow: 0 4px 16px rgba(255, 23, 68, 0.3),
-              0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+  background: linear-gradient(135deg, #ff1744 0%, #ff9100 50%, #ffd600 100%);
+  box-shadow:
+    0 4px 16px rgba(255, 23, 68, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset;
 }
 
 [data-theme='lunar-new-year'] .platformButtonPrimary .btnDropdownToggle:hover {
@@ -1258,22 +1270,25 @@
   background: rgba(255, 255, 255, 0.12);
   border-color: rgba(255, 193, 7, 0.3);
   color: #ffffff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1),
-              0 0 0 1px rgba(255, 193, 7, 0.05) inset;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(255, 193, 7, 0.05) inset;
 }
 
 [data-theme='lunar-new-year'] .platformButtonSecondary .btnDownloadMain:hover {
   background: rgba(255, 193, 7, 0.15);
   border-color: rgba(255, 193, 7, 0.5);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15),
-              0 0 0 1px rgba(255, 193, 7, 0.1) inset;
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(255, 193, 7, 0.1) inset;
 }
 
 [data-theme='lunar-new-year'] .platformButtonSecondary .btnDropdownToggle {
   background: rgba(255, 255, 255, 0.08);
   border-left-color: rgba(255, 193, 7, 0.2);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1),
-              0 0 0 1px rgba(255, 193, 7, 0.05) inset;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(255, 193, 7, 0.05) inset;
 }
 
 [data-theme='lunar-new-year'] .platformButtonSecondary .btnDropdownToggle:hover {
@@ -1283,7 +1298,7 @@
 
 /* 推荐徽章 - 新年主题 */
 [data-theme='lunar-new-year'] .recommendedBadge {
-  background: linear-gradient(135deg, #FFD600, #FF9100);
+  background: linear-gradient(135deg, #ffd600, #ff9100);
   box-shadow: 0 2px 8px rgba(255, 214, 0, 0.5);
 }
 
@@ -1340,18 +1355,18 @@
 [data-theme='lunar-new-year'] .dropdownHistoryBtn {
   background: #7f1d1d;
   border-color: rgba(255, 193, 7, 0.4);
-  color: #FF9100;
+  color: #ff9100;
 }
 
 [data-theme='lunar-new-year'] .dropdownHistoryBtn:hover {
   background: #92400e;
   border-color: rgba(255, 193, 7, 0.6);
-  color: #FFD600;
+  color: #ffd600;
   box-shadow: none;
 }
 
 [data-theme='lunar-new-year'] .dropdownHistoryBtn svg {
-  color: #FF9100;
+  color: #ff9100;
 }
 
 [data-theme='lunar-new-year'] .platformTable thead th {
@@ -1367,8 +1382,7 @@
 [data-theme='lunar-new-year'] .platformButtonPrimary td {
   background-image:
     linear-gradient(135deg, rgba(180, 20, 48, 0.96) 0%, rgba(220, 38, 38, 0.9) 40%, rgba(245, 158, 11, 0.88) 100%),
-    radial-gradient(circle at top left, var(--recommended-row-highlight) 0%, transparent 58%),
-    linear-gradient(120deg, transparent 10%, var(--recommended-row-sheen) 48%, transparent 74%);
+    radial-gradient(circle at top left, var(--recommended-row-highlight) 0%, transparent 58%), linear-gradient(120deg, transparent 10%, var(--recommended-row-sheen) 48%, transparent 74%);
   border-color: rgba(255, 214, 102, 0.5);
 }
 
@@ -1379,7 +1393,7 @@
 
 [data-theme='lunar-new-year'] .sourceActionButton--accelerated,
 [data-theme='lunar-new-year'] .btnDropdownToggle {
-  background: linear-gradient(135deg, #FF1744 0%, #FF9100 50%, #FFD600 100%);
+  background: linear-gradient(135deg, #ff1744 0%, #ff9100 50%, #ffd600 100%);
   background-size: 200% 200%;
   color: #fff8e1;
 }
@@ -1438,7 +1452,7 @@
     transform: none !important;
   }
 
-  .btnDropdownToggle[aria-expanded="true"] svg {
+  .btnDropdownToggle[aria-expanded='true'] svg {
     transform: none;
   }
 }
@@ -1459,19 +1473,20 @@
 
 .sourceActionButton:focus-visible,
 .btnDropdownToggle:focus-visible {
-  box-shadow: 0 0 0 3px var(--color-primary, #0080FF),
-              0 0 0 6px rgba(0, 128, 255, 0.2);
+  box-shadow:
+    0 0 0 3px var(--color-primary, #0080ff),
+    0 0 0 6px rgba(0, 128, 255, 0.2);
 }
 
 .dropdownItem:focus-visible,
 .dropdownHistoryBtn:focus-visible {
-  box-shadow: 0 0 0 2px var(--color-primary, #0080FF);
+  box-shadow: 0 0 0 2px var(--color-primary, #0080ff);
 }
 
 .modalClose:focus-visible,
 .submitButton:focus-visible,
 .input:focus-visible {
-  box-shadow: 0 0 0 2px var(--color-primary, #0080FF);
+  box-shadow: 0 0 0 2px var(--color-primary, #0080ff);
 }
 
 /* ==========================================================================
@@ -1588,10 +1603,10 @@ html[data-theme='light'] {
   --platform-card-subtle: rgba(15, 23, 42, 0.65);
   --btn-secondary-bg: rgba(15, 23, 42, 0.08);
   --btn-secondary-border: rgba(0, 0, 0, 0.15);
-  --btn-secondary-color: #0F172A;
+  --btn-secondary-color: #0f172a;
   --btn-secondary-hover-bg: rgba(0, 128, 255, 0.1);
   --btn-secondary-hover-border: rgba(0, 128, 255, 0.3);
-  --btn-secondary-hover-color: #0060CC;
+  --btn-secondary-hover-color: #0060cc;
   --btn-dropdown-bg: rgba(15, 23, 42, 0.06);
   --btn-dropdown-border: rgba(0, 0, 0, 0.12);
   --btn-dropdown-hover-bg: rgba(0, 128, 255, 0.08);
@@ -1612,8 +1627,7 @@ html:not([data-theme]) .platformButtonPrimary td,
 html[data-theme='light'] .platformButtonPrimary td {
   background-image:
     linear-gradient(135deg, rgba(37, 99, 235, 0.18) 0%, rgba(6, 182, 212, 0.16) 48%, rgba(34, 197, 94, 0.18) 100%),
-    radial-gradient(circle at top left, var(--recommended-row-highlight) 0%, transparent 58%),
-    linear-gradient(120deg, transparent 10%, var(--recommended-row-sheen) 48%, transparent 74%);
+    radial-gradient(circle at top left, var(--recommended-row-highlight) 0%, transparent 58%), linear-gradient(120deg, transparent 10%, var(--recommended-row-sheen) 48%, transparent 74%);
   border-color: var(--platform-card-primary-border);
   color: var(--platform-card-text);
 }

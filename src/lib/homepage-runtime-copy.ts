@@ -1,102 +1,102 @@
-import { requireLocaleResourceString } from '@/i18n/resource-lookup';
-import { resolveSiteLocale, type SiteLocale } from '@/i18n/locale-metadata';
+import { requireLocaleResourceString } from '@/i18n/resource-lookup'
+import { resolveSiteLocale, type SiteLocale } from '@/i18n/locale-metadata'
 
 export interface HomepageNavbarCopy {
-  home: string;
-  docs: string;
-  support: string;
-  mobileOpenMenu: string;
-  mobileCloseMenu: string;
-  mobileNav: string;
+  home: string
+  docs: string
+  support: string
+  mobileOpenMenu: string
+  mobileCloseMenu: string
+  mobileNav: string
 }
 
 export interface HomepageThemeToggleCopy {
-  darkMode: string;
-  lightMode: string;
-  lunarNewYearMode: string;
+  darkMode: string
+  lightMode: string
+  lunarNewYearMode: string
 }
 
 export interface HomepageLanguageSwitcherCopy {
-  label: string;
-  dialogTitle: string;
-  currentLocaleLabel: string;
-  close: string;
-  selectedState: string;
+  label: string
+  dialogTitle: string
+  currentLocaleLabel: string
+  close: string
+  selectedState: string
 }
 
 export interface HomepageHeroCopy {
-  headline: string;
-  subheadline: string;
-  storeRecommended: string;
-  storeNote: string;
-  tagline: string;
-  description: string;
-  secondaryLine: string;
+  headline: string
+  subheadline: string
+  storeRecommended: string
+  storeNote: string
+  tagline: string
+  description: string
+  secondaryLine: string
   taglines: {
-    smart: string;
-    aiDriven: string;
-    openspec: string;
-    multiThread: string;
-  };
-  problem: string;
-  painPoint: string;
-  painPoints: string;
-  solution: string;
-  features: string[];
-  redefine: string;
+    smart: string
+    aiDriven: string
+    openspec: string
+    multiThread: string
+  }
+  problem: string
+  painPoint: string
+  painPoints: string
+  solution: string
+  features: string[]
+  redefine: string
   valueCards: {
     smart: {
-      title: string;
-      description: string;
-    };
+      title: string
+      description: string
+    }
     efficient: {
-      title: string;
-      description: string;
-    };
+      title: string
+      description: string
+    }
     interesting: {
-      title: string;
-      description: string;
-    };
-  };
+      title: string
+      description: string
+    }
+  }
   buttons: {
-    desktopApp: string;
-    learnMore: string;
-  };
-  windowsStoreLabel: string;
-  windowsStoreAriaLabel: string;
-  ctaGroupLabel: string;
+    desktopApp: string
+    learnMore: string
+  }
+  windowsStoreLabel: string
+  windowsStoreAriaLabel: string
+  ctaGroupLabel: string
 }
 
 export interface HomepageWorkflowBoardCopy {
-  title: string;
-  description: string;
-  illustrative: string;
+  title: string
+  description: string
+  illustrative: string
   /** Screen-reader summary of the diagram; `{agents}` and `{stages}` are replaced with localized lists. */
-  diagramLabel: string;
-  loopLabel: string;
-  pause: string;
-  play: string;
-  headerSummary: string;
-  tasks: string[];
-  steps: string[];
-  activeStates: string[];
-  completedState: string;
+  diagramLabel: string
+  loopLabel: string
+  pause: string
+  play: string
+  headerSummary: string
+  tasks: string[]
+  steps: string[]
+  activeStates: string[]
+  completedState: string
 }
 
 export interface HomepageInteractiveCopy {
-  navbar: HomepageNavbarCopy;
-  themeToggle: HomepageThemeToggleCopy;
-  languageSwitcher: HomepageLanguageSwitcherCopy;
-  hero: HomepageHeroCopy;
-  workflowBoard: HomepageWorkflowBoardCopy;
+  navbar: HomepageNavbarCopy
+  themeToggle: HomepageThemeToggleCopy
+  languageSwitcher: HomepageLanguageSwitcherCopy
+  hero: HomepageHeroCopy
+  workflowBoard: HomepageWorkflowBoardCopy
 }
 
 function resolveLocale(locale: SiteLocale) {
-  return resolveSiteLocale(locale);
+  return resolveSiteLocale(locale)
 }
 
 export function getHomepageNavbarCopy(locale: SiteLocale): HomepageNavbarCopy {
-  const resolvedLocale = resolveLocale(locale);
+  const resolvedLocale = resolveLocale(locale)
 
   return {
     home: requireLocaleResourceString(resolvedLocale, 'common', 'navbar.home'),
@@ -105,21 +105,21 @@ export function getHomepageNavbarCopy(locale: SiteLocale): HomepageNavbarCopy {
     mobileOpenMenu: requireLocaleResourceString(resolvedLocale, 'common', 'navbar.mobileOpenMenu'),
     mobileCloseMenu: requireLocaleResourceString(resolvedLocale, 'common', 'navbar.mobileCloseMenu'),
     mobileNav: requireLocaleResourceString(resolvedLocale, 'common', 'navbar.mobileNav'),
-  };
+  }
 }
 
 export function getHomepageThemeToggleCopy(locale: SiteLocale): HomepageThemeToggleCopy {
-  const resolvedLocale = resolveLocale(locale);
+  const resolvedLocale = resolveLocale(locale)
 
   return {
     darkMode: requireLocaleResourceString(resolvedLocale, 'common', 'themeToggle.darkMode'),
     lightMode: requireLocaleResourceString(resolvedLocale, 'common', 'themeToggle.lightMode'),
     lunarNewYearMode: requireLocaleResourceString(resolvedLocale, 'common', 'themeToggle.lunarNewYearMode'),
-  };
+  }
 }
 
 export function getHomepageLanguageSwitcherCopy(locale: SiteLocale): HomepageLanguageSwitcherCopy {
-  const resolvedLocale = resolveLocale(locale);
+  const resolvedLocale = resolveLocale(locale)
 
   return {
     label: requireLocaleResourceString(resolvedLocale, 'common', 'languageSwitcher.label'),
@@ -127,11 +127,11 @@ export function getHomepageLanguageSwitcherCopy(locale: SiteLocale): HomepageLan
     currentLocaleLabel: requireLocaleResourceString(resolvedLocale, 'common', 'languageSwitcher.currentLocaleLabel'),
     close: requireLocaleResourceString(resolvedLocale, 'common', 'languageSwitcher.close'),
     selectedState: requireLocaleResourceString(resolvedLocale, 'common', 'languageSwitcher.selectedState'),
-  };
+  }
 }
 
 export function getHomepageHeroCopy(locale: SiteLocale): HomepageHeroCopy {
-  const resolvedLocale = resolveLocale(locale);
+  const resolvedLocale = resolveLocale(locale)
 
   return {
     headline: requireLocaleResourceString(resolvedLocale, 'home', 'hero.headline'),
@@ -176,19 +176,15 @@ export function getHomepageHeroCopy(locale: SiteLocale): HomepageHeroCopy {
       learnMore: requireLocaleResourceString(resolvedLocale, 'home', 'hero.buttons.learnMore'),
     },
     windowsStoreLabel: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.hero.windowsStoreLabel'),
-    windowsStoreAriaLabel: requireLocaleResourceString(
-      resolvedLocale,
-      'home',
-      'homepageVideos.hero.windowsStoreAriaLabel',
-    ),
+    windowsStoreAriaLabel: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.hero.windowsStoreAriaLabel'),
     ctaGroupLabel: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.hero.ctaGroupLabel'),
-  };
+  }
 }
 
 export function getHeroWorkflowBoardCopy(locale: SiteLocale): HomepageWorkflowBoardCopy {
-  const resolvedLocale = resolveLocale(locale);
-  const read = (key: string) => requireLocaleResourceString(resolvedLocale, 'home', `workflowBoard.${key}`);
-  const readList = (key: string) => [0, 1, 2, 3].map((index) => read(`${key}.${index}`));
+  const resolvedLocale = resolveLocale(locale)
+  const read = (key: string) => requireLocaleResourceString(resolvedLocale, 'home', `workflowBoard.${key}`)
+  const readList = (key: string) => [0, 1, 2, 3].map((index) => read(`${key}.${index}`))
 
   return {
     title: read('title'),
@@ -203,7 +199,7 @@ export function getHeroWorkflowBoardCopy(locale: SiteLocale): HomepageWorkflowBo
     steps: readList('steps'),
     activeStates: readList('activeStates'),
     completedState: read('completedState'),
-  };
+  }
 }
 
 export function getHomepageInteractiveCopy(locale: SiteLocale): HomepageInteractiveCopy {
@@ -213,5 +209,5 @@ export function getHomepageInteractiveCopy(locale: SiteLocale): HomepageInteract
     languageSwitcher: getHomepageLanguageSwitcherCopy(locale),
     hero: getHomepageHeroCopy(locale),
     workflowBoard: getHeroWorkflowBoardCopy(locale),
-  };
+  }
 }

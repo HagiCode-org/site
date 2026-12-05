@@ -3,10 +3,10 @@
  * 产品特性亮点区域 - 展示核心功能特性和技术标识
  * 设计系统: 更激进的科技风
  */
-import { motion } from 'framer-motion';
-import { useTranslation } from '@/i18n/ui';
-import { useLocale } from '@/lib/useLocale';
-import styles from './SocialProofSection.module.css';
+import { motion } from 'framer-motion'
+import { useTranslation } from '@/i18n/ui'
+import { useLocale } from '@/lib/useLocale'
+import styles from './SocialProofSection.module.css'
 
 // 动画变体
 const containerVariants = {
@@ -18,7 +18,7 @@ const containerVariants = {
       delayChildren: 0.2,
     },
   },
-};
+}
 
 const itemVariants = {
   hidden: { opacity: 0, y: 20 },
@@ -27,12 +27,12 @@ const itemVariants = {
     y: 0,
     transition: { duration: 0.5, ease: [0.4, 0, 0.2, 1] as const },
   },
-};
+}
 
 export default function SocialProofSection({ locale: propLocale }: { locale?: string }) {
-  const { locale: detectedLocale } = useLocale();
-  const locale = propLocale || detectedLocale;
-  const { t } = useTranslation(locale);
+  const { locale: detectedLocale } = useLocale()
+  const locale = propLocale || detectedLocale
+  const { t } = useTranslation(locale)
 
   // 产品特性亮点 - 展示核心功能
   const highlights = [
@@ -40,7 +40,7 @@ export default function SocialProofSection({ locale: propLocale }: { locale?: st
     { icon: '🔒', title: t('socialProof.highlights.privacy'), description: t('socialProof.highlights.privacyDesc') },
     { icon: '📋', title: t('socialProof.highlights.openspec'), description: t('socialProof.highlights.openspecDesc') },
     { icon: '🎮', title: t('socialProof.highlights.heroScenarios'), description: t('socialProof.highlights.heroScenariosDesc') },
-  ];
+  ]
 
   // 技术标识徽章
   const techBadges = [
@@ -59,7 +59,7 @@ export default function SocialProofSection({ locale: propLocale }: { locale?: st
       description: t('socialProof.badges.sslDesc'),
       icon: '🔒',
     },
-  ];
+  ]
   return (
     <section className={styles.socialProofSection}>
       {/* 背景装饰 */}
@@ -68,13 +68,7 @@ export default function SocialProofSection({ locale: propLocale }: { locale?: st
 
       <div className={styles.container}>
         {/* 产品特性亮点 */}
-        <motion.div
-          className={styles.highlightsContainer}
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-        >
+        <motion.div className={styles.highlightsContainer} variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-100px' }}>
           {highlights.map((highlight, index) => (
             <motion.div key={index} className={styles.highlightCard} variants={itemVariants}>
               <div className={styles.highlightIcon}>{highlight.icon}</div>
@@ -87,21 +81,9 @@ export default function SocialProofSection({ locale: propLocale }: { locale?: st
         </motion.div>
 
         {/* 技术标识徽章 */}
-        <motion.div
-          className={styles.techBadgesContainer}
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-        >
+        <motion.div className={styles.techBadgesContainer} variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-100px' }}>
           {techBadges.map((badge, index) => (
-            <motion.div
-              key={index}
-              className={styles.techBadge}
-              variants={itemVariants}
-              whileHover={{ scale: 1.05 }}
-              transition={{ duration: 0.2 }}
-            >
+            <motion.div key={index} className={styles.techBadge} variants={itemVariants} whileHover={{ scale: 1.05 }} transition={{ duration: 0.2 }}>
               <div className={styles.badgeIcon}>{badge.icon}</div>
               <div className={styles.badgeInfo}>
                 <div className={styles.badgeName}>{badge.name}</div>
@@ -112,5 +94,5 @@ export default function SocialProofSection({ locale: propLocale }: { locale?: st
         </motion.div>
       </div>
     </section>
-  );
+  )
 }

@@ -1,40 +1,35 @@
-import {
-  DEFAULT_LOCALE,
-  getLocalizedPathWithBase,
-  resolveLocaleFromPathname,
-  type SiteLocale,
-} from '@/lib/locale-routing';
-import { getSiteLocaleFallbackChain, resolveSiteLocale } from '@/i18n/locale-metadata';
+import { DEFAULT_LOCALE, getLocalizedPathWithBase, resolveLocaleFromPathname, type SiteLocale } from '@/lib/locale-routing'
+import { getSiteLocaleFallbackChain, resolveSiteLocale } from '@/i18n/locale-metadata'
 
 /**
  * Common link registry for the marketing site.
  */
 export function getEnvironment(): 'development' | 'production' {
-  const nodeEnv = import.meta.env.NODE_ENV || import.meta.env.MODE;
+  const nodeEnv = import.meta.env.NODE_ENV || import.meta.env.MODE
   if (nodeEnv === 'development') {
-    return 'development';
+    return 'development'
   }
-  return 'production';
+  return 'production'
 }
 
 export function getDocsBasePath(): string {
-  return '/';
+  return '/'
 }
 
 export function getCorrectBasePath(locale: string): string {
-  const siteBase = import.meta.env.VITE_SITE_BASE || '';
-  const normalizedLocale = resolveSiteLocale(locale);
-  return getLocalizedPathWithBase('/', normalizedLocale, siteBase);
+  const siteBase = import.meta.env.VITE_SITE_BASE || ''
+  const normalizedLocale = resolveSiteLocale(locale)
+  return getLocalizedPathWithBase('/', normalizedLocale, siteBase)
 }
 
 export interface LinkConfig {
-  dev: string;
-  prod: string;
-  external?: boolean;
-  relative?: boolean;
+  dev: string
+  prod: string
+  external?: boolean
+  relative?: boolean
 }
 
-type DocsRouteLocale = 'root' | 'en-US' | 'zh-Hant' | 'ja-JP' | 'ko-KR' | 'de-DE' | 'fr-FR' | 'es-ES' | 'pt-BR' | 'ru-RU';
+type DocsRouteLocale = 'root' | 'en-US' | 'zh-Hant' | 'ja-JP' | 'ko-KR' | 'de-DE' | 'fr-FR' | 'es-ES' | 'pt-BR' | 'ru-RU'
 
 const DOCS_ROUTE_LOCALE_BY_SITE_LOCALE: Partial<Record<SiteLocale, DocsRouteLocale>> = {
   'zh-CN': 'root',
@@ -47,67 +42,65 @@ const DOCS_ROUTE_LOCALE_BY_SITE_LOCALE: Partial<Record<SiteLocale, DocsRouteLoca
   'es-ES': 'es-ES',
   'pt-BR': 'pt-BR',
   'ru-RU': 'ru-RU',
-};
+}
 
 function normalizeAbsolutePath(pathname: string): string {
-  const normalized = pathname.startsWith('/') ? pathname : `/${pathname}`;
-  const withoutTrailingSlash = normalized.replace(/\/+$/u, '');
-  return withoutTrailingSlash || '/';
+  const normalized = pathname.startsWith('/') ? pathname : `/${pathname}`
+  const withoutTrailingSlash = normalized.replace(/\/+$/u, '')
+  return withoutTrailingSlash || '/'
 }
 
 function ensureTrailingSlash(pathname: string): string {
   if (pathname === '/') {
-    return pathname;
+    return pathname
   }
 
-  return pathname.endsWith('/') ? pathname : `${pathname}/`;
+  return pathname.endsWith('/') ? pathname : `${pathname}/`
 }
 
 function stripDocsLocalePrefix(pathname: string): string {
-  const normalized = normalizeAbsolutePath(pathname);
-  const matchedLocale = normalized.match(
-    /^\/(en-US|en|zh-Hant|ja-JP|ko-KR|de-DE|fr-FR|es-ES|pt-BR|ru-RU)(?=\/|$)/u,
-  )?.[1];
+  const normalized = normalizeAbsolutePath(pathname)
+  const matchedLocale = normalized.match(/^\/(en-US|en|zh-Hant|ja-JP|ko-KR|de-DE|fr-FR|es-ES|pt-BR|ru-RU)(?=\/|$)/u)?.[1]
 
   if (!matchedLocale) {
-    return ensureTrailingSlash(normalized);
+    return ensureTrailingSlash(normalized)
   }
 
-  const stripped = normalized.replace(/^\/[^/]+(?=\/|$)/u, '');
-  return ensureTrailingSlash(stripped || '/');
+  const stripped = normalized.replace(/^\/[^/]+(?=\/|$)/u, '')
+  return ensureTrailingSlash(stripped || '/')
 }
 
 function getDocsRouteLocale(locale?: string): DocsRouteLocale {
-  const resolvedLocale = normalizeLocale(locale);
+  const resolvedLocale = normalizeLocale(locale)
 
   for (const candidate of [resolvedLocale, ...getSiteLocaleFallbackChain(resolvedLocale)]) {
-    const directRouteLocale = DOCS_ROUTE_LOCALE_BY_SITE_LOCALE[candidate];
+    const directRouteLocale = DOCS_ROUTE_LOCALE_BY_SITE_LOCALE[candidate]
     if (directRouteLocale) {
-      return directRouteLocale;
+      return directRouteLocale
     }
   }
 
-  return 'en-US';
+  return 'en-US'
 }
 
 function getLocalizedDocsPath(pathname: string, locale?: string): string {
-  const routeLocale = getDocsRouteLocale(locale);
-  const normalizedPath = stripDocsLocalePrefix(pathname);
+  const routeLocale = getDocsRouteLocale(locale)
+  const normalizedPath = stripDocsLocalePrefix(pathname)
 
   if (routeLocale === 'root') {
-    return normalizedPath;
+    return normalizedPath
   }
 
   if (normalizedPath === '/') {
-    return `/${routeLocale}/`;
+    return `/${routeLocale}/`
   }
 
-  return `/${routeLocale}${normalizedPath}`;
+  return `/${routeLocale}${normalizedPath}`
 }
 
 function rebuildAbsoluteUrl(url: URL, pathname: string): string {
-  url.pathname = pathname;
-  return url.toString();
+  url.pathname = pathname
+  return url.toString()
 }
 
 export const SITE_LINKS = {
@@ -161,7 +154,7 @@ export const SITE_LINKS = {
     prod: 'https://cost.hagicode.com',
     external: true,
   } as LinkConfig,
-} as const;
+} as const
 
 export const GLM_PROMO_LINKS = {
   glmCoding: {
@@ -171,84 +164,84 @@ export const GLM_PROMO_LINKS = {
     description: 'Claude Code、Cline 等 20+ 大编程工具无缝支持，"码力"全开，越拼越爽！',
     discount: '10% 优惠',
   },
-} as const;
+} as const
 
 export function getGlmCodingUrl(): string {
-  return GLM_PROMO_LINKS.glmCoding.url;
+  return GLM_PROMO_LINKS.glmCoding.url
 }
 
 export function getAliyunPromoUrl(): string {
-  return '';
+  return ''
 }
 
-export type PublicLinkKey = keyof typeof SITE_LINKS;
+export type PublicLinkKey = keyof typeof SITE_LINKS
 
 function normalizeLocale(locale?: string): SiteLocale {
-  return resolveSiteLocale(locale);
+  return resolveSiteLocale(locale)
 }
 
 export function getDocsAbsoluteUrl(pathname: string, locale?: string): string {
-  const docsUrl = new URL('https://docs.hagicode.com');
-  return rebuildAbsoluteUrl(docsUrl, getLocalizedDocsPath(pathname, locale));
+  const docsUrl = new URL('https://docs.hagicode.com')
+  return rebuildAbsoluteUrl(docsUrl, getLocalizedDocsPath(pathname, locale))
 }
 
 export function getLinkWithLocale(key: PublicLinkKey, locale?: string): string {
-  const config = SITE_LINKS[key];
-  const env = getEnvironment();
-  const currentLocale = normalizeLocale(locale || getCurrentLocale());
-  const url = env === 'development' ? config.dev : config.prod;
+  const config = SITE_LINKS[key]
+  const env = getEnvironment()
+  const currentLocale = normalizeLocale(locale || getCurrentLocale())
+  const url = env === 'development' ? config.dev : config.prod
 
   if (config.external) {
-    return url;
+    return url
   }
 
   if (url.startsWith('http://') || url.startsWith('https://')) {
-    const urlObject = new URL(url);
+    const urlObject = new URL(url)
     if (urlObject.hostname === 'docs.hagicode.com') {
-      return rebuildAbsoluteUrl(urlObject, getLocalizedDocsPath(urlObject.pathname, currentLocale));
+      return rebuildAbsoluteUrl(urlObject, getLocalizedDocsPath(urlObject.pathname, currentLocale))
     }
 
     if (urlObject.hostname === 'www.hagicode.com') {
-      return rebuildAbsoluteUrl(urlObject, getLocalizedPathWithBase(urlObject.pathname, currentLocale, ''));
+      return rebuildAbsoluteUrl(urlObject, getLocalizedPathWithBase(urlObject.pathname, currentLocale, ''))
     }
 
-    return urlObject.toString();
+    return urlObject.toString()
   }
 
-  const siteBase = import.meta.env.VITE_SITE_BASE || '';
-  return getLocalizedPathWithBase(url, currentLocale, siteBase);
+  const siteBase = import.meta.env.VITE_SITE_BASE || ''
+  return getLocalizedPathWithBase(url, currentLocale, siteBase)
 }
 
 export function getCurrentLocale(): SiteLocale {
   if (typeof window !== 'undefined') {
     if (window.location?.pathname) {
-      return resolveLocaleFromPathname(window.location.pathname);
+      return resolveLocaleFromPathname(window.location.pathname)
     }
   }
 
-  return DEFAULT_LOCALE;
+  return DEFAULT_LOCALE
 }
 
 export function getLink(key: PublicLinkKey): string {
-  return getLinkWithLocale(key, DEFAULT_LOCALE);
+  return getLinkWithLocale(key, DEFAULT_LOCALE)
 }
 
 export function getLinkConfig(key: PublicLinkKey): LinkConfig {
-  return SITE_LINKS[key];
+  return SITE_LINKS[key]
 }
 
 export function isExternalLink(key: PublicLinkKey): boolean {
-  return SITE_LINKS[key].external === true;
+  return SITE_LINKS[key].external === true
 }
 
 export function getLinkTarget(key: PublicLinkKey): '_blank' | undefined {
-  return isExternalLink(key) ? '_blank' : undefined;
+  return isExternalLink(key) ? '_blank' : undefined
 }
 
-const FIRST_PARTY_DOMAIN = 'hagicode.com';
-const FIRST_PARTY_GITHUB_HOST = 'github.com';
-const FIRST_PARTY_GITHUB_ORG = 'hagicode-org';
-const SITE_ORIGIN_BASE = 'https://www.hagicode.com';
+const FIRST_PARTY_DOMAIN = 'hagicode.com'
+const FIRST_PARTY_GITHUB_HOST = 'github.com'
+const FIRST_PARTY_GITHUB_ORG = 'hagicode-org'
+const SITE_ORIGIN_BASE = 'https://www.hagicode.com'
 
 /**
  * 判断目标地址是否为第一方站点。
@@ -257,28 +250,28 @@ const SITE_ORIGIN_BASE = 'https://www.hagicode.com';
  * 主机按解析后的 hostname 精确匹配，不做子串匹配。
  */
 export function isFirstPartyHref(href: string): boolean {
-  let url: URL;
+  let url: URL
   try {
-    url = new URL(href, SITE_ORIGIN_BASE);
+    url = new URL(href, SITE_ORIGIN_BASE)
   } catch {
-    return false;
+    return false
   }
 
   if (url.protocol !== 'https:' && url.protocol !== 'http:') {
-    return false;
+    return false
   }
 
-  const host = url.hostname.toLowerCase();
+  const host = url.hostname.toLowerCase()
   if (host === FIRST_PARTY_DOMAIN || host.endsWith(`.${FIRST_PARTY_DOMAIN}`)) {
-    return true;
+    return true
   }
 
   if (host === FIRST_PARTY_GITHUB_HOST) {
-    const [org] = url.pathname.split('/').filter(Boolean);
-    return org?.toLowerCase() === FIRST_PARTY_GITHUB_ORG;
+    const [org] = url.pathname.split('/').filter(Boolean)
+    return org?.toLowerCase() === FIRST_PARTY_GITHUB_ORG
   }
 
-  return false;
+  return false
 }
 
 /**
@@ -286,7 +279,7 @@ export function isFirstPartyHref(href: string): boolean {
  * 第一方使用 noopener（保留来源 origin 作为 Referer），其他使用 noopener noreferrer。
  */
 export function getRelForHref(href: string): 'noopener' | 'noopener noreferrer' {
-  return isFirstPartyHref(href) ? 'noopener' : 'noopener noreferrer';
+  return isFirstPartyHref(href) ? 'noopener' : 'noopener noreferrer'
 }
 
 /**
@@ -295,5 +288,5 @@ export function getRelForHref(href: string): 'noopener' | 'noopener noreferrer' 
  * @returns rel 属性值；同页跳转返回 undefined
  */
 export function getLinkRel(key: PublicLinkKey): 'noopener' | 'noopener noreferrer' | undefined {
-  return isExternalLink(key) ? getRelForHref(getLink(key)) : undefined;
+  return isExternalLink(key) ? getRelForHref(getLink(key)) : undefined
 }

@@ -1,34 +1,34 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { gaEventAttributes, type GaCategory } from '@hagicode/hagilight-core/analytics-events';
-import styles from './HeroSection.module.css';
-import { getLinkWithLocale } from '@/lib/shared/links';
-import { getBundledWindowsStoreLink, loadWindowsStoreLink } from '@/lib/shared/windows-store-link';
-import MicrosoftStoreBadge from '@/components/common/MicrosoftStoreBadge';
-import HeroWorkflowBoard from './HeroWorkflowBoard';
-import ProductOverviewVideoSection from './ProductOverviewVideoSection';
-import type { FeaturedVideosByProvider } from './video-showcase-model';
-import type { HomepageHeroCopy, HomepageWorkflowBoardCopy } from '@/lib/homepage-runtime-copy';
-import { getEntityDefinition } from '@hagicode/hagilight-core/entity-definition';
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { gaEventAttributes, type GaCategory } from '@hagicode/hagilight-core/analytics-events'
+import styles from './HeroSection.module.css'
+import { getLinkWithLocale } from '@/lib/shared/links'
+import { getBundledWindowsStoreLink, loadWindowsStoreLink } from '@/lib/shared/windows-store-link'
+import MicrosoftStoreBadge from '@/components/common/MicrosoftStoreBadge'
+import HeroWorkflowBoard from './HeroWorkflowBoard'
+import ProductOverviewVideoSection from './ProductOverviewVideoSection'
+import type { FeaturedVideosByProvider } from './video-showcase-model'
+import type { HomepageHeroCopy, HomepageWorkflowBoardCopy } from '@/lib/homepage-runtime-copy'
+import { getEntityDefinition } from '@hagicode/hagilight-core/entity-definition'
 
 interface HeroSectionProps {
-  desktopVersion?: unknown;
-  desktopPlatforms?: unknown[];
-  desktopVersionError?: unknown;
-  desktopChannels?: unknown;
-  [key: string]: unknown;
-  locale: string;
-  copy: HomepageHeroCopy;
-  workflowBoardCopy: HomepageWorkflowBoardCopy;
+  desktopVersion?: unknown
+  desktopPlatforms?: unknown[]
+  desktopVersionError?: unknown
+  desktopChannels?: unknown
+  [key: string]: unknown
+  locale: string
+  copy: HomepageHeroCopy
+  workflowBoardCopy: HomepageWorkflowBoardCopy
   productOverviewVideo?: {
     copy: {
-      title: string;
-    };
-    featuredVideos: FeaturedVideosByProvider;
-  };
+      title: string
+    }
+    featuredVideos: FeaturedVideosByProvider
+  }
 }
 
 interface IconProps {
-  className?: string;
+  className?: string
 }
 
 function DownloadIcon({ className = '' }: IconProps) {
@@ -42,7 +42,7 @@ function DownloadIcon({ className = '' }: IconProps) {
         strokeLinejoin="round"
       />
     </svg>
-  );
+  )
 }
 
 function ArrowIcon({ className = '' }: IconProps) {
@@ -50,13 +50,13 @@ function ArrowIcon({ className = '' }: IconProps) {
     <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
-  );
+  )
 }
 
-const HERO_GA_LOCATION = 'home_hero';
+const HERO_GA_LOCATION = 'home_hero'
 
 function heroGaAttributes(category: GaCategory, label: string, url?: string) {
-  return gaEventAttributes({ category, label, location: HERO_GA_LOCATION, url });
+  return gaEventAttributes({ category, label, location: HERO_GA_LOCATION, url })
 }
 
 export default function HeroSection({
@@ -69,72 +69,72 @@ export default function HeroSection({
   workflowBoardCopy,
   productOverviewVideo,
 }: HeroSectionProps) {
-  const [windowsStoreLink, setWindowsStoreLink] = useState(() => getBundledWindowsStoreLink());
-  const [windowsStoreBadgeSize, setWindowsStoreBadgeSize] = useState<'small' | 'large'>('large');
-  const titleRunRef = useRef<HTMLSpanElement>(null);
+  const [windowsStoreLink, setWindowsStoreLink] = useState(() => getBundledWindowsStoreLink())
+  const [windowsStoreBadgeSize, setWindowsStoreBadgeSize] = useState<'small' | 'large'>('large')
+  const titleRunRef = useRef<HTMLSpanElement>(null)
 
-  const desktopUrl = getLinkWithLocale('desktop', locale);
-  const docsUrl = getLinkWithLocale('productOverview', locale);
-  const primaryButtonHint = 'Windows · macOS · Linux';
-  const windowsStoreAriaLabel = copy.windowsStoreAriaLabel;
-  const ctaGroupLabel = copy.ctaGroupLabel;
-  const showWindowsStoreButton = Boolean(windowsStoreLink.href);
+  const desktopUrl = getLinkWithLocale('desktop', locale)
+  const docsUrl = getLinkWithLocale('productOverview', locale)
+  const primaryButtonHint = 'Windows · macOS · Linux'
+  const windowsStoreAriaLabel = copy.windowsStoreAriaLabel
+  const ctaGroupLabel = copy.ctaGroupLabel
+  const showWindowsStoreButton = Boolean(windowsStoreLink.href)
 
   // The large badge is a fixed 381px wide; phones only have room for the small one.
   useEffect(() => {
     if (typeof window.matchMedia !== 'function') {
-      return;
+      return
     }
 
-    const query = window.matchMedia('(max-width: 479px)');
-    const syncBadgeSize = () => setWindowsStoreBadgeSize(query.matches ? 'small' : 'large');
+    const query = window.matchMedia('(max-width: 479px)')
+    const syncBadgeSize = () => setWindowsStoreBadgeSize(query.matches ? 'small' : 'large')
 
-    syncBadgeSize();
-    query.addEventListener('change', syncBadgeSize);
+    syncBadgeSize()
+    query.addEventListener('change', syncBadgeSize)
 
-    return () => query.removeEventListener('change', syncBadgeSize);
-  }, []);
+    return () => query.removeEventListener('change', syncBadgeSize)
+  }, [])
 
   // Hovering the wordmark re-runs the sweep once it is idle. The two replay names alternate so the
   // CSS animation restarts; reduced-motion and touch visitors never trigger it.
   useEffect(() => {
-    const titleRun = titleRunRef.current;
+    const titleRun = titleRunRef.current
     if (!titleRun || typeof window.matchMedia !== 'function') {
-      return;
+      return
     }
 
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let flip = false;
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)')
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let flip = false
 
     const replay = (event: PointerEvent) => {
       if (event.pointerType === 'touch' || !finePointer.matches || reducedMotion.matches) {
-        return;
+        return
       }
       if (titleRun.getAnimations().some((animation) => animation.playState === 'running')) {
-        return;
+        return
       }
-      flip = !flip;
-      titleRun.dataset.run = flip ? 'replay-a' : 'replay-b';
-    };
+      flip = !flip
+      titleRun.dataset.run = flip ? 'replay-a' : 'replay-b'
+    }
 
-    titleRun.addEventListener('pointerenter', replay);
-    return () => titleRun.removeEventListener('pointerenter', replay);
-  }, []);
+    titleRun.addEventListener('pointerenter', replay)
+    return () => titleRun.removeEventListener('pointerenter', replay)
+  }, [])
 
   useEffect(() => {
-    let mounted = true;
+    let mounted = true
 
     void loadWindowsStoreLink().then((nextLink) => {
       if (mounted) {
-        setWindowsStoreLink(nextLink);
+        setWindowsStoreLink(nextLink)
       }
-    });
+    })
 
     return () => {
-      mounted = false;
-    };
-  }, []);
+      mounted = false
+    }
+  }, [])
 
   return (
     <section className={styles.heroSection}>
@@ -201,11 +201,7 @@ export default function HeroSection({
               )}
 
               <div className={styles.dockMain}>
-                <a
-                  href={desktopUrl}
-                  className={styles.buttonPrimary}
-                  {...heroGaAttributes('navigation', 'openDesktopPage')}
-                >
+                <a href={desktopUrl} className={styles.buttonPrimary} {...heroGaAttributes('navigation', 'openDesktopPage')}>
                   <DownloadIcon className={styles.buttonIcon} />
                   <span className={styles.buttonTextStack}>
                     <span className={styles.buttonPrimaryLabel}>{copy.buttons.desktopApp}</span>
@@ -214,11 +210,7 @@ export default function HeroSection({
                   <ArrowIcon className={styles.buttonArrow} />
                 </a>
 
-                <a
-                  className={styles.docsLink}
-                  href={docsUrl}
-                  {...heroGaAttributes('navigation', 'productDocs')}
-                >
+                <a className={styles.docsLink} href={docsUrl} {...heroGaAttributes('navigation', 'productDocs')}>
                   <span>{copy.buttons.learnMore}</span>
                   <ArrowIcon className={styles.docsLinkArrow} />
                 </a>
@@ -232,12 +224,7 @@ export default function HeroSection({
             <div className={styles.stagePanel}>
               {productOverviewVideo && (
                 <div className={styles.videoSlot}>
-                  <ProductOverviewVideoSection
-                    locale={locale}
-                    copy={productOverviewVideo.copy}
-                    featuredVideos={productOverviewVideo.featuredVideos}
-                    placement="hero"
-                  />
+                  <ProductOverviewVideoSection locale={locale} copy={productOverviewVideo.copy} featuredVideos={productOverviewVideo.featuredVideos} placement="hero" />
                 </div>
               )}
             </div>
@@ -247,5 +234,5 @@ export default function HeroSection({
         </div>
       </div>
     </section>
-  );
+  )
 }

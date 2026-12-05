@@ -3,7 +3,7 @@
  * 站点导航链接的统一数据源,确保所有组件使用相同的链接配置
  * 使用共享链接库管理站点间跳转和公共链接
  */
-import { getLink, type PublicLinkKey } from '@/lib/shared/links';
+import { getLink, type PublicLinkKey } from '@/lib/shared/links'
 
 /**
  * 导航链接接口
@@ -11,19 +11,19 @@ import { getLink, type PublicLinkKey } from '@/lib/shared/links';
  */
 export interface NavLink {
   /** 链接显示文本 */
-  label: string;
+  label: string
 
   /** 链接地址 (支持相对路径和绝对 URL) */
-  href: string;
+  href: string
 
   /** 是否为外部链接 (可选) */
-  external?: boolean;
+  external?: boolean
 
   /** Starlight 图标名称 (可选) */
-  icon?: string;
+  icon?: string
 
   /** 链接键名 (用于从共享库获取环境相关链接) */
-  linkKey?: PublicLinkKey;
+  linkKey?: PublicLinkKey
 }
 
 /**
@@ -32,24 +32,24 @@ export interface NavLink {
  */
 export const navLinks: NavLink[] = [
   {
-    label: "文档",
+    label: '文档',
     href: getLink('docs'),
     linkKey: 'docs',
   },
   {
-    label: "桌面应用",
+    label: '桌面应用',
     href: getLink('desktop'),
     linkKey: 'desktop',
   },
   {
-    label: "获取技术支持",
+    label: '获取技术支持',
     href: getLink('about'),
     linkKey: 'about',
   },
   {
-    label: "GitHub",
+    label: 'GitHub',
     href: getLink('github'),
     external: true,
     linkKey: 'github',
   },
-];
+]

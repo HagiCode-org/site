@@ -23,12 +23,7 @@
   position: relative;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    135deg,
-    #D32F2F 0%,
-    #C62828 50%,
-    #B71C1C 100%
-  );
+  background: linear-gradient(135deg, #d32f2f 0%, #c62828 50%, #b71c1c 100%);
   border-radius: 12px;
   display: flex;
   align-items: center;
@@ -59,9 +54,9 @@
   font-size: 72px;
   font-weight: 900;
   font-family: 'Noto Serif SC', 'STKaiti', 'KaiTi', serif;
-  color: #FFD54F;
+  color: #ffd54f;
   text-shadow:
-    0 0 20px #FFA000,
+    0 0 20px #ffa000,
     0 0 40px rgba(255, 160, 0, 0.6),
     2px 2px 4px rgba(0, 0, 0, 0.4);
   display: inline-block;
@@ -74,11 +69,7 @@
   transform: translate(-50%, -50%);
   width: 80px;
   height: 80px;
-  background: radial-gradient(
-    circle,
-    rgba(255, 213, 79, 0.4) 0%,
-    transparent 70%
-  );
+  background: radial-gradient(circle, rgba(255, 213, 79, 0.4) 0%, transparent 70%);
   border-radius: 50%;
   animation: fuGlow 2s ease-in-out infinite alternate;
   pointer-events: none;
@@ -107,7 +98,7 @@
   left: 50%;
   width: 8px;
   height: 8px;
-  background: #FFA000;
+  background: #ffa000;
   border-radius: 50%;
   box-shadow: 0 0 6px rgba(255, 160, 0, 0.8);
 }
@@ -123,7 +114,7 @@
 
 .blessing p {
   margin: 0;
-  color: #FFD54F;
+  color: #ffd54f;
   font-size: 11px;
   font-weight: 600;
   font-family: 'Noto Sans SC', sans-serif;
@@ -135,7 +126,7 @@
 
 .blessingSmall {
   font-size: 9px;
-  color: #FFCA28;
+  color: #ffca28;
 }
 
 .tassel {
@@ -145,7 +136,7 @@
   transform: translateX(-50%);
   width: 6px;
   height: 25px;
-  background: linear-gradient(to bottom, #FFA000, #FF8F00);
+  background: linear-gradient(to bottom, #ffa000, #ff8f00);
   border-radius: 0 0 3px 3px;
 }
 
@@ -157,12 +148,7 @@
   transform: translateX(-50%);
   width: 16px;
   height: 20px;
-  background: linear-gradient(
-    to bottom,
-    #FFD54F 0%,
-    #FFA000 50%,
-    #FF8F00 100%
-  );
+  background: linear-gradient(to bottom, #ffd54f 0%, #ffa000 50%, #ff8f00 100%);
   clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
 }
 
@@ -180,12 +166,7 @@
   position: relative;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    180deg,
-    #E53935 0%,
-    #D32F2F 30%,
-    #C62828 100%
-  );
+  background: linear-gradient(180deg, #e53935 0%, #d32f2f 30%, #c62828 100%);
   border-radius: 16px 16px 24px 24px;
   display: flex;
   flex-direction: column;
@@ -204,11 +185,7 @@
   left: 0;
   right: 0;
   height: 60px;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 160, 0, 0.2) 0%,
-    transparent 100%
-  );
+  background: linear-gradient(180deg, rgba(255, 160, 0, 0.2) 0%, transparent 100%);
   border-radius: 16px 16px 0 0;
 }
 
@@ -219,11 +196,7 @@
   transform: translateX(-50%);
   width: 60px;
   height: 30px;
-  background: linear-gradient(
-    180deg,
-    #FFA000 0%,
-    #FF8F00 100%
-  );
+  background: linear-gradient(180deg, #ffa000 0%, #ff8f00 100%);
   border-radius: 0 0 30px 30px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
@@ -236,11 +209,7 @@
   transform: translateX(-50%);
   width: 40px;
   height: 20px;
-  background: linear-gradient(
-    180deg,
-    #FFD54F 0%,
-    #FFA000 100%
-  );
+  background: linear-gradient(180deg, #ffd54f 0%, #ffa000 100%);
   border-radius: 0 0 20px 20px;
 }
 
@@ -257,7 +226,7 @@
 
 .hongbaoTitle {
   margin: 0 0 0.5rem;
-  color: #FFD54F;
+  color: #ffd54f;
   font-size: 1.1rem;
   font-weight: 700;
   font-family: 'Noto Sans SC', sans-serif;
@@ -276,18 +245,14 @@
   bottom: 0;
   left: 0;
   right: 0;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgba(0, 0, 0, 0.2) 100%
-  );
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.2) 100%);
   padding: 1rem;
   border-radius: 0 0 24px 24px;
 }
 
 .hongbaoMessage {
   margin: 0 0 0.5rem;
-  color: #FFF;
+  color: #fff;
   font-size: 0.85rem;
   font-weight: 500;
   font-family: 'Noto Sans SC', sans-serif;
@@ -318,11 +283,7 @@
   transform: translateX(-50%);
   width: 80px;
   height: 16px;
-  background: linear-gradient(
-    180deg,
-    #B71C1C 0%,
-    #8B0000 100%
-  );
+  background: linear-gradient(180deg, #b71c1c 0%, #8b0000 100%);
   border-radius: 0 0 50% 50%;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
@@ -341,14 +302,9 @@
   position: relative;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    135deg,
-    #4a1a1a 0%,
-    #5a2020 50%,
-    #4a1a1a 100%
-  );
+  background: linear-gradient(135deg, #4a1a1a 0%, #5a2020 50%, #4a1a1a 100%);
   border-radius: 16px;
-  border: 2px solid #FFB300;
+  border: 2px solid #ffb300;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -363,11 +319,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    circle at center,
-    rgba(255, 160, 0, 0.1) 0%,
-    transparent 70%
-  );
+  background: radial-gradient(circle at center, rgba(255, 160, 0, 0.1) 0%, transparent 70%);
 }
 
 .zodiacSvg {
@@ -383,7 +335,7 @@
 
 .zodiacYear {
   margin: 0;
-  color: #FFA000;
+  color: #ffa000;
   font-size: 0.9rem;
   font-weight: 700;
   font-family: 'Noto Serif SC', serif;
@@ -392,7 +344,7 @@
 
 .zodiacName {
   margin: 0.25rem 0 0;
-  color: #FFD54F;
+  color: #ffd54f;
   font-size: 1.1rem;
   font-weight: 700;
   font-family: 'Noto Sans SC', sans-serif;

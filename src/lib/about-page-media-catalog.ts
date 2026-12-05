@@ -1,31 +1,24 @@
-import { requireLocaleResourceString } from '@/i18n/resource-lookup';
-import { SUPPORTED_SITE_LOCALES } from '@/i18n/locale-metadata';
-import type { SiteLocale } from '@/lib/locale-routing';
-import type {
-  AboutSnapshotEntry,
-  AboutSnapshotMediaEntry,
-  AboutSnapshotRegionPriority,
-} from '@/lib/about-snapshot-source';
+import { requireLocaleResourceString } from '@/i18n/resource-lookup'
+import { SUPPORTED_SITE_LOCALES } from '@/i18n/locale-metadata'
+import type { SiteLocale } from '@/lib/locale-routing'
+import type { AboutSnapshotEntry, AboutSnapshotMediaEntry, AboutSnapshotRegionPriority } from '@/lib/about-snapshot-source'
 
 interface AboutEntryCopyOverride {
-  readonly label?: string;
-  readonly detail?: string;
-  readonly linkText?: string;
-  readonly alt?: string;
+  readonly label?: string
+  readonly detail?: string
+  readonly linkText?: string
+  readonly alt?: string
 }
 
-type AboutCopyLocale = 'en-US' | 'zh-CN';
+type AboutCopyLocale = 'en-US' | 'zh-CN'
 
 function resolveAboutCopyLocale(locale: SiteLocale): AboutCopyLocale {
-  return locale.toLowerCase().startsWith('zh') ? 'zh-CN' : 'en-US';
+  return locale.toLowerCase().startsWith('zh') ? 'zh-CN' : 'en-US'
 }
 
 const localeRegionPriority: Record<SiteLocale, AboutSnapshotRegionPriority> = Object.fromEntries(
-  SUPPORTED_SITE_LOCALES.map((locale) => [
-    locale,
-    locale.toLowerCase().startsWith('zh') ? 'china-first' : 'international-first',
-  ]),
-) as Record<SiteLocale, AboutSnapshotRegionPriority>;
+  SUPPORTED_SITE_LOCALES.map((locale) => [locale, locale.toLowerCase().startsWith('zh') ? 'china-first' : 'international-first']),
+) as Record<SiteLocale, AboutSnapshotRegionPriority>
 
 const entryCopyOverrides = {
   'en-US': {
@@ -127,40 +120,29 @@ const entryCopyOverrides = {
       linkText: '打开主页',
     },
   },
-} as const satisfies Record<AboutCopyLocale, Partial<Record<string, AboutEntryCopyOverride>>>;
+} as const satisfies Record<AboutCopyLocale, Partial<Record<string, AboutEntryCopyOverride>>>
 
 function getEntryCopyOverride(locale: SiteLocale, entryId: string): AboutEntryCopyOverride | undefined {
-  const localeOverrides = entryCopyOverrides[resolveAboutCopyLocale(locale)] as Partial<Record<string, AboutEntryCopyOverride>>;
-  return localeOverrides[entryId];
+  const localeOverrides = entryCopyOverrides[resolveAboutCopyLocale(locale)] as Partial<Record<string, AboutEntryCopyOverride>>
+  return localeOverrides[entryId]
 }
 
 export function getLocaleRegionPriority(locale: SiteLocale): AboutSnapshotRegionPriority {
-  return localeRegionPriority[locale];
+  return localeRegionPriority[locale]
 }
 
 export function getLocalizedAboutEntryLabel(locale: SiteLocale, entry: Pick<AboutSnapshotEntry, 'id' | 'label'>): string {
-  return getEntryCopyOverride(locale, entry.id)?.label ?? entry.label;
+  return getEntryCopyOverride(locale, entry.id)?.label ?? entry.label
 }
 
-export function getLocalizedAboutEntryDetail(
-  locale: SiteLocale,
-  entry: Pick<AboutSnapshotEntry, 'id'>,
-  fallbackDetail: string,
-): string {
-  return getEntryCopyOverride(locale, entry.id)?.detail ?? fallbackDetail;
+export function getLocalizedAboutEntryDetail(locale: SiteLocale, entry: Pick<AboutSnapshotEntry, 'id'>, fallbackDetail: string): string {
+  return getEntryCopyOverride(locale, entry.id)?.detail ?? fallbackDetail
 }
 
-export function getLocalizedAboutEntryLinkText(
-  locale: SiteLocale,
-  entry: Pick<AboutSnapshotEntry, 'id' | 'type'>,
-): string {
-  return getEntryCopyOverride(locale, entry.id)?.linkText
-    ?? requireLocaleResourceString(locale, 'about', `page.genericLinkText.${entry.type}`);
+export function getLocalizedAboutEntryLinkText(locale: SiteLocale, entry: Pick<AboutSnapshotEntry, 'id' | 'type'>): string {
+  return getEntryCopyOverride(locale, entry.id)?.linkText ?? requireLocaleResourceString(locale, 'about', `page.genericLinkText.${entry.type}`)
 }
 
-export function getLocalizedAboutEntryAlt(
-  locale: SiteLocale,
-  entry: Pick<AboutSnapshotMediaEntry, 'id' | 'alt'>,
-): string {
-  return getEntryCopyOverride(locale, entry.id)?.alt ?? entry.alt;
+export function getLocalizedAboutEntryAlt(locale: SiteLocale, entry: Pick<AboutSnapshotMediaEntry, 'id' | 'alt'>): string {
+  return getEntryCopyOverride(locale, entry.id)?.alt ?? entry.alt
 }

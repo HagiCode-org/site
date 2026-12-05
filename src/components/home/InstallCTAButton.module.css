@@ -13,7 +13,7 @@
   font-size: 0.9375rem;
   font-weight: 500;
   font-family: var(--font-display);
-  color: #FFFFFF;
+  color: #ffffff;
   text-decoration: none;
   border: none;
   border-radius: var(--radius-md);
@@ -29,23 +29,26 @@
 
 /* 悬停状态 - 增强阴影 */
 .installCta:hover {
-  box-shadow: var(--shadow-glow),
-              0 8px 25px rgba(0, 0, 0, 0.15);
+  box-shadow:
+    var(--shadow-glow),
+    0 8px 25px rgba(0, 0, 0, 0.15);
 }
 
 /* 焦点状态 - 可访问性 */
 .installCta:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
-  box-shadow: var(--shadow-glow),
-              0 0 0 4px rgba(0, 128, 255, 0.2);
+  box-shadow:
+    var(--shadow-glow),
+    0 0 0 4px rgba(0, 128, 255, 0.2);
 }
 
 /* 按下状态 */
 .installCta:active {
   transform: translateY(0);
-  box-shadow: var(--shadow-glow),
-              0 2px 10px rgba(0, 0, 0, 0.1);
+  box-shadow:
+    var(--shadow-glow),
+    0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
 /* 按钮内容容器 */
@@ -126,13 +129,15 @@
 }
 
 [data-theme='dark'] .installCta:hover {
-  box-shadow: var(--shadow-glow),
-              0 8px 30px rgba(0, 212, 255, 0.25);
+  box-shadow:
+    var(--shadow-glow),
+    0 8px 30px rgba(0, 212, 255, 0.25);
 }
 
 [data-theme='dark'] .installCta:focus-visible {
-  box-shadow: var(--shadow-glow),
-              0 0 0 4px rgba(0, 212, 255, 0.25);
+  box-shadow:
+    var(--shadow-glow),
+    0 0 0 4px rgba(0, 212, 255, 0.25);
 }
 
 /* 农历新年主题适配 */
@@ -142,24 +147,28 @@
 }
 
 [data-theme='lunar-new-year'] .installCta:hover {
-  box-shadow: var(--shadow-glow),
-              0 8px 30px rgba(229, 57, 53, 0.3),
-              0 0 40px rgba(255, 193, 7, 0.2);
+  box-shadow:
+    var(--shadow-glow),
+    0 8px 30px rgba(229, 57, 53, 0.3),
+    0 0 40px rgba(255, 193, 7, 0.2);
 }
 
 [data-theme='lunar-new-year'] .installCta:focus-visible {
-  box-shadow: var(--shadow-glow),
-              0 0 0 4px rgba(255, 193, 7, 0.3);
+  box-shadow:
+    var(--shadow-glow),
+    0 0 0 4px rgba(255, 193, 7, 0.3);
 }
 
 /* 发光动画效果 - 可选增强 */
 @keyframes glow-pulse {
-  0%, 100% {
+  0%,
+  100% {
     box-shadow: var(--shadow-glow);
   }
   50% {
-    box-shadow: var(--shadow-glow),
-                0 0 30px currentColor;
+    box-shadow:
+      var(--shadow-glow),
+      0 0 30px currentColor;
   }
 }
 

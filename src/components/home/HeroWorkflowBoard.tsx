@@ -15,22 +15,22 @@
  * The stage windows here and the keyframe percentages in the stylesheet are one set of numbers:
  * ideate 0-16%, propose 16-40%, execute 40-78%, archive 78-90%, "complete" 90-98%.
  */
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import styles from './HeroWorkflowBoard.module.css';
-import type { HomepageWorkflowBoardCopy } from '@/lib/homepage-runtime-copy';
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import styles from './HeroWorkflowBoard.module.css'
+import type { HomepageWorkflowBoardCopy } from '@/lib/homepage-runtime-copy'
 
 interface HeroWorkflowBoardProps {
-  locale?: string;
-  copy: HomepageWorkflowBoardCopy;
+  locale?: string
+  copy: HomepageWorkflowBoardCopy
 }
 
 type Lane = {
-  agent: string;
+  agent: string
   /** Seconds for one run, ideate through archive. */
-  durationS: number;
+  durationS: number
   /** Where in its run the lane is at first paint, 0-1. Spread so every stage is occupied. */
-  startFraction: number;
-};
+  startFraction: number
+}
 
 // Product names, not localized copy. Periods differ so the lanes never line up.
 const LANES: Lane[] = [
@@ -39,23 +39,23 @@ const LANES: Lane[] = [
   { agent: 'GitHub Copilot', durationS: 14, startFraction: 0.08 },
   { agent: 'OpenCode', durationS: 18, startFraction: 0.83 },
   { agent: 'Hermes', durationS: 15, startFraction: 0.5 },
-];
+]
 
-const STAGES = [0, 1, 2, 3] as const;
+const STAGES = [0, 1, 2, 3] as const
 
 function mod(value: number, divisor: number) {
-  return ((value % divisor) + divisor) % divisor;
+  return ((value % divisor) + divisor) % divisor
 }
 
 function seconds(value: number) {
-  return `${Number(value.toFixed(3))}s`;
+  return `${Number(value.toFixed(3))}s`
 }
 
 function formatList(items: string[], locale: string) {
   try {
-    return new Intl.ListFormat(locale, { style: 'long', type: 'conjunction' }).format(items);
+    return new Intl.ListFormat(locale, { style: 'long', type: 'conjunction' }).format(items)
   } catch {
-    return items.join(', ');
+    return items.join(', ')
   }
 }
 
@@ -63,7 +63,7 @@ function laneTimeline(lane: Lane): CSSProperties {
   return {
     '--d': seconds(lane.durationS),
     '--delay': seconds(-lane.startFraction * lane.durationS),
-  } as CSSProperties;
+  } as CSSProperties
 }
 
 /**
@@ -71,12 +71,9 @@ function laneTimeline(lane: Lane): CSSProperties {
  * lane starts on a different task. Returns the delay that puts task `taskIndex` on its turn.
  */
 function taskDelay(lane: Lane, laneIndex: number, taskIndex: number, taskCount: number) {
-  const runsBeforeShowing = mod(taskIndex - laneIndex, taskCount);
-  const elapsed = mod(
-    lane.startFraction * lane.durationS - runsBeforeShowing * lane.durationS,
-    taskCount * lane.durationS,
-  );
-  return seconds(-elapsed);
+  const runsBeforeShowing = mod(taskIndex - laneIndex, taskCount)
+  const elapsed = mod(lane.startFraction * lane.durationS - runsBeforeShowing * lane.durationS, taskCount * lane.durationS)
+  return seconds(-elapsed)
 }
 
 function PauseIcon() {
@@ -85,7 +82,7 @@ function PauseIcon() {
       <rect x="3.5" y="3" width="3" height="10" rx="0.75" fill="currentColor" />
       <rect x="9.5" y="3" width="3" height="10" rx="0.75" fill="currentColor" />
     </svg>
-  );
+  )
 }
 
 function PlayIcon() {
@@ -93,58 +90,59 @@ function PlayIcon() {
     <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
       <path d="M4.5 2.75v10.5L13 8z" fill="currentColor" />
     </svg>
-  );
+  )
 }
 
 export default function HeroWorkflowBoard({ locale = 'en-US', copy }: HeroWorkflowBoardProps) {
-  const rootRef = useRef<HTMLElement>(null);
-  const [userPaused, setUserPaused] = useState(false);
-  const [idle, setIdle] = useState(false);
+  const rootRef = useRef<HTMLElement>(null)
+  const [userPaused, setUserPaused] = useState(false)
+  const [idle, setIdle] = useState(false)
 
   // Nothing animates while nobody can see it.
   useEffect(() => {
-    const root = rootRef.current;
-    let onScreen = true;
-    let tabVisible = typeof document === 'undefined' || document.visibilityState !== 'hidden';
+    const root = rootRef.current
+    let onScreen = true
+    let tabVisible = typeof document === 'undefined' || document.visibilityState !== 'hidden'
 
-    const sync = () => setIdle(!onScreen || !tabVisible);
+    const sync = () => setIdle(!onScreen || !tabVisible)
     const handleVisibility = () => {
-      tabVisible = document.visibilityState !== 'hidden';
-      sync();
-    };
+      tabVisible = document.visibilityState !== 'hidden'
+      sync()
+    }
 
-    document.addEventListener('visibilitychange', handleVisibility);
+    document.addEventListener('visibilitychange', handleVisibility)
 
-    let observer: IntersectionObserver | undefined;
+    let observer: IntersectionObserver | undefined
     if (root && typeof IntersectionObserver !== 'undefined') {
       observer = new IntersectionObserver(
         (entries) => {
-          onScreen = entries.some((entry) => entry.isIntersecting);
-          sync();
+          onScreen = entries.some((entry) => entry.isIntersecting)
+          sync()
         },
         { rootMargin: '80px 0px' },
-      );
-      observer.observe(root);
+      )
+      observer.observe(root)
     }
 
     return () => {
-      document.removeEventListener('visibilitychange', handleVisibility);
-      observer?.disconnect();
-    };
-  }, []);
+      document.removeEventListener('visibilitychange', handleVisibility)
+      observer?.disconnect()
+    }
+  }, [])
 
   const diagramLabel = copy.diagramLabel
-    .replace('{agents}', formatList(LANES.map((lane) => lane.agent), locale))
-    .replace('{stages}', formatList(copy.steps, locale));
-  const taskCount = copy.tasks.length;
+    .replace(
+      '{agents}',
+      formatList(
+        LANES.map((lane) => lane.agent),
+        locale,
+      ),
+    )
+    .replace('{stages}', formatList(copy.steps, locale))
+  const taskCount = copy.tasks.length
 
   return (
-    <section
-      ref={rootRef}
-      className={styles.board}
-      data-paused={userPaused || idle ? 'true' : undefined}
-      aria-labelledby="hero-workflow-title"
-    >
+    <section ref={rootRef} className={styles.board} data-paused={userPaused || idle ? 'true' : undefined} aria-labelledby="hero-workflow-title">
       <header className={styles.header}>
         <div className={styles.intro}>
           <h3 id="hero-workflow-title" className={styles.title}>
@@ -155,12 +153,7 @@ export default function HeroWorkflowBoard({ locale = 'en-US', copy }: HeroWorkfl
 
         <div className={styles.controls}>
           <span className={styles.tag}>{copy.illustrative}</span>
-          <button
-            type="button"
-            className={styles.toggle}
-            aria-label={userPaused ? copy.play : copy.pause}
-            onClick={() => setUserPaused((value) => !value)}
-          >
+          <button type="button" className={styles.toggle} aria-label={userPaused ? copy.play : copy.pause} onClick={() => setUserPaused((value) => !value)}>
             {userPaused ? <PlayIcon /> : <PauseIcon />}
             <span className={styles.toggleLabel}>{userPaused ? copy.play : copy.pause}</span>
           </button>
@@ -224,9 +217,7 @@ export default function HeroWorkflowBoard({ locale = 'en-US', copy }: HeroWorkfl
                     {stage === STAGES.length - 1 && <span className={styles.cap} />}
                   </span>
                   <span className={styles.state}>{copy.activeStates[stage]}</span>
-                  {stage === STAGES.length - 1 && (
-                    <span className={`${styles.state} ${styles.stateDone}`}>{copy.completedState}</span>
-                  )}
+                  {stage === STAGES.length - 1 && <span className={`${styles.state} ${styles.stateDone}`}>{copy.completedState}</span>}
                 </div>
               ))}
             </li>
@@ -245,5 +236,5 @@ export default function HeroWorkflowBoard({ locale = 'en-US', copy }: HeroWorkfl
         </div>
       </div>
     </section>
-  );
+  )
 }

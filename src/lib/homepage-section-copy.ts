@@ -1,20 +1,10 @@
-import { resolveSiteLocale } from '@/i18n/locale-metadata';
-import { getLocaleResourceValue } from '@/i18n/resource-lookup';
-import { getLinkWithLocale } from '@/lib/shared/links';
+import { resolveSiteLocale } from '@/i18n/locale-metadata'
+import { getLocaleResourceValue } from '@/i18n/resource-lookup'
+import { getLinkWithLocale } from '@/lib/shared/links'
 
-type LocaleInput = string | null | undefined;
+type LocaleInput = string | null | undefined
 
-type ShowcaseScreenshotKey =
-  | 'sessionBoard'
-  | 'proposalWorkflow'
-  | 'agentRoster'
-  | 'agentCli'
-  | 'skillsGallery'
-  | 'vault'
-  | 'tokenUsage'
-  | 'achievements'
-  | 'gitManagement'
-  | 'scheduledPlans';
+type ShowcaseScreenshotKey = 'sessionBoard' | 'proposalWorkflow' | 'agentRoster' | 'agentCli' | 'skillsGallery' | 'vault' | 'tokenUsage' | 'achievements' | 'gitManagement' | 'scheduledPlans'
 
 const SHOWCASE_SCREENSHOT_KEYS: ShowcaseScreenshotKey[] = [
   'sessionBoard',
@@ -27,64 +17,62 @@ const SHOWCASE_SCREENSHOT_KEYS: ShowcaseScreenshotKey[] = [
   'achievements',
   'gitManagement',
   'scheduledPlans',
-];
+]
 
 function getNamespacedString(locale: LocaleInput, namespace: 'common' | 'home', key: string) {
-  const resolvedLocale = resolveSiteLocale(locale);
-  const value = getLocaleResourceValue(resolvedLocale, namespace, key);
+  const resolvedLocale = resolveSiteLocale(locale)
+  const value = getLocaleResourceValue(resolvedLocale, namespace, key)
 
   if (typeof value === 'string') {
-    return value;
+    return value
   }
 
   if (typeof value === 'number' || typeof value === 'boolean') {
-    return String(value);
+    return String(value)
   }
 
-  return key;
+  return key
 }
 
 function getHomeString(locale: LocaleInput, key: string) {
-  return getNamespacedString(locale, 'home', key);
+  return getNamespacedString(locale, 'home', key)
 }
 
 function getCommonString(locale: LocaleInput, key: string) {
-  return getNamespacedString(locale, 'common', key);
+  return getNamespacedString(locale, 'common', key)
 }
 
 export interface HomepageShowcaseScreenshotCopy {
-  id: ShowcaseScreenshotKey;
-  title: string;
-  description: string;
-  alt: string;
+  id: ShowcaseScreenshotKey
+  title: string
+  description: string
+  alt: string
 }
 
 export interface HomepageShowcaseCopy {
-  title: string;
-  description: string;
+  title: string
+  description: string
   controls: {
-    openFullscreen: string;
-    imageUnavailable: string;
-    openFullscreenHint: string;
-    zoomIn: string;
-    zoomOut: string;
-    current: string;
-    activeState: string;
-    previewState: string;
-    previous: string;
-    next: string;
-    railLabel: string;
-    selectPrefix: string;
-    closeFullscreen: string;
-  };
-  screenshots: HomepageShowcaseScreenshotCopy[];
+    openFullscreen: string
+    imageUnavailable: string
+    openFullscreenHint: string
+    zoomIn: string
+    zoomOut: string
+    current: string
+    activeState: string
+    previewState: string
+    previous: string
+    next: string
+    railLabel: string
+    selectPrefix: string
+    closeFullscreen: string
+  }
+  screenshots: HomepageShowcaseScreenshotCopy[]
 }
-
 
 /** Terminology worlds of the product's Document Subject Themes, in the order the product lists them. */
 export const HOMEPAGE_WORLD_KEYS = [
   'agents',
-  'fantasyAdventure',
   'cattleRanching',
   'animeAcademy',
   'imperialCourt',
@@ -93,9 +81,9 @@ export const HOMEPAGE_WORLD_KEYS = [
   'oceanSphereColony',
   'clockworkWorkshop',
   'pastoralPlanting',
-] as const;
+] as const
 
-export type HomepageWorldKey = (typeof HOMEPAGE_WORLD_KEYS)[number];
+export type HomepageWorldKey = (typeof HOMEPAGE_WORLD_KEYS)[number]
 
 /**
  * One Agent CLI as the homepage CLI bay shows it. Every field comes from that CLI's own comparison
@@ -103,98 +91,98 @@ export type HomepageWorldKey = (typeof HOMEPAGE_WORLD_KEYS)[number];
  */
 export interface HomepageCliProfile {
   /** Comparison article slug without the `-vs-hagicode` suffix, e.g. `claude`. */
-  key: string;
-  agentName: string;
+  key: string
+  agentName: string
   /** Name for a compact tile: no trailing "CLI", no parenthetical alias. */
-  shortName: string;
-  href: string;
+  shortName: string
+  href: string
   /** Locale of the article the text was read from; differs from the page locale for short-template locales. */
-  contentLocale: string;
-  whatItIs: string;
-  runsOn: string;
-  models: string;
-  start: string;
+  contentLocale: string
+  whatItIs: string
+  runsOn: string
+  models: string
+  start: string
   /** How HagiCode relays the CLI's questions; empty when the article has no such row. */
-  questions: string;
-  strengths: string[];
+  questions: string
+  strengths: string[]
 }
 
 export interface HomepageFeaturesCopy {
   showcase: {
-    title: string;
-    subtitle: string;
-  };
+    title: string
+    subtitle: string
+  }
   smart: {
-    title: string;
-    subtitle: string;
-    artifactsTitle: string;
-    description: string;
-    paused: string;
+    title: string
+    subtitle: string
+    artifactsTitle: string
+    description: string
+    paused: string
     workflowStages: Array<{
-      key: string;
-      label: string;
-      desc: string;
-    }>;
-  };
+      key: string
+      label: string
+      desc: string
+    }>
+  }
   convenient: {
-    title: string;
-    subtitle: string;
-    traditional: string;
-    multiThread: string;
-    description: string;
+    title: string
+    subtitle: string
+    traditional: string
+    multiThread: string
+    description: string
     cliBay: {
-      title: string;
-      hint: string;
-      chain: { agent: string; model: string };
-      labels: Record<'whatItIs' | 'models' | 'runsOn' | 'start' | 'questions' | 'strengths' | 'compare', string>;
-    };
+      title: string
+      hint: string
+      chain: { agent: string; model: string }
+      labels: Record<'whatItIs' | 'models' | 'runsOn' | 'start' | 'questions' | 'strengths' | 'compare', string>
+    }
     agentMatrix: {
-      title: string;
-      badge: string;
-      status: string;
+      title: string
+      badge: string
+      status: string
       agentLanes: Array<{
-        key: string;
-        name: string;
-        role: string;
-        instances: string[];
-      }>;
-    };
-  };
+        key: string
+        name: string
+        role: string
+        instances: string[]
+      }>
+    }
+  }
   interesting: {
-    title: string;
-    subtitle: string;
-    description: string;
+    title: string
+    subtitle: string
+    description: string
     worlds: {
-      title: string;
-      labels: Record<'agent' | 'group' | 'job' | 'log', string>;
+      title: string
+      labels: Record<'agent' | 'group' | 'job' | 'log', string>
       items: Array<{
-        key: HomepageWorldKey;
-        name: string;
-        agent: string;
-        group: string;
-        job: string;
-        log: string;
-      }>;
-    };
+        key: HomepageWorldKey
+        name: string
+        agent: string
+        group: string
+        job: string
+        log: string
+      }>
+    }
     agents: {
-      caption: string;
+      caption: string
       items: Array<{
-        key: string;
-        name: string;
-        trait: string;
-      }>;
-    };
+        key: string
+        name: string
+        trait: string
+      }>
+    }
     progress: {
-      title: string;
-      token: string;
-      achievements: string;
-      tiers: Record<'star' | 'moon' | 'sun' | 'crown', string>;
-    };
-  };
+      title: string
+      token: string
+      achievements: string
+      tiers: Record<'star' | 'moon' | 'sun' | 'crown', string>
+    }
+  }
 }
 
 export function getHomepageShowcaseCopy(locale: LocaleInput): HomepageShowcaseCopy {
-  const resolvedLocale = resolveSiteLocale(locale);
+  const resolvedLocale = resolveSiteLocale(locale)
 
   return {
     title: getCommonString(resolvedLocale, 'showcase.title'),
@@ -220,12 +208,11 @@ export function getHomepageShowcaseCopy(locale: LocaleInput): HomepageShowcaseCo
       description: getCommonString(resolvedLocale, `showcase.screenshots.${key}.description`),
       alt: getCommonString(resolvedLocale, `showcase.screenshots.${key}.alt`),
     })),
-  };
+  }
 }
 
-
 export function getHomepageFeaturesCopy(locale: LocaleInput): HomepageFeaturesCopy {
-  const resolvedLocale = resolveSiteLocale(locale);
+  const resolvedLocale = resolveSiteLocale(locale)
 
   return {
     showcase: {
@@ -238,16 +225,7 @@ export function getHomepageFeaturesCopy(locale: LocaleInput): HomepageFeaturesCo
       artifactsTitle: getHomeString(resolvedLocale, 'features.smart.artifactsTitle'),
       description: getHomeString(resolvedLocale, 'features.smart.description'),
       paused: getHomeString(resolvedLocale, 'features.smart.paused'),
-      workflowStages: [
-        'review',
-        'scaffold',
-        'spec',
-        'design',
-        'tasks',
-        'validate',
-        'apply',
-        'archive',
-      ].map((key) => ({
+      workflowStages: ['review', 'scaffold', 'spec', 'design', 'tasks', 'validate', 'apply', 'archive'].map((key) => ({
         key,
         label: getHomeString(resolvedLocale, 'features.smart.workflow.' + key + '.label'),
         desc: getHomeString(resolvedLocale, 'features.smart.workflow.' + key + '.desc'),
@@ -267,10 +245,7 @@ export function getHomepageFeaturesCopy(locale: LocaleInput): HomepageFeaturesCo
           model: getHomeString(resolvedLocale, 'features.convenient.cliBay.chain.model'),
         },
         labels: Object.fromEntries(
-          ['whatItIs', 'models', 'runsOn', 'start', 'questions', 'strengths', 'compare'].map((key) => [
-            key,
-            getHomeString(resolvedLocale, 'features.convenient.cliBay.labels.' + key),
-          ]),
+          ['whatItIs', 'models', 'runsOn', 'start', 'questions', 'strengths', 'compare'].map((key) => [key, getHomeString(resolvedLocale, 'features.convenient.cliBay.labels.' + key)]),
         ) as HomepageFeaturesCopy['convenient']['cliBay']['labels'],
       },
       agentMatrix: {
@@ -324,7 +299,7 @@ export function getHomepageFeaturesCopy(locale: LocaleInput): HomepageFeaturesCo
           log: getHomeString(resolvedLocale, 'features.interesting.worlds.labels.log'),
         },
         items: HOMEPAGE_WORLD_KEYS.map((key) => {
-          const base = 'features.interesting.worlds.items.' + key + '.';
+          const base = 'features.interesting.worlds.items.' + key + '.'
           return {
             key,
             name: getHomeString(resolvedLocale, base + 'name'),
@@ -332,7 +307,7 @@ export function getHomepageFeaturesCopy(locale: LocaleInput): HomepageFeaturesCo
             group: getHomeString(resolvedLocale, base + 'group'),
             job: getHomeString(resolvedLocale, base + 'job'),
             log: getHomeString(resolvedLocale, base + 'log'),
-          };
+          }
         }),
       },
       agents: {
@@ -355,20 +330,20 @@ export function getHomepageFeaturesCopy(locale: LocaleInput): HomepageFeaturesCo
         },
       },
     },
-  };
+  }
 }
 
 export interface HomepageWorkflowStepsCopy {
-  eyebrow: string;
-  title: string;
-  description: string;
+  eyebrow: string
+  title: string
+  description: string
   /** Names the return arc: the archive feeding the next proposal. */
-  loopLabel: string;
-  steps: Array<{ key: 'proposal' | 'execution' | 'archive'; label: string; description: string }>;
+  loopLabel: string
+  steps: Array<{ key: 'proposal' | 'execution' | 'archive'; label: string; description: string }>
 }
 
 export function getHomepageWorkflowStepsCopy(locale: LocaleInput): HomepageWorkflowStepsCopy {
-  const resolvedLocale = resolveSiteLocale(locale);
+  const resolvedLocale = resolveSiteLocale(locale)
 
   return {
     eyebrow: getHomeString(resolvedLocale, 'workflowSteps.eyebrow'),
@@ -380,5 +355,5 @@ export function getHomepageWorkflowStepsCopy(locale: LocaleInput): HomepageWorkf
       label: getHomeString(resolvedLocale, `workflowSteps.steps.${key}.label`),
       description: getHomeString(resolvedLocale, `workflowSteps.steps.${key}.description`),
     })),
-  };
+  }
 }

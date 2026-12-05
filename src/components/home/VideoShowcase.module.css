@@ -16,9 +16,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(var(--color-border-light) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-border-light) 1px, transparent 1px);
+  background-image: linear-gradient(var(--color-border-light) 1px, transparent 1px), linear-gradient(90deg, var(--color-border-light) 1px, transparent 1px);
   background-size: 56px 56px;
   opacity: 0.2;
   pointer-events: none;
@@ -102,8 +100,7 @@
   padding: 1rem;
   border-radius: 28px;
   border: 1px solid color-mix(in srgb, var(--color-border) 80%, transparent);
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--color-surface-glass) 92%, white 8%), color-mix(in srgb, var(--color-surface) 92%, transparent 8%));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-surface-glass) 92%, white 8%), color-mix(in srgb, var(--color-surface) 92%, transparent 8%));
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow:
@@ -117,8 +114,7 @@
 }
 
 [data-theme='dark'] .videoCard {
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--color-surface-glass) 92%, #020617 8%), color-mix(in srgb, var(--color-surface) 96%, #020617 4%));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-surface-glass) 92%, #020617 8%), color-mix(in srgb, var(--color-surface) 96%, #020617 4%));
   box-shadow:
     0 28px 70px rgba(2, 6, 23, 0.48),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);

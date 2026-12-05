@@ -1,35 +1,23 @@
-import { requireLocaleResourceString } from '@/i18n/resource-lookup';
-import {
-  DEFAULT_LOCALE,
-  getSiteLocaleFallbackChain,
-  resolveSiteLocale,
-  type SiteLocale,
-} from '@/i18n/locale-metadata';
-import type {
-  FeaturedVideosByProvider,
-  VideoShowcaseItem,
-} from '@/components/home/VideoShowcase';
+import { requireLocaleResourceString } from '@/i18n/resource-lookup'
+import { DEFAULT_LOCALE, getSiteLocaleFallbackChain, resolveSiteLocale, type SiteLocale } from '@/i18n/locale-metadata'
+import type { FeaturedVideosByProvider, VideoShowcaseItem } from '@/components/home/VideoShowcase'
 
-type LocalizedSitePageCopy<T> = Partial<Record<SiteLocale, T>>;
+type LocalizedSitePageCopy<T> = Partial<Record<SiteLocale, T>>
 
-function resolveSitePageCopy<T>(
-  locale: SiteLocale,
-  catalog: LocalizedSitePageCopy<T>,
-  catalogName: string,
-): T {
+function resolveSitePageCopy<T>(locale: SiteLocale, catalog: LocalizedSitePageCopy<T>, catalogName: string): T {
   for (const candidate of [locale, ...getSiteLocaleFallbackChain(locale)]) {
-    const value = catalog[candidate];
+    const value = catalog[candidate]
     if (value) {
-      return value;
+      return value
     }
   }
 
-  const fallbackValue = catalog[DEFAULT_LOCALE];
+  const fallbackValue = catalog[DEFAULT_LOCALE]
   if (!fallbackValue) {
-    throw new Error(`Missing ${catalogName} fallback for ${DEFAULT_LOCALE}`);
+    throw new Error(`Missing ${catalogName} fallback for ${DEFAULT_LOCALE}`)
   }
 
-  return fallbackValue;
+  return fallbackValue
 }
 
 const homePageSeoCopy: LocalizedSitePageCopy<{ title: string; description: string }> = {
@@ -40,13 +28,11 @@ const homePageSeoCopy: LocalizedSitePageCopy<{ title: string; description: strin
   },
   'zh-CN': {
     title: 'HagiCode - 提案驱动的 AI 编码工作台',
-    description:
-      '把 AI 编码从聊天变成可审阅、可复用的提案流程：先对齐方案，再用 Claude Code、Codex、GitHub Copilot 等 Agent 执行，完成后沉淀为团队知识。可通过 Microsoft Store 获取。',
+    description: '把 AI 编码从聊天变成可审阅、可复用的提案流程：先对齐方案，再用 Claude Code、Codex、GitHub Copilot 等 Agent 执行，完成后沉淀为团队知识。可通过 Microsoft Store 获取。',
   },
   'zh-Hant': {
     title: 'HagiCode - 提案驅動的 AI 編碼工作台',
-    description:
-      '把 AI 編碼從聊天變成可審閱、可重複使用的提案流程：先對齊方案，再用 Claude Code、Codex、GitHub Copilot 等 Agent 執行，完成後沉澱為團隊知識。可透過 Microsoft Store 取得。',
+    description: '把 AI 編碼從聊天變成可審閱、可重複使用的提案流程：先對齊方案，再用 Claude Code、Codex、GitHub Copilot 等 Agent 執行，完成後沉澱為團隊知識。可透過 Microsoft Store 取得。',
   },
   'ja-JP': {
     title: 'HagiCode - 提案駆動の AI コーディングワークスペース',
@@ -80,20 +66,18 @@ const homePageSeoCopy: LocalizedSitePageCopy<{ title: string; description: strin
   },
   'ru-RU': {
     title: 'HagiCode - ИИ-среда для кодинга на основе предложений',
-    description:
-      'От чата к проверяемым предложениям: согласуйте план, выполните его с Claude Code, Codex, GitHub Copilot и другими, а опыт сохраните как знания команды. Доступно в Microsoft Store.',
+    description: 'От чата к проверяемым предложениям: согласуйте план, выполните его с Claude Code, Codex, GitHub Copilot и другими, а опыт сохраните как знания команды. Доступно в Microsoft Store.',
   },
-};
+}
 
 const desktopRuntimeNoteCopy: LocalizedSitePageCopy<{
-  label: string;
-  copy: string;
-  ariaLabel: string;
+  label: string
+  copy: string
+  ariaLabel: string
 }> = {
   'en-US': {
     label: 'Fallback',
-    copy:
-      'If package loading fails here, this page redirects to the canonical Index Desktop version history:',
+    copy: 'If package loading fails here, this page redirects to the canonical Index Desktop version history:',
     ariaLabel: 'Package loading fallback notice',
   },
   'zh-CN': {
@@ -108,51 +92,44 @@ const desktopRuntimeNoteCopy: LocalizedSitePageCopy<{
   },
   'ja-JP': {
     label: 'フォールバック',
-    copy:
-      'このページでパッケージの読み込みに失敗した場合は、公式の Index Desktop バージョン履歴ページへ移動します：',
+    copy: 'このページでパッケージの読み込みに失敗した場合は、公式の Index Desktop バージョン履歴ページへ移動します：',
     ariaLabel: 'パッケージ読み込み失敗時のフォールバック案内',
   },
   'ko-KR': {
     label: '대체 안내',
-    copy:
-      '이 페이지에서 패키지 로딩에 실패하면 공식 Index Desktop 버전 기록 페이지로 이동합니다:',
+    copy: '이 페이지에서 패키지 로딩에 실패하면 공식 Index Desktop 버전 기록 페이지로 이동합니다:',
     ariaLabel: '패키지 로딩 실패 시 대체 안내',
   },
   'de-DE': {
     label: 'Fallback',
-    copy:
-      'Wenn das Laden der Pakete hier fehlschlägt, leitet diese Seite zum kanonischen Index-Desktop-Versionsverlauf weiter:',
+    copy: 'Wenn das Laden der Pakete hier fehlschlägt, leitet diese Seite zum kanonischen Index-Desktop-Versionsverlauf weiter:',
     ariaLabel: 'Hinweis zum Fallback bei fehlgeschlagenem Paketladen',
   },
   'fr-FR': {
     label: 'Relais',
-    copy:
-      "Si le chargement du paquet échoue ici, cette page redirige vers l'historique canonical des versions Index Desktop :",
+    copy: "Si le chargement du paquet échoue ici, cette page redirige vers l'historique canonical des versions Index Desktop :",
     ariaLabel: 'Avis de secours en cas d’échec du chargement du paquet',
   },
   'es-ES': {
     label: 'Alternativa',
-    copy:
-      'Si la carga del paquete falla aquí, esta página redirige al historial de versiones canonical de Index Desktop:',
+    copy: 'Si la carga del paquete falla aquí, esta página redirige al historial de versiones canonical de Index Desktop:',
     ariaLabel: 'Aviso de alternativa por fallo al cargar el paquete',
   },
   'pt-BR': {
     label: 'Fallback',
-    copy:
-      'Se o carregamento do pacote falhar aqui, esta página redireciona para o histórico canonical de versões do Index Desktop:',
+    copy: 'Se o carregamento do pacote falhar aqui, esta página redireciona para o histórico canonical de versões do Index Desktop:',
     ariaLabel: 'Aviso de fallback para falha no carregamento do pacote',
   },
   'ru-RU': {
     label: 'Резервный путь',
-    copy:
-      'Если загрузка пакета здесь не удалась, эта страница перенаправит на canonical страницу истории версий Index Desktop:',
+    copy: 'Если загрузка пакета здесь не удалась, эта страница перенаправит на canonical страницу истории версий Index Desktop:',
     ariaLabel: 'Уведомление о резервном переходе при ошибке загрузки пакета',
   },
-};
+}
 
 export function getHomePageCopy(locale: SiteLocale) {
-  const resolvedLocale = resolveSiteLocale(locale);
-  const pageCopy = resolveSitePageCopy(resolvedLocale, homePageSeoCopy, 'home page SEO copy');
+  const resolvedLocale = resolveSiteLocale(locale)
+  const pageCopy = resolveSitePageCopy(resolvedLocale, homePageSeoCopy, 'home page SEO copy')
 
   return {
     title: pageCopy.title,
@@ -161,84 +138,36 @@ export function getHomePageCopy(locale: SiteLocale) {
       youtube: {
         provider: 'youtube',
         embedId: 'AQ8oSTW6wNQ',
-        title: requireLocaleResourceString(
-          resolvedLocale,
-          'home',
-          'homepageVideos.overview.youtube.title',
-        ),
-        description: requireLocaleResourceString(
-          resolvedLocale,
-          'home',
-          'homepageVideos.overview.youtube.description',
-        ),
+        title: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.overview.youtube.title'),
+        description: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.overview.youtube.description'),
         watchUrl: 'https://www.youtube.com/watch?v=AQ8oSTW6wNQ',
-        ctaLabel: requireLocaleResourceString(
-          resolvedLocale,
-          'home',
-          'homepageVideos.overview.youtube.ctaLabel',
-        ),
+        ctaLabel: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.overview.youtube.ctaLabel'),
       },
       bilibili: {
         provider: 'bilibili',
         embedId: 'BV1z4oWB3EpY',
-        title: requireLocaleResourceString(
-          resolvedLocale,
-          'home',
-          'homepageVideos.overview.bilibili.title',
-        ),
-        description: requireLocaleResourceString(
-          resolvedLocale,
-          'home',
-          'homepageVideos.overview.bilibili.description',
-        ),
+        title: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.overview.bilibili.title'),
+        description: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.overview.bilibili.description'),
         watchUrl: 'https://www.bilibili.com/video/BV1z4oWB3EpY/',
-        ctaLabel: requireLocaleResourceString(
-          resolvedLocale,
-          'home',
-          'homepageVideos.overview.bilibili.ctaLabel',
-        ),
+        ctaLabel: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.overview.bilibili.ctaLabel'),
       },
     } satisfies FeaturedVideosByProvider,
     supportingHomepageVideos: [
       {
         provider: 'bilibili',
         embedId: 'BV1KxwMzxEVK',
-        title: requireLocaleResourceString(
-          resolvedLocale,
-          'home',
-          'homepageVideos.supporting.first.title',
-        ),
-        description: requireLocaleResourceString(
-          resolvedLocale,
-          'home',
-          'homepageVideos.supporting.first.description',
-        ),
+        title: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.supporting.first.title'),
+        description: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.supporting.first.description'),
         watchUrl: 'https://www.bilibili.com/video/BV1KxwMzxEVK/',
-        ctaLabel: requireLocaleResourceString(
-          resolvedLocale,
-          'home',
-          'homepageVideos.supporting.first.ctaLabel',
-        ),
+        ctaLabel: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.supporting.first.ctaLabel'),
       },
       {
         provider: 'bilibili',
         embedId: 'BV1yqPmzTEqP',
-        title: requireLocaleResourceString(
-          resolvedLocale,
-          'home',
-          'homepageVideos.supporting.second.title',
-        ),
-        description: requireLocaleResourceString(
-          resolvedLocale,
-          'home',
-          'homepageVideos.supporting.second.description',
-        ),
+        title: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.supporting.second.title'),
+        description: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.supporting.second.description'),
         watchUrl: 'https://www.bilibili.com/video/BV1yqPmzTEqP/',
-        ctaLabel: requireLocaleResourceString(
-          resolvedLocale,
-          'home',
-          'homepageVideos.supporting.second.ctaLabel',
-        ),
+        ctaLabel: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.supporting.second.ctaLabel'),
       },
     ] satisfies VideoShowcaseItem[],
     productOverviewVideoCopy: {
@@ -247,27 +176,15 @@ export function getHomePageCopy(locale: SiteLocale) {
     supportingSection: {
       eyebrow: requireLocaleResourceString(resolvedLocale, 'home', 'videoShowcase.eyebrow'),
       title: requireLocaleResourceString(resolvedLocale, 'home', 'videoShowcase.title'),
-      description: requireLocaleResourceString(
-        resolvedLocale,
-        'home',
-        'videoShowcase.description',
-      ),
-      supportingLabel: requireLocaleResourceString(
-        resolvedLocale,
-        'home',
-        'videoShowcase.supportingLabel',
-      ),
+      description: requireLocaleResourceString(resolvedLocale, 'home', 'videoShowcase.description'),
+      supportingLabel: requireLocaleResourceString(resolvedLocale, 'home', 'videoShowcase.supportingLabel'),
     },
-  };
+  }
 }
 
 export function getDesktopPageCopy(locale: SiteLocale) {
-  const resolvedLocale = resolveSiteLocale(locale);
-  const runtimeNote = resolveSitePageCopy(
-    resolvedLocale,
-    desktopRuntimeNoteCopy,
-    'desktop runtime note copy',
-  );
+  const resolvedLocale = resolveSiteLocale(locale)
+  const runtimeNote = resolveSitePageCopy(resolvedLocale, desktopRuntimeNoteCopy, 'desktop runtime note copy')
 
   return {
     title: requireLocaleResourceString(resolvedLocale, 'desktop', 'desktop.title'),
@@ -275,5 +192,5 @@ export function getDesktopPageCopy(locale: SiteLocale) {
     runtimeNoteLabel: runtimeNote.label,
     runtimeNoteCopy: runtimeNote.copy,
     runtimeNoteAriaLabel: runtimeNote.ariaLabel,
-  };
+  }
 }

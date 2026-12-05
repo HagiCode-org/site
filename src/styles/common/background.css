@@ -9,9 +9,7 @@
 
 /* 网格背景 */
 .tech-grid-bg {
-  background-image:
-    linear-gradient(var(--color-border-light) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-border-light) 1px, transparent 1px);
+  background-image: linear-gradient(var(--color-border-light) 1px, transparent 1px), linear-gradient(90deg, var(--color-border-light) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
@@ -24,13 +22,15 @@
 .tech-border-glow {
   position: relative;
   border: 1px solid var(--color-primary);
-  box-shadow: var(--shadow-glow),
-              inset 0 0 20px rgba(0, 128, 255, 0.1);
+  box-shadow:
+    var(--shadow-glow),
+    inset 0 0 20px rgba(0, 128, 255, 0.1);
 }
 
 [data-theme='dark'] .tech-border-glow {
-  box-shadow: var(--shadow-glow),
-              inset 0 0 30px rgba(0, 128, 255, 0.15);
+  box-shadow:
+    var(--shadow-glow),
+    inset 0 0 30px rgba(0, 128, 255, 0.15);
 }
 
 /* 扫描线效果 - 仅在暗色模式 */
@@ -38,13 +38,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0, 255, 255, 0.03) 2px,
-    rgba(0, 255, 255, 0.03) 4px
-  );
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 255, 255, 0.03) 2px, rgba(0, 255, 255, 0.03) 4px);
   pointer-events: none;
   z-index: 1;
 }

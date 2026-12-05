@@ -35,7 +35,9 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   overflow: hidden;
-  transition: border-color 0.2s ease-out, box-shadow 0.2s ease-out;
+  transition:
+    border-color 0.2s ease-out,
+    box-shadow 0.2s ease-out;
 }
 
 .faq-item:hover {
@@ -49,7 +51,9 @@
   background: var(--color-surface);
   font-weight: 500;
   color: var(--color-text) !important;
-  transition: background-color 0.2s ease-out, color 0.2s ease-out;
+  transition:
+    background-color 0.2s ease-out,
+    color 0.2s ease-out;
   position: relative;
   list-style: none;
   display: flex;
@@ -125,7 +129,7 @@
 }
 
 [data-theme='lunar-new-year'] .faq-content strong {
-  color: #FFF9C4;
+  color: #fff9c4;
 }
 
 .faq-content pre {
@@ -151,11 +155,11 @@
 }
 
 [data-theme='dark'] .faq-content code {
-  color: #4ADE80;
+  color: #4ade80;
 }
 
 [data-theme='lunar-new-year'] .faq-content code {
-  color: #FFD54F;
+  color: #ffd54f;
 }
 
 .faq-content a {

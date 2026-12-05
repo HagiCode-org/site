@@ -18,9 +18,7 @@
 .socialProofSection .bgGrid {
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(0, 128, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 128, 255, 0.05) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(0, 128, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 128, 255, 0.05) 1px, transparent 1px);
   background-size: 50px 50px;
   opacity: 0.5;
   pointer-events: none;
@@ -33,11 +31,7 @@
   transform: translate(-50%, -50%);
   width: 80%;
   height: 80%;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(0, 128, 255, 0.08) 0%,
-    transparent 70%
-  );
+  background: radial-gradient(ellipse at center, rgba(0, 128, 255, 0.08) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -80,12 +74,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    135deg,
-    rgba(0, 128, 255, 0.1) 0%,
-    transparent 50%,
-    rgba(0, 255, 255, 0.05) 100%
-  );
+  background: linear-gradient(135deg, rgba(0, 128, 255, 0.1) 0%, transparent 50%, rgba(0, 255, 255, 0.05) 100%);
   opacity: 0;
   transition: opacity 0.3s ease-out;
 }
@@ -207,12 +196,7 @@
 }
 
 [data-theme='dark'] .statValue {
-  background: linear-gradient(
-    135deg,
-    #00D4FF 0%,
-    #0080FF 50%,
-    #4ADE80 100%
-  );
+  background: linear-gradient(135deg, #00d4ff 0%, #0080ff 50%, #4ade80 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -235,14 +219,14 @@
 }
 
 [data-theme='lunar-new-year'] .statValue {
-  background: linear-gradient(135deg, #FFD54F 0%, #FF8F00 100%);
+  background: linear-gradient(135deg, #ffd54f 0%, #ff8f00 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 [data-theme='lunar-new-year'] .badgeIcon {
-  background: linear-gradient(135deg, #FFD54F 0%, #FF8F00 100%);
+  background: linear-gradient(135deg, #ffd54f 0%, #ff8f00 100%);
 }
 
 /* ==========================================================================

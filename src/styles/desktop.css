@@ -75,9 +75,7 @@ main.homepage section > .bgGlow {
   font-size: 0.925rem;
   line-height: 1.65;
   text-align: left;
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(248, 250, 252, 0.78)),
-    var(--gradient-tech);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(248, 250, 252, 0.78)), var(--gradient-tech);
   border: 1px solid rgba(0, 128, 255, 0.18);
   border-radius: 1rem;
   box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
@@ -134,9 +132,7 @@ main.homepage section > .bgGlow {
 
 [data-theme='dark'] .hero-runtime-note {
   color: var(--color-text-secondary);
-  background:
-    linear-gradient(135deg, rgba(15, 23, 42, 0.86), rgba(3, 7, 18, 0.74)),
-    radial-gradient(circle at 10% 0%, rgba(0, 212, 255, 0.16), transparent 45%);
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.86), rgba(3, 7, 18, 0.74)), radial-gradient(circle at 10% 0%, rgba(0, 212, 255, 0.16), transparent 45%);
   border-color: rgba(0, 212, 255, 0.28);
   box-shadow:
     0 18px 55px rgba(0, 0, 0, 0.28),
@@ -159,10 +155,8 @@ main.homepage section > .bgGlow {
 }
 
 [data-theme='lunar-new-year'] .hero-runtime-note {
-  color: #FFE082;
-  background:
-    linear-gradient(135deg, rgba(82, 24, 24, 0.9), rgba(99, 31, 31, 0.78)),
-    radial-gradient(circle at 12% 0%, rgba(255, 213, 79, 0.22), transparent 50%);
+  color: #ffe082;
+  background: linear-gradient(135deg, rgba(82, 24, 24, 0.9), rgba(99, 31, 31, 0.78)), radial-gradient(circle at 12% 0%, rgba(255, 213, 79, 0.22), transparent 50%);
   border-color: rgba(255, 213, 79, 0.42);
   box-shadow:
     0 18px 50px rgba(0, 0, 0, 0.3),
@@ -170,18 +164,18 @@ main.homepage section > .bgGlow {
 }
 
 [data-theme='lunar-new-year'] .hero-runtime-note::before {
-  background: linear-gradient(180deg, #FFD54F 0%, #E53935 100%);
+  background: linear-gradient(180deg, #ffd54f 0%, #e53935 100%);
 }
 
 [data-theme='lunar-new-year'] .hero-runtime-note__label {
   color: #3d1212;
-  background: linear-gradient(135deg, #FFD54F 0%, #FFA000 100%);
+  background: linear-gradient(135deg, #ffd54f 0%, #ffa000 100%);
   border-color: rgba(255, 236, 179, 0.55);
   box-shadow: 0 0 18px rgba(255, 193, 7, 0.3);
 }
 
 [data-theme='lunar-new-year'] .hero-runtime-note a {
-  color: #FFF9C4;
+  color: #fff9c4;
   text-shadow: 0 0 10px rgba(255, 193, 7, 0.38);
 }
 
@@ -243,15 +237,11 @@ main.homepage section > .bgGlow {
   }
 
   .features-grid .feature-card:nth-child(odd) {
-    background:
-      linear-gradient(180deg, rgba(0, 128, 255, 0.05) 0%, transparent 100%),
-      var(--color-surface-glass);
+    background: linear-gradient(180deg, rgba(0, 128, 255, 0.05) 0%, transparent 100%), var(--color-surface-glass);
   }
 
   .features-grid .feature-card:nth-child(even) {
-    background:
-      linear-gradient(180deg, rgba(34, 197, 94, 0.04) 0%, transparent 100%),
-      var(--color-surface-glass);
+    background: linear-gradient(180deg, rgba(34, 197, 94, 0.04) 0%, transparent 100%), var(--color-surface-glass);
   }
 }
 
@@ -277,7 +267,7 @@ main.homepage section > .bgGlow {
 }
 
 [data-theme='dark'] .value-point svg {
-  color: #4ADE80;
+  color: #4ade80;
   filter: drop-shadow(0 0 4px rgba(74, 222, 128, 0.5));
 }
 
@@ -463,7 +453,7 @@ main.homepage section > .bgGlow {
 }
 
 [data-theme='lunar-new-year'] .tab > [role='tab'] {
-  color: #FFE082 !important;
+  color: #ffe082 !important;
 }
 
 .tab [role='tab'][aria-selected='true'] {
@@ -477,8 +467,8 @@ main.homepage section > .bgGlow {
 }
 
 [data-theme='lunar-new-year'] .tab [role='tab'][aria-selected='true'] {
-  color: #FFD54F !important;
-  border-bottom-color: #FFD54F;
+  color: #ffd54f !important;
+  border-bottom-color: #ffd54f;
 }
 
 .tab > [role='tab']:hover {
@@ -513,7 +503,7 @@ main.homepage section > .bgGlow {
 }
 
 [data-theme='lunar-new-year'] [role='tabpanel'] {
-  color: #FFE082;
+  color: #ffe082;
 }
 
 [role='tabpanel'] p {
@@ -525,7 +515,7 @@ main.homepage section > .bgGlow {
 }
 
 [data-theme='lunar-new-year'] [role='tabpanel'] p {
-  color: #FFE082 !important;
+  color: #ffe082 !important;
 }
 
 [role='tabpanel'] strong {
@@ -538,7 +528,7 @@ main.homepage section > .bgGlow {
 }
 
 [data-theme='lunar-new-year'] [role='tabpanel'] strong {
-  color: #FFF9C4 !important;
+  color: #fff9c4 !important;
 }
 
 [role='tabpanel'] h3 {
@@ -550,7 +540,7 @@ main.homepage section > .bgGlow {
 }
 
 [data-theme='lunar-new-year'] [role='tabpanel'] h3 {
-  color: #FFF9C4 !important;
+  color: #fff9c4 !important;
 }
 
 [role='tabpanel'] li {
@@ -562,7 +552,7 @@ main.homepage section > .bgGlow {
 }
 
 [data-theme='lunar-new-year'] [role='tabpanel'] li {
-  color: #FFE082 !important;
+  color: #ffe082 !important;
 }
 
 [role='tabpanel'] li strong {
@@ -574,7 +564,7 @@ main.homepage section > .bgGlow {
 }
 
 [data-theme='lunar-new-year'] [role='tabpanel'] li strong {
-  color: #FFF9C4 !important;
+  color: #fff9c4 !important;
 }
 
 /* ==========================================================================
@@ -629,7 +619,7 @@ main.homepage section > .bgGlow {
 
 [data-theme='lunar-new-year'] .requirements-content strong,
 [data-theme='lunar-new-year'] .guide-content strong {
-  color: #FFF9C4;
+  color: #fff9c4;
 }
 
 .requirements-content code,
@@ -643,12 +633,12 @@ main.homepage section > .bgGlow {
 
 [data-theme='dark'] .requirements-content code,
 [data-theme='dark'] .guide-content code {
-  color: #4ADE80;
+  color: #4ade80;
 }
 
 [data-theme='lunar-new-year'] .requirements-content code,
 [data-theme='lunar-new-year'] .guide-content code {
-  color: #FFD54F;
+  color: #ffd54f;
 }
 
 .guide-content ol {
@@ -671,7 +661,7 @@ main.homepage section > .bgGlow {
 }
 
 [data-theme='lunar-new-year'] .guide-content li strong {
-  color: #FFF9C4;
+  color: #fff9c4;
 }
 
 .guide-content h3 {
@@ -933,7 +923,7 @@ main.homepage section > .bgGlow {
   max-width: 600px;
   background: linear-gradient(135deg, rgba(255, 193, 7, 0.1) 0%, rgba(255, 152, 0, 0.05) 100%);
   border: 1px solid rgba(255, 193, 7, 0.3);
-  border-left: 4px solid #FFC107;
+  border-left: 4px solid #ffc107;
   border-radius: 0.75rem;
 }
 
@@ -947,7 +937,7 @@ main.homepage section > .bgGlow {
   width: 24px;
   height: 24px;
   flex-shrink: 0;
-  color: #FFC107;
+  color: #ffc107;
   margin-top: 0.125rem;
 }
 
@@ -962,12 +952,12 @@ main.homepage section > .bgGlow {
 .beta-warning strong {
   display: block;
   margin-bottom: 0.25rem;
-  color: #FFC107;
+  color: #ffc107;
   font-size: 0.95rem;
 }
 
 [data-theme='dark'] .beta-warning strong {
-  color: #FFD54F;
+  color: #ffd54f;
 }
 
 .beta-warning p {
@@ -987,13 +977,13 @@ main.homepage section > .bgGlow {
   border-radius: 0.25rem;
   font-size: 0.75rem;
   font-weight: 600;
-  color: #FFC107;
+  color: #ffc107;
 }
 
 [data-theme='dark'] .beta-tag {
   background: rgba(255, 193, 7, 0.2);
   border-color: rgba(255, 193, 7, 0.4);
-  color: #FFD54F;
+  color: #ffd54f;
 }
 
 /* ==========================================================================
@@ -1078,8 +1068,9 @@ main.homepage section > .bgGlow {
 /* 焦点状态（键盘导航） */
 .step-card:focus-within {
   outline: none;
-  box-shadow: 0 0 0 3px var(--color-primary, #0080FF),
-              0 0 0 6px rgba(0, 128, 255, 0.2);
+  box-shadow:
+    0 0 0 3px var(--color-primary, #0080ff),
+    0 0 0 6px rgba(0, 128, 255, 0.2);
 }
 
 /* 步骤编号 */
@@ -1089,7 +1080,7 @@ main.homepage section > .bgGlow {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #0080FF 0%, #00CCCC 50%, #22C55E 100%);
+  background: linear-gradient(135deg, #0080ff 0%, #00cccc 50%, #22c55e 100%);
   color: #ffffff;
   font-size: 1.5rem;
   font-weight: 700;
@@ -1128,7 +1119,7 @@ main.homepage section > .bgGlow {
 }
 
 [data-theme='dark'] .step-number {
-  background: linear-gradient(135deg, #0080FF 0%, #00CCCC 50%, #22C55E 100%);
+  background: linear-gradient(135deg, #0080ff 0%, #00cccc 50%, #22c55e 100%);
   box-shadow: 0 4px 12px rgba(0, 200, 255, 0.4);
 }
 
@@ -1149,7 +1140,7 @@ main.homepage section > .bgGlow {
 }
 
 [data-theme='lunar-new-year'] .step-number {
-  background: linear-gradient(135deg, #FF1744 0%, #FF9100 50%, #FFD600 100%);
+  background: linear-gradient(135deg, #ff1744 0%, #ff9100 50%, #ffd600 100%);
   box-shadow: 0 4px 12px rgba(255, 23, 68, 0.3);
 }
 

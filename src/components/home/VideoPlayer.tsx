@@ -2,19 +2,15 @@
  * VideoPlayer 组件
  * 视频播放器容器组件
  */
-import styles from './VideoPlayer.module.css';
-import {
-  getVideoEmbedUrl,
-  getVideoProviderLabel,
-  type VideoShowcaseItem,
-} from './video-showcase-model';
+import styles from './VideoPlayer.module.css'
+import { getVideoEmbedUrl, getVideoProviderLabel, type VideoShowcaseItem } from './video-showcase-model'
 
 interface VideoPlayerProps {
-  video: Pick<VideoShowcaseItem, 'provider' | 'embedId' | 'title'>;
+  video: Pick<VideoShowcaseItem, 'provider' | 'embedId' | 'title'>
 }
 
 export default function VideoPlayer({ video }: VideoPlayerProps) {
-  const providerLabel = getVideoProviderLabel(video.provider);
+  const providerLabel = getVideoProviderLabel(video.provider)
 
   return (
     <div className={styles['video-player-container']}>
@@ -27,14 +23,10 @@ export default function VideoPlayer({ video }: VideoPlayerProps) {
             allowFullScreen={true}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerPolicy="strict-origin-when-cross-origin"
-            sandbox={
-              video.provider === 'youtube'
-                ? undefined
-                : 'allow-forms allow-scripts allow-same-origin allow-presentation'
-            }
+            sandbox={video.provider === 'youtube' ? undefined : 'allow-forms allow-scripts allow-same-origin allow-presentation'}
           />
         </div>
       </div>
     </div>
-  );
+  )
 }

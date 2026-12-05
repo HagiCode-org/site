@@ -1,80 +1,69 @@
-import { startTransition, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
+import { startTransition, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 
-import {
-  buildAboutPageModel,
-  hasAboutPageModelMaterialChange,
-  type AboutPageEntry,
-  type AboutPageModel,
-  type AboutPageSection,
-  type AboutPageSectionId,
-} from '@/lib/about-page-model';
-import {
-  fetchCanonicalAboutSnapshot,
-  getBundledAboutSnapshot,
-  hasAboutSnapshotMaterialChange,
-} from '@/lib/about-snapshot-source';
+import { buildAboutPageModel, hasAboutPageModelMaterialChange, type AboutPageEntry, type AboutPageModel, type AboutPageSection, type AboutPageSectionId } from '@/lib/about-page-model'
+import { fetchCanonicalAboutSnapshot, getBundledAboutSnapshot, hasAboutSnapshotMaterialChange } from '@/lib/about-snapshot-source'
 
 interface AboutSnapshotRuntimeProps {
-  model: AboutPageModel;
+  model: AboutPageModel
 }
 
-type AboutRefreshState = 'static' | 'refreshing' | 'synced' | 'noop' | 'fallback';
-type PlatformIconTone = 'youtube' | 'hot' | 'sky' | 'ink' | 'jade' | 'gold';
+type AboutRefreshState = 'static' | 'refreshing' | 'synced' | 'noop' | 'fallback'
+type PlatformIconTone = 'youtube' | 'hot' | 'sky' | 'ink' | 'jade' | 'gold'
 type PlatformIconShape =
   | {
-      readonly type: 'path';
-      readonly d: string;
-      readonly fill?: string;
-      readonly stroke?: string;
-      readonly strokeWidth?: number;
-      readonly strokeLinecap?: 'round' | 'square' | 'butt';
-      readonly strokeLinejoin?: 'round' | 'miter' | 'bevel';
-      readonly fillRule?: 'evenodd' | 'nonzero';
-      readonly clipRule?: 'evenodd' | 'nonzero';
-      readonly className?: string;
+      readonly type: 'path'
+      readonly d: string
+      readonly fill?: string
+      readonly stroke?: string
+      readonly strokeWidth?: number
+      readonly strokeLinecap?: 'round' | 'square' | 'butt'
+      readonly strokeLinejoin?: 'round' | 'miter' | 'bevel'
+      readonly fillRule?: 'evenodd' | 'nonzero'
+      readonly clipRule?: 'evenodd' | 'nonzero'
+      readonly className?: string
     }
   | {
-      readonly type: 'circle';
-      readonly cx: number;
-      readonly cy: number;
-      readonly r: number;
-      readonly fill?: string;
-      readonly stroke?: string;
-      readonly strokeWidth?: number;
-      readonly className?: string;
+      readonly type: 'circle'
+      readonly cx: number
+      readonly cy: number
+      readonly r: number
+      readonly fill?: string
+      readonly stroke?: string
+      readonly strokeWidth?: number
+      readonly className?: string
     }
   | {
-      readonly type: 'text';
-      readonly x: number;
-      readonly y: number;
-      readonly value: string;
-      readonly fontSize: number;
-      readonly fontWeight?: string | number;
-      readonly letterSpacing?: string;
-      readonly fill?: string;
-      readonly className?: string;
-      readonly textAnchor?: 'start' | 'middle' | 'end';
-    };
+      readonly type: 'text'
+      readonly x: number
+      readonly y: number
+      readonly value: string
+      readonly fontSize: number
+      readonly fontWeight?: string | number
+      readonly letterSpacing?: string
+      readonly fill?: string
+      readonly className?: string
+      readonly textAnchor?: 'start' | 'middle' | 'end'
+    }
 
 interface PlatformIconDefinition {
-  readonly tone: PlatformIconTone;
-  readonly viewBox: string;
-  readonly label: string;
-  readonly shapes: readonly PlatformIconShape[];
+  readonly tone: PlatformIconTone
+  readonly viewBox: string
+  readonly label: string
+  readonly shapes: readonly PlatformIconShape[]
 }
 
 const sectionOrder = new Map<AboutPageSectionId, number>([
   ['store', 0],
   ['community', 1],
   ['content', 2],
-]);
+])
 
 const platformIconAliases: Record<string, string> = {
   'douyin-account': 'douyin',
   'douyin-qr': 'douyin',
   'qq-group': 'qq',
   'wechat-account': 'wechat',
-};
+}
 
 const platformIcons: Record<string, PlatformIconDefinition> = {
   youtube: {
@@ -275,41 +264,41 @@ const platformIcons: Record<string, PlatformIconDefinition> = {
       { type: 'text', x: 12, y: 12.6, value: 'P', fontSize: 8.6, fontWeight: 900, fill: 'white', textAnchor: 'middle' },
     ],
   },
-};
+}
 
-const FALLBACK_TONE = 'default';
+const FALLBACK_TONE = 'default'
 
 function getPlatformIcon(entry: AboutPageEntry): PlatformIconDefinition | null {
-  const iconKey = platformIconAliases[entry.id] ?? entry.id;
-  return platformIcons[iconKey] ?? null;
+  const iconKey = platformIconAliases[entry.id] ?? entry.id
+  return platformIcons[iconKey] ?? null
 }
 
 function isAbortError(error: unknown): boolean {
-  return error instanceof Error && error.name === 'AbortError';
+  return error instanceof Error && error.name === 'AbortError'
 }
 
 function isScannable(entry: AboutPageEntry): entry is Extract<AboutPageEntry, { imageUrl: string }> {
-  return entry.kind === 'media' || entry.kind === 'combo';
+  return entry.kind === 'media' || entry.kind === 'combo'
 }
 
 function getEntryTone(entry: AboutPageEntry): string {
   if (entry.presentation?.theme === 'youtube') {
-    return 'youtube';
+    return 'youtube'
   }
 
-  return getPlatformIcon(entry)?.tone ?? FALLBACK_TONE;
+  return getPlatformIcon(entry)?.tone ?? FALLBACK_TONE
 }
 
 function getEntryHandle(entry: AboutPageEntry): string | null {
-  return entry.kind === 'contact' || entry.kind === 'combo' ? entry.value : null;
+  return entry.kind === 'contact' || entry.kind === 'combo' ? entry.value : null
 }
 
 function getEntryHref(entry: AboutPageEntry): string | undefined {
-  return 'href' in entry ? entry.href : undefined;
+  return 'href' in entry ? entry.href : undefined
 }
 
 function getSectionClassName(sectionId: AboutPageSectionId) {
-  return `section-block section-block-${sectionId}`;
+  return `section-block section-block-${sectionId}`
 }
 
 function renderPlatformShape(shape: PlatformIconShape, index: number) {
@@ -327,22 +316,11 @@ function renderPlatformShape(shape: PlatformIconShape, index: number) {
         clipRule={shape.clipRule}
         className={shape.className}
       />
-    );
+    )
   }
 
   if (shape.type === 'circle') {
-    return (
-      <circle
-        key={index}
-        cx={shape.cx}
-        cy={shape.cy}
-        r={shape.r}
-        fill={shape.fill}
-        stroke={shape.stroke}
-        strokeWidth={shape.strokeWidth}
-        className={shape.className}
-      />
-    );
+    return <circle key={index} cx={shape.cx} cy={shape.cy} r={shape.r} fill={shape.fill} stroke={shape.stroke} strokeWidth={shape.strokeWidth} className={shape.className} />
   }
 
   return (
@@ -359,84 +337,67 @@ function renderPlatformShape(shape: PlatformIconShape, index: number) {
     >
       {shape.value}
     </text>
-  );
+  )
 }
-
 
 function ArrowIcon({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
-      <path
-        d="M4 12 12 4M5.5 4H12v6.5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      <path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
-  );
+  )
 }
 
 function EntryIcon({ entry, size }: { entry: AboutPageEntry; size: 'sm' | 'md' | 'lg' }) {
-  const icon = getPlatformIcon(entry);
+  const icon = getPlatformIcon(entry)
 
   if (!icon) {
-    return null;
+    return null
   }
 
   return (
-    <span
-      className={`platform-icon platform-icon-${size} entry-platform-icon-tone-${icon.tone}`}
-      aria-hidden="true"
-    >
+    <span className={`platform-icon platform-icon-${size} entry-platform-icon-tone-${icon.tone}`} aria-hidden="true">
       <svg viewBox={icon.viewBox} focusable="false">
         {icon.shapes.map((shape, shapeIndex) => renderPlatformShape(shape, shapeIndex))}
       </svg>
     </span>
-  );
+  )
 }
 
 function CopyHandleButton({ value, copy, copied }: { value: string; copy: string; copied: string }) {
-  const [didCopy, setDidCopy] = useState(false);
-  const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [didCopy, setDidCopy] = useState(false)
+  const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(
     () => () => {
       if (resetTimer.current) {
-        clearTimeout(resetTimer.current);
+        clearTimeout(resetTimer.current)
       }
     },
     [],
-  );
+  )
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(value);
+      await navigator.clipboard.writeText(value)
     } catch {
-      return;
+      return
     }
 
-    setDidCopy(true);
+    setDidCopy(true)
 
     if (resetTimer.current) {
-      clearTimeout(resetTimer.current);
+      clearTimeout(resetTimer.current)
     }
 
-    resetTimer.current = setTimeout(() => setDidCopy(false), 1800);
-  };
+    resetTimer.current = setTimeout(() => setDidCopy(false), 1800)
+  }
 
   return (
-    <button
-      type="button"
-      className="handle-copy"
-      data-copied={didCopy ? 'true' : undefined}
-      onClick={() => void handleCopy()}
-      aria-label={`${copy}: ${value}`}
-    >
+    <button type="button" className="handle-copy" data-copied={didCopy ? 'true' : undefined} onClick={() => void handleCopy()} aria-label={`${copy}: ${value}`}>
       <span aria-live="polite">{didCopy ? copied : copy}</span>
     </button>
-  );
+  )
 }
 
 function ScanTile({ entry }: { entry: Extract<AboutPageEntry, { imageUrl: string }> }) {
@@ -444,14 +405,14 @@ function ScanTile({ entry }: { entry: Extract<AboutPageEntry, { imageUrl: string
     <span className="scan-tile">
       <img src={entry.imageUrl} alt={entry.alt} width={entry.width} height={entry.height} loading="lazy" />
     </span>
-  );
+  )
 }
 
 function EntryLink({ entry }: { entry: AboutPageEntry }) {
-  const href = getEntryHref(entry);
+  const href = getEntryHref(entry)
 
   if (!href || !entry.linkText) {
-    return null;
+    return null
   }
 
   return (
@@ -459,7 +420,7 @@ function EntryLink({ entry }: { entry: AboutPageEntry }) {
       <span>{entry.linkText}</span>
       <ArrowIcon />
     </a>
-  );
+  )
 }
 
 function StorePanel({ entry }: { entry: AboutPageEntry }) {
@@ -470,9 +431,7 @@ function StorePanel({ entry }: { entry: AboutPageEntry }) {
         <div className="store-panel__title">
           <EntryIcon entry={entry} size="lg" />
           <h3>{entry.label}</h3>
-          {entry.presentation?.badgeLabel ? (
-            <span className="entry-brand-badge">{entry.presentation.badgeLabel}</span>
-          ) : null}
+          {entry.presentation?.badgeLabel ? <span className="entry-brand-badge">{entry.presentation.badgeLabel}</span> : null}
         </div>
         <p className="entry-detail">{entry.detail}</p>
         <EntryLink entry={entry} />
@@ -484,29 +443,16 @@ function StorePanel({ entry }: { entry: AboutPageEntry }) {
         <i />
       </div>
     </article>
-  );
+  )
 }
 
-function CommunityCard({
-  entry,
-  index,
-  copyLabels,
-}: {
-  entry: AboutPageEntry;
-  index: number;
-  copyLabels: AboutPageModel['ui'];
-}) {
-  const handle = getEntryHandle(entry);
-  const href = getEntryHref(entry);
-  const style = { ['--i' as string]: index } as CSSProperties;
+function CommunityCard({ entry, index, copyLabels }: { entry: AboutPageEntry; index: number; copyLabels: AboutPageModel['ui'] }) {
+  const handle = getEntryHandle(entry)
+  const href = getEntryHref(entry)
+  const style = { ['--i' as string]: index } as CSSProperties
 
   return (
-    <li
-      className={`community-card community-card-${entry.kind}`}
-      data-tone={getEntryTone(entry)}
-      data-linked={href ? 'true' : undefined}
-      style={style}
-    >
+    <li className={`community-card community-card-${entry.kind}`} data-tone={getEntryTone(entry)} data-linked={href ? 'true' : undefined} style={style}>
       {isScannable(entry) ? <ScanTile entry={entry} /> : null}
       <div className="community-card__body">
         <span className="entry-kind">{entry.kindLabel}</span>
@@ -524,17 +470,11 @@ function CommunityCard({
         <EntryLink entry={entry} />
       </div>
     </li>
-  );
+  )
 }
 
-function ScanCard({
-  entry,
-  copyLabels,
-}: {
-  entry: Extract<AboutPageEntry, { imageUrl: string }>;
-  copyLabels: AboutPageModel['ui'];
-}) {
-  const handle = getEntryHandle(entry);
+function ScanCard({ entry, copyLabels }: { entry: Extract<AboutPageEntry, { imageUrl: string }>; copyLabels: AboutPageModel['ui'] }) {
+  const handle = getEntryHandle(entry)
 
   return (
     <li className="scan-card" data-tone={getEntryTone(entry)}>
@@ -555,61 +495,57 @@ function ScanCard({
         <EntryLink entry={entry} />
       </div>
     </li>
-  );
+  )
 }
 
 function ChannelWall({ entries }: { entries: readonly AboutPageEntry[] }) {
-  const wallRef = useRef<HTMLUListElement | null>(null);
-  const frameRef = useRef(0);
+  const wallRef = useRef<HTMLUListElement | null>(null)
+  const frameRef = useRef(0)
 
   const handlePointerMove = (event: PointerEvent<HTMLUListElement>) => {
     if (event.pointerType !== 'mouse' || !wallRef.current) {
-      return;
+      return
     }
 
-    const wall = wallRef.current;
-    const { clientX, clientY } = event;
+    const wall = wallRef.current
+    const { clientX, clientY } = event
 
-    cancelAnimationFrame(frameRef.current);
+    cancelAnimationFrame(frameRef.current)
     frameRef.current = requestAnimationFrame(() => {
-      const bounds = wall.getBoundingClientRect();
+      const bounds = wall.getBoundingClientRect()
 
-      wall.style.setProperty('--mx', `${clientX - bounds.left}px`);
-      wall.style.setProperty('--my', `${clientY - bounds.top}px`);
-      wall.dataset.lit = 'true';
-    });
-  };
+      wall.style.setProperty('--mx', `${clientX - bounds.left}px`)
+      wall.style.setProperty('--my', `${clientY - bounds.top}px`)
+      wall.dataset.lit = 'true'
+    })
+  }
 
   const handlePointerLeave = () => {
-    cancelAnimationFrame(frameRef.current);
+    cancelAnimationFrame(frameRef.current)
 
     if (wallRef.current) {
-      delete wallRef.current.dataset.lit;
+      delete wallRef.current.dataset.lit
     }
-  };
+  }
 
-  useEffect(() => () => cancelAnimationFrame(frameRef.current), []);
+  useEffect(() => () => cancelAnimationFrame(frameRef.current), [])
 
   return (
     <ul className="channel-wall" ref={wallRef} onPointerMove={handlePointerMove} onPointerLeave={handlePointerLeave}>
       {entries.map((entry) => {
-        const href = getEntryHref(entry);
-        const handle = getEntryHandle(entry);
+        const href = getEntryHref(entry)
+        const handle = getEntryHandle(entry)
         const body = (
           <>
             <EntryIcon entry={entry} size="sm" />
             <span className="channel-tile__text">
               <strong>{entry.label}</strong>
-              <span className={handle ? 'channel-tile__detail channel-tile__handle' : 'channel-tile__detail'}>
-                {handle ?? entry.detail}
-              </span>
+              <span className={handle ? 'channel-tile__detail channel-tile__handle' : 'channel-tile__detail'}>{handle ?? entry.detail}</span>
             </span>
-            {entry.presentation?.badgeLabel ? (
-              <span className="entry-brand-badge">{entry.presentation.badgeLabel}</span>
-            ) : null}
+            {entry.presentation?.badgeLabel ? <span className="entry-brand-badge">{entry.presentation.badgeLabel}</span> : null}
             {href ? <ArrowIcon className="channel-tile__arrow" /> : null}
           </>
-        );
+        )
 
         return (
           <li key={entry.id} data-tone={getEntryTone(entry)}>
@@ -621,17 +557,17 @@ function ChannelWall({ entries }: { entries: readonly AboutPageEntry[] }) {
               <div className="channel-tile">{body}</div>
             )}
           </li>
-        );
+        )
       })}
     </ul>
-  );
+  )
 }
 
 function StoreSection({ entries }: { entries: readonly AboutPageEntry[] }) {
-  const [primary, ...rest] = entries;
+  const [primary, ...rest] = entries
 
   if (!primary) {
-    return null;
+    return null
   }
 
   return (
@@ -640,7 +576,7 @@ function StoreSection({ entries }: { entries: readonly AboutPageEntry[] }) {
       {rest.length > 0 ? (
         <ul className="channel-wall channel-wall-static">
           {rest.map((entry) => {
-            const href = getEntryHref(entry);
+            const href = getEntryHref(entry)
 
             return (
               <li key={entry.id} data-tone={getEntryTone(entry)}>
@@ -653,12 +589,12 @@ function StoreSection({ entries }: { entries: readonly AboutPageEntry[] }) {
                   <ArrowIcon className="channel-tile__arrow" />
                 </a>
               </li>
-            );
+            )
           })}
         </ul>
       ) : null}
     </div>
-  );
+  )
 }
 
 function CommunitySection({ entries, copyLabels }: { entries: readonly AboutPageEntry[]; copyLabels: AboutPageModel['ui'] }) {
@@ -668,12 +604,12 @@ function CommunitySection({ entries, copyLabels }: { entries: readonly AboutPage
         <CommunityCard entry={entry} index={index} copyLabels={copyLabels} key={entry.id} />
       ))}
     </ul>
-  );
+  )
 }
 
 function ContentSection({ entries, copyLabels }: { entries: readonly AboutPageEntry[]; copyLabels: AboutPageModel['ui'] }) {
-  const scannable = entries.filter(isScannable);
-  const directory = entries.filter((entry) => !isScannable(entry));
+  const scannable = entries.filter(isScannable)
+  const directory = entries.filter((entry) => !isScannable(entry))
 
   return (
     <div className="content-stack">
@@ -686,31 +622,23 @@ function ContentSection({ entries, copyLabels }: { entries: readonly AboutPageEn
       ) : null}
       {directory.length > 0 ? <ChannelWall entries={directory} /> : null}
     </div>
-  );
+  )
 }
 
 function SectionBody({ section, copyLabels }: { section: AboutPageSection; copyLabels: AboutPageModel['ui'] }) {
   if (section.id === 'store') {
-    return <StoreSection entries={section.entries} />;
+    return <StoreSection entries={section.entries} />
   }
 
   if (section.id === 'community') {
-    return <CommunitySection entries={section.entries} copyLabels={copyLabels} />;
+    return <CommunitySection entries={section.entries} copyLabels={copyLabels} />
   }
 
-  return <ContentSection entries={section.entries} copyLabels={copyLabels} />;
+  return <ContentSection entries={section.entries} copyLabels={copyLabels} />
 }
 
-export function AboutSnapshotRuntimeView({
-  model,
-  refreshState,
-}: {
-  model: AboutPageModel;
-  refreshState: AboutRefreshState;
-}) {
-  const orderedSections = [...model.sections].sort(
-    (left, right) => (sectionOrder.get(left.id) ?? Number.MAX_SAFE_INTEGER) - (sectionOrder.get(right.id) ?? Number.MAX_SAFE_INTEGER),
-  );
+export function AboutSnapshotRuntimeView({ model, refreshState }: { model: AboutPageModel; refreshState: AboutRefreshState }) {
+  const orderedSections = [...model.sections].sort((left, right) => (sectionOrder.get(left.id) ?? Number.MAX_SAFE_INTEGER) - (sectionOrder.get(right.id) ?? Number.MAX_SAFE_INTEGER))
 
   return (
     <main className="about-page" data-about-refresh-state={refreshState}>
@@ -733,12 +661,7 @@ export function AboutSnapshotRuntimeView({
       <section className="about-sections">
         <div className="about-shell section-stack">
           {orderedSections.map((section) => (
-            <section
-              className={getSectionClassName(section.id)}
-              data-about-section={section.id}
-              id={`about-${section.id}`}
-              key={section.id}
-            >
+            <section className={getSectionClassName(section.id)} data-about-section={section.id} id={`about-${section.id}`} key={section.id}>
               <header className="section-header">
                 <h2>{section.title}</h2>
               </header>
@@ -748,53 +671,53 @@ export function AboutSnapshotRuntimeView({
         </div>
       </section>
     </main>
-  );
+  )
 }
 
 export default function AboutSnapshotRuntime({ model: initialModel }: AboutSnapshotRuntimeProps) {
-  const [model, setModel] = useState(initialModel);
-  const [refreshState, setRefreshState] = useState<AboutRefreshState>('static');
+  const [model, setModel] = useState(initialModel)
+  const [refreshState, setRefreshState] = useState<AboutRefreshState>('static')
 
   useEffect(() => {
-    const bundledSnapshot = getBundledAboutSnapshot();
-    const controller = new AbortController();
+    const bundledSnapshot = getBundledAboutSnapshot()
+    const controller = new AbortController()
 
-    setModel(initialModel);
-    setRefreshState('refreshing');
+    setModel(initialModel)
+    setRefreshState('refreshing')
 
     const loadLatestSnapshot = async () => {
       try {
         const latestSnapshot = await fetchCanonicalAboutSnapshot(fetch, {
           signal: controller.signal,
-        });
-        const latestModel = buildAboutPageModel(initialModel.locale, latestSnapshot);
-        const hasSnapshotDiff = hasAboutSnapshotMaterialChange(bundledSnapshot, latestSnapshot);
-        const hasModelDiff = hasAboutPageModelMaterialChange(initialModel, latestModel);
+        })
+        const latestModel = buildAboutPageModel(initialModel.locale, latestSnapshot)
+        const hasSnapshotDiff = hasAboutSnapshotMaterialChange(bundledSnapshot, latestSnapshot)
+        const hasModelDiff = hasAboutPageModelMaterialChange(initialModel, latestModel)
 
         if (!hasSnapshotDiff && !hasModelDiff) {
-          setRefreshState('noop');
-          return;
+          setRefreshState('noop')
+          return
         }
 
         startTransition(() => {
-          setModel(latestModel);
-          setRefreshState('synced');
-        });
+          setModel(latestModel)
+          setRefreshState('synced')
+        })
       } catch (error) {
         if (isAbortError(error)) {
-          return;
+          return
         }
 
-        setRefreshState('fallback');
+        setRefreshState('fallback')
       }
-    };
+    }
 
-    void loadLatestSnapshot();
+    void loadLatestSnapshot()
 
     return () => {
-      controller.abort();
-    };
-  }, [initialModel]);
+      controller.abort()
+    }
+  }, [initialModel])
 
-  return <AboutSnapshotRuntimeView model={model} refreshState={refreshState} />;
+  return <AboutSnapshotRuntimeView model={model} refreshState={refreshState} />
 }

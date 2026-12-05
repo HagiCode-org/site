@@ -1,24 +1,24 @@
-import { motion } from 'framer-motion';
-import styles from './CopilotCliSection.module.css';
-import { getDocsAbsoluteUrl } from '@/lib/shared/links';
+import { motion } from 'framer-motion'
+import styles from './CopilotCliSection.module.css'
+import { getDocsAbsoluteUrl } from '@/lib/shared/links'
 
-type Locale = string;
+type Locale = string
 
 interface CopilotCliSectionProps {
-  locale?: Locale;
+  locale?: Locale
 }
 
 interface CopySet {
-  badge: string;
-  title: string;
-  subtitle: string;
-  versionNote: string;
-  cards: Array<{ title: string; description: string }>;
-  docsButton: string;
-  commandButton: string;
-  disabledButton: string;
-  disabledReason: string;
-  guideLink: string;
+  badge: string
+  title: string
+  subtitle: string
+  versionNote: string
+  cards: Array<{ title: string; description: string }>
+  docsButton: string
+  commandButton: string
+  disabledButton: string
+  disabledReason: string
+  guideLink: string
 }
 
 const COPY: Record<Locale, CopySet> = {
@@ -72,24 +72,18 @@ const COPY: Record<Locale, CopySet> = {
     disabledReason: 'Example bundle is not published yet. Use docs + org-github scripts first.',
     guideLink: 'Read Cross-Repository Guide',
   },
-};
+}
 
 export default function CopilotCliSection({ locale = 'zh-CN' }: CopilotCliSectionProps) {
-  const copy = COPY[locale];
-  const gettingStartedUrl = getDocsAbsoluteUrl('/related-software-installation/copilot-cli/getting-started/', locale);
-  const commandRefUrl = getDocsAbsoluteUrl('/related-software-installation/copilot-cli/command-reference/', locale);
-  const guideUrl = getDocsAbsoluteUrl('/guides/copilot-cli-repository-integration/', locale);
+  const copy = COPY[locale]
+  const gettingStartedUrl = getDocsAbsoluteUrl('/related-software-installation/copilot-cli/getting-started/', locale)
+  const commandRefUrl = getDocsAbsoluteUrl('/related-software-installation/copilot-cli/command-reference/', locale)
+  const guideUrl = getDocsAbsoluteUrl('/guides/copilot-cli-repository-integration/', locale)
 
   return (
     <section className={styles.section} id="copilot-cli">
       <div className={styles.container}>
-        <motion.div
-          className={styles.header}
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-120px' }}
-          transition={{ duration: 0.45 }}
-        >
+        <motion.div className={styles.header} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-120px' }} transition={{ duration: 0.45 }}>
           <span className={styles.badge}>{copy.badge}</span>
           <h2 className={styles.title}>{copy.title}</h2>
           <p className={styles.subtitle}>{copy.subtitle}</p>
@@ -123,5 +117,5 @@ export default function CopilotCliSection({ locale = 'zh-CN' }: CopilotCliSectio
         </a>
       </div>
     </section>
-  );
+  )
 }

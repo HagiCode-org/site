@@ -1,27 +1,12 @@
-import fs from 'node:fs/promises';
-import path from 'node:path';
+import fs from 'node:fs/promises'
+import path from 'node:path'
 
-const distDir = path.resolve(process.cwd(), 'dist');
-const siteOrigin = 'https://www.hagicode.com';
-const defaultLocale = 'en-US';
-const supportedLocales = [
-  'en-US',
-  'zh-CN',
-  'zh-Hant',
-  'ja-JP',
-  'ko-KR',
-  'de-DE',
-  'fr-FR',
-  'es-ES',
-  'pt-BR',
-  'ru-RU',
-];
+const distDir = path.resolve(process.cwd(), 'dist')
+const siteOrigin = 'https://www.hagicode.com'
+const defaultLocale = 'en-US'
+const supportedLocales = ['en-US', 'zh-CN', 'zh-Hant', 'ja-JP', 'ko-KR', 'de-DE', 'fr-FR', 'es-ES', 'pt-BR', 'ru-RU']
 
-const managedLocalizedRoutes = [
-  '/',
-  '/desktop/',
-  '/about/',
-];
+const managedLocalizedRoutes = ['/', '/desktop/', '/about/']
 
 // Container aliases no longer render a page. Each one is a noindex redirect to its locale home.
 const retiredContainerRoutes = [
@@ -32,70 +17,60 @@ const retiredContainerRoutes = [
     file: `${locale}/container/index.html`,
     target: `/${locale}/`,
   })),
-];
+]
 
-const managedEntryRoutes = [
-  ...managedLocalizedRoutes,
-];
+const managedEntryRoutes = [...managedLocalizedRoutes]
 
-const legacyEnglishRoutes = [
-  '/',
-  '/desktop/',
-  '/about/',
-];
+const legacyEnglishRoutes = ['/', '/desktop/', '/about/']
 
 function normalizeRoutePath(routePath) {
   if (routePath === '/') {
-    return routePath;
+    return routePath
   }
 
-  return routePath.endsWith('/') ? routePath : `${routePath}/`;
+  return routePath.endsWith('/') ? routePath : `${routePath}/`
 }
 
 function getLocalizedPath(routePath, locale) {
-  const normalizedRoute = normalizeRoutePath(routePath);
+  const normalizedRoute = normalizeRoutePath(routePath)
 
   if (locale === defaultLocale) {
-    return normalizedRoute === '/' ? '/en-US/' : `/en-US${normalizedRoute}`;
+    return normalizedRoute === '/' ? '/en-US/' : `/en-US${normalizedRoute}`
   }
 
   if (normalizedRoute === '/') {
-    return `/${locale}/`;
+    return `/${locale}/`
   }
 
-  return `/${locale}${normalizedRoute}`;
+  return `/${locale}${normalizedRoute}`
 }
 
 function getLocalizedFile(routePath, locale) {
-  const localizedPath = getLocalizedPath(routePath, locale);
+  const localizedPath = getLocalizedPath(routePath, locale)
 
   if (localizedPath === '/') {
-    return 'index.html';
+    return 'index.html'
   }
 
-  return `${localizedPath.replace(/^\/+/, '')}index.html`;
+  return `${localizedPath.replace(/^\/+/, '')}index.html`
 }
 
 function getLegacyEnglishRoute(routePath) {
-  return routePath === '/' ? '/en/' : `/en${routePath}`;
+  return routePath === '/' ? '/en/' : `/en${routePath}`
 }
 
 function getLegacyEnglishFile(routePath) {
-  return routePath === '/'
-    ? 'en/index.html'
-    : `en/${routePath.replace(/^\/+/, '')}index.html`;
+  return routePath === '/' ? 'en/index.html' : `en/${routePath.replace(/^\/+/, '')}index.html`
 }
 
 function buildHreflangPaths(routePath) {
-  const hreflangPaths = Object.fromEntries(
-    supportedLocales.map((locale) => [locale, getLocalizedPath(routePath, locale)]),
-  );
-  const defaultPath = getLocalizedPath(routePath, defaultLocale);
+  const hreflangPaths = Object.fromEntries(supportedLocales.map((locale) => [locale, getLocalizedPath(routePath, locale)]))
+  const defaultPath = getLocalizedPath(routePath, defaultLocale)
 
-  hreflangPaths.en = defaultPath;
-  hreflangPaths['x-default'] = defaultPath;
+  hreflangPaths.en = defaultPath
+  hreflangPaths['x-default'] = defaultPath
 
-  return hreflangPaths;
+  return hreflangPaths
 }
 
 const rootEntryPages = managedEntryRoutes.map((routePath) => {
@@ -103,7 +78,7 @@ const rootEntryPages = managedEntryRoutes.map((routePath) => {
     route: routePath,
     file: routePath === '/' ? 'index.html' : `${routePath.replace(/^\/+/, '')}index.html`,
     canonicalPath: routePath,
-  };
+  }
 
   // "/" is the Hagilight root transit: noindex, canonical and fallback link all point at the default locale.
   return routePath === '/'
@@ -113,8 +88,8 @@ const rootEntryPages = managedEntryRoutes.map((routePath) => {
         redirectTarget: getLocalizedPath('/', defaultLocale),
         requiresRobotsNoindex: true,
       }
-    : page;
-});
+    : page
+})
 
 const managedPages = [
   ...managedLocalizedRoutes.flatMap((routePath) =>
@@ -140,118 +115,118 @@ const managedPages = [
     redirectTarget: getLocalizedPath(routePath, defaultLocale),
     requiresRobotsNoindex: true,
   })),
-];
+]
 
 function parseAttributes(tagSource) {
-  const attributes = {};
-  const attributePattern = /([a-zA-Z0-9:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g;
-  let match;
+  const attributes = {}
+  const attributePattern = /([a-zA-Z0-9:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g
+  let match
 
   while ((match = attributePattern.exec(tagSource)) !== null) {
-    const [, name, doubleQuoted, singleQuoted, bareValue] = match;
-    attributes[name.toLowerCase()] = doubleQuoted ?? singleQuoted ?? bareValue ?? '';
+    const [, name, doubleQuoted, singleQuoted, bareValue] = match
+    attributes[name.toLowerCase()] = doubleQuoted ?? singleQuoted ?? bareValue ?? ''
   }
 
-  return attributes;
+  return attributes
 }
 
 function findTags(html, tagName) {
-  const tagPattern = new RegExp(`<${tagName}\\b[^>]*>`, 'gi');
-  const matches = [];
-  let match;
+  const tagPattern = new RegExp(`<${tagName}\\b[^>]*>`, 'gi')
+  const matches = []
+  let match
 
   while ((match = tagPattern.exec(html)) !== null) {
-    matches.push(parseAttributes(match[0]));
+    matches.push(parseAttributes(match[0]))
   }
 
-  return matches;
+  return matches
 }
 
 function getMetaContent(metaTags, name) {
-  return metaTags.find((tag) => tag.name?.toLowerCase() === name.toLowerCase())?.content?.trim() ?? '';
+  return metaTags.find((tag) => tag.name?.toLowerCase() === name.toLowerCase())?.content?.trim() ?? ''
 }
 
 function getLinkHref(linkTags, rel, extra = {}) {
   return (
     linkTags.find((tag) => {
       if (tag.rel?.toLowerCase() !== rel.toLowerCase()) {
-        return false;
+        return false
       }
 
-      return Object.entries(extra).every(([key, value]) => tag[key]?.toLowerCase() === value.toLowerCase());
+      return Object.entries(extra).every(([key, value]) => tag[key]?.toLowerCase() === value.toLowerCase())
     })?.href ?? ''
-  ).trim();
+  ).trim()
 }
 
 function getPathname(urlValue) {
   if (!urlValue) {
-    return '';
+    return ''
   }
 
-  return new URL(urlValue, siteOrigin).pathname;
+  return new URL(urlValue, siteOrigin).pathname
 }
 
 function getH1Texts(html) {
   return [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)]
-    .map((match) => match[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())
-    .filter(Boolean);
+    .map((match) =>
+      match[1]
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim(),
+    )
+    .filter(Boolean)
 }
 
 async function auditPage(page) {
-  const htmlPath = path.join(distDir, page.file);
-  const html = await fs.readFile(htmlPath, 'utf8');
-  const metaTags = findTags(html, 'meta');
-  const linkTags = findTags(html, 'link');
-  const h1Texts = getH1Texts(html);
-  const failures = [];
+  const htmlPath = path.join(distDir, page.file)
+  const html = await fs.readFile(htmlPath, 'utf8')
+  const metaTags = findTags(html, 'meta')
+  const linkTags = findTags(html, 'link')
+  const h1Texts = getH1Texts(html)
+  const failures = []
 
-  const description = getMetaContent(metaTags, 'description');
+  const description = getMetaContent(metaTags, 'description')
   if (!description) {
-    failures.push('missing `meta description`');
+    failures.push('missing `meta description`')
   }
 
   if (metaTags.some((tag) => tag['http-equiv']?.toLowerCase() === 'refresh')) {
-    failures.push('contains forbidden `meta refresh`');
+    failures.push('contains forbidden `meta refresh`')
   }
 
   if (h1Texts.length !== 1) {
-    failures.push(`expected exactly one \`h1\`, found ${h1Texts.length}`);
+    failures.push(`expected exactly one \`h1\`, found ${h1Texts.length}`)
   }
 
-  const canonicalHref = getLinkHref(linkTags, 'canonical');
+  const canonicalHref = getLinkHref(linkTags, 'canonical')
   if (!canonicalHref) {
-    failures.push('missing canonical link');
+    failures.push('missing canonical link')
   } else if (getPathname(canonicalHref) !== page.canonicalPath) {
-    failures.push(
-      `canonical points to ${getPathname(canonicalHref) || canonicalHref}, expected ${page.canonicalPath}`,
-    );
+    failures.push(`canonical points to ${getPathname(canonicalHref) || canonicalHref}, expected ${page.canonicalPath}`)
   }
 
   if (page.requiresRobotsNoindex) {
-    const robots = getMetaContent(metaTags, 'robots');
+    const robots = getMetaContent(metaTags, 'robots')
     if (robots.toLowerCase() !== 'noindex,follow') {
-      failures.push(`robots meta must be \`noindex,follow\`, found ${robots || 'missing'}`);
+      failures.push(`robots meta must be \`noindex,follow\`, found ${robots || 'missing'}`)
     }
 
-    const anchorTarget = new RegExp(
-      `<a\\b[^>]*href=["'][^"']*${page.redirectTarget.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']`,
-      'i',
-    );
+    const anchorTarget = new RegExp(`<a\\b[^>]*href=["'][^"']*${page.redirectTarget.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']`, 'i')
     if (!anchorTarget.test(html)) {
-      failures.push(`missing fallback link to ${page.redirectTarget}`);
+      failures.push(`missing fallback link to ${page.redirectTarget}`)
     }
   }
 
   if (page.hreflangPaths) {
     for (const [hreflang, expectedPath] of Object.entries(page.hreflangPaths)) {
-      const href = getLinkHref(linkTags, 'alternate', { hreflang });
+      const href = getLinkHref(linkTags, 'alternate', { hreflang })
       if (!href) {
-        failures.push(`missing hreflang ${hreflang}`);
-        continue;
+        failures.push(`missing hreflang ${hreflang}`)
+        continue
       }
 
       if (getPathname(href) !== expectedPath) {
-        failures.push(`hreflang ${hreflang} points to ${getPathname(href) || href}, expected ${expectedPath}`);
+        failures.push(`hreflang ${hreflang} points to ${getPathname(href) || href}, expected ${expectedPath}`)
       }
     }
   }
@@ -260,35 +235,35 @@ async function auditPage(page) {
     route: page.route,
     h1Texts,
     failures,
-  };
+  }
 }
 
 async function main() {
-  const results = await Promise.all(managedPages.map((page) => auditPage(page)));
-  const failedResults = results.filter((result) => result.failures.length > 0);
+  const results = await Promise.all(managedPages.map((page) => auditPage(page)))
+  const failedResults = results.filter((result) => result.failures.length > 0)
 
-  console.log('SEO audit: checking generated HTML for managed marketing and redirect pages.');
+  console.log('SEO audit: checking generated HTML for managed marketing and redirect pages.')
   for (const result of results) {
     if (result.failures.length > 0) {
-      console.log(`FAIL ${result.route}`);
+      console.log(`FAIL ${result.route}`)
       for (const failure of result.failures) {
-        console.log(`  - ${failure}`);
+        console.log(`  - ${failure}`)
       }
-      continue;
+      continue
     }
 
-    console.log(`PASS ${result.route} - h1: "${result.h1Texts[0]}"`);
+    console.log(`PASS ${result.route} - h1: "${result.h1Texts[0]}"`)
   }
 
   if (failedResults.length > 0) {
-    process.exitCode = 1;
-    throw new Error(`SEO audit failed for ${failedResults.length} page(s).`);
+    process.exitCode = 1
+    throw new Error(`SEO audit failed for ${failedResults.length} page(s).`)
   }
 
-  console.log(`SEO audit passed for ${results.length} managed page(s).`);
+  console.log(`SEO audit passed for ${results.length} managed page(s).`)
 }
 
 main().catch((error) => {
-  console.error(error instanceof Error ? error.message : error);
-  process.exit(1);
-});
+  console.error(error instanceof Error ? error.message : error)
+  process.exit(1)
+})

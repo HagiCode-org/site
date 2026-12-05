@@ -1,38 +1,26 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react'
 
-import {
-  resolveMicrosoftStoreBadgeLanguage,
-  resolveMicrosoftStoreProductId,
-} from '@/lib/shared/microsoft-store-badge';
+import { resolveMicrosoftStoreBadgeLanguage, resolveMicrosoftStoreProductId } from '@/lib/shared/microsoft-store-badge'
 
 interface MicrosoftStoreBadgeProps {
-  href?: string;
-  locale?: string;
-  size?: 'small' | 'large';
-  productName?: string;
-  ariaLabel?: string;
-  className?: string;
-  badgeClassName?: string;
-  badgeAttributes?: Record<string, string>;
+  href?: string
+  locale?: string
+  size?: 'small' | 'large'
+  productName?: string
+  ariaLabel?: string
+  className?: string
+  badgeClassName?: string
+  badgeAttributes?: Record<string, string>
 }
 
-export default function MicrosoftStoreBadge({
-  href,
-  locale = 'en-US',
-  size = 'small',
-  productName = 'HagiCode',
-  ariaLabel,
-  className,
-  badgeClassName,
-  badgeAttributes,
-}: MicrosoftStoreBadgeProps) {
-  const badgeRef = useRef<HTMLElement>(null);
+export default function MicrosoftStoreBadge({ href, locale = 'en-US', size = 'small', productName = 'HagiCode', ariaLabel, className, badgeClassName, badgeAttributes }: MicrosoftStoreBadgeProps) {
+  const badgeRef = useRef<HTMLElement>(null)
 
   // ms-store-badge only reacts to attribute changes, but React sets a prop the element
   // already has (like `size`) as a property, so a size change after mount would be ignored.
   useEffect(() => {
-    badgeRef.current?.setAttribute('size', size);
-  }, [size]);
+    badgeRef.current?.setAttribute('size', size)
+  }, [size])
 
   return (
     <span className={className}>
@@ -51,5 +39,5 @@ export default function MicrosoftStoreBadge({
         title: ariaLabel,
       })}
     </span>
-  );
+  )
 }

@@ -19,42 +19,21 @@
 
   /* 无衬线中文字体 - 正文/UI */
   --font-cn-sans:
-    "PingFang SC",
-    "Hiragino Sans GB",
-    "Microsoft YaHei UI",
-    "Microsoft YaHei",
-    "Noto Sans CJK SC",
-    "Noto Sans SC",
-    "Source Han Sans SC",
-    "WenQuanYi Micro Hei",
-    "Segoe UI",
-    system-ui,
-    sans-serif;
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'Source Han Sans SC', 'WenQuanYi Micro Hei', 'Segoe UI', system-ui, sans-serif;
 
   /* 衬线中文字体 - 标题/特殊场景 */
-  --font-cn-serif:
-    "Songti SC",
-    "STSong",
-    "Hiragino Mincho ProN",
-    "SimSun",
-    "NSimSun",
-    "Noto Serif CJK SC",
-    "Noto Serif SC",
-    "Source Han Serif SC",
-    serif;
+  --font-cn-serif: 'Songti SC', 'STSong', 'Hiragino Mincho ProN', 'SimSun', 'NSimSun', 'Noto Serif CJK SC', 'Noto Serif SC', 'Source Han Serif SC', serif;
 
   /* 等宽中文字体 - 代码/数据 */
   --font-cn-mono:
     /* macOS */
-    "PingFang SC",
-    "Hiragino Sans GB",
+    'PingFang SC', 'Hiragino Sans GB',
     /* Windows */
-    "Microsoft YaHei",
+    'Microsoft YaHei',
     /* Android */
-    "Noto Sans SC",
+    'Noto Sans SC',
     /* 通用回退 */
-    sans-serif,
-    monospace;
+    sans-serif, monospace;
 
   /* ============================================
      英文字体栈 - 现代化设计
@@ -63,52 +42,37 @@
   /* 无衬线英文字体 - 正文/UI */
   --font-en-sans:
     /* macOS SF Pro (系统默认) */
-    -apple-system,
-    BlinkMacSystemFont,
-    "SF Pro Text",
-    "SF Pro Display",
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display',
     /* Windows Segoe UI */
-    "Segoe UI Variable",
-    "Segoe UI",
+    'Segoe UI Variable', 'Segoe UI',
     /* Android Roboto */
-    "Roboto",
+    'Roboto',
     /* Ubuntu Linux */
-    "Ubuntu",
-    "Cantarell",
+    'Ubuntu', 'Cantarell',
     /* 通用回退 */
-    system-ui,
-    sans-serif;
+    system-ui, sans-serif;
 
   /* 衬线英文字体 - 标题/文章 */
   --font-en-serif:
     /* macOS New York */
-    "New York",
-    "SF Pro Display",
+    'New York', 'SF Pro Display',
     /* Georgia */
-    Georgia,
-    "Times New Roman",
+    Georgia, 'Times New Roman',
     /* 通用回退 */
     serif;
 
   /* 等宽英文字体 - 代码 */
   --font-en-mono:
     /* macOS */
-    "SF Mono",
-    "Menlo",
-    "Monaco",
+    'SF Mono', 'Menlo', 'Monaco',
     /* Windows 11+ */
-    "Cascadia Code",
-    "Cascadia Mono",
+    'Cascadia Code', 'Cascadia Mono',
     /* Windows 老版本 */
-    "Consolas",
-    "Lucida Console",
+    'Consolas', 'Lucida Console',
     /* Android */
-    "Roboto Mono",
+    'Roboto Mono',
     /* Linux / 开源字体 */
-    "Fira Code",
-    "JetBrains Mono",
-    "Source Code Pro",
-    "DejaVu Sans Mono",
+    'Fira Code', 'JetBrains Mono', 'Source Code Pro', 'DejaVu Sans Mono',
     /* 通用回退 */
     monospace;
 
@@ -123,9 +87,7 @@
   --font-heading: var(--font-en-sans), var(--font-cn-sans);
 
   /* 代码字体 - 等宽优先 */
-  --font-code:
-    var(--font-en-mono),
-    var(--font-cn-mono);
+  --font-code: var(--font-en-mono), var(--font-cn-mono);
 
   /* 引用/特殊文字 - 衬线字体 */
   --font-quote: var(--font-cn-serif);
@@ -135,13 +97,7 @@
      ============================================ */
 
   /* 表格数字字体 - 等宽数字优化 */
-  --font-tabular:
-    "SF Mono",
-    "Menlo",
-    "Cascadia Code",
-    "Consolas",
-    "Roboto Mono",
-    monospace;
+  --font-tabular: 'SF Mono', 'Menlo', 'Cascadia Code', 'Consolas', 'Roboto Mono', monospace;
 
   /* ============================================
      特殊场景字体
@@ -187,7 +143,9 @@
 
   /* 字体变体设置 */
   font-variant-ligatures: common-ligatures;
-  font-feature-settings: "kern" 1, "liga" 1;
+  font-feature-settings:
+    'kern' 1,
+    'liga' 1;
 }
 
 /* 代码字体优化 - 启用连字 */
@@ -197,10 +155,10 @@ pre,
 .font-code {
   font-family: var(--font-code);
   font-feature-settings:
-    "kern" 1,
-    "liga" 1,
-    "calt" 1,
-    "zero" 1;
+    'kern' 1,
+    'liga' 1,
+    'calt' 1,
+    'zero' 1;
   font-variant-ligatures: common-ligatures contextual;
 }
 

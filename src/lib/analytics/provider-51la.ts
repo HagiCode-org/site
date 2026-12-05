@@ -1,54 +1,49 @@
-import type { WebsiteTrackingEventName } from './events';
+import type { WebsiteTrackingEventName } from './events'
 
 export interface TrackingEventContext {
-  source?: string;
+  source?: string
   /** Destination of the click, reported as `link_url` by the Google Analytics mirror. 51LA ignores it. */
-  url?: string;
+  url?: string
 }
 
 export interface AnalyticsProvider {
-  send: (eventName: WebsiteTrackingEventName, context?: TrackingEventContext) => boolean;
+  send: (eventName: WebsiteTrackingEventName, context?: TrackingEventContext) => boolean
 }
 
 export interface LaApi {
-  track: (eventName: string) => void;
+  track: (eventName: string) => void
 }
 
 export interface AnalyticsWindowLike {
-  LA?: LaApi;
+  LA?: LaApi
 }
 
 export function is51LAReady(target?: AnalyticsWindowLike): boolean {
-  return typeof target?.LA?.track === 'function';
+  return typeof target?.LA?.track === 'function'
 }
 
-export function sendTo51LA(
-  eventName: WebsiteTrackingEventName,
-  target?: AnalyticsWindowLike,
-): boolean {
+export function sendTo51LA(eventName: WebsiteTrackingEventName, target?: AnalyticsWindowLike): boolean {
   if (!is51LAReady(target)) {
-    return false;
+    return false
   }
 
   try {
-    const la = target?.LA;
+    const la = target?.LA
     if (!la) {
-      return false;
+      return false
     }
 
-    la.track(eventName);
-    return true;
+    la.track(eventName)
+    return true
   } catch {
-    return false;
+    return false
   }
 }
 
-export function create51LAProvider(
-  getTarget: () => AnalyticsWindowLike | undefined,
-): AnalyticsProvider {
+export function create51LAProvider(getTarget: () => AnalyticsWindowLike | undefined): AnalyticsProvider {
   return {
     send(eventName: WebsiteTrackingEventName) {
-      return sendTo51LA(eventName, getTarget());
+      return sendTo51LA(eventName, getTarget())
     },
-  };
+  }
 }

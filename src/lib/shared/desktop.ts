@@ -6,4 +6,4 @@
  * 此文件保留用于向后兼容
  */
 
-export * from './types/desktop';
+export * from './types/desktop'

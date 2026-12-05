@@ -3,31 +3,20 @@
  * 视频展示区块 - 展示主产品介绍之后的补充演示视频
  * 设计系统: HUD/Sci-Fi FUI + Glassmorphism
  */
-import { ExternalLink } from 'lucide-react';
-import BilibiliVideo from './BilibiliVideo';
-import styles from './VideoShowcase.module.css';
-import {
-  getVideoProviderLabel,
-  type FeaturedVideosByProvider,
-  type HomepageVideoLocale,
-  type VideoProvider,
-  type VideoShowcaseItem,
-} from './video-showcase-model';
+import { ExternalLink } from 'lucide-react'
+import BilibiliVideo from './BilibiliVideo'
+import styles from './VideoShowcase.module.css'
+import { getVideoProviderLabel, type FeaturedVideosByProvider, type HomepageVideoLocale, type VideoProvider, type VideoShowcaseItem } from './video-showcase-model'
 
-export type {
-  FeaturedVideosByProvider,
-  HomepageVideoLocale,
-  VideoProvider,
-  VideoShowcaseItem,
-} from './video-showcase-model';
+export type { FeaturedVideosByProvider, HomepageVideoLocale, VideoProvider, VideoShowcaseItem } from './video-showcase-model'
 
 interface VideoShowcaseProps {
-  locale: HomepageVideoLocale;
-  eyebrow?: string;
-  title?: string;
-  description?: string;
-  supportingLabel?: string;
-  supportingVideos: VideoShowcaseItem[];
+  locale: HomepageVideoLocale
+  eyebrow?: string
+  title?: string
+  description?: string
+  supportingLabel?: string
+  supportingVideos: VideoShowcaseItem[]
 }
 
 export default function VideoShowcase({
@@ -49,11 +38,7 @@ export default function VideoShowcase({
 
         <div className={styles.videoGrid}>
           {supportingVideos.map((video) => (
-            <article
-              key={`${video.provider}:${video.embedId}`}
-              className={`${styles.videoCard} ${styles.supportingCard}`}
-              data-video-provider={video.provider}
-            >
+            <article key={`${video.provider}:${video.embedId}`} className={`${styles.videoCard} ${styles.supportingCard}`} data-video-provider={video.provider}>
               <div className={styles.videoPanel}>
                 <BilibiliVideo video={video} />
               </div>
@@ -65,13 +50,7 @@ export default function VideoShowcase({
                 </div>
                 <h3 className={styles.cardTitle}>{video.title}</h3>
                 <p className={styles.cardDescription}>{video.description}</p>
-                <a
-                  className={styles.cardAction}
-                  href={video.watchUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`${video.ctaLabel}: ${video.title}`}
-                >
+                <a className={styles.cardAction} href={video.watchUrl} target="_blank" rel="noreferrer" aria-label={`${video.ctaLabel}: ${video.title}`}>
                   <span>{video.ctaLabel}</span>
                   <ExternalLink size={18} aria-hidden="true" />
                 </a>
@@ -81,5 +60,5 @@ export default function VideoShowcase({
         </div>
       </div>
     </section>
-  );
+  )
 }

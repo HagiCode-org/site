@@ -15,27 +15,27 @@
   --site-frame-max: calc(var(--site-content-max) + 200px);
 
   /* 品牌色 - 霓虹青/全息蓝/成功绿 */
-  --color-primary: #0080FF;
-  --color-primary-dark: #0060CC;
-  --color-secondary: #00CCCC;
-  --color-success: #22C55E;
-  --color-accent: #6C5CE7;
+  --color-primary: #0080ff;
+  --color-primary-dark: #0060cc;
+  --color-secondary: #00cccc;
+  --color-success: #22c55e;
+  --color-accent: #6c5ce7;
 
   /* 渐变 */
-  --gradient-primary: linear-gradient(135deg, #0080FF 0%, #00AAAA 50%, #22C55E 100%);
+  --gradient-primary: linear-gradient(135deg, #0080ff 0%, #00aaaa 50%, #22c55e 100%);
   --gradient-glow: radial-gradient(circle at center, rgba(0, 128, 255, 0.15) 0%, transparent 70%);
   --gradient-tech: linear-gradient(135deg, rgba(0, 128, 255, 0.1) 0%, rgba(0, 255, 255, 0.05) 100%);
 
   /* 背景色 */
-  --color-background: #F5F5F7;
-  --color-surface: #FFFFFF;
+  --color-background: #f5f5f7;
+  --color-surface: #ffffff;
   --color-surface-glass: rgba(255, 255, 255, 0.85);
-  --color-surface-hover: #F8F9FA;
+  --color-surface-hover: #f8f9fa;
 
   /* 文字色 */
-  --color-text: #0F172A;
+  --color-text: #0f172a;
   --color-text-secondary: #475569;
-  --color-text-muted: #94A3B8;
+  --color-text-muted: #94a3b8;
 
   /* 边框 */
   --color-border: rgba(0, 0, 0, 0.1);
@@ -81,27 +81,27 @@
    ========================================================================== */
 [data-theme='dark'] {
   /* 品牌色 - 霓虹青/全息蓝/成功绿 (暗色模式下更亮) */
-  --color-primary: #00D4FF;
-  --color-primary-dark: #00A3FF;
-  --color-secondary: #00FFFF;
-  --color-success: #4ADE80;
-  --color-accent: #A78BFA;
+  --color-primary: #00d4ff;
+  --color-primary-dark: #00a3ff;
+  --color-secondary: #00ffff;
+  --color-success: #4ade80;
+  --color-accent: #a78bfa;
 
   /* 渐变 - 增强可见性 */
-  --gradient-primary: linear-gradient(135deg, #00D4FF 0%, #00FFFF 50%, #4ADE80 100%);
+  --gradient-primary: linear-gradient(135deg, #00d4ff 0%, #00ffff 50%, #4ade80 100%);
   --gradient-glow: radial-gradient(circle at center, rgba(0, 212, 255, 0.2) 0%, transparent 70%);
   --gradient-tech: linear-gradient(135deg, rgba(0, 212, 255, 0.15) 0%, rgba(0, 255, 255, 0.08) 100%);
 
   /* 背景色 - 深空黑 (OLED 优化) */
   --color-background: #030712;
-  --color-surface: #0A0F1E;
+  --color-surface: #0a0f1e;
   --color-surface-glass: rgba(15, 23, 42, 0.85);
-  --color-surface-hover: #151E32;
+  --color-surface-hover: #151e32;
 
   /* 文字色 - 提高对比度 (WCAG AAA) */
-  --color-text: #F8FAFC;
-  --color-text-secondary: #E2E8F0;
-  --color-text-muted: #94A3B8;
+  --color-text: #f8fafc;
+  --color-text-secondary: #e2e8f0;
+  --color-text-muted: #94a3b8;
 
   /* 边框 - 增加可见度 */
   --color-border: rgba(255, 255, 255, 0.12);
@@ -129,14 +129,14 @@
    ========================================================================== */
 [data-theme='lunar-new-year'] {
   /* 品牌色 - 春节红/富贵金 */
-  --color-primary: #E53935;
-  --color-primary-dark: #FFA000;
-  --color-secondary: #FFD54F;
-  --color-success: #4ADE80;
-  --color-accent: #FFCA28;
+  --color-primary: #e53935;
+  --color-primary-dark: #ffa000;
+  --color-secondary: #ffd54f;
+  --color-success: #4ade80;
+  --color-accent: #ffca28;
 
   /* 渐变 - 红金渐变 */
-  --gradient-primary: linear-gradient(135deg, #E53935 0%, #FFA000 50%, #FFD54F 100%);
+  --gradient-primary: linear-gradient(135deg, #e53935 0%, #ffa000 50%, #ffd54f 100%);
   --gradient-glow: radial-gradient(circle at center, rgba(229, 57, 53, 0.35) 0%, rgba(255, 160, 0, 0.25) 50%, transparent 70%);
   --gradient-tech: linear-gradient(135deg, rgba(229, 57, 53, 0.2) 0%, rgba(255, 160, 0, 0.12) 100%);
 
@@ -147,9 +147,9 @@
   --color-surface-hover: #631f1f;
 
   /* 文字色 - 金玉文字 (高对比度) */
-  --color-text: #FFF9C4;
-  --color-text-secondary: #FFE082;
-  --color-text-muted: #FFD54F;
+  --color-text: #fff9c4;
+  --color-text-secondary: #ffe082;
+  --color-text-muted: #ffd54f;
 
   /* 边框 - 金色边框 */
   --color-border: rgba(255, 193, 7, 0.4);

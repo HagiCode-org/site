@@ -1,5 +1,5 @@
-import type { GaCategory } from '@hagicode/hagilight-core/analytics-events';
-import { AssetType } from '../shared/types/desktop';
+import type { GaCategory } from '@hagicode/hagilight-core/analytics-events'
+import { AssetType } from '../shared/types/desktop'
 
 export const WEBSITE_TRACKING_EVENTS = {
   downloadDesktop: 'download_desktop',
@@ -7,28 +7,27 @@ export const WEBSITE_TRACKING_EVENTS = {
   downloadDesktopWindows: 'download_desktop_windows',
   downloadDesktopMacOS: 'download_desktop_macos',
   downloadDesktopLinux: 'download_desktop_linux',
-} as const;
+} as const
 
-export type WebsiteTrackingEventName =
-  (typeof WEBSITE_TRACKING_EVENTS)[keyof typeof WEBSITE_TRACKING_EVENTS];
+export type WebsiteTrackingEventName = (typeof WEBSITE_TRACKING_EVENTS)[keyof typeof WEBSITE_TRACKING_EVENTS]
 
 /** Google Analytics category and label the unified tracker mirrors an event as. */
 export interface WebsiteTrackingGaMapping {
-  category: GaCategory;
+  category: GaCategory
   /** Stable identifier, the camelCase key of the event in `WEBSITE_TRACKING_EVENTS`. */
-  label: string;
+  label: string
 }
 
-export type WebsiteTrackingPlatform = 'windows' | 'macos' | 'linux';
+export type WebsiteTrackingPlatform = 'windows' | 'macos' | 'linux'
 
 export interface WebsiteTrackingEventDefinition {
-  name: WebsiteTrackingEventName;
-  description: string;
-  locations: readonly string[];
-  meaning: string;
-  ga: WebsiteTrackingGaMapping;
+  name: WebsiteTrackingEventName
+  description: string
+  locations: readonly string[]
+  meaning: string
+  ga: WebsiteTrackingGaMapping
   /** Desktop platform of a direct download event; reported to PostHog as `platform`. */
-  platform?: WebsiteTrackingPlatform;
+  platform?: WebsiteTrackingPlatform
 }
 
 export const WEBSITE_TRACKING_EVENT_CATALOG: readonly WebsiteTrackingEventDefinition[] = [
@@ -70,37 +69,35 @@ export const WEBSITE_TRACKING_EVENT_CATALOG: readonly WebsiteTrackingEventDefini
     ga: { category: 'download', label: 'downloadDesktopLinux' },
     platform: 'linux',
   },
-] as const;
+] as const
 
-const TRACKING_EVENT_NAME_SET = new Set<WebsiteTrackingEventName>(
-  WEBSITE_TRACKING_EVENT_CATALOG.map((eventDefinition) => eventDefinition.name),
-);
+const TRACKING_EVENT_NAME_SET = new Set<WebsiteTrackingEventName>(WEBSITE_TRACKING_EVENT_CATALOG.map((eventDefinition) => eventDefinition.name))
 
 export function isWebsiteTrackingEventName(value: string): value is WebsiteTrackingEventName {
-  return TRACKING_EVENT_NAME_SET.has(value as WebsiteTrackingEventName);
+  return TRACKING_EVENT_NAME_SET.has(value as WebsiteTrackingEventName)
 }
 
 export function getDesktopDownloadEventName(assetType?: AssetType): WebsiteTrackingEventName {
   if (!assetType) {
-    return WEBSITE_TRACKING_EVENTS.downloadDesktop;
+    return WEBSITE_TRACKING_EVENTS.downloadDesktop
   }
 
   switch (assetType) {
     case AssetType.WindowsPortable:
     case AssetType.WindowsSetup:
     case AssetType.WindowsStore:
-      return WEBSITE_TRACKING_EVENTS.downloadDesktopWindows;
+      return WEBSITE_TRACKING_EVENTS.downloadDesktopWindows
     case AssetType.MacOSApple:
     case AssetType.MacOSIntel:
-      return WEBSITE_TRACKING_EVENTS.downloadDesktopMacOS;
+      return WEBSITE_TRACKING_EVENTS.downloadDesktopMacOS
     case AssetType.LinuxAppImage:
     case AssetType.LinuxArm64AppImage:
     case AssetType.LinuxTarball:
     case AssetType.LinuxArm64Tarball:
-      return WEBSITE_TRACKING_EVENTS.downloadDesktopLinux;
+      return WEBSITE_TRACKING_EVENTS.downloadDesktopLinux
     case AssetType.Source:
     case AssetType.Unknown:
     default:
-      return WEBSITE_TRACKING_EVENTS.downloadDesktop;
+      return WEBSITE_TRACKING_EVENTS.downloadDesktop
   }
 }
