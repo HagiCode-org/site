@@ -1,9 +1,10 @@
 # pnpm settings (pnpm 12 reads these here, not from package.json).
 # Replaces the npm `overrides` field.
 overrides:
-  vite: ^8.0.1
   # dompurify 3.4.4-3.4.16 is critical in `pnpm audit`; comes in via mermaid.
   dompurify: ^3.4.17
+  vite@*: "catalog:"
+  vitest@*: "catalog:"
 
 # Dependency lifecycle scripts run only for approved packages. Reviewed from the old lockfile's
 # `hasInstallScript` entries:
@@ -20,7 +21,17 @@ minimumReleaseAgeExclude:
 
 # Agent skills shipped inside dependencies are not installed into the repository (reviewed: denied).
 permissions:
-  '@hagicode/hagi18n':
+  "@hagicode/hagi18n":
     skills: false
   dotenv:
     skills: false
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
+  vitest: 5.1.2
+  vite-plus: 1.9.0
+  "@vitest/ui": 5.1.2
+peerDependencyRules:
+  allowAny:
+    - vitest
+  allowedVersions:
+    vitest: "*"

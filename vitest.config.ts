@@ -1,5 +1,5 @@
-import { fileURLToPath } from 'node:url';
-import { defineConfig } from 'vitest/config';
+import { fileURLToPath } from 'node:url'
+import { defineConfig } from 'vite-plus'
 
 export default defineConfig({
   resolve: {
@@ -14,4 +14,4 @@ export default defineConfig({
     maxWorkers: 4,
     execArgv: ['--max-old-space-size=4096'],
   },
-});
+})
