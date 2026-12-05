@@ -35,7 +35,7 @@ socialProof:
     openspec: OpenSpec Orchestration
     openspecDesc: Standardized proposal, execution, and archive flow
     heroScenarios: Scenario Workflow
-    heroScenariosDesc: Scenarios, captains, and battle reports close the loop
+    heroScenariosDesc: Scenarios, agents, and run results close the loop
   badges:
     claude: Claude AI
     claudeDesc: Powered by

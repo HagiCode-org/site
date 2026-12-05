@@ -130,9 +130,9 @@ features:
   interesting:
     title: Interesante
     subtitle: "Cada agente tiene rostro, personalidad y un mundo propio"
-    description: "Dale a cada agente un avatar, un Trait y un Soul, y elige el vocabulario de tu equipo. La misma alineación se lee como héroes y mazmorras, un rancho, una corte imperial o una colmena, y los niveles y trofeos premian el trabajo mientras ocurre."
+    description: "Dale a cada agente un avatar, un Trait y un Soul, y elige el vocabulario de tu equipo. La misma alineación se lee como un rancho, una corte imperial o una colmena, y los niveles y trofeos premian el trabajo mientras ocurre."
     worlds:
-      title: "Una alineación, diez formas de llamarla"
+      title: "Una alineación, nueve formas de llamarla"
       labels:
         agent: "Agente"
         group: "Grupo"
@@ -145,12 +145,6 @@ features:
           group: "Grupo de trabajo"
           job: "Trabajo"
           log: "Historial de actividad"
-        fantasyAdventure:
-          name: "Aventura de fantasía"
-          agent: "héroe"
-          group: "Fiesta de aventuras"
-          job: "mazmorra"
-          log: "Registro de aventuras"
         cattleRanching:
           name: "Rancho de caballos de batalla"
           agent: "Caballo de batalla"

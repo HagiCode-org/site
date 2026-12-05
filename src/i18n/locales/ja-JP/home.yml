@@ -130,9 +130,9 @@ features:
   interesting:
     title: 興味深い
     subtitle: "どの Agent にも顔があり、性格があり、住む世界がある"
-    description: "Agent ごとにアバター・Trait・Soul を与え、チームが使う言葉を選べます。同じ顔ぶれが、英雄とダンジョンにも、牧場にも、朝廷にも、ハチの巣にもなり、レベルとトロフィーが作業の進みをその場で返してくれます。"
+    description: "Agent ごとにアバター・Trait・Soul を与え、チームが使う言葉を選べます。同じ顔ぶれが、牧場にも、朝廷にも、ハチの巣にもなり、レベルとトロフィーが作業の進みをその場で返してくれます。"
     worlds:
-      title: "同じ編成を、10 通りの呼び方で"
+      title: "同じ編成を、9 通りの呼び方で"
       labels:
         agent: "エージェント"
         group: "グループ"
@@ -145,12 +145,6 @@ features:
           group: "ワーキンググループ"
           job: "仕事"
           log: "活動履歴"
-        fantasyAdventure:
-          name: "ファンタジーアドベンチャー"
-          agent: "ヒーロー"
-          group: "アドベンチャーパーティー"
-          job: "ダンジョン"
-          log: "冒険日誌"
         cattleRanching:
           name: "主力牧場"
           agent: "主力製品"

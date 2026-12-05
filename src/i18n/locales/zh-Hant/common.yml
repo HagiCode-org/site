@@ -35,7 +35,7 @@ socialProof:
     openspec: OpenSpec 編排
     openspecDesc: 標準化的提案、執行與歸檔流程
     heroScenarios: 場景工作流程
-    heroScenariosDesc: 場景、隊長編組與戰報回饋形成閉環
+    heroScenariosDesc: 場景、Agent 配置與執行結果形成閉環
   badges:
     claude: Claude AI
     claudeDesc: 技術驅動

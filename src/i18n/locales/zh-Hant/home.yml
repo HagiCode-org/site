@@ -130,9 +130,9 @@ features:
   interesting:
     title: 有趣
     subtitle: "每個 Agent 都有臉、有個性，還有一個屬於它的世界"
-    description: "為每個 Agent 配上頭像、Trait 與 Soul，再選一套團隊習慣的說法：同一支陣容，可以是英雄與副本，也可以是牧場、朝堂或蜂巢；等級與獎盃會隨工作即時回饋。"
+    description: "為每個 Agent 配上頭像、Trait 與 Soul，再選一套團隊習慣的說法：同一支陣容，可以是牧場、朝堂或蜂巢；等級與獎盃會隨工作即時回饋。"
     worlds:
-      title: "同一支陣容，十種叫法"
+      title: "同一支陣容，九種叫法"
       labels:
         agent: "Agent"
         group: "小組"
@@ -145,12 +145,6 @@ features:
           group: "協作組"
           job: "作業"
           log: "活動歷史"
-        fantasyAdventure:
-          name: "奇幻冒險"
-          agent: "英雄"
-          group: "冒險團"
-          job: "副本"
-          log: "冒險日誌"
         cattleRanching:
           name: "牛馬養殖"
           agent: "牛馬"

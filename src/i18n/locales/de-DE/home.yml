@@ -130,9 +130,9 @@ features:
   interesting:
     title: Interessant
     subtitle: "Jeder Agent bekommt ein Gesicht, eine Persönlichkeit und eine Welt"
-    description: "Geben Sie jedem Agent Avatar, Trait und Soul und wählen Sie das Vokabular Ihres Teams. Dieselbe Besetzung liest sich als Helden und Dungeons, Ranch, Kaiserhof oder Bienenstock – und Level und Trophäen belohnen die Arbeit, während sie passiert."
+    description: "Geben Sie jedem Agent Avatar, Trait und Soul und wählen Sie das Vokabular Ihres Teams. Dieselbe Besetzung liest sich als Ranch, Kaiserhof oder Bienenstock – und Level und Trophäen belohnen die Arbeit, während sie passiert."
     worlds:
-      title: "Eine Besetzung, zehn Namen dafür"
+      title: "Eine Besetzung, neun Namen dafür"
       labels:
         agent: "Agent"
         group: "Gruppe"
@@ -145,12 +145,6 @@ features:
           group: "Arbeitsgruppe"
           job: "Arbeit"
           log: "Aktivitätsverlauf"
-        fantasyAdventure:
-          name: "Fantasy-Abenteuer"
-          agent: "Held"
-          group: "Abenteuerparty"
-          job: "Kerker"
-          log: "Abenteuerprotokoll"
         cattleRanching:
           name: "Arbeitspferd-Ranch"
           agent: "Arbeitstier"

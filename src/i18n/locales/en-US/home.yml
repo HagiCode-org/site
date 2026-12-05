@@ -130,9 +130,9 @@ features:
   interesting:
     title: Interesting
     subtitle: "Every agent gets a face, a personality and a world to live in"
-    description: "Give each agent an avatar, Trait and Soul, then choose the vocabulary your team speaks. The same lineup reads as heroes and dungeons, a ranch, an imperial court or a hive, and levels and trophies reward the work as it happens."
+    description: "Give each agent an avatar, Trait and Soul, then choose the vocabulary your team speaks. The same lineup reads as a ranch, an imperial court or a hive, and levels and trophies reward the work as it happens."
     worlds:
-      title: "One lineup, ten ways to name it"
+      title: "One lineup, nine ways to name it"
       labels:
         agent: "Agent"
         group: "Group"
@@ -145,12 +145,6 @@ features:
           group: "Working Group"
           job: "Job"
           log: "Activity History"
-        fantasyAdventure:
-          name: "Fantasy Adventure"
-          agent: "Hero"
-          group: "Adventure Party"
-          job: "Dungeon"
-          log: "Adventure Log"
         cattleRanching:
           name: "Workhorse Ranch"
           agent: "Workhorse"

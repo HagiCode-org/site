@@ -35,7 +35,7 @@ socialProof:
     openspec: Orchestration OpenSpec
     openspecDesc: Flux standardisé de proposition, d'exécution et d'archivage
     heroScenarios: Workflow par scénarios
-    heroScenariosDesc: Scénarios, capitaines et rapports de bataille referment la boucle
+    heroScenariosDesc: Scénarios, agents et résultats d'exécution referment la boucle
   badges:
     claude: Claude AI
     claudeDesc: Propulsé par

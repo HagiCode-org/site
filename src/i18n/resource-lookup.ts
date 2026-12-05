@@ -1,83 +1,62 @@
-import {
-  getSiteLocaleFallbackChain,
-  resolveSiteLocale,
-  type SiteLocale,
-} from './locale-metadata';
-import type { SiteI18nNamespace } from './namespaces';
-import { getServerTranslationResources } from './translation-resources';
-import type { TranslationValue } from './ui';
+import { getSiteLocaleFallbackChain, resolveSiteLocale, type SiteLocale } from './locale-metadata'
+import type { SiteI18nNamespace } from './namespaces'
+import { getServerTranslationResources } from './translation-resources'
+import type { TranslationValue } from './ui'
 
-type LocaleResourceValue = TranslationValue;
+type LocaleResourceValue = TranslationValue
 
-function getNestedValue(
-  input: LocaleResourceValue | undefined,
-  segments: readonly string[],
-): LocaleResourceValue | undefined {
-  let current = input;
+function getNestedValue(input: LocaleResourceValue | undefined, segments: readonly string[]): LocaleResourceValue | undefined {
+  let current = input
 
   for (const segment of segments) {
     if (Array.isArray(current)) {
       if (!/^(?:0|[1-9]\d*)$/u.test(segment)) {
-        return undefined;
+        return undefined
       }
 
-      current = current[Number(segment)];
-      continue;
+      current = current[Number(segment)]
+      continue
     }
 
     if (!current || typeof current !== 'object') {
-      return undefined;
+      return undefined
     }
 
-    current = (current as Record<string, LocaleResourceValue>)[segment];
+    current = (current as Record<string, LocaleResourceValue>)[segment]
   }
 
-  return current;
+  return current
 }
 
 function getLookupLocales(locale: SiteLocale): readonly SiteLocale[] {
-  return [
-    locale,
-    ...getSiteLocaleFallbackChain(locale).filter((candidate) => candidate !== locale),
-  ];
+  return [locale, ...getSiteLocaleFallbackChain(locale).filter((candidate) => candidate !== locale)]
 }
 
-export function getLocaleResourceValue(
-  localeInput: string | null | undefined,
-  namespace: SiteI18nNamespace,
-  key: string,
-): LocaleResourceValue | undefined {
-  const locale = resolveSiteLocale(localeInput);
-  const resources = getServerTranslationResources();
-  const segments = key.split('.');
+export function getLocaleResourceValue(localeInput: string | null | undefined, namespace: SiteI18nNamespace, key: string): LocaleResourceValue | undefined {
+  const locale = resolveSiteLocale(localeInput)
+  const resources = getServerTranslationResources()
+  const segments = key.split('.')
 
   for (const candidate of getLookupLocales(locale)) {
-    const value = getNestedValue(
-      resources[candidate]?.[namespace] as LocaleResourceValue | undefined,
-      segments,
-    );
+    const value = getNestedValue(resources[candidate]?.[namespace] as LocaleResourceValue | undefined, segments)
     if (value !== undefined) {
-      return value;
+      return value
     }
   }
 
-  return undefined;
+  return undefined
 }
 
-export function requireLocaleResourceString(
-  localeInput: string | null | undefined,
-  namespace: SiteI18nNamespace,
-  key: string,
-): string {
-  const value = getLocaleResourceValue(localeInput, namespace, key);
+export function requireLocaleResourceString(localeInput: string | null | undefined, namespace: SiteI18nNamespace, key: string): string {
+  const value = getLocaleResourceValue(localeInput, namespace, key)
 
   if (typeof value === 'string') {
-    return value;
+    return value
   }
 
   if (typeof value === 'number' || typeof value === 'boolean') {
-    return String(value);
+    return String(value)
   }
 
-  throw new Error(`Missing localized string for ${namespace}.${key} (${localeInput ?? 'default'})`);
+  throw new Error(`Missing localized string for ${namespace}.${key} (${localeInput ?? 'default'})`)
 }

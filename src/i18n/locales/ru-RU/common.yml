@@ -35,7 +35,7 @@ socialProof:
     openspec: Оркестрация OpenSpec
     openspecDesc: "Стандартизированный процесс: предложение, выполнение и архив"
     heroScenarios: Рабочий процесс по сценариям
-    heroScenariosDesc: Сценарии, капитаны и боевые отчёты замыкают цикл
+    heroScenariosDesc: Сценарии, агенты и результаты выполнения замыкают цикл
   badges:
     claude: Claude AI
     claudeDesc: Работает на базе

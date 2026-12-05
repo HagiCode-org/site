@@ -35,7 +35,7 @@ socialProof:
     openspec: OpenSpec-Orchestrierung
     openspecDesc: Standardisierter Ablauf aus Vorschlag, Umsetzung und Archiv
     heroScenarios: Szenario-Workflow
-    heroScenariosDesc: Szenarien, Captains und Kampfberichte schließen den Kreis
+    heroScenariosDesc: Szenarien, Agenten und Ausführungsergebnisse schließen den Kreis
   badges:
     claude: Claude AI
     claudeDesc: Ermöglicht durch

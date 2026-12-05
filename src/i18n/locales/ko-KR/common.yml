@@ -35,7 +35,7 @@ socialProof:
     openspec: OpenSpec 오케스트레이션
     openspecDesc: 표준화된 제안, 실행, 아카이브 흐름
     heroScenarios: 시나리오 워크플로
-    heroScenariosDesc: 시나리오, 팀장, 전투 보고서가 하나의 순환을 완성합니다
+    heroScenariosDesc: 시나리오, Agent, 실행 결과가 하나의 순환을 완성합니다
   badges:
     claude: Claude AI
     claudeDesc: 기술 기반

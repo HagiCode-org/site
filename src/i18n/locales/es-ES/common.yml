@@ -35,7 +35,7 @@ socialProof:
     openspec: Orquestación con OpenSpec
     openspecDesc: Flujo estandarizado de propuesta, ejecución y archivo
     heroScenarios: Flujo de trabajo por escenarios
-    heroScenariosDesc: Escenarios, capitanes e informes de batalla cierran el ciclo
+    heroScenariosDesc: Escenarios, agentes y resultados de ejecución cierran el ciclo
   badges:
     claude: Claude AI
     claudeDesc: Impulsado por

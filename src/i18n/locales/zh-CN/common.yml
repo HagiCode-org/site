@@ -35,7 +35,7 @@ socialProof:
     openspec: OpenSpec 编排
     openspecDesc: 标准化提案、执行与归档流程
     heroScenarios: 场景工作流
-    heroScenariosDesc: 场景、队长编组与战报反馈形成闭环
+    heroScenariosDesc: 场景、Agent 配置与执行结果形成闭环
   badges:
     claude: Claude AI
     claudeDesc: 技术驱动

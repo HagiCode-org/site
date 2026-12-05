@@ -130,9 +130,9 @@ features:
   interesting:
     title: Intéressant
     subtitle: "Chaque agent a un visage, une personnalité et un monde à lui"
-    description: "Donnez à chaque agent un avatar, un Trait et une Soul, puis choisissez le vocabulaire de votre équipe. La même équipe se lit en héros et donjons, en ranch, en cour impériale ou en ruche, et niveaux et trophées récompensent le travail au fil de l'eau."
+    description: "Donnez à chaque agent un avatar, un Trait et une Soul, puis choisissez le vocabulaire de votre équipe. La même équipe se lit en ranch, en cour impériale ou en ruche, et niveaux et trophées récompensent le travail au fil de l'eau."
     worlds:
-      title: "Une équipe, dix façons de la nommer"
+      title: "Une équipe, neuf façons de la nommer"
       labels:
         agent: "Agent"
         group: "Groupe"
@@ -145,12 +145,6 @@ features:
           group: "Groupe de travail"
           job: "Emploi"
           log: "Historique d'activité"
-        fantasyAdventure:
-          name: "Aventure fantastique"
-          agent: "Héros"
-          group: "Fête d'aventure"
-          job: "Donjon"
-          log: "Journal d'aventure"
         cattleRanching:
           name: "Ranch de chevaux de trait"
           agent: "Cheval de bataille"

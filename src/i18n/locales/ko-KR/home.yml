@@ -130,9 +130,9 @@ features:
   interesting:
     title: 흥미로운
     subtitle: "모든 Agent에게 얼굴과 성격, 그리고 살아갈 세계가 있습니다"
-    description: "Agent마다 아바타, Trait, Soul을 지정하고 팀이 쓰는 용어를 고르세요. 같은 구성이 영웅과 던전, 목장, 조정, 벌집으로 읽히고, 레벨과 트로피가 작업 진행을 바로 보상해 줍니다."
+    description: "Agent마다 아바타, Trait, Soul을 지정하고 팀이 쓰는 용어를 고르세요. 같은 구성이 목장, 조정, 벌집으로 읽히고, 레벨과 트로피가 작업 진행을 바로 보상해 줍니다."
     worlds:
-      title: "같은 구성, 열 가지 이름"
+      title: "같은 구성, 아홉 가지 이름"
       labels:
         agent: "에이전트"
         group: "그룹"
@@ -145,12 +145,6 @@ features:
           group: "실무 그룹"
           job: "직업"
           log: "활동 내역"
-        fantasyAdventure:
-          name: "판타지 어드벤처"
-          agent: "영웅"
-          group: "모험 파티"
-          job: "던전"
-          log: "모험 기록"
         cattleRanching:
           name: "일꾼 목장"
           agent: "일꾼"

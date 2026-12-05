@@ -130,9 +130,9 @@ features:
   interesting:
     title: 有趣
     subtitle: "每个 Agent 都有脸、有性格，还有一个属于它的世界"
-    description: "给每个 Agent 配上头像、Trait 与 Soul，再选一套团队习惯的说法：同一支阵容，可以是英雄与副本，也可以是牧场、朝堂或蜂巢；等级与奖杯会随工作实时回馈。"
+    description: "给每个 Agent 配上头像、Trait 与 Soul，再选一套团队习惯的说法：同一支阵容，可以是牧场、朝堂或蜂巢；等级与奖杯会随工作实时回馈。"
     worlds:
-      title: "同一支阵容，十种叫法"
+      title: "同一支阵容，九种叫法"
       labels:
         agent: "Agent"
         group: "小组"
@@ -145,12 +145,6 @@ features:
           group: "协作组"
           job: "作业"
           log: "活动历史"
-        fantasyAdventure:
-          name: "奇幻冒险"
-          agent: "英雄"
-          group: "冒险团"
-          job: "副本"
-          log: "冒险日志"
         cattleRanching:
           name: "牛马养殖"
           agent: "牛马"

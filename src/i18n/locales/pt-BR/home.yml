@@ -130,9 +130,9 @@ features:
   interesting:
     title: Interessante
     subtitle: "Cada agente ganha rosto, personalidade e um mundo próprio"
-    description: "Dê a cada agente um avatar, um Trait e uma Soul e escolha o vocabulário da sua equipe. A mesma escalação vira heróis e dungeons, um rancho, uma corte imperial ou uma colmeia, e níveis e troféus recompensam o trabalho enquanto ele acontece."
+    description: "Dê a cada agente um avatar, um Trait e uma Soul e escolha o vocabulário da sua equipe. A mesma escalação vira um rancho, uma corte imperial ou uma colmeia, e níveis e troféus recompensam o trabalho enquanto ele acontece."
     worlds:
-      title: "Uma escalação, dez jeitos de chamá-la"
+      title: "Uma escalação, nove jeitos de chamá-la"
       labels:
         agent: "Agente"
         group: "Grupo"
@@ -145,12 +145,6 @@ features:
           group: "Grupo de Trabalho"
           job: "Trabalho"
           log: "Histórico de atividades"
-        fantasyAdventure:
-          name: "Aventura de fantasia"
-          agent: "Herói"
-          group: "Festa de Aventura"
-          job: "Masmorra"
-          log: "Registro de aventuras"
         cattleRanching:
           name: "Rancho de cavalos de batalha"
           agent: "Cavalo de batalha"
