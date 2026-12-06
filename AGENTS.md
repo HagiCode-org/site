@@ -41,7 +41,8 @@ Requires Node.js 24+ (`engines` in `package.json`). `pnpm run build` also runs `
 - `src/lib/`: page models, locale routing, copy helpers, and `analytics/`; tests are colocated as `*.test.ts` (Vitest), with a few under `tests/`
 - `src/i18n/locales/`: translation sources per locale (`en-US` is the base; checked with `hagi18n` via `hagi18n.yaml`)
 - `src/i18n/generated-locales/`: Git-ignored output of `pnpm run prepare:i18n`, which `dev`, `build`, `test` and `typecheck` run first
-- `scripts/`: content sync, image generation, and SEO helpers
+- `scripts/`: content sync, R2 image import, SEO audit and the GA build check
+- `Dockerfile` / `.dockerignore`: the localcool (Coolify) static-site build (pnpm build, then nginx serves `dist`); the GitHub Pages workflow does not use them
 - `PRODUCT.md`: product and brand context
 - `DESIGN.md`: visual system and design rules
 - `.github/workflows/`: `site-deploy-gh-pages.yml` (builds with `pnpm run build`, publishes the validated payload to `gh-pages` for `www.hagicode.com`, then warms deployment domains) and `link-check.yml` (scheduled external link check); the payload's `esa.jsonc`/`wrangler.jsonc` come from `.github/gh-pages/`
@@ -96,6 +97,6 @@ Every event in `WEBSITE_TRACKING_EVENT_CATALOG` (`src/lib/analytics/events.ts`) 
 ## Package management
 
 - The repository uses pnpm, pinned in `package.json` `packageManager`. Run `corepack enable` once, then `pnpm install`. `pnpm-lock.yaml` is the only lockfile; do not commit `package-lock.json`.
-- Settings live in `pnpm-workspace.yaml`: the `vite` override and `allowBuilds`. `sharp` is approved to run its install script; `fsevents` (macOS-only, prebuilt binary) is explicitly denied. Review any new dependency that has an install script and add it there.
+- Settings live in `pnpm-workspace.yaml`: the `overrides` (vite, vitest, dompurify), the `catalog` and `allowBuilds`. `sharp` is approved to run its install script; `fsevents` (macOS-only, prebuilt binary) is explicitly denied. Review any new dependency that has an install script and add it there.
 - A local registry mirror belongs in `~/.npmrc` only. Never commit a `registry=` line or a mirror URL; `pnpm run check:registry` (also run in CI) fails on any non-`registry.npmjs.org` `tarball` in the lockfile and on mirror hosts in tracked files.
 - Undeclared imports fail under pnpm's strict layout: declare the package (for example `vite`) instead of hoisting.
