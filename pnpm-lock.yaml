@@ -242,8 +242,8 @@ importers:
         version: 0.34.5
     devDependencies:
       '@hagicode/hagi18n':
-        specifier: ^0.3.2
-        version: 0.3.2
+        specifier: ^0.3.3
+        version: 0.3.3
       '@types/react':
         specifier: ^19.2.10
         version: 19.3.0
@@ -592,8 +592,8 @@ packages:
     resolution: {integrity: sha512-JUOtgFW6k9u4Y+xeIaEiLr3+cjoUPiAuLXoyKOJSia6Duzb7pq+A76P9ZdPDoAoxHdHzq6gE9/jKBGXlZT8FbA==}
     engines: {node: '>=6'}
 
-  '@hagicode/hagi18n@0.3.2':
-    resolution: {integrity: sha512-dKlNLTWSrMcQsMDhPB1aW9ea68EaDxPKW0IZJsUuBvFZVYITPCMy3XLTBVcJvxGUQUNFIvEvLYIE94ky9mSWZA==}
+  '@hagicode/hagi18n@0.3.3':
+    resolution: {integrity: sha512-EodZQ89yfghu4+1SF9tFsR9h2BDOc4nEZoZTwz1BPCv3dXoX9pHqVeA1LusifIJFcXECJvMQqxLDpN98nQxUIg==}
     engines: {node: '>=24.0.0'}
     hasBin: true
 
@@ -4077,7 +4077,7 @@ snapshots:
 
   '@fortawesome/fontawesome-free@6.7.2': {}
 
-  '@hagicode/hagi18n@0.3.2':
+  '@hagicode/hagi18n@0.3.3':
     dependencies:
       '@types/js-yaml': 4.0.9
       commander: 14.0.3
