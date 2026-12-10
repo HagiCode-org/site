@@ -16,6 +16,10 @@ This repository is the marketing and product website for HagiCode.
 
 Run commands from `repos/site/`.
 
+## Git workflow
+
+This repository follows the `local-hub-source` form (see `hagi:repo-workflow`). Commit on `main` and `git push origin main` to the NAS hub; `.gitea/workflows/sync-main.yml` relays `main` to GitHub (fast-forward only). Never push to the GitHub remote yourself, and never force-push.
+
 ## Key Commands
 
 ```bash
@@ -27,6 +31,7 @@ pnpm run test
 pnpm run typecheck
 pnpm run i18n:check
 pnpm run check:registry
+pnpm run test:registry
 ```
 
 Requires Node.js 24+ (`engines` in `package.json`). `pnpm run build` also runs `sync:about-snapshot` before the Astro build, and `seo:audit` and `verify:ga` after it.
