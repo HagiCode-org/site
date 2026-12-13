@@ -411,8 +411,8 @@
   color: var(--hero-muted);
 }
 
-/* Text and picture for the pitch. With an infographic (>= 900px) the words move into the picture and
-   the text stays in the DOM for crawlers and screen readers. */
+/* Text and infographic for the pitch. From 1080px up the words live in the infographic and the text stays in the
+   DOM for crawlers and screen readers; below that the text shows and the infographic stacks as cards. */
 .copyText {
   display: grid;
   gap: 1rem;
@@ -421,26 +421,12 @@
 }
 
 .infographic {
-  display: none;
   width: 100%;
   max-width: 70rem;
   margin: 0;
 }
 
-.infographic img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 1.25rem;
-  border: 1px solid var(--hero-panel-border);
-  box-shadow: var(--hero-shadow);
-}
-
-@media (min-width: 900px) {
-  .infographic {
-    display: block;
-  }
-
+@media (min-width: 1080px) {
   .copyText[data-has-visual='true'] {
     position: absolute;
     width: 1px;

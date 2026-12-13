@@ -29,7 +29,7 @@ export interface HomepageHeroCopy {
   subheadline: string
   storeRecommended: string
   storeNote: string
-  /** Copy for the hero infographic: the image carries the labels, this is its text alternative and its build input. */
+  /** Copy for the hero infographic (HeroInfographic): `alt` is its accessible name, the rest is its visible text. */
   infographic: {
     alt: string
     agentsLabel: string

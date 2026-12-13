@@ -4,20 +4,12 @@ import styles from './HeroSection.module.css'
 import { getLinkWithLocale } from '@/lib/shared/links'
 import { getBundledWindowsStoreLink, loadWindowsStoreLink } from '@/lib/shared/windows-store-link'
 import MicrosoftStoreBadge from '@/components/common/MicrosoftStoreBadge'
+import HeroInfographic from './HeroInfographic'
 import HeroWorkflowBoard from './HeroWorkflowBoard'
 import ProductOverviewVideoSection from './ProductOverviewVideoSection'
 import type { FeaturedVideosByProvider } from './video-showcase-model'
 import type { HomepageHeroCopy, HomepageWorkflowBoardCopy } from '@/lib/homepage-runtime-copy'
 import { getEntityDefinition } from '@hagicode/hagilight-core/entity-definition'
-
-/** The locale's hero infographic, resolved by Astro (AVIF and WebP srcsets). */
-export interface HeroInfographicSources {
-  avif: string
-  webp: string
-  src: string
-  width: number
-  height: number
-}
 
 interface HeroSectionProps {
   desktopVersion?: unknown
@@ -28,7 +20,6 @@ interface HeroSectionProps {
   locale: string
   copy: HomepageHeroCopy
   workflowBoardCopy: HomepageWorkflowBoardCopy
-  infographic?: HeroInfographicSources
   productOverviewVideo?: {
     copy: {
       title: string
@@ -64,7 +55,6 @@ function ArrowIcon({ className = '' }: IconProps) {
 }
 
 const HERO_GA_LOCATION = 'home_hero'
-const PLACEHOLDER_PIXEL = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
 
 function heroGaAttributes(category: GaCategory, label: string, url?: string) {
   return gaEventAttributes({ category, label, location: HERO_GA_LOCATION, url })
@@ -78,7 +68,6 @@ export default function HeroSection({
   locale,
   copy,
   workflowBoardCopy,
-  infographic,
   productOverviewVideo,
 }: HeroSectionProps) {
   const [windowsStoreLink, setWindowsStoreLink] = useState(() => getBundledWindowsStoreLink())
@@ -178,32 +167,18 @@ export default function HeroSection({
               </span>
             </h1>
 
-            {/* With an infographic the pitch is drawn, not typed: from 900px up this text is visually hidden (still read
-                by search engines and screen readers); below that the image is dropped and the text shows as before. */}
-            <div className={styles.copyText} data-has-visual={infographic ? 'true' : undefined}>
+            {/* The pitch is drawn as a live infographic (HeroInfographic). From 1080px up this text is visually hidden
+                but stays in the DOM for crawlers and screen readers; below that the infographic stacks as cards and
+                the text shows above it. */}
+            <div className={styles.copyText} data-has-visual="true">
               <p className={styles.heroHeadline}>{copy.headline}</p>
               <p className={styles.heroDescription}>{copy.subheadline}</p>
               <p className={styles.heroDefinition}>{getEntityDefinition(locale)}</p>
             </div>
 
-            {infographic ? (
-              <figure className={styles.infographic}>
-                {/* Both sources carry the 900px media query that shows the picture, so a phone never downloads it:
-                    below that width the browser takes the 1px placeholder in <img>. */}
-                <picture>
-                  <source media="(min-width: 900px)" type="image/avif" srcSet={infographic.avif} sizes="(min-width: 1240px) 1120px, 92vw" />
-                  <source media="(min-width: 900px)" type="image/webp" srcSet={infographic.webp} sizes="(min-width: 1240px) 1120px, 92vw" />
-                  <img
-                    src={PLACEHOLDER_PIXEL}
-                    width={infographic.width}
-                    height={infographic.height}
-                    alt={copy.infographic.alt}
-                    decoding="async"
-                    fetchPriority="high"
-                  />
-                </picture>
-              </figure>
-            ) : null}
+            <div className={styles.infographic}>
+              <HeroInfographic copy={copy.infographic} />
+            </div>
           </div>
 
           <div className={styles.heroActions} role="group" aria-label={ctaGroupLabel}>

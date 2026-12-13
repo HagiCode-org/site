@@ -10,7 +10,7 @@
   "unchangedSurfaces": [
     {
       "surface": "home/hero",
-      "reason": "The hero carries a locally rendered, locale-specific infographic (src/assets/img/home/hero-infographic), which is product explanation and not an R2 image; it is built by scripts/hero-infographic and documented there."
+      "reason": "The hero pitch is a live HTML/SVG infographic (src/components/home/HeroInfographic.tsx), which is product explanation and not an R2 image."
     },
     {
       "surface": "home/workflow-board",

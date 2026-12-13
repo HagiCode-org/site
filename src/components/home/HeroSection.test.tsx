@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vite-plus/test'
 
 import { getHomepageInteractiveCopy } from '@/lib/homepage-runtime-copy'
+import { SUPPORTED_AGENT_CLIS } from '@/lib/supported-agent-clis'
 import HeroSection from './HeroSection'
 import type { FeaturedVideosByProvider } from './video-showcase-model'
 
@@ -62,24 +63,41 @@ describe('HeroSection', () => {
     expect(markup).not.toContain('Not globally unique')
   })
 
-  it('draws the pitch as an infographic from 900px up and keeps the text in the DOM', () => {
-    const copy = getHomepageInteractiveCopy('en-US')
-    const infographic = { avif: '/hero.avif 1200w', webp: '/hero.webp 1200w', src: '/hero.webp', width: 1200, height: 692 }
-    const markup = renderToStaticMarkup(<HeroSection locale="en-US" copy={copy.hero} workflowBoardCopy={copy.workflowBoard} infographic={infographic} />)
-
-    expect(markup).toContain('data-has-visual="true"')
-    expect(markup).toContain('media="(min-width: 900px)"')
-    expect(markup).toContain(copy.hero.infographic.alt)
-    expect(markup).toContain('Understand the repo, set the scope, then execute changes you can trace')
-    expect(copy.hero.infographic.stages.map((stage) => stage.key)).toEqual(['understand', 'scope', 'execute', 'keep'])
-  })
-
-  it('has no infographic markup when none is passed', () => {
+  it('draws the pitch as a live HTML infographic and keeps the headline text in the DOM', () => {
     const copy = getHomepageInteractiveCopy('en-US')
     const markup = renderToStaticMarkup(<HeroSection locale="en-US" copy={copy.hero} workflowBoardCopy={copy.workflowBoard} />)
 
-    expect(markup).not.toContain('data-has-visual')
+    expect(markup).toContain('data-has-visual="true"')
+    expect(markup).toContain('data-hero-infographic')
+    expect(markup).toContain(`aria-label="${copy.hero.infographic.alt}"`)
     expect(markup).not.toContain('<picture>')
+    expect(markup).not.toContain('<img')
+    expect(markup).toContain('Understand the repo, set the scope, then execute changes you can trace')
+    for (const stage of copy.hero.infographic.stages) {
+      expect(markup).toContain(`>${stage.title}</h2>`)
+      expect(markup).toContain(stage.caption)
+    }
+    expect(copy.hero.infographic.stages.map((stage) => stage.key)).toEqual(['understand', 'scope', 'execute', 'keep'])
+  })
+
+  it('lists every supported Agent CLI in the infographic without stating a count', () => {
+    const copy = getHomepageInteractiveCopy('en-US')
+    const markup = renderToStaticMarkup(<HeroSection locale="en-US" copy={copy.hero} workflowBoardCopy={copy.workflowBoard} />)
+
+    for (const cli of SUPPORTED_AGENT_CLIS) {
+      expect(markup).toContain(cli.name)
+    }
+    expect(markup).toContain(copy.hero.infographic.agentsLabel)
+    expect(markup).not.toMatch(/\b1[0-9]\s+(Agent|agent|CLI)/)
+  })
+
+  it('renders localized infographic text for every locale', () => {
+    for (const locale of ['zh-CN', 'ja-JP', 'ru-RU'] as const) {
+      const copy = getHomepageInteractiveCopy(locale)
+      const markup = renderToStaticMarkup(<HeroSection locale={locale} copy={copy.hero} workflowBoardCopy={copy.workflowBoard} />)
+      expect(markup).toContain(copy.hero.infographic.stages[0].title)
+      expect(markup).toContain(copy.hero.infographic.agentsLabel)
+    }
   })
 
   it('keeps the product video above the workflow board and leaves the agent entry to the compare arena', () => {

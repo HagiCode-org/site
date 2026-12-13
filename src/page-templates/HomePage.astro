@@ -100,21 +100,6 @@ const showcaseImages = {
   gitManagement: await getShowcaseImageSources(showcaseGitManagement),
   scheduledPlans: await getShowcaseImageSources(showcaseScheduledPlans),
 };
-
-
-// Hero infographic: one AVIF per locale, built by scripts/hero-infographic (the picture carries the pitch from 900px up).
-const heroInfographics = import.meta.glob<{ default: ImageMetadata }>('../assets/img/home/hero-infographic/*.avif', { eager: true });
-const heroInfographicSource = (heroInfographics[`../assets/img/home/hero-infographic/${locale}.avif`] ?? heroInfographics['../assets/img/home/hero-infographic/en-US.avif'])?.default;
-async function getHeroInfographicSources(source: ImageMetadata | undefined) {
-  if (!source) return undefined;
-  const widths = [1200, source.width];
-  const [avif, webp] = await Promise.all([
-    getImage({ src: source, format: 'avif', widths }),
-    getImage({ src: source, format: 'webp', widths }),
-  ]);
-  return { avif: avif.srcSet.attribute, webp: webp.srcSet.attribute, src: webp.src, width: 1200, height: Math.round((source.height * 1200) / source.width) };
-}
-const heroInfographic = await getHeroInfographicSources(heroInfographicSource);
 ---
 
 <!doctype html>
@@ -187,7 +172,6 @@ const heroInfographic = await getHeroInfographicSources(heroInfographicSource);
         locale={locale}
         copy={interactiveCopy.hero}
         workflowBoardCopy={interactiveCopy.workflowBoard}
-        infographic={heroInfographic}
         productOverviewVideo={{
           copy: pageCopy.productOverviewVideoCopy,
           featuredVideos: pageCopy.featuredHomepageVideos,

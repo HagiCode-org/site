@@ -1,0 +1,370 @@
+/* Hero infographic: dark-glass card, "Diagonal drive" composition.
+   Below 1080px the four stations stack as cards and the rail drawing is dropped (same DOM, same text).
+   From 1080px up the card keeps its 1200 x 692 design grid and scales with its container:
+   every length is a multiple of --u (container width / 1200). */
+
+.frame {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 70rem;
+  margin: 0;
+}
+
+.canvas {
+  --u: calc(100cqw / 1200);
+  --bg: #0b0e17;
+  --bg-2: #10141f;
+  --glass: rgb(255 255 255 / 0.05);
+  --glass-line: 1px solid rgb(255 255 255 / 0.12);
+  --ink: #edf1fa;
+  --ink-muted: #8b93a7;
+  --accent: #2b8cc4;
+  --de-emphasis: #3a4157;
+
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--hero-panel-border, rgb(255 255 255 / 0.12));
+  border-radius: 1.25rem;
+  box-shadow: var(--hero-shadow, 0 22px 64px rgb(15 23 42 / 0.1));
+  font-family: var(--font-body);
+}
+
+.canvas *,
+.canvas *::before,
+.canvas *::after {
+  box-sizing: border-box;
+}
+
+/* depth: bg -> aurora -> dot lattice -> glass -> marks */
+.aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.auroraA {
+  left: -20%;
+  top: -30%;
+  width: 60%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgb(43 140 196 / 0.18), transparent 70%);
+}
+
+.auroraB {
+  left: 40%;
+  top: 0;
+  width: 50%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgb(139 108 240 / 0.15), transparent 70%);
+}
+
+.auroraC {
+  right: -20%;
+  bottom: -30%;
+  width: 55%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgb(18 163 121 / 0.15), transparent 70%);
+}
+
+.lattice {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgb(255 255 255 / 0.1) 1px, transparent 1.4px);
+  background-size: 28px 28px;
+}
+
+/* stacked layout: rail drawing and lane labels only exist on the wide canvas */
+.rail,
+.lanes {
+  display: none;
+}
+
+.stations {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.station {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1rem 1.1rem;
+  background: var(--glass);
+  border: var(--glass-line);
+  border-top: 2px solid var(--c);
+  border-radius: 1rem;
+  backdrop-filter: blur(14px);
+}
+
+.kicker {
+  font: 500 0.78rem/1 var(--font-code);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--c);
+}
+
+.stationTitle {
+  margin: 0;
+  font: 800 1.2rem/1.2 var(--font-heading);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.stationCaption {
+  margin: 0;
+  font: 400 0.95rem/1.45 var(--font-body);
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin: auto 0 0;
+  padding: 0.5rem 0 0;
+  list-style: none;
+}
+
+.tag {
+  padding: 0.38rem 0.55rem;
+  font: 500 0.78rem/1 var(--font-code);
+  color: var(--ink);
+  background: rgb(255 255 255 / 0.04);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 0.5rem;
+}
+
+.agents {
+  position: relative;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.agentsLabel {
+  margin: 0;
+  font: 800 1.35rem/1.15 var(--font-heading);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font: 500 0.85rem/1 var(--font-code);
+  color: var(--ink);
+  background: var(--glass);
+  border: var(--glass-line);
+  border-radius: 0.5rem;
+}
+
+.dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--de-emphasis);
+}
+
+/* glow filters (applied to SVG strokes) */
+.glow1 { filter: drop-shadow(0 0 8px rgb(43 140 196 / 0.55)); }
+.glow2 { filter: drop-shadow(0 0 8px rgb(139 108 240 / 0.55)); }
+.glow3 { filter: drop-shadow(0 0 8px rgb(18 163 121 / 0.55)); }
+.glow4 { filter: drop-shadow(0 0 8px rgb(191 122 32 / 0.55)); }
+.glowHero { filter: drop-shadow(0 0 12px rgb(18 163 121 / 0.6)) drop-shadow(0 0 40px rgb(18 163 121 / 0.35)); }
+.fan { filter: drop-shadow(0 0 12px rgb(18 163 121 / 0.6)) drop-shadow(0 0 40px rgb(18 163 121 / 0.35)); }
+
+.nodeNum text {
+  font: 500 15px/1 var(--font-code);
+  fill: var(--ink);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* ---------- wide canvas: fixed 1200 x 692 grid, scaled by --u ---------- */
+@supports (width: 1cqw) {
+  @media (min-width: 1080px) {
+    .canvas {
+      display: block;
+      height: calc(var(--u) * 692);
+      padding: 0;
+      border-radius: calc(var(--u) * 20);
+    }
+
+    .aurora {
+      filter: blur(calc(var(--u) * 60));
+    }
+
+    .auroraA { left: calc(var(--u) * -160); top: calc(var(--u) * -120); width: calc(var(--u) * 620); }
+    .auroraB { left: calc(var(--u) * 520); top: calc(var(--u) * 80); width: calc(var(--u) * 560); }
+    .auroraC { right: calc(var(--u) * -200); bottom: calc(var(--u) * -220); width: calc(var(--u) * 620); }
+
+    .lattice {
+      background-size: calc(var(--u) * 28) calc(var(--u) * 28);
+    }
+
+    .rail {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .lanes {
+      display: block;
+    }
+
+    .lanePill {
+      position: absolute;
+      top: calc(var(--u) * (263 + 28 * var(--n)));
+      left: calc(var(--u) * 790);
+      width: calc(var(--u) * 158);
+      height: calc(var(--u) * 26);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 calc(var(--u) * 10);
+      font: 500 calc(var(--u) * 13) / 1 var(--font-code);
+      color: var(--ink);
+      white-space: nowrap;
+      background: var(--bg-2);
+      border: calc(var(--u) * 1.5) solid var(--c);
+      border-radius: calc(var(--u) * 13);
+    }
+
+    .canvas {
+      text-align: left;
+    }
+
+    .stations {
+      display: block;
+    }
+
+    .tags {
+      justify-content: flex-start;
+    }
+
+    .station {
+      position: absolute;
+      top: calc(var(--u) * (30 + 8 * var(--i)));
+      left: calc(var(--u) * (40 + 286 * var(--i)));
+      width: calc(var(--u) * 262);
+      height: calc(var(--u) * 196);
+      gap: calc(var(--u) * 6);
+      padding: calc(var(--u) * 18) calc(var(--u) * 20);
+      border-top: var(--glass-line);
+      border-radius: calc(var(--u) * 16);
+    }
+
+    .kicker {
+      font-size: calc(var(--u) * 13);
+    }
+
+    .stationTitle {
+      font-size: calc(var(--u) * 23);
+      line-height: 1.15;
+    }
+
+    .stationCaption {
+      font-size: calc(var(--u) * 16);
+      line-height: 1.35;
+    }
+
+    .tags {
+      gap: calc(var(--u) * 8);
+      padding: 0;
+    }
+
+    .tag {
+      padding: calc(var(--u) * 6) calc(var(--u) * 9);
+      font-size: calc(var(--u) * 13);
+      border-radius: calc(var(--u) * 8);
+    }
+
+    .agents {
+      position: absolute;
+      left: calc(var(--u) * 40);
+      top: calc(var(--u) * 466);
+      width: calc(var(--u) * 1120);
+      display: flex;
+      align-items: flex-start;
+      gap: calc(var(--u) * 40);
+    }
+
+    .agentsLabel {
+      flex: none;
+      width: calc(var(--u) * 300);
+      font-size: calc(var(--u) * 29);
+      line-height: 1.12;
+    }
+
+    .chips {
+      justify-content: flex-start;
+      gap: calc(var(--u) * 10);
+    }
+
+    .chip {
+      gap: calc(var(--u) * 8);
+      padding: calc(var(--u) * 8) calc(var(--u) * 12);
+      font-size: calc(var(--u) * 14);
+      border-radius: calc(var(--u) * 8);
+    }
+
+    .dot {
+      width: calc(var(--u) * 9);
+      height: calc(var(--u) * 9);
+    }
+  }
+}
+
+/* ---------- motion: stations rise in order, the archive loop keeps flowing ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .station,
+  .chip {
+    animation: heroInfographicRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 80ms);
+  }
+
+  .loop {
+    animation: heroInfographicFlow 2.4s linear infinite;
+  }
+}
+
+@keyframes heroInfographicRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes heroInfographicFlow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
