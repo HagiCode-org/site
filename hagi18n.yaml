@@ -57,6 +57,7 @@ auditIdenticalAllowlist:
     - features.convenient.agentMatrix.agents.codex.name # 品牌名
     - features.convenient.agentMatrix.agents.router.name # 品牌名
     - features.convenient.cliBay.chain.agent # 术语Agent
+    - hero.infographic.sessions # 法语与英语同形（Sessions）
     - features.interesting.worlds.labels.agent # 术语Agent
     - features.interesting.worlds.items.agents.agent # 术语Agent
     - features.interesting.agents.items.strategist.name # 示例角色名
