@@ -9,7 +9,7 @@ describe('site i18n translation lookup', () => {
   it('resolves numeric path segments inside YAML arrays', () => {
     const { t } = getTranslation('en-US', { resources: serverResources })
 
-    expect(t('features.interesting.worlds.items.cattleRanching.name')).toBe('Workhorse Ranch')
+    expect(t('features.workspace.items.vault')).toContain('Folders outside the repo')
     expect(t('features.convenient.agentMatrix.agents.claude.instances.1')).toBe('Check design')
   })
 
@@ -19,13 +19,13 @@ describe('site i18n translation lookup', () => {
     expect(t('features.convenient.agentMatrix.agents.claude.instances.99')).toBe('features.convenient.agentMatrix.agents.claude.instances.99')
   })
 
-  it('uses localized Fun card subtitles outside the base locale', () => {
-    const englishSubtitle = 'Every agent gets a face, a personality and a world to live in'
+  it('uses localized Workspace card subtitles outside the base locale', () => {
+    const englishSubtitle = 'Repositories, references, skills and commits in one project'
 
-    expect(getTranslation('zh-CN', { resources: serverResources }).t('features.interesting.subtitle')).toBe('每个 Agent 都有脸、有性格，还有一个属于它的世界')
-    expect(getTranslation('zh-Hant', { resources: serverResources }).t('features.interesting.subtitle')).toBe('每個 Agent 都有臉、有個性，還有一個屬於它的世界')
+    expect(getTranslation('zh-CN', { resources: serverResources }).t('features.workspace.subtitle')).toBe('仓库、资料、技能与提交，收进同一个项目')
+    expect(getTranslation('zh-Hant', { resources: serverResources }).t('features.workspace.subtitle')).toBe('儲存庫、資料、技能與提交，收進同一個專案')
     for (const locale of ['ja-JP', 'ko-KR', 'de-DE', 'fr-FR', 'es-ES', 'pt-BR', 'ru-RU']) {
-      expect(getTranslation(locale, { resources: serverResources }).t('features.interesting.subtitle')).not.toBe(englishSubtitle)
+      expect(getTranslation(locale, { resources: serverResources }).t('features.workspace.subtitle')).not.toBe(englishSubtitle)
     }
   })
 

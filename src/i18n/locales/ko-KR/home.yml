@@ -1,41 +1,9 @@
 hero:
-  headline: "AI 코딩을 채팅에서 검토 가능하고 재사용 가능한 제안 워크플로로"
-  subheadline: "모든 변경은 제안 → 실행 → 아카이브 순서로 진행됩니다. 먼저 방향을 맞춘 뒤 코드를 바꾸고, 얻은 경험은 팀의 지식으로 쌓입니다."
+  headline: "먼저 저장소를 이해하고, 범위를 정한 뒤, 추적 가능하게 실행합니다"
+  subheadline: "프로젝트 개발을 위한 AI 워크벤치입니다. 이미 쓰는 Agent CLI와 모델을 그대로 연결하고, 일반 세션은 읽기 전용으로 이해하고, 큰 변경은 제안으로 진행하며, 여러 저장소를 하나의 프로젝트로 관리합니다."
   storeRecommended: "추천"
   storeNote: Microsoft Store에서 구독하면 항상 최신 버전을 유지할 수 있습니다.
-  tagline: AI 기반 코딩 도구로 개발 효율을 높이세요
-  description: HagiCode는 개발자가 반복 작업이 아니라 코드 자체에 집중하도록 돕습니다
   ctaButton: 시작하기
-  taglines:
-    smart: 스마트 · 고효율 · 흥미로운
-    aiDriven: AI 오케스트레이션 · 멀티 Agent 병렬
-    openspec: OpenSpec · 워크플로 혁신
-    multiThread: 멀티 Agent · 멀티 인스턴스
-  lunarTaglines:
-    happyNewYear: 새해 복 많이 받으세요 · 말의 해
-    aiPowered: AI로 더 강하게 · 코드로 성공
-    smartCoding: 스마트 코딩 · 행운 가득
-    openspecLuck: OpenSpec · 번영과 성공
-    efficiency: 효율 두 배 · 복이 가득
-  problem: 기존 AI 코딩 도구의
-  painPoint: 문제점
-  painPoints: ': 제한된 컨텍스트, 뒤엉킨 세션, 부족한 협업.'
-  solution: HagiCode는
-  features:
-    - OpenSpec 워크플로
-    - 멀티 Agent 멀티 인스턴스 병렬 실행
-    - 풍부하고 편리한 UI 상호작용
-  redefine: AI 코딩 경험을 다시 정의합니다.
-  valueCards:
-    smart:
-      title: 스마트
-      description: OpenSpec은 아이디어를 더 빠르게 실행으로 옮깁니다.
-    efficient:
-      title: 고효율
-      description: 멀티 Agent 실행은 대기 시간을 처리량으로 바꿉니다.
-    interesting:
-      title: 흥미로운
-      description: 편리한 UI 상호작용으로 계획, 에이전트 실행, 프로젝트 작업을 쉽게 따라갈 수 있습니다.
   buttons:
     desktopApp: 데스크톱 앱 설치
     learnMore: 더 알아보기
@@ -45,11 +13,27 @@ hero:
     title: 기술 지원 그룹 참여
     description: HagiCode 기술 지원 QQ 그룹
     joinButton: 지금 참여
-  secondaryLine: HagiCode는 주요 Agent를 폭넓게 지원하고, 병렬 관리 효율을 높이며, OpenSpec으로 환각을 줄입니다.
+  infographic:
+    alt: "HagiCode 워크플로: 읽기 전용 세션으로 이해하고, 제안과 MonoSpecs로 범위를 정하고, 여러 Agent CLI를 병렬로 실행해 보드에서 추적한 뒤, Super Commit과 보관으로 맥락을 남깁니다."
+    agentsLabel: 쓰던 Agent CLI 그대로
+    sessions: 세션
+    stages:
+      understand:
+        title: 먼저 이해
+        caption: 일반 세션은 기본이 읽기 전용
+      scope:
+        title: 범위 정하기
+        caption: 제안과 MonoSpecs로 여러 저장소를
+      execute:
+        title: 실행과 추적
+        caption: 여러 Agent 병렬 실행, 보드로 확인
+      keep:
+        title: 맥락 남기기
+        caption: Super Commit과 보관
 features:
   showcase:
     title: "실제 개발 작업을 위해"
-    subtitle: "제안이 모든 변경을 검토 가능하게 하고, 병렬 에이전트가 작업을 계속 진행시킵니다"
+    subtitle: "제안으로 변경을 검토할 수 있게 하고, MonoSpecs로 범위를 맞추고, 여러 Agent의 병렬 실행으로 작업을 멈추지 않게 합니다"
   smart:
     title: 스마트
     subtitle: "먼저 제안하고 그다음 실행합니다. 모든 변경에 근거가 남습니다"
@@ -107,7 +91,7 @@ features:
             - 기능 B 구현
             - 회귀 수정
         router:
-          name: Qwen · GLM
+          name: Kimi
           role: 분석 / 지원
           instances:
             - 이슈 추적
@@ -127,93 +111,17 @@ features:
         questions: "HagiCode에서의 질문"
         strengths: "강점"
         compare: "전체 비교 읽기"
-  interesting:
-    title: 흥미로운
-    subtitle: "모든 Agent에게 얼굴과 성격, 그리고 살아갈 세계가 있습니다"
-    description: "Agent마다 아바타, Trait, Soul을 지정하고 팀이 쓰는 용어를 고르세요. 같은 구성이 목장, 조정, 벌집으로 읽히고, 레벨과 트로피가 작업 진행을 바로 보상해 줍니다."
-    worlds:
-      title: "같은 구성, 아홉 가지 이름"
-      labels:
-        agent: "에이전트"
-        group: "그룹"
-        job: "작업"
-        log: "로그"
-      items:
-        agents:
-          name: "AgentCLI 베이스라인"
-          agent: "대리인"
-          group: "실무 그룹"
-          job: "직업"
-          log: "활동 내역"
-        cattleRanching:
-          name: "일꾼 목장"
-          agent: "일꾼"
-          group: "목장"
-          job: "밀"
-          log: "그라인드 로그"
-        animeAcademy:
-          name: "애니메이션 아카데미"
-          agent: "생도"
-          group: "홈룸 스쿼드"
-          job: "미션 브리핑"
-          log: "전투 기록"
-        imperialCourt:
-          name: "황실"
-          agent: "장관"
-          group: "총사무국"
-          job: "법령"
-          log: "기념 기록 보관소"
-        alienLaboratory:
-          name: "외계인 연구실"
-          agent: "신디사이저"
-          group: "원정대 세포"
-          job: "실험"
-          log: "시그널 아카이브"
-        hiveColony:
-          name: "하이브 콜로니"
-          agent: "노동자"
-          group: "벌집 클러스터"
-          job: "꽃가루 실행"
-          log: "스웜 크로니클"
-        oceanSphereColony:
-          name: "해양권 식민지"
-          agent: "빌더"
-          group: "기념물 길드"
-          job: "빌드 단계"
-          log: "진행 원장"
-        clockworkWorkshop:
-          name: "시계작업장"
-          agent: "수행자"
-          group: "매너 시프트"
-          job: "의무 호출"
-          log: "벨 레저"
-        pastoralPlanting:
-          name: "목가적인 심기"
-          agent: "재배자"
-          group: "오차드 로우"
-          job: "수확주기"
-          log: "작물 일지"
-    agents:
-      caption: "예시 Agent"
-      items:
-        strategist:
-          name: "Spec Strategist"
-          trait: "Spec 리뷰"
-        runner:
-          name: "Patch Runner"
-          trait: "패치 수정"
-        artist:
-          name: "Prompt Artist"
-          trait: "Prompt 스타일"
-    progress:
-      title: "눈에 보이는 진행"
-      token: "1억 토큰마다 1레벨, 이정표는 상태 표시줄에서 알려 줍니다"
-      achievements: "일일 성과"
-      tiers:
-        star: "스타"
-        moon: "달"
-        sun: "태양"
-        crown: "크라운"
+      more: 그 밖의 지원
+  workspace:
+    title: 워크스페이스
+    subtitle: 저장소, 자료, 스킬, 커밋을 하나의 프로젝트에
+    description: 변경을 둘러싼 것들을 한곳에 둡니다. MonoSpecs는 여러 저장소를 하나의 프로젝트로 다루고, Vault는 저장소 밖의 자료를 가져오며, Skills는 Agent가 쓸 수 있는 능력을 모으고, Super Commit은 결과를 깔끔한 커밋으로 정리합니다.
+    items:
+      monospecs: 여러 저장소를 하나의 프로젝트로. 명세는 메인 저장소에 두고, 제안마다 대상 저장소를 고릅니다.
+      vault: HagiCode가 열람할 수 있는 저장소 밖 폴더. 편집 가능으로 표시하지 않으면 읽기 전용입니다.
+      skills: 이 컴퓨터의 스킬을 한곳에서. 대시보드, 라이브러리, 소스 세 탭.
+      superCommit: 관련 변경을 Conventional Commits로 묶어 올바른 저장소에 커밋합니다.
+    note: 업적, 일일 리포트, 토큰 지표는 선택 사항입니다. 쓰지 않아도 HagiCode는 일반 개발 도구로 쓸 수 있습니다.
 productOverviewVideo:
   title: 기능 투어 전에 HagiCode를 먼저 살펴보세요
 videoShowcase:

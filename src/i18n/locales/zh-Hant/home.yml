@@ -1,41 +1,9 @@
 hero:
-  headline: "把 AI 編碼從聊天，變成可審閱、可重複使用的提案流程"
-  subheadline: "每次改動都走 提案 → 執行 → 歸檔：先對齊方案再動程式碼，做完的經驗沉澱成團隊知識。"
+  headline: "先讀懂儲存庫，再劃清範圍，最後可追蹤地執行"
+  subheadline: "面向專案開發的 AI 工作台：沿用你已有的 Agent CLI 與模型，一般會話以唯讀方式理解，複雜變更走提案，多個儲存庫按一個專案管理。"
   storeRecommended: "推薦取得方式"
   storeNote: 從 Microsoft Store 可以訂閱最新版本，保持最新。
-  tagline: 用 AI 驅動的程式設計工具，提升開發效率
-  description: HagiCode 幫助開發者專注於程式碼，而不是重複性工作
   ctaButton: 立即開始
-  taglines:
-    smart: 智慧 · 高效 · 有趣
-    aiDriven: AI 編排 · 多 Agent 並行
-    openspec: OpenSpec · 工作流程革新
-    multiThread: 多 Agent · 多實例協作
-  lunarTaglines:
-    happyNewYear: 新春快樂 · 馬年大吉
-    aiPowered: AI 賦能 · 碼到成功
-    smartCoding: 智慧編碼 · 萬事如意
-    openspecLuck: OpenSpec · 財源滾滾
-    efficiency: 效率倍增 · 恭喜發財
-  problem: 傳統 AI 程式設計工具的
-  painPoint: 痛點
-  painPoints: ：上下文受限、會話混亂、缺乏協作。
-  solution: HagiCode 用
-  features:
-    - OpenSpec 工作流程
-    - 多 Agent 多實例並行
-    - 豐富、便利的介面互動
-  redefine: 重新定義 AI 程式設計體驗。
-  valueCards:
-    smart:
-      title: 智慧
-      description: OpenSpec 讓想法更快進入執行。
-    efficient:
-      title: 高效
-      description: 多 Agent 並行，把等待變成吞吐。
-    interesting:
-      title: 有趣
-      description: 豐富、便利的介面互動，讓規劃、Agent 執行與專案工作更容易跟進。
   buttons:
     desktopApp: 立即安裝桌面應用
     learnMore: 了解更多
@@ -45,11 +13,27 @@ hero:
     title: 加入技術支援群組
     description: HagiCode 技術支援 QQ 群
     joinButton: 立即加入
-  secondaryLine: HagiCode 全面支援主流 Agent，並行管理效率翻倍，OpenSpec 可降低幻覺。
+  infographic:
+    alt: HagiCode 工作流程：先用唯讀會話理解，再用提案與 MonoSpecs 劃清範圍，多個 Agent CLI 並行執行並在看板上追蹤，最後用 Super Commit 和歸檔留下上下文。
+    agentsLabel: 沿用你的 Agent CLI
+    sessions: 會話
+    stages:
+      understand:
+        title: 先理解
+        caption: 一般會話預設唯讀
+      scope:
+        title: 再定範圍
+        caption: 提案與 MonoSpecs 跨儲存庫
+      execute:
+        title: 執行與追蹤
+        caption: 多 Agent 並行，看板可查
+      keep:
+        title: 留下上下文
+        caption: Super Commit 與歸檔
 features:
   showcase:
     title: "為真實開發工作而生"
-    subtitle: "提案讓每次改動可審閱，多 Agent 並行讓工作持續推進"
+    subtitle: "提案讓每次改動可審閱，MonoSpecs 統一多儲存庫範圍，多 Agent 並行讓工作持續推進"
   smart:
     title: 智慧
     subtitle: "先提案、再執行：每次改動都有據可查"
@@ -107,7 +91,7 @@ features:
             - 實作功能 B
             - 回歸修復
         router:
-          name: Qwen · GLM
+          name: Kimi
           role: 分析 / 補充
           instances:
             - 問題排查
@@ -127,93 +111,17 @@ features:
         questions: "在 HagiCode 裡提問"
         strengths: "擅長"
         compare: "閱讀完整對比"
-  interesting:
-    title: 有趣
-    subtitle: "每個 Agent 都有臉、有個性，還有一個屬於它的世界"
-    description: "為每個 Agent 配上頭像、Trait 與 Soul，再選一套團隊習慣的說法：同一支陣容，可以是牧場、朝堂或蜂巢；等級與獎盃會隨工作即時回饋。"
-    worlds:
-      title: "同一支陣容，九種叫法"
-      labels:
-        agent: "Agent"
-        group: "小組"
-        job: "任務"
-        log: "日誌"
-      items:
-        agents:
-          name: "AgentCLI 基線"
-          agent: "Agent"
-          group: "協作組"
-          job: "作業"
-          log: "活動歷史"
-        cattleRanching:
-          name: "牛馬養殖"
-          agent: "牛馬"
-          group: "牧場"
-          job: "磨坊"
-          log: "搬磚記錄"
-        animeAcademy:
-          name: "二次元學院"
-          agent: "學員"
-          group: "同窗小隊"
-          job: "任務簡報"
-          log: "戰鬥記錄"
-        imperialCourt:
-          name: "帝王朝堂"
-          agent: "臣工"
-          group: "中書班"
-          job: "詔令"
-          log: "奏報檔"
-        alienLaboratory:
-          name: "外星實驗室"
-          agent: "研究員"
-          group: "遠徵單元"
-          job: "實驗"
-          log: "信號檔案"
-        hiveColony:
-          name: "蜂巢群落"
-          agent: "工蜂"
-          group: "巢室群組"
-          job: "採粉任務"
-          log: "蜂群紀事"
-        oceanSphereColony:
-          name: "海洋穹頂殖民地"
-          agent: "建造員"
-          group: "紀念碑公會"
-          job: "建造階段"
-          log: "進度帳簿"
-        clockworkWorkshop:
-          name: "發條工坊"
-          agent: "侍務員"
-          group: "宅邸班次"
-          job: "侍務單"
-          log: "鈴鐺日誌"
-        pastoralPlanting:
-          name: "田園種植"
-          agent: "種植員"
-          group: "田壟班組"
-          job: "耕作週期"
-          log: "作物日誌"
-    agents:
-      caption: "示例 Agent"
-      items:
-        strategist:
-          name: "Spec Strategist"
-          trait: "規範審閱"
-        runner:
-          name: "Patch Runner"
-          trait: "補丁修復"
-        artist:
-          name: "Prompt Artist"
-          trait: "Prompt 風格"
-    progress:
-      title: "看得見的進度"
-      token: "每消耗 1 億 Token 升一級，里程碑會在狀態列提示"
-      achievements: "每日成就"
-      tiers:
-        star: "星"
-        moon: "月"
-        sun: "日"
-        crown: "冠"
+      more: 另外也支援
+  workspace:
+    title: 工作台
+    subtitle: 儲存庫、資料、技能與提交，收進同一個專案
+    description: 圍繞改動的東西留在同一個地方：MonoSpecs 把多個儲存庫當作一個專案，Vault 帶入儲存庫之外的資料，Skills 匯集 Agent 能用的技能，Super Commit 把結果整理成清晰的提交。
+    items:
+      monospecs: 多個儲存庫當作一個專案。規格集中在主儲存庫，每個提案可選擇涉及哪些儲存庫。
+      vault: 儲存庫之外、允許 HagiCode 瀏覽的資料夾。標記為可編輯才會寫入，否則只作唯讀參考。
+      skills: 這台機器上可用的技能集中在一個入口：Dashboard、Library 與 Sources。
+      superCommit: 把相關改動依 Conventional Commits 分組，提交到正確的儲存庫。
+    note: 成就、日報與 Token 指標只是選用的輔助回饋；不使用它們，HagiCode 仍是一般的開發工具。
 productOverviewVideo:
   title: 在深入功能導覽前先認識 HagiCode
 videoShowcase:

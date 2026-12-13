@@ -1,41 +1,9 @@
 hero:
-  headline: "Faites passer le codage IA du chat à un flux de propositions vérifiable et réutilisable"
-  subheadline: "Chaque changement suit Proposition → Exécution → Archive : on aligne le plan avant de toucher au code, puis l'expérience devient connaissance d'équipe."
+  headline: "Comprendre le dépôt, cadrer le périmètre, puis exécuter de façon traçable"
+  subheadline: "Un espace de travail IA pour le développement de projets. Gardez les CLI d'agents et les modèles que vous utilisez déjà : sessions en lecture seule pour comprendre, propositions pour les changements plus larges, plusieurs dépôts gérés comme un seul projet."
   storeRecommended: "Recommandé"
   storeNote: Abonnez-vous via le Microsoft Store pour rester sur la version la plus récente.
-  tagline: Gagnez en efficacité avec des outils de code pilotés par l'IA
-  description: HagiCode aide les développeurs à se concentrer sur le code plutôt que sur les tâches répétitives
   ctaButton: Commencer
-  taglines:
-    smart: Intelligent · Efficace · Intéressant
-    aiDriven: Orchestré par l'IA · Multi-Agent en parallèle
-    openspec: OpenSpec · Révolution du workflow
-    multiThread: Multi-Agent · Multi-instance
-  lunarTaglines:
-    happyNewYear: Bonne année · Année du cheval
-    aiPowered: IA au service du progrès · Le code vers la réussite
-    smartCoding: Smart coding · Meilleurs vœux
-    openspecLuck: OpenSpec · Prospérité et réussite
-    efficiency: Efficacité doublée · Bonne fortune
-  problem: Les outils de coding IA traditionnels ont des
-  painPoint: points faibles
-  painPoints: ': contexte limité, sessions désordonnées et manque de collaboration.'
-  solution: HagiCode redéfinit l'expérience du coding IA avec
-  features:
-    - le workflow OpenSpec
-    - l'exécution multi-agent et multi-instance
-    - des interactions d’interface riches et pratiques
-  redefine: .
-  valueCards:
-    smart:
-      title: Intelligent
-      description: OpenSpec fait passer les idées à l'exécution plus vite.
-    efficient:
-      title: Efficace
-      description: L'exécution multi-agent transforme l'attente en débit réel.
-    interesting:
-      title: Intéressant
-      description: Les interactions d’interface facilitent la planification, l’exécution des agents et les projets.
   buttons:
     desktopApp: Installer l'application Desktop
     learnMore: En savoir plus
@@ -45,11 +13,27 @@ hero:
     title: Rejoindre le groupe de support technique
     description: Groupe QQ de support technique HagiCode
     joinButton: Rejoindre maintenant
-  secondaryLine: HagiCode prend en charge les principaux Agent, augmente l'efficacité de gestion parallèle et réduit les hallucinations grâce à OpenSpec.
+  infographic:
+    alt: "Parcours HagiCode : comprendre d'abord avec des sessions en lecture seule, cadrer avec les propositions et MonoSpecs, exécuter plusieurs CLI d'agents en parallèle et les suivre sur un tableau, puis garder le contexte avec Super Commit et les archives."
+    agentsLabel: Votre CLI d'agent, inchangée
+    sessions: Sessions
+    stages:
+      understand:
+        title: Comprendre d'abord
+        caption: Sessions en lecture seule par défaut
+      scope:
+        title: Cadrer ensuite
+        caption: Propositions et MonoSpecs sur plusieurs dépôts
+      execute:
+        title: Exécuter et suivre
+        caption: Plusieurs agents en parallèle, un tableau
+      keep:
+        title: Garder le contexte
+        caption: Super Commit et archives
 features:
   showcase:
     title: "Conçu pour le vrai travail de développement"
-    subtitle: "Les propositions gardent chaque changement vérifiable, les agents en parallèle font avancer le travail"
+    subtitle: "Les propositions rendent chaque changement relisible, MonoSpecs unifie le périmètre, les agents en parallèle font avancer le travail"
   smart:
     title: Intelligent
     subtitle: "D'abord proposer, ensuite exécuter : chaque changement laisse une trace"
@@ -107,7 +91,7 @@ features:
             - Construire la fonctionnalité B
             - Corriger une régression
         router:
-          name: Qwen · GLM
+          name: Kimi
           role: Analyse / support
           instances:
             - Tracer un problème
@@ -127,93 +111,17 @@ features:
         questions: "Questions dans HagiCode"
         strengths: "Points forts"
         compare: "Lire la comparaison complète"
-  interesting:
-    title: Intéressant
-    subtitle: "Chaque agent a un visage, une personnalité et un monde à lui"
-    description: "Donnez à chaque agent un avatar, un Trait et une Soul, puis choisissez le vocabulaire de votre équipe. La même équipe se lit en ranch, en cour impériale ou en ruche, et niveaux et trophées récompensent le travail au fil de l'eau."
-    worlds:
-      title: "Une équipe, neuf façons de la nommer"
-      labels:
-        agent: "Agent"
-        group: "Groupe"
-        job: "Tâche"
-        log: "Journal"
-      items:
-        agents:
-          name: "Ligne de base AgentCLI"
-          agent: "Agent"
-          group: "Groupe de travail"
-          job: "Emploi"
-          log: "Historique d'activité"
-        cattleRanching:
-          name: "Ranch de chevaux de trait"
-          agent: "Cheval de bataille"
-          group: "Ranch"
-          job: "Moulin"
-          log: "Journal de mouture"
-        animeAcademy:
-          name: "Académie d'Anime"
-          agent: "Cadet"
-          group: "Équipe de classe"
-          job: "Présentation de la mission"
-          log: "Journal de bataille"
-        imperialCourt:
-          name: "Cour Impériale"
-          agent: "Ministre"
-          group: "Grand Secrétariat"
-          job: "Décret"
-          log: "Archives commémoratives"
-        alienLaboratory:
-          name: "Laboratoire extraterrestre"
-          agent: "Synthé"
-          group: "Cellule d'expédition"
-          job: "Expérimenter"
-          log: "Archives de signaux"
-        hiveColony:
-          name: "Colonie de ruche"
-          agent: "Ouvrier"
-          group: "Cluster en nid d'abeille"
-          job: "Course de pollen"
-          log: "Chronique de l'essaim"
-        oceanSphereColony:
-          name: "Colonie de la sphère océanique"
-          agent: "Constructeur"
-          group: "Guilde des monuments"
-          job: "Étape de construction"
-          log: "Grand livre de progression"
-        clockworkWorkshop:
-          name: "Atelier d'horlogerie"
-          agent: "Préposé"
-          group: "Changement de manoir"
-          job: "Appel de service"
-          log: "Grand livre de cloche"
-        pastoralPlanting:
-          name: "Plantation pastorale"
-          agent: "Producteur"
-          group: "Rangée de verger"
-          job: "Cycle de récolte"
-          log: "Journal des cultures"
-    agents:
-      caption: "Agents d'exemple"
-      items:
-        strategist:
-          name: "Spec Strategist"
-          trait: "Revue de spec"
-        runner:
-          name: "Patch Runner"
-          trait: "Correction de patchs"
-        artist:
-          name: "Prompt Artist"
-          trait: "Style de prompt"
-    progress:
-      title: "Une progression qui se voit"
-      token: "Un niveau tous les 100 M de tokens, avec un signal d'étape dans la barre d'état"
-      achievements: "Réalisations quotidiennes"
-      tiers:
-        star: "Étoile"
-        moon: "Lune"
-        sun: "Soleil"
-        crown: "Couronne"
+      more: Aussi pris en charge
+  workspace:
+    title: Espace de travail
+    subtitle: Dépôts, références, skills et commits dans un seul projet
+    description: "Tout ce qui entoure le changement reste au même endroit : MonoSpecs traite plusieurs dépôts comme un projet, Vault apporte les documents extérieurs, Skills rassemble ce que vos agents savent faire, et Super Commit transforme le résultat en commits propres."
+    items:
+      monospecs: Plusieurs dépôts, un seul projet. Les spécifications vivent dans le dépôt principal et chaque proposition choisit les dépôts concernés.
+      vault: Des dossiers hors du dépôt que HagiCode peut parcourir. En lecture seule, sauf si vous en marquez un comme modifiable.
+      skills: "Un seul panneau pour les skills de cette machine : tableau de bord, bibliothèque et sources."
+      superCommit: Regroupe les changements liés en Conventional Commits, dans le bon dépôt.
+    note: Les succès, les rapports quotidiens et les indicateurs de tokens sont facultatifs. HagiCode reste un outil de développement ordinaire sans eux.
 productOverviewVideo:
   title: Comprendre HagiCode avant la visite des fonctionnalités
 videoShowcase:

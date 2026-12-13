@@ -1,41 +1,9 @@
 hero:
-  headline: "KI-Coding vom Chat zum prüfbaren, wiederverwendbaren Vorschlags-Workflow"
-  subheadline: "Jede Änderung durchläuft Vorschlag → Umsetzung → Archiv: erst den Plan abstimmen, dann Code anfassen – und das Gelernte als Teamwissen bewahren."
+  headline: "Erst das Repository verstehen, dann den Umfang festlegen, dann nachvollziehbar ausführen"
+  subheadline: "Ein KI-Arbeitsplatz für die Projektentwicklung. Nutzen Sie Ihre vorhandenen Agent-CLIs und Modelle weiter: schreibgeschützte Sitzungen zum Verstehen, Vorschläge für größere Änderungen und mehrere Repositories als ein Projekt."
   storeRecommended: "Empfohlen"
   storeNote: Abonnieren Sie über den Microsoft Store, um immer auf dem neuesten Stand zu bleiben.
-  tagline: Entwicklungsleistung mit KI-gestützten Coding-Tools steigern
-  description: HagiCode hilft Entwicklern, sich auf Code statt auf wiederkehrende Arbeit zu konzentrieren
   ctaButton: Jetzt starten
-  taglines:
-    smart: Smart · Effizient · Interessant
-    aiDriven: KI-Orchestrierung · Multi-Agent-parallel
-    openspec: OpenSpec · Workflow-Revolution
-    multiThread: Multi-Agent · Multi-Instanz
-  lunarTaglines:
-    happyNewYear: Frohes neues Jahr · Jahr des Pferdes
-    aiPowered: KI-gestärkt · Code zum Erfolg
-    smartCoding: Smartes Coding · Beste Wünsche
-    openspecLuck: OpenSpec · Wohlstand und Erfolg
-    efficiency: Doppelte Effizienz · Viel Glück
-  problem: Traditionelle KI-Coding-Tools haben
-  painPoint: Schwachstellen
-  painPoints: ': begrenzten Kontext, chaotische Sitzungen und zu wenig Zusammenarbeit.'
-  solution: HagiCode definiert das KI-Coding-Erlebnis mit
-  features:
-    - OpenSpec-Workflow
-    - Multi-Agent-Multi-Instanz-Ausführung
-    - vielseitige und komfortable UI-Interaktionen
-  redefine: neu.
-  valueCards:
-    smart:
-      title: Smart
-      description: OpenSpec bringt Ideen schneller in die Umsetzung.
-    efficient:
-      title: Effizient
-      description: Multi-Agent-Ausführung macht aus Wartezeit echten Durchsatz.
-    interesting:
-      title: Interessant
-      description: UI-Interaktionen erleichtern Planung, Agent-Ausführung und Projektarbeit.
   buttons:
     desktopApp: Desktop-App installieren
     learnMore: Mehr erfahren
@@ -45,11 +13,27 @@ hero:
     title: Technischer Support-Gruppe beitreten
     description: HagiCode QQ-Gruppe für technischen Support
     joinButton: Jetzt beitreten
-  secondaryLine: HagiCode unterstützt die wichtigsten Agenten, verdoppelt die Effizienz paralleler Verwaltung und reduziert Halluzinationen mit OpenSpec.
+  infographic:
+    alt: "HagiCode-Ablauf: erst mit schreibgeschützten Sitzungen verstehen, den Umfang mit Vorschlägen und MonoSpecs festlegen, viele Agent-CLIs parallel ausführen und auf einem Board verfolgen, den Kontext mit Super Commit und Archiv bewahren."
+    agentsLabel: Ihre Agent-CLI, wie gewohnt
+    sessions: Sitzungen
+    stages:
+      understand:
+        title: Erst verstehen
+        caption: Normale Sitzungen sind schreibgeschützt
+      scope:
+        title: Umfang festlegen
+        caption: Vorschläge und MonoSpecs über mehrere Repos
+      execute:
+        title: Ausführen und verfolgen
+        caption: Viele Agents parallel, ein Board
+      keep:
+        title: Kontext bewahren
+        caption: Super Commit und Archiv
 features:
   showcase:
     title: "Gemacht für echte Entwicklungsarbeit"
-    subtitle: "Vorschläge halten jede Änderung prüfbar, parallele Agenten halten die Arbeit in Bewegung"
+    subtitle: "Vorschläge machen Änderungen prüfbar, MonoSpecs legt den Umfang fest, parallele Agents halten die Arbeit in Bewegung"
   smart:
     title: Smart
     subtitle: "Erst vorschlagen, dann ausführen: Jede Änderung hinterlässt eine Spur"
@@ -107,7 +91,7 @@ features:
             - Feature B bauen
             - Regression beheben
         router:
-          name: Qwen · GLM
+          name: Kimi
           role: Analyse / Support
           instances:
             - Problem verfolgen
@@ -127,93 +111,17 @@ features:
         questions: "Rückfragen in HagiCode"
         strengths: "Bekannt für"
         compare: "Vollständigen Vergleich lesen"
-  interesting:
-    title: Interessant
-    subtitle: "Jeder Agent bekommt ein Gesicht, eine Persönlichkeit und eine Welt"
-    description: "Geben Sie jedem Agent Avatar, Trait und Soul und wählen Sie das Vokabular Ihres Teams. Dieselbe Besetzung liest sich als Ranch, Kaiserhof oder Bienenstock – und Level und Trophäen belohnen die Arbeit, während sie passiert."
-    worlds:
-      title: "Eine Besetzung, neun Namen dafür"
-      labels:
-        agent: "Agent"
-        group: "Gruppe"
-        job: "Aufgabe"
-        log: "Protokoll"
-      items:
-        agents:
-          name: "AgentCLI-Basislinie"
-          agent: "Agent"
-          group: "Arbeitsgruppe"
-          job: "Arbeit"
-          log: "Aktivitätsverlauf"
-        cattleRanching:
-          name: "Arbeitspferd-Ranch"
-          agent: "Arbeitstier"
-          group: "Ranch"
-          job: "Mühle"
-          log: "Protokoll schleifen"
-        animeAcademy:
-          name: "Anime-Akademie"
-          agent: "Kadett"
-          group: "Klassenkamerad"
-          job: "Missionsbrief"
-          log: "Kampfprotokoll"
-        imperialCourt:
-          name: "Kaiserlicher Hof"
-          agent: "Minister"
-          group: "Großes Sekretariat"
-          job: "Dekret"
-          log: "Gedenkarchiv"
-        alienLaboratory:
-          name: "Außerirdisches Labor"
-          agent: "Synth"
-          group: "Expeditionszelle"
-          job: "Experimentieren"
-          log: "Signalarchiv"
-        hiveColony:
-          name: "Bienenstockkolonie"
-          agent: "Arbeiter"
-          group: "Wabencluster"
-          job: "Pollenflug"
-          log: "Schwarmchronik"
-        oceanSphereColony:
-          name: "Ozeansphärenkolonie"
-          agent: "Baumeister"
-          group: "Denkmalgilde"
-          job: "Bauphase"
-          log: "Fortschrittsbuch"
-        clockworkWorkshop:
-          name: "Uhrwerk-Werkstatt"
-          agent: "Begleiter"
-          group: "Herrenhausschicht"
-          job: "Pflichtruf"
-          log: "Glockenbuch"
-        pastoralPlanting:
-          name: "Pastorale Bepflanzung"
-          agent: "Züchter"
-          group: "Obstgartenreihe"
-          job: "Erntezyklus"
-          log: "Erntetagebuch"
-    agents:
-      caption: "Beispiel-Agents"
-      items:
-        strategist:
-          name: "Spec Strategist"
-          trait: "Spec-Review"
-        runner:
-          name: "Patch Runner"
-          trait: "Patch-Fixes"
-        artist:
-          name: "Prompt Artist"
-          trait: "Prompt-Stil"
-    progress:
-      title: "Fortschritt, den man spürt"
-      token: "Alle 100 Mio. Tokens ein Level, Meilensteine meldet die Statusleiste"
-      achievements: "Tägliche Erfolge"
-      tiers:
-        star: "Stern"
-        moon: "Mond"
-        sun: "Sonne"
-        crown: "Krone"
+      more: Außerdem unterstützt
+  workspace:
+    title: Arbeitsbereich
+    subtitle: Repositories, Unterlagen, Skills und Commits in einem Projekt
+    description: "Alles rund um die Änderung bleibt an einem Ort: MonoSpecs behandelt mehrere Repositories als ein Projekt, Vault holt Material von außerhalb herein, Skills bündelt, was Ihre Agents können, und Super Commit macht aus dem Ergebnis saubere Commits."
+    items:
+      monospecs: Mehrere Repositories, ein Projekt. Die Spezifikationen liegen im Haupt-Repository, ein Vorschlag wählt die betroffenen Repos.
+      vault: Ordner außerhalb des Repositorys, die HagiCode durchsuchen darf. Schreibgeschützt, solange Sie ihn nicht als bearbeitbar markieren.
+      skills: "Ein Bereich für alle Skills auf diesem Rechner: Dashboard, Bibliothek und Quellen."
+      superCommit: Fasst zusammengehörige Änderungen zu Conventional Commits zusammen, im richtigen Repository.
+    note: Erfolge, Tagesberichte und Token-Kennzahlen sind optionale Extras. HagiCode funktioniert auch ohne sie als gewöhnliches Entwicklungswerkzeug.
 productOverviewVideo:
   title: Lernen Sie HagiCode kennen, bevor Sie die Funktions-Tour starten
 videoShowcase:

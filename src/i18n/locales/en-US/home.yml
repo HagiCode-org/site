@@ -1,41 +1,9 @@
 hero:
-  headline: "Turn AI coding from open-ended chat into reviewable, reusable proposals"
-  subheadline: "Every change moves through Proposal → Execution → Archive: align on the plan before touching code, then keep what you learned as team knowledge."
+  headline: "Understand the repo, set the scope, then execute changes you can trace"
+  subheadline: "An AI workspace for project development. Keep the Agent CLIs and models you already use: read-only sessions to understand, proposals for bigger changes, and several repositories managed as one project."
   storeRecommended: "Recommended"
   storeNote: Subscribe on Microsoft Store to stay on the latest version.
-  tagline: Boost development efficiency with AI-powered coding tools
-  description: HagiCode helps developers focus on code, not repetitive work
   ctaButton: Get Started
-  taglines:
-    smart: Smart · Efficient · Interesting
-    aiDriven: AI Orchestrated · Multi-Agent Parallel
-    openspec: OpenSpec · Workflow Revolution
-    multiThread: Multi-Agent · Multi-Instance
-  lunarTaglines:
-    happyNewYear: Happy New Year · Year of the Horse
-    aiPowered: AI Empowered · Code to Success
-    smartCoding: Smart Coding · Best Wishes
-    openspecLuck: OpenSpec · Prosperity and Success
-    efficiency: Double Efficiency · Good Fortune
-  problem: Traditional AI coding tools have
-  painPoint: pain points
-  painPoints: ': limited context, messy sessions, lack of collaboration.'
-  solution: HagiCode redefines AI coding experience with
-  features:
-    - OpenSpec workflow
-    - multi-agent multi-instance execution
-    - rich, convenient UI interactions
-  redefine: .
-  valueCards:
-    smart:
-      title: Smart
-      description: OpenSpec moves ideas into execution faster.
-    efficient:
-      title: Efficient
-      description: Multi-agent execution turns waiting into throughput.
-    interesting:
-      title: Interesting
-      description: Rich UI interactions make planning, agent work, and projects easier to follow.
   buttons:
     desktopApp: Install Desktop App
     learnMore: Learn More
@@ -45,11 +13,27 @@ hero:
     title: Join Technical Support Group
     description: HagiCode Technical Support QQ Group
     joinButton: Join Now
-  secondaryLine: HagiCode supports mainstream agents, doubles parallel management efficiency, and reduces hallucinations with OpenSpec.
+  infographic:
+    alt: "HagiCode workflow: understand first with read-only sessions, set the scope with proposals and MonoSpecs, run many Agent CLIs in parallel and track them on one board, then keep the context with Super Commit and archives."
+    agentsLabel: Bring your own Agent CLI
+    sessions: Sessions
+    stages:
+      understand:
+        title: Understand first
+        caption: Chat sessions are read-only by default
+      scope:
+        title: Then set scope
+        caption: Proposals and MonoSpecs span your repos
+      execute:
+        title: Run and track
+        caption: Many agents in parallel, one board
+      keep:
+        title: Keep the context
+        caption: Super Commit and archives
 features:
   showcase:
     title: "Built for real development work"
-    subtitle: "Proposals keep every change reviewable; parallel agents keep the work moving"
+    subtitle: "Proposals make every change reviewable, MonoSpecs unifies the scope, and agents in parallel keep the work moving"
   smart:
     title: Smart
     subtitle: "Propose first, execute second: every change leaves a trail"
@@ -107,7 +91,7 @@ features:
             - Build feature B
             - Regression fix
         router:
-          name: Qwen · GLM
+          name: Kimi
           role: Analysis / support
           instances:
             - Trace issue
@@ -127,93 +111,17 @@ features:
         questions: "Questions in HagiCode"
         strengths: "Known for"
         compare: "Read the full comparison"
-  interesting:
-    title: Interesting
-    subtitle: "Every agent gets a face, a personality and a world to live in"
-    description: "Give each agent an avatar, Trait and Soul, then choose the vocabulary your team speaks. The same lineup reads as a ranch, an imperial court or a hive, and levels and trophies reward the work as it happens."
-    worlds:
-      title: "One lineup, nine ways to name it"
-      labels:
-        agent: "Agent"
-        group: "Group"
-        job: "Job"
-        log: "Log"
-      items:
-        agents:
-          name: "AgentCLI Baseline"
-          agent: "Agent"
-          group: "Working Group"
-          job: "Job"
-          log: "Activity History"
-        cattleRanching:
-          name: "Workhorse Ranch"
-          agent: "Workhorse"
-          group: "Ranch"
-          job: "Mill"
-          log: "Grind Log"
-        animeAcademy:
-          name: "Anime Academy"
-          agent: "Cadet"
-          group: "Homeroom Squad"
-          job: "Mission Brief"
-          log: "Battle Log"
-        imperialCourt:
-          name: "Imperial Court"
-          agent: "Minister"
-          group: "Grand Secretariat"
-          job: "Decree"
-          log: "Memorial Archive"
-        alienLaboratory:
-          name: "Alien Laboratory"
-          agent: "Synth"
-          group: "Expedition Cell"
-          job: "Experiment"
-          log: "Signal Archive"
-        hiveColony:
-          name: "Hive Colony"
-          agent: "Worker"
-          group: "Honeycomb Cluster"
-          job: "Pollen Run"
-          log: "Swarm Chronicle"
-        oceanSphereColony:
-          name: "Ocean Sphere Colony"
-          agent: "Builder"
-          group: "Monument Guild"
-          job: "Build Stage"
-          log: "Progress Ledger"
-        clockworkWorkshop:
-          name: "Clockwork Workshop"
-          agent: "Attendant"
-          group: "Manor Shift"
-          job: "Duty Call"
-          log: "Bell Ledger"
-        pastoralPlanting:
-          name: "Pastoral Planting"
-          agent: "Grower"
-          group: "Orchard Row"
-          job: "Harvest Cycle"
-          log: "Crop Journal"
-    agents:
-      caption: "Example agents"
-      items:
-        strategist:
-          name: "Spec Strategist"
-          trait: "Spec review"
-        runner:
-          name: "Patch Runner"
-          trait: "Patch fixing"
-        artist:
-          name: "Prompt Artist"
-          trait: "Prompt styling"
-    progress:
-      title: "Progress you can feel"
-      token: "Every 100M tokens is one level, with a milestone cue in the status bar"
-      achievements: "Daily Achievements"
-      tiers:
-        star: "Star"
-        moon: "Moon"
-        sun: "Sun"
-        crown: "Crown"
+      more: Also supported
+  workspace:
+    title: Workspace
+    subtitle: Repositories, references, skills and commits in one project
+    description: "Everything around the change stays in one place: MonoSpecs treats several repositories as one project, Vault brings in material from outside them, Skills gathers what your agents can use, and Super Commit turns the result into clean commits."
+    items:
+      monospecs: Several repositories, one project. Specs live in the main repository and each proposal picks the repos it touches.
+      vault: Folders outside the repo that HagiCode may browse. Read-only unless you mark one editable.
+      skills: "One panel for the skills on this machine: dashboard, library and sources."
+      superCommit: Groups related changes into Conventional Commits, in the right repository.
+    note: Achievements, daily reports and token metrics are optional extras. HagiCode works as an ordinary dev tool without them.
 productOverviewVideo:
   title: Understand HagiCode before the feature tour
 videoShowcase:
