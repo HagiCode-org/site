@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vite-plus/test'
@@ -15,6 +15,12 @@ const R2_ORIGIN = 'img-gen.hagicode.com'
 const POOL_MIN_ENTRIES = 12
 const POOL_MAX_ENTRIES = 200
 const MAX_RENDITION_WIDTH = 960
+
+// The manifest may hold no entries (no homepage card takes an R2 image now), so its JSON type is too narrow to filter.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const manifestEntries = manifest.entries as unknown as Array<Record<string, any>>
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const manifestPools = manifest.pools as unknown as Record<string, any>
 
 interface VendoredEntry {
   id: string
@@ -37,10 +43,12 @@ interface RemoteEntry {
   byteCap: number
   decorative: boolean
 }
-const vendored = manifest.entries.filter((entry) => entry.class === 'vendored') as unknown as VendoredEntry[]
-const remote = manifest.entries.filter((entry) => entry.class === 'rotating-remote') as unknown as RemoteEntry[]
+const vendored = manifestEntries.filter((entry) => entry.class === 'vendored') as unknown as VendoredEntry[]
+const remote = manifestEntries.filter((entry) => entry.class === 'rotating-remote') as unknown as RemoteEntry[]
 
 function walk(dir: string): string[] {
+  // No homepage card takes an R2 image now, so src/assets/r2 may not exist; that is an empty listing, not an error.
+  if (!existsSync(dir)) return []
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const path = join(dir, entry.name)
     return entry.isDirectory() ? walk(path) : [path]
@@ -86,7 +94,7 @@ describe('r2-images manifest', () => {
   })
 
   it('gives every entry a surface and the right marking', () => {
-    for (const entry of manifest.entries) {
+    for (const entry of manifestEntries) {
       expect(entry.surface, entry.id).toMatch(/^(home|about|site-footer)/)
       const alt = (entry as { alt?: Record<string, string> }).alt
       if (entry.decorative) {
@@ -117,8 +125,8 @@ describe('r2-images manifest', () => {
   it('reads every rotating remote frame from the manifest, in a source file that names the class', () => {
     const readers = sourceFiles().filter((file) => readFileSync(file, 'utf8').includes("'rotating-remote'"))
 
-    expect(remote.length).toBeGreaterThan(0)
-    expect(readers.length).toBeGreaterThan(0)
+    // With no rotating remote frame in the manifest there is nothing for a reader to name.
+    if (remote.length > 0) expect(readers.length).toBeGreaterThan(0)
     for (const entry of remote) {
       expect(entry.file, `${entry.id} must have no vendored file`).toBeNull()
       expect(entry.byteCap, `${entry.id} needs a byte cap`).toBeGreaterThan(0)
@@ -127,10 +135,10 @@ describe('r2-images manifest', () => {
   })
 
   it('keeps every pool referenced, outside every entry, and within its entry count', () => {
-    const entryKeys = new Set(manifest.entries.map((entry) => entry.objectKey))
+    const entryKeys = new Set(manifestEntries.map((entry) => entry.objectKey))
 
-    for (const [name, pool] of Object.entries(manifest.pools)) {
-      const users = manifest.entries.filter((entry) => entry.pool === name)
+    for (const [name, pool] of Object.entries(manifestPools)) {
+      const users = manifestEntries.filter((entry) => entry.pool === name)
       expect(users.length, `pool ${name} is used by no entry`).toBeGreaterThan(0)
       expect(
         users.every((entry) => entry.decorative),
@@ -139,7 +147,7 @@ describe('r2-images manifest', () => {
       expect(pool.entries.length, `pool ${name} entry count`).toBeGreaterThanOrEqual(POOL_MIN_ENTRIES)
       expect(pool.entries.length, `pool ${name} entry count`).toBeLessThanOrEqual(POOL_MAX_ENTRIES)
 
-      const keys = pool.entries.map((item) => item.objectKey)
+      const keys = pool.entries.map((item: { objectKey: string }) => item.objectKey)
       expect(new Set(keys).size, `pool ${name} lists a key twice`).toBe(keys.length)
       for (const item of pool.entries) {
         expect(item.objectKey.startsWith(`${pool.album}/`), `${item.objectKey} is outside ${pool.album}`).toBe(true)
