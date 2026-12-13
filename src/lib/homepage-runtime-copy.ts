@@ -29,34 +29,12 @@ export interface HomepageHeroCopy {
   subheadline: string
   storeRecommended: string
   storeNote: string
-  tagline: string
-  description: string
-  secondaryLine: string
-  taglines: {
-    smart: string
-    aiDriven: string
-    openspec: string
-    multiThread: string
-  }
-  problem: string
-  painPoint: string
-  painPoints: string
-  solution: string
-  features: string[]
-  redefine: string
-  valueCards: {
-    smart: {
-      title: string
-      description: string
-    }
-    efficient: {
-      title: string
-      description: string
-    }
-    interesting: {
-      title: string
-      description: string
-    }
+  /** Copy for the hero infographic: the image carries the labels, this is its text alternative and its build input. */
+  infographic: {
+    alt: string
+    agentsLabel: string
+    sessions: string
+    stages: Array<{ key: 'understand' | 'scope' | 'execute' | 'keep'; title: string; caption: string }>
   }
   buttons: {
     desktopApp: string
@@ -138,38 +116,15 @@ export function getHomepageHeroCopy(locale: SiteLocale): HomepageHeroCopy {
     subheadline: requireLocaleResourceString(resolvedLocale, 'home', 'hero.subheadline'),
     storeRecommended: requireLocaleResourceString(resolvedLocale, 'home', 'hero.storeRecommended'),
     storeNote: requireLocaleResourceString(resolvedLocale, 'home', 'hero.storeNote'),
-    tagline: requireLocaleResourceString(resolvedLocale, 'home', 'hero.tagline'),
-    description: requireLocaleResourceString(resolvedLocale, 'home', 'hero.description'),
-    secondaryLine: requireLocaleResourceString(resolvedLocale, 'home', 'hero.secondaryLine'),
-    taglines: {
-      smart: requireLocaleResourceString(resolvedLocale, 'home', 'hero.taglines.smart'),
-      aiDriven: requireLocaleResourceString(resolvedLocale, 'home', 'hero.taglines.aiDriven'),
-      openspec: requireLocaleResourceString(resolvedLocale, 'home', 'hero.taglines.openspec'),
-      multiThread: requireLocaleResourceString(resolvedLocale, 'home', 'hero.taglines.multiThread'),
-    },
-    problem: requireLocaleResourceString(resolvedLocale, 'home', 'hero.problem'),
-    painPoint: requireLocaleResourceString(resolvedLocale, 'home', 'hero.painPoint'),
-    painPoints: requireLocaleResourceString(resolvedLocale, 'home', 'hero.painPoints'),
-    solution: requireLocaleResourceString(resolvedLocale, 'home', 'hero.solution'),
-    features: [
-      requireLocaleResourceString(resolvedLocale, 'home', 'hero.features.0'),
-      requireLocaleResourceString(resolvedLocale, 'home', 'hero.features.1'),
-      requireLocaleResourceString(resolvedLocale, 'home', 'hero.features.2'),
-    ],
-    redefine: requireLocaleResourceString(resolvedLocale, 'home', 'hero.redefine'),
-    valueCards: {
-      smart: {
-        title: requireLocaleResourceString(resolvedLocale, 'home', 'hero.valueCards.smart.title'),
-        description: requireLocaleResourceString(resolvedLocale, 'home', 'hero.valueCards.smart.description'),
-      },
-      efficient: {
-        title: requireLocaleResourceString(resolvedLocale, 'home', 'hero.valueCards.efficient.title'),
-        description: requireLocaleResourceString(resolvedLocale, 'home', 'hero.valueCards.efficient.description'),
-      },
-      interesting: {
-        title: requireLocaleResourceString(resolvedLocale, 'home', 'hero.valueCards.interesting.title'),
-        description: requireLocaleResourceString(resolvedLocale, 'home', 'hero.valueCards.interesting.description'),
-      },
+    infographic: {
+      alt: requireLocaleResourceString(resolvedLocale, 'home', 'hero.infographic.alt'),
+      agentsLabel: requireLocaleResourceString(resolvedLocale, 'home', 'hero.infographic.agentsLabel'),
+      sessions: requireLocaleResourceString(resolvedLocale, 'home', 'hero.infographic.sessions'),
+      stages: (['understand', 'scope', 'execute', 'keep'] as const).map((key) => ({
+        key,
+        title: requireLocaleResourceString(resolvedLocale, 'home', `hero.infographic.stages.${key}.title`),
+        caption: requireLocaleResourceString(resolvedLocale, 'home', `hero.infographic.stages.${key}.caption`),
+      })),
     },
     buttons: {
       desktopApp: requireLocaleResourceString(resolvedLocale, 'home', 'hero.buttons.desktopApp'),

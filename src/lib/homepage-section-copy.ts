@@ -70,21 +70,6 @@ export interface HomepageShowcaseCopy {
   screenshots: HomepageShowcaseScreenshotCopy[]
 }
 
-/** Terminology worlds of the product's Document Subject Themes, in the order the product lists them. */
-export const HOMEPAGE_WORLD_KEYS = [
-  'agents',
-  'cattleRanching',
-  'animeAcademy',
-  'imperialCourt',
-  'alienLaboratory',
-  'hiveColony',
-  'oceanSphereColony',
-  'clockworkWorkshop',
-  'pastoralPlanting',
-] as const
-
-export type HomepageWorldKey = (typeof HOMEPAGE_WORLD_KEYS)[number]
-
 /**
  * One Agent CLI as the homepage CLI bay shows it. Every field comes from that CLI's own comparison
  * article (see `getHomepageCliProfiles`), so the homepage states nothing the article does not.
@@ -133,6 +118,7 @@ export interface HomepageFeaturesCopy {
     cliBay: {
       title: string
       hint: string
+      more: string
       chain: { agent: string; model: string }
       labels: Record<'whatItIs' | 'models' | 'runsOn' | 'start' | 'questions' | 'strengths' | 'compare', string>
     }
@@ -148,36 +134,12 @@ export interface HomepageFeaturesCopy {
       }>
     }
   }
-  interesting: {
+  workspace: {
     title: string
     subtitle: string
     description: string
-    worlds: {
-      title: string
-      labels: Record<'agent' | 'group' | 'job' | 'log', string>
-      items: Array<{
-        key: HomepageWorldKey
-        name: string
-        agent: string
-        group: string
-        job: string
-        log: string
-      }>
-    }
-    agents: {
-      caption: string
-      items: Array<{
-        key: string
-        name: string
-        trait: string
-      }>
-    }
-    progress: {
-      title: string
-      token: string
-      achievements: string
-      tiers: Record<'star' | 'moon' | 'sun' | 'crown', string>
-    }
+    note: string
+    items: Array<{ key: 'monospecs' | 'vault' | 'skills' | 'superCommit'; description: string }>
   }
 }
 
@@ -240,6 +202,7 @@ export function getHomepageFeaturesCopy(locale: LocaleInput): HomepageFeaturesCo
       cliBay: {
         title: getHomeString(resolvedLocale, 'features.convenient.cliBay.title'),
         hint: getHomeString(resolvedLocale, 'features.convenient.cliBay.hint'),
+        more: getHomeString(resolvedLocale, 'features.convenient.cliBay.more'),
         chain: {
           agent: getHomeString(resolvedLocale, 'features.convenient.cliBay.chain.agent'),
           model: getHomeString(resolvedLocale, 'features.convenient.cliBay.chain.model'),
@@ -286,49 +249,15 @@ export function getHomepageFeaturesCopy(locale: LocaleInput): HomepageFeaturesCo
         ],
       },
     },
-    interesting: {
-      title: getHomeString(resolvedLocale, 'features.interesting.title'),
-      subtitle: getHomeString(resolvedLocale, 'features.interesting.subtitle'),
-      description: getHomeString(resolvedLocale, 'features.interesting.description'),
-      worlds: {
-        title: getHomeString(resolvedLocale, 'features.interesting.worlds.title'),
-        labels: {
-          agent: getHomeString(resolvedLocale, 'features.interesting.worlds.labels.agent'),
-          group: getHomeString(resolvedLocale, 'features.interesting.worlds.labels.group'),
-          job: getHomeString(resolvedLocale, 'features.interesting.worlds.labels.job'),
-          log: getHomeString(resolvedLocale, 'features.interesting.worlds.labels.log'),
-        },
-        items: HOMEPAGE_WORLD_KEYS.map((key) => {
-          const base = 'features.interesting.worlds.items.' + key + '.'
-          return {
-            key,
-            name: getHomeString(resolvedLocale, base + 'name'),
-            agent: getHomeString(resolvedLocale, base + 'agent'),
-            group: getHomeString(resolvedLocale, base + 'group'),
-            job: getHomeString(resolvedLocale, base + 'job'),
-            log: getHomeString(resolvedLocale, base + 'log'),
-          }
-        }),
-      },
-      agents: {
-        caption: getHomeString(resolvedLocale, 'features.interesting.agents.caption'),
-        items: ['strategist', 'runner', 'artist'].map((key) => ({
-          key,
-          name: getHomeString(resolvedLocale, 'features.interesting.agents.items.' + key + '.name'),
-          trait: getHomeString(resolvedLocale, 'features.interesting.agents.items.' + key + '.trait'),
-        })),
-      },
-      progress: {
-        title: getHomeString(resolvedLocale, 'features.interesting.progress.title'),
-        token: getHomeString(resolvedLocale, 'features.interesting.progress.token'),
-        achievements: getHomeString(resolvedLocale, 'features.interesting.progress.achievements'),
-        tiers: {
-          star: getHomeString(resolvedLocale, 'features.interesting.progress.tiers.star'),
-          moon: getHomeString(resolvedLocale, 'features.interesting.progress.tiers.moon'),
-          sun: getHomeString(resolvedLocale, 'features.interesting.progress.tiers.sun'),
-          crown: getHomeString(resolvedLocale, 'features.interesting.progress.tiers.crown'),
-        },
-      },
+    workspace: {
+      title: getHomeString(resolvedLocale, 'features.workspace.title'),
+      subtitle: getHomeString(resolvedLocale, 'features.workspace.subtitle'),
+      description: getHomeString(resolvedLocale, 'features.workspace.description'),
+      note: getHomeString(resolvedLocale, 'features.workspace.note'),
+      items: (['monospecs', 'vault', 'skills', 'superCommit'] as const).map((key) => ({
+        key,
+        description: getHomeString(resolvedLocale, 'features.workspace.items.' + key),
+      })),
     },
   }
 }

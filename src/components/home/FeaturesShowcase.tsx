@@ -2,16 +2,15 @@
  * FeaturesShowcase: the three focus cards of the homepage.
  *
  * - Smart: proposal-driven changes. The artifact tree shows what each OpenSpec stage writes to disk.
- * - Efficient: many agents and instances in parallel lanes instead of one queue.
- * - Interesting: Scenarios, captains, XP and the battle report.
+ * - Efficient: many agents and instances in parallel lanes instead of one queue, and the Agent CLIs HagiCode supports.
+ * - Workspace: MonoSpecs, Vault, Skills and Super Commit, the pieces around a change (Docs "core features").
  *
  * Nothing here claims a measured number. Values that illustrate a mechanic are labelled as examples in the copy.
  */
 import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import type { HomepageCliProfile, HomepageFeaturesCopy, HomepageWorldKey } from '@/lib/homepage-section-copy'
-import { pickR2PoolImage } from '@/scripts/r2-random-image'
-import { loadR2RemoteFrame } from '@/scripts/r2-remote-frame'
+import type { HomepageCliProfile, HomepageFeaturesCopy } from '@/lib/homepage-section-copy'
+import { SUPPORTED_AGENT_CLIS } from '@/lib/supported-agent-clis'
 import styles from './FeaturesShowcase.module.css'
 
 type Variants = {
@@ -22,13 +21,6 @@ type Variants = {
 
 interface IconProps {
   className?: string
-}
-
-/** Astro-resolved renditions of a vendored R2 image (AVIF, WebP and the fallback src). */
-export interface R2ImageSources {
-  avif: string
-  webp: string
-  src: string
 }
 
 interface CliIconProps {
@@ -181,6 +173,20 @@ function SupportedCliIcon({ providerKey }: CliIconProps) {
           <path d="M14.5 6v8a3.5 3.5 0 0 1-7 0M11 6h7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         </svg>
       )
+    case 'AntigravityCli':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 4 5.5 18M12 4l6.5 14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M8.2 14h7.6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity="0.6" />
+        </svg>
+      )
+    case 'GrokBuildCli':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="2" opacity="0.45" />
+        </svg>
+      )
     default:
       return <span className={styles.supportedProviderFallback}>CLI</span>
   }
@@ -201,6 +207,8 @@ const CLI_PROVIDER_KEYS: Record<string, string> = {
   codebuddy: 'CodebuddyCli',
   dsh: 'DshCli',
   junie: 'JunieCli',
+  antigravity: 'AntigravityCli',
+  'grok-build': 'GrokBuildCli',
 }
 
 const cliProviderKey = (key: string) => CLI_PROVIDER_KEYS[key] ?? key
@@ -428,6 +436,9 @@ function ConvenientFeature({ copy, cliProfiles }: { copy: HomepageFeaturesCopy['
 
   const activeLane = agentLanes.length > 0 ? activityTick % agentLanes.length : 0
   const activeProfile = cliProfiles[Math.min(activeCli, Math.max(cliProfiles.length - 1, 0))]
+  // Supported CLIs that have no comparison article yet are listed, not hidden, so the bay matches the Docs matrix.
+  const profiled = new Set(cliProfiles.map((profile) => profile.key))
+  const moreClis = SUPPORTED_AGENT_CLIS.filter((cli) => !profiled.has(cli.key))
   const throughputScales = [0, 1, 2].map((laneIndex) => {
     const phase = (activityTick + laneIndex) % 3
 
@@ -610,6 +621,19 @@ function ConvenientFeature({ copy, cliProfiles }: { copy: HomepageFeaturesCopy['
                   <span className={styles.cliTileName}>{profile.shortName}</span>
                 </button>
               ))}
+              {moreClis.length > 0 ? (
+                <div className={styles.cliMore} role="group" aria-label={copy.cliBay.more}>
+                  <span className={styles.cliMoreLabel}>{copy.cliBay.more}</span>
+                  {moreClis.map((cli) => (
+                    <span key={cli.key} className={styles.cliMoreChip}>
+                      <span className={styles.supportedProviderIcon} data-provider={cliProviderKey(cli.key)} aria-hidden="true">
+                        <SupportedCliIcon providerKey={cliProviderKey(cli.key)} />
+                      </span>
+                      {cli.name}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
             </div>
 
             <div className={styles.cliStage}>
@@ -718,121 +742,56 @@ function ConvenientFeature({ copy, cliProfiles }: { copy: HomepageFeaturesCopy['
   )
 }
 
-// Example agents: the Agent CLI names match the Efficient card. Avatars come from the page (R2 defaults and pool).
-const exampleAgents: Record<string, { cli: string }> = {
-  strategist: { cli: 'Claude Code' },
-  runner: { cli: 'Codex' },
-  artist: { cli: 'Qwen · GLM' },
+const WORKSPACE_NAMES: Record<string, string> = {
+  monospecs: 'MonoSpecs',
+  vault: 'Vault',
+  skills: 'Skills',
+  superCommit: 'Super Commit',
 }
 
-const TROPHY_TIERS = ['star', 'moon', 'sun', 'crown'] as const
+function WorkspaceItemIcon({ itemKey }: { itemKey: string }) {
+  const common = { className: styles.workspaceIcon, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const
 
-function TrophyIcon({ tier }: { tier: (typeof TROPHY_TIERS)[number] }) {
-  return (
-    <svg className={styles.trophyIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {tier === 'star' ? <path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7L12 3Z" /> : null}
-      {tier === 'moon' ? <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" /> : null}
-      {tier === 'sun' ? (
-        <>
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" />
-        </>
-      ) : null}
-      {tier === 'crown' ? <path d="M4 18h16M5 18 3.5 8l5 4 3.5-6 3.5 6 5-4L19 18" /> : null}
-    </svg>
-  )
+  switch (itemKey) {
+    case 'monospecs':
+      return (
+        <svg {...common}>
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="8.5" y="14" width="7" height="7" rx="1.5" />
+          <path d="M6.5 10v2.5h11V10M12 12.5V14" />
+        </svg>
+      )
+    case 'vault':
+      return (
+        <svg {...common}>
+          <path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" />
+          <path d="M3 11h18" />
+        </svg>
+      )
+    case 'skills':
+      return (
+        <svg {...common}>
+          <path d="m12 3 2.4 5.2 5.6.7-4.1 3.9 1 5.6L12 15.6 7.1 18.4l1-5.6L4 8.9l5.6-.7L12 3Z" />
+        </svg>
+      )
+    default:
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="12" r="3.5" />
+          <path d="M3 12h5.5M15.5 12H21" />
+        </svg>
+      )
+  }
 }
 
-/** Persona avatar: the vendored R2 default first, then at most one random pool entry after it loads. */
-function PersonaAvatar({ sources, pool }: { sources: R2ImageSources; pool: string[] }) {
-  const imageRef = useRef<HTMLImageElement>(null)
-
-  useEffect(() => {
-    if (imageRef.current) {
-      pickR2PoolImage(imageRef.current, pool)
-    }
-  }, [])
-
+function WorkspaceFeature({ copy }: { copy: HomepageFeaturesCopy['workspace'] }) {
   return (
-    <picture className={styles.personaPicture}>
-      <source srcSet={sources.avif} type="image/avif" />
-      <source srcSet={sources.webp} type="image/webp" />
-      <img ref={imageRef} src={sources.src} alt="" aria-hidden="true" className={styles.personaAvatar} width={56} height={56} loading="lazy" decoding="async" />
-    </picture>
-  )
-}
-
-function InterestingFeature({
-  copy,
-  personaAvatars,
-  personaPool,
-  worldCovers,
-  remoteWorldCovers,
-  heroStrip = [],
-}: {
-  copy: HomepageFeaturesCopy['interesting']
-  personaAvatars?: Partial<Record<string, R2ImageSources>>
-  personaPool: string[]
-  worldCovers?: Partial<Record<HomepageWorldKey, R2ImageSources>>
-  remoteWorldCovers?: Partial<Record<HomepageWorldKey, string>>
-  heroStrip?: R2ImageSources[]
-}) {
-  const prefersReducedMotion = useReducedMotion()
-  const worlds = copy.worlds.items
-  const [activeWorld, setActiveWorld] = useState(0)
-  const [shownWorld, setShownWorld] = useState(0)
-  const [isHolding, setIsHolding] = useState(false)
-  const [hasPicked, setHasPicked] = useState(false)
-  // Covers that can be shown: the vendored ones at once, a remote frame once its activation has loaded it.
-  const [readyWorlds, setReadyWorlds] = useState<Set<HomepageWorldKey>>(() => new Set(worlds.filter((item) => worldCovers?.[item.key]).map((item) => item.key)))
-  const heroGalleryLoop = [...heroStrip, ...heroStrip]
-
-  // Activating a remote cover requests it (only now). The previous cover stays on screen until it loads.
-  useEffect(() => {
-    const key = worlds[activeWorld].key
-    if (readyWorlds.has(key)) {
-      setShownWorld(activeWorld)
-      return undefined
-    }
-
-    const url = remoteWorldCovers?.[key]
-    if (!url) return undefined
-    return loadR2RemoteFrame(url, () => setReadyWorlds((prev) => new Set(prev).add(key)))
-  }, [activeWorld])
-
-  useEffect(() => {
-    if (readyWorlds.has(worlds[activeWorld].key)) {
-      setShownWorld(activeWorld)
-    }
-  }, [activeWorld, readyWorlds])
-
-  // The world rotates on its own until the visitor hovers, focuses, or picks one.
-  useEffect(() => {
-    if (isHolding || hasPicked || prefersReducedMotion) {
-      return undefined
-    }
-
-    const interval = setInterval(() => {
-      setActiveWorld((prev) => (prev + 1) % worlds.length)
-    }, 3400)
-
-    return () => clearInterval(interval)
-  }, [isHolding, hasPicked, prefersReducedMotion, worlds.length])
-
-  const world = worlds[activeWorld]
-  const termRows = (['agent', 'group', 'job', 'log'] as const).map((slot) => ({
-    slot,
-    label: copy.worlds.labels[slot],
-    value: world[slot],
-  }))
-
-  return (
-    <motion.div className={`${styles.featureZone} ${styles.interesting}`}>
+    <motion.div className={`${styles.featureZone} ${styles.workspace}`}>
       <div className={styles.hudCorner} data-position="top-left" />
       <div className={styles.hudCorner} data-position="top-right" />
       <div className={styles.hudCorner} data-position="bottom-left" />
       <div className={styles.hudCorner} data-position="bottom-right" />
-      <div className={styles.particleDecoration} />
       <div className={styles.featurePattern} />
       <div className={styles.featureContent}>
         <div className={styles.featureText}>
@@ -840,149 +799,20 @@ function InterestingFeature({
             <h2 className={styles.featureTitle}>{copy.title}</h2>
             <p className={styles.featureSubtitle}>{copy.subtitle}</p>
           </div>
-
           <p className={styles.featureDesc}>{copy.description}</p>
-
-          <div className={styles.worldPanel} onMouseEnter={() => setIsHolding(true)} onMouseLeave={() => setIsHolding(false)} onFocus={() => setIsHolding(true)} onBlur={() => setIsHolding(false)}>
-            <span className={styles.worldTitle}>{copy.worlds.title}</span>
-            <div className={styles.worldChips} role="group" aria-label={copy.worlds.title}>
-              {worlds.map((item, index) => (
-                <button
-                  type="button"
-                  key={item.key}
-                  className={styles.worldChip}
-                  aria-pressed={index === activeWorld}
-                  onClick={() => {
-                    setActiveWorld(index)
-                    setHasPicked(true)
-                  }}
-                >
-                  {item.name}
-                </button>
-              ))}
-            </div>
-            <dl className={styles.worldTerms}>
-              {termRows.map((row) => (
-                <div key={row.slot} className={styles.worldTerm}>
-                  <dt className={styles.worldTermLabel}>{row.label}</dt>
-                  <motion.dd
-                    key={`${world.key}-${row.slot}`}
-                    className={styles.worldTermValue}
-                    initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    {row.value}
-                  </motion.dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          <div className={styles.progressPanel}>
-            <span className={styles.worldTitle}>{copy.progress.title}</span>
-            <div className={styles.progressRow}>
-              <svg className={styles.levelIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="m6 11 6-6 6 6M6 19l6-6 6 6" />
-              </svg>
-              <p className={styles.progressText}>{copy.progress.token}</p>
-            </div>
-            <div className={styles.progressRow}>
-              <span className={styles.progressLabel}>{copy.progress.achievements}</span>
-              <ol className={styles.trophyLadder}>
-                {TROPHY_TIERS.map((tier) => (
-                  <li key={tier} className={styles.trophyStep} data-tier={tier}>
-                    <TrophyIcon tier={tier} />
-                    <span>{copy.progress.tiers[tier]}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
         </div>
 
-        <div className={styles.worldShowcase}>
-          <figure className={styles.worldCover}>
-            {worlds.map((item, index) => {
-              const cover = worldCovers?.[item.key]
-              const isShown = index === shownWorld
+        <ul className={styles.workspaceList}>
+          {copy.items.map((item) => (
+            <li key={item.key} className={styles.workspaceItem}>
+              <WorkspaceItemIcon itemKey={item.key} />
+              <span className={styles.workspaceName}>{WORKSPACE_NAMES[item.key]}</span>
+              <span className={styles.workspaceDesc}>{item.description}</span>
+            </li>
+          ))}
+        </ul>
 
-              if (cover) {
-                return (
-                  <picture key={item.key} className={styles.worldCoverImage} data-active={isShown ? 'true' : 'false'}>
-                    <source srcSet={cover.avif} type="image/avif" />
-                    <source srcSet={cover.webp} type="image/webp" />
-                    <img src={cover.src} alt={isShown ? item.name : ''} aria-hidden={isShown ? undefined : true} width={720} height={480} loading="eager" decoding="async" />
-                  </picture>
-                )
-              }
-
-              // A rotating remote frame exists in the DOM only after its activation has loaded it.
-              const remote = remoteWorldCovers?.[item.key]
-              if (!remote || !readyWorlds.has(item.key)) return null
-
-              return (
-                <img
-                  key={item.key}
-                  src={remote}
-                  alt={isShown ? item.name : ''}
-                  aria-hidden={isShown ? undefined : true}
-                  className={styles.worldCoverImage}
-                  data-active={isShown ? 'true' : 'false'}
-                  width={720}
-                  height={480}
-                  decoding="async"
-                />
-              )
-            })}
-            <figcaption className={styles.worldCoverCaption}>{world.name}</figcaption>
-          </figure>
-
-          <div className={styles.personaPanel}>
-            <div className={styles.personaRow}>
-              {copy.agents.items.map((agent) => {
-                const profile = exampleAgents[agent.key]
-                const avatarSources = personaAvatars?.[agent.key]
-
-                return (
-                  <div key={agent.key} className={styles.persona}>
-                    {avatarSources ? <PersonaAvatar sources={avatarSources} pool={personaPool} /> : null}
-                    <span className={styles.personaName}>{agent.name}</span>
-                    <motion.span
-                      key={`${world.key}-${agent.key}`}
-                      className={styles.personaMeta}
-                      initial={prefersReducedMotion ? false : { opacity: 0, y: 4 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                    >
-                      {world.agent} · {profile.cli}
-                    </motion.span>
-                    <span className={styles.personaTrait}>{agent.trait}</span>
-                  </div>
-                )
-              })}
-            </div>
-            <p className={styles.personaCaption}>{copy.agents.caption}</p>
-          </div>
-
-          <div className={styles.galleryShowcase}>
-            <div className={styles.galleryPanel}>
-              <div className={styles.galleryViewport}>
-                <div className={styles.galleryTrack}>
-                  {heroGalleryLoop.map((frame, index) => (
-                    <div key={`${frame.src}-${index}`} className={styles.galleryCard} data-kind="hero">
-                      <picture className={styles.galleryPicture}>
-                        <source srcSet={frame.avif} type="image/avif" />
-                        <source srcSet={frame.webp} type="image/webp" />
-                        <img src={frame.src} alt="" aria-hidden="true" className={styles.galleryImage} width={128} height={128} loading="lazy" decoding="async" />
-                      </picture>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <p className={styles.workspaceNote}>{copy.note}</p>
       </div>
     </motion.div>
   )
@@ -992,19 +822,9 @@ interface Props {
   copy: HomepageFeaturesCopy
   /** Per-CLI profiles read from the comparison articles; the CLI bay is hidden when empty. */
   cliProfiles?: HomepageCliProfile[]
-  /** Persona avatars keyed by example agent: vendored R2 defaults rendered by Astro. */
-  personaAvatars?: Partial<Record<string, R2ImageSources>>
-  /** Absolute R2 URLs a persona avatar may swap to at random; empty means no swap. */
-  personaPool?: string[]
-  /** Fun-section world covers keyed by world: vendored R2 cat heads rendered by Astro. */
-  worldCovers?: Partial<Record<HomepageWorldKey, R2ImageSources>>
-  /** Fun-section covers that are rotating remote frames, by world: their object URLs, requested on activation. */
-  remoteWorldCovers?: Partial<Record<HomepageWorldKey, string>>
-  /** Fun-section hero strip frames in strip order: vendored R2 heads of the AI model characters, rendered by Astro. */
-  heroStrip?: R2ImageSources[]
 }
 
-export default function FeaturesShowcase({ copy, cliProfiles = [], personaAvatars, personaPool = [], worldCovers, remoteWorldCovers, heroStrip }: Props) {
+export default function FeaturesShowcase({ copy, cliProfiles = [] }: Props) {
   return (
     <section className={styles.featuresShowcase}>
       <div className="container">
@@ -1018,7 +838,7 @@ export default function FeaturesShowcase({ copy, cliProfiles = [], personaAvatar
         <div className={styles.zonesContainer}>
           <SmartFeature copy={copy.smart} />
           <ConvenientFeature copy={copy.convenient} cliProfiles={cliProfiles} />
-          <InterestingFeature copy={copy.interesting} personaAvatars={personaAvatars} personaPool={personaPool} worldCovers={worldCovers} remoteWorldCovers={remoteWorldCovers} heroStrip={heroStrip} />
+          <WorkspaceFeature copy={copy.workspace} />
         </div>
       </div>
     </section>

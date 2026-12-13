@@ -3,21 +3,23 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vite-plus/test'
 
 import { getHomepageFeaturesCopy, type HomepageCliProfile } from '@/lib/homepage-section-copy'
+import { SUPPORTED_AGENT_CLIS } from '@/lib/supported-agent-clis'
 import { getHomepageCliProfiles } from '@/lib/structured-articles.mjs'
 
 import FeaturesShowcase from './FeaturesShowcase'
 
 describe('FeaturesShowcase', () => {
-  it('renders the three focus cards without unsourced numbers or retired dungeon content', () => {
+  it('renders the three focus cards without unsourced numbers or retired content', () => {
     const markup = renderToStaticMarkup(<FeaturesShowcase copy={getHomepageFeaturesCopy('en')} />)
 
     expect(markup).toContain('Propose first, execute second')
     expect(markup).toContain('What each change leaves behind')
     expect(markup).toContain('Run many agents and instances in parallel')
     expect(markup).toContain('Example setup')
-    expect(markup).toContain('Every agent gets a face, a personality and a world to live in')
+    expect(markup).toContain('Repositories, references, skills and commits in one project')
+    expect(markup).not.toContain('Every agent gets a face, a personality and a world to live in')
 
-    for (const retired of ['300', '10x', 'Lv.27', '12.8M', 'LIVE ROUTING', 'Captain roster', 'Proposal Dungeon', 'Battle report']) {
+    for (const retired of ['300', '10x', 'Lv.27', '12.8M', 'LIVE ROUTING', 'Captain roster', 'Proposal Dungeon', 'Battle report', 'Imperial Court', 'Daily Achievements']) {
       expect(markup).not.toContain(retired)
     }
   })
@@ -58,36 +60,37 @@ describe('FeaturesShowcase', () => {
     expect(markup).not.toContain('Agent CLIs you can equip')
   })
 
-  it('keeps the English Fun card free of Chinese copy and lists every terminology world', () => {
+  it('lists every supported Agent CLI that has no comparison article, without counting them', () => {
+    const copy = getHomepageFeaturesCopy('en')
+    const profiles = getHomepageCliProfiles('en') as HomepageCliProfile[]
+    const markup = renderToStaticMarkup(<FeaturesShowcase copy={copy} cliProfiles={profiles} />)
+    const profiled = new Set(profiles.map((profile) => profile.key))
+    const missing = SUPPORTED_AGENT_CLIS.filter((cli) => !profiled.has(cli.key))
+
+    expect(missing.map((cli) => cli.key)).toEqual(expect.arrayContaining(['antigravity', 'grok-build']))
+    expect(markup).toContain('Also supported')
+    for (const cli of missing) {
+      expect(markup).toContain(cli.name)
+    }
+    expect(markup).not.toContain('Qwen')
+  })
+
+  it('shows the Workspace card with MonoSpecs, Vault, Skills and Super Commit, in English only', () => {
     const copy = getHomepageFeaturesCopy('en')
     const markup = renderToStaticMarkup(<FeaturesShowcase copy={copy} />)
 
-    expect(copy.interesting.worlds.items).toHaveLength(9)
-    for (const world of copy.interesting.worlds.items) {
-      expect(markup).toContain(world.name)
+    expect(copy.workspace.items.map((item) => item.key)).toEqual(['monospecs', 'vault', 'skills', 'superCommit'])
+    for (const name of ['MonoSpecs', 'Vault', 'Skills', 'Super Commit']) {
+      expect(markup).toContain(name)
     }
-    expect(markup).not.toContain('Fantasy Adventure')
-    expect(markup).toContain('Imperial Court')
-    expect(markup).toContain('Daily Achievements')
+    expect(markup).toContain('optional extras')
     expect(markup).not.toMatch(/[\u4e00-\u9fff]/)
   })
 
-  it('resolves every new Fun card key in every locale', () => {
+  it('resolves every Workspace card key in every locale', () => {
     for (const locale of ['zh-CN', 'zh-Hant', 'ja-JP', 'ko-KR', 'de-DE', 'fr-FR', 'es-ES', 'pt-BR', 'ru-RU']) {
-      const { interesting } = getHomepageFeaturesCopy(locale)
-      const values = [
-        interesting.subtitle,
-        interesting.description,
-        interesting.worlds.title,
-        interesting.agents.caption,
-        interesting.progress.title,
-        interesting.progress.token,
-        interesting.progress.achievements,
-        ...Object.values(interesting.worlds.labels),
-        ...Object.values(interesting.progress.tiers),
-        ...interesting.agents.items.map((agent) => agent.trait),
-        ...interesting.worlds.items.flatMap((world) => [world.name, world.agent, world.group, world.job, world.log]),
-      ]
+      const { workspace, convenient } = getHomepageFeaturesCopy(locale)
+      const values = [workspace.title, workspace.subtitle, workspace.description, workspace.note, convenient.cliBay.more, ...workspace.items.map((item) => item.description)]
 
       for (const value of values) {
         expect(value, locale).toBeTruthy()
