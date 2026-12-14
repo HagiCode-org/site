@@ -86,6 +86,21 @@ HagiCode treats achievements, daily reports, efficiency multipliers, token throu
 - [Microsoft Store](https://apps.microsoft.com/detail/9N3PM0N3SVDW) to install and subscribe on Windows and stay on the latest version
 - [Blog](https://docs.hagicode.com/blog/) for product updates and long-form posts
 
+## Development
+
+Requires Node.js 24 or newer and pnpm 12.16.1 (pinned in `package.json`; run `corepack enable` once).
+
+```bash
+pnpm install
+pnpm run dev        # dev server on PORT_WEBSITE (default 31264)
+pnpm run build      # production build into dist/
+pnpm run test       # unit and script tests
+pnpm run typecheck  # TypeScript check
+pnpm run i18n:check # locale files and generated resources
+```
+
+The directory layout and the full command list are in [AGENTS.md](./AGENTS.md).
+
 ## License
 
 This repository is released under the [GNU Affero General Public License v3.0 (AGPL-3.0)](./LICENSE).
