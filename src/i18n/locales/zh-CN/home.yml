@@ -35,10 +35,10 @@ features:
     title: "为真实开发工作而生"
     subtitle: "多 Agent 并行推进，指挥视图一眼看全局，MonoSpecs 统一多仓库范围，提案按需把关"
   smart:
-    title: 智能
-    subtitle: "先提案、再执行：每次改动都有据可查"
+    title: "把关"
+    subtitle: "大改动先提案、再执行：每次改动都有据可查"
     artifactsTitle: "每次改动留下的东西"
-    description: "HagiCode 不只是对着代码聊天：先审阅项目的真实现状，写下提案与 Spec 变更，严格校验后再按任务执行，最后归档，把这次的经验留给下一次改动。"
+    description: "小事直接交给 Agent。改动面大、涉及多个仓库或需要确认时，HagiCode 先审阅项目的真实现状，写下提案与 Spec 变更，严格校验后再按任务执行，最后归档，把这次的经验留给下一次改动。"
     workflow:
       review:
         label: 审阅
@@ -67,10 +67,10 @@ features:
     paused: 已暂停 - 点击节点切换
   convenient:
     title: 高效
-    subtitle: "多 Agent、多实例并行，让额度不再空等"
+    subtitle: "多个 Agent 同时开工，在指挥视图里只回答该回答的"
     traditional: "一个接一个排队"
     multiThread: "并排推进，互不等待"
-    description: "Claude Code、Codex、GitHub Copilot、OpenCode、Hermes 等受支持的 Agent CLI 都能同时运行多个实例。提案、修复、评审各占一条车道，某个结果慢了，也不会拖住其余工作。"
+    description: "Claude Code、Codex、GitHub Copilot、OpenCode、Hermes 等受支持的 Agent CLI 都能同时运行多个实例。修复、评审、文档各占一条车道，Agent 的提问汇到指挥视图，某个结果慢了，也不会拖住其余工作。"
     agentMatrix:
       title: 并行执行矩阵
       badge: "示例编排"
@@ -178,9 +178,9 @@ workflowBoard:
     - "归档中"
   completedState: "已完成"
 workflowSteps:
-  eyebrow: "工作方式"
-  title: "每次改动，都走同样三步"
-  description: "没有漫无边际的聊天记录。每次改动都会变成可审阅的提案、可追溯的执行，以及可复用的知识。"
+  eyebrow: "大改动的做法"
+  title: "大改动，走同样三步"
+  description: "小事直接做。需要对齐时，每次改动都会变成可审阅的提案、可追溯的执行，以及可复用的知识，而不是一段漫无边际的聊天记录。"
   loopLabel: "归档沉淀为下一次提案的起点"
   steps:
     proposal:

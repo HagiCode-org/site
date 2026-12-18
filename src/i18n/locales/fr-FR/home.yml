@@ -35,10 +35,10 @@ features:
     title: "Conçu pour le vrai travail de développement"
     subtitle: "Les agents avancent en parallèle, Command View montre tout d'un coup d'œil, MonoSpecs unifie le périmètre et les propositions encadrent les changements au besoin"
   smart:
-    title: Intelligent
-    subtitle: "D'abord proposer, ensuite exécuter : chaque changement laisse une trace"
+    title: "Contrôle"
+    subtitle: "Proposer d'abord les gros changements, puis exécuter : chaque changement laisse une trace"
     artifactsTitle: "Ce que chaque changement laisse derrière lui"
-    description: "HagiCode ne se contente pas de discuter de votre code. Il examine l'état réel du projet, rédige une proposition et des deltas de spec, valide strictement, exécute les tâches dans l'ordre, puis archive ce qu'il a appris pour le changement suivant."
+    description: "Les petites tâches vont directement à un agent. Quand un changement est large, touche plusieurs dépôts ou demande une validation, HagiCode examine d'abord l'état réel du projet, rédige une proposition et des deltas de spec, les valide strictement, exécute les tâches dans l'ordre, puis archive ce qu'il a appris pour le changement suivant."
     workflow:
       review:
         label: "Revue"
@@ -67,10 +67,10 @@ features:
     paused: En pause - cliquez sur un nœud pour basculer
   convenient:
     title: Efficace
-    subtitle: "Plusieurs agents et instances en parallèle, pour que votre quota ne dorme jamais"
+    subtitle: "Plusieurs agents travaillent en même temps ; dans Command View, vous ne répondez qu'à ce qui vous concerne"
     traditional: "Un à la fois, en file d'attente"
     multiThread: "Côte à côte, sans s'attendre"
-    description: "Claude Code, Codex, GitHub Copilot, OpenCode, Hermes et les autres Agent CLI pris en charge peuvent chacun exécuter plusieurs instances en même temps. Propositions, correctifs et revues ont chacun leur voie : un résultat lent ne bloque pas le reste."
+    description: "Claude Code, Codex, GitHub Copilot, OpenCode, Hermes et les autres CLI d'agents pris en charge peuvent chacun lancer plusieurs instances à la fois. Corrections, revues et documentation ont chacune leur voie, les questions des agents se rassemblent dans Command View, et un résultat lent ne bloque pas le reste."
     agentMatrix:
       title: Matrice d'exécution parallèle
       badge: "Exemple de configuration"
@@ -178,9 +178,9 @@ workflowBoard:
     - "Archivage"
   completedState: "Terminé"
 workflowSteps:
-  eyebrow: "Comment ça marche"
-  title: "Chaque changement suit les mêmes trois étapes"
-  description: "Pas de fil de discussion sans fin. Chaque changement devient une proposition à relire, une exécution traçable et un savoir réutilisable."
+  eyebrow: "Pour les gros changements"
+  title: "Les gros changements suivent les mêmes trois étapes"
+  description: "Les petites tâches partent directement. Quand un changement doit être aligné, il devient une proposition que vous pouvez relire, une exécution que vous pouvez retracer et un savoir réutilisable, pas un fil de discussion sans fin."
   loopLabel: "L'archive alimente la proposition suivante"
   steps:
     proposal:

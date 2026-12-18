@@ -35,10 +35,10 @@ features:
     title: "Built for real development work"
     subtitle: "Agents work in parallel, Command View shows it all at a glance, MonoSpecs unifies the scope, and proposals gate changes when you need them"
   smart:
-    title: Smart
-    subtitle: "Propose first, execute second: every change leaves a trail"
+    title: "Control"
+    subtitle: "Propose big changes first, then execute: every change leaves a trail"
     artifactsTitle: "What each change leaves behind"
-    description: "HagiCode doesn't just chat about your code. It reviews the real project state, writes a proposal and spec deltas, validates them strictly, runs the tasks in order, then archives what it learned for the next change."
+    description: "Small jobs go straight to an agent. When a change is large, spans several repositories or needs sign-off, HagiCode first reviews the real project state, writes a proposal and spec deltas, validates them strictly, runs the tasks in order, then archives what it learned for the next change."
     workflow:
       review:
         label: Review
@@ -67,10 +67,10 @@ features:
     paused: Paused - Click node to switch
   convenient:
     title: Efficient
-    subtitle: "Run many agents and instances in parallel so your quota never sits idle"
+    subtitle: "Run many agents in parallel and answer only what needs you in Command View"
     traditional: "One at a time, waiting in line"
     multiThread: "Side by side, none waiting on another"
-    description: "Claude Code, Codex, GitHub Copilot, OpenCode, Hermes and the other supported Agent CLIs can each run several instances at once. Proposals, fixes and reviews get their own lane, so one slow result never stalls the rest."
+    description: "Claude Code, Codex, GitHub Copilot, OpenCode, Hermes and the other supported Agent CLIs can each run several instances at once. Fixes, reviews and docs get their own lane, agent questions collect in Command View, and one slow result never stalls the rest."
     agentMatrix:
       title: Parallel execution matrix
       badge: "Example setup"
@@ -178,9 +178,9 @@ workflowBoard:
     - "Archiving"
   completedState: "Complete"
 workflowSteps:
-  eyebrow: "How it works"
-  title: "Every change follows the same three steps"
-  description: "No open-ended chat threads. Each change becomes a proposal you can review, a run you can trace, and knowledge you can reuse."
+  eyebrow: "For bigger changes"
+  title: "Bigger changes follow the same three steps"
+  description: "Small jobs go straight to an agent. When a change needs alignment, it becomes a proposal you can review, a run you can trace, and knowledge you can reuse, not an open-ended chat thread."
   loopLabel: "Archive feeds the next proposal"
   steps:
     proposal:

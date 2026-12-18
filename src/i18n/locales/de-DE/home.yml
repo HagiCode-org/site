@@ -35,10 +35,10 @@ features:
     title: "Gemacht für echte Entwicklungsarbeit"
     subtitle: "Agents arbeiten parallel, die Command View zeigt alles auf einen Blick, MonoSpecs legt den Umfang fest, und Vorschläge sichern Änderungen ab, wenn es nötig ist"
   smart:
-    title: Smart
-    subtitle: "Erst vorschlagen, dann ausführen: Jede Änderung hinterlässt eine Spur"
+    title: "Kontrolle"
+    subtitle: "Größere Änderungen erst vorschlagen, dann ausführen: Jede Änderung hinterlässt eine Spur"
     artifactsTitle: "Was jede Änderung hinterlässt"
-    description: "HagiCode chattet nicht nur über Ihren Code. Es prüft den realen Projektstand, schreibt Vorschlag und Spec-Deltas, validiert streng, führt die Aufgaben der Reihe nach aus und archiviert zum Schluss, was es gelernt hat – für die nächste Änderung."
+    description: "Kleine Aufgaben gehen direkt an einen Agent. Ist eine Änderung groß, betrifft mehrere Repositories oder braucht eine Freigabe, prüft HagiCode zuerst den tatsächlichen Projektstand, schreibt einen Vorschlag samt Spec-Änderungen, validiert streng, führt die Aufgaben der Reihe nach aus und archiviert zuletzt, was es gelernt hat, für die nächste Änderung."
     workflow:
       review:
         label: "Review"
@@ -67,10 +67,10 @@ features:
     paused: Pausiert - Knoten anklicken, um zu wechseln
   convenient:
     title: Effizient
-    subtitle: "Viele Agents und Instanzen parallel – damit Ihr Kontingent nie brachliegt"
+    subtitle: "Mehrere Agents arbeiten gleichzeitig, in der Command View beantworten Sie nur, was Sie brauchen"
     traditional: "Eins nach dem anderen, in der Schlange"
     multiThread: "Nebeneinander, keiner wartet auf den anderen"
-    description: "Claude Code, Codex, GitHub Copilot, OpenCode, Hermes und die übrigen unterstützten Agent-CLIs können jeweils mehrere Instanzen gleichzeitig ausführen. Vorschläge, Fixes und Reviews bekommen je eine eigene Spur, sodass ein langsames Ergebnis nicht den Rest aufhält."
+    description: "Claude Code, Codex, GitHub Copilot, OpenCode, Hermes und die weiteren unterstützten Agent-CLIs können jeweils mehrere Instanzen gleichzeitig ausführen. Korrekturen, Reviews und Doku bekommen je eine eigene Spur, Fragen der Agents laufen in der Command View zusammen, und ein langsames Ergebnis hält den Rest nicht auf."
     agentMatrix:
       title: Parallele Ausführungsmatrix
       badge: "Beispiel-Setup"
@@ -178,9 +178,9 @@ workflowBoard:
     - "Archivierung läuft"
   completedState: "Abgeschlossen"
 workflowSteps:
-  eyebrow: "So funktioniert es"
-  title: "Jede Änderung folgt denselben drei Schritten"
-  description: "Keine endlosen Chat-Verläufe. Jede Änderung wird zu einem prüfbaren Vorschlag, einem nachvollziehbaren Lauf und wiederverwendbarem Wissen."
+  eyebrow: "Bei größeren Änderungen"
+  title: "Größere Änderungen folgen denselben drei Schritten"
+  description: "Kleine Aufgaben gehen direkt los. Wenn eine Änderung Abstimmung braucht, wird sie zu einem Vorschlag, den Sie prüfen können, einem Lauf, den Sie nachvollziehen können, und Wissen, das Sie wiederverwenden können, statt zu einem endlosen Chat."
   loopLabel: "Das Archiv speist den nächsten Vorschlag"
   steps:
     proposal:

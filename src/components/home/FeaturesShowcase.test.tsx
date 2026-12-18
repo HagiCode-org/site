@@ -12,9 +12,9 @@ describe('FeaturesShowcase', () => {
   it('renders the three focus cards without unsourced numbers or retired content', () => {
     const markup = renderToStaticMarkup(<FeaturesShowcase copy={getHomepageFeaturesCopy('en')} />)
 
-    expect(markup).toContain('Propose first, execute second')
+    expect(markup).toContain('Propose big changes first, then execute')
     expect(markup).toContain('What each change leaves behind')
-    expect(markup).toContain('Run many agents and instances in parallel')
+    expect(markup).toContain('Run many agents in parallel and answer only what needs you')
     expect(markup).toContain('Example setup')
     expect(markup).toContain('Repositories, references, skills and commits in one project')
     expect(markup).not.toContain('Every agent gets a face, a personality and a world to live in')

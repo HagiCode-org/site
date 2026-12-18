@@ -35,10 +35,10 @@ features:
     title: "Pensado para el trabajo de desarrollo real"
     subtitle: "Los agentes trabajan en paralelo, Command View lo muestra todo de un vistazo, MonoSpecs unifica el alcance y las propuestas dan el visto bueno cuando hace falta"
   smart:
-    title: Inteligente
-    subtitle: "Primero proponer, después ejecutar: cada cambio deja rastro"
+    title: "Control"
+    subtitle: "Propón primero los cambios grandes, ejecuta después: cada cambio deja rastro"
     artifactsTitle: "Lo que deja cada cambio"
-    description: "HagiCode no se limita a conversar sobre tu código. Revisa el estado real del proyecto, redacta una propuesta y deltas de spec, valida de forma estricta, ejecuta las tareas en orden y por último archiva lo aprendido para el siguiente cambio."
+    description: "Las tareas pequeñas van directas a un agente. Cuando un cambio es grande, abarca varios repositorios o necesita aprobación, HagiCode revisa primero el estado real del proyecto, escribe una propuesta y los deltas de la especificación, los valida de forma estricta, ejecuta las tareas en orden y archiva lo aprendido para el siguiente cambio."
     workflow:
       review:
         label: "Revisión"
@@ -67,10 +67,10 @@ features:
     paused: En pausa - haz clic en un nodo para cambiar
   convenient:
     title: Eficiente
-    subtitle: "Muchos agentes e instancias en paralelo para que tu cuota nunca se quede ociosa"
+    subtitle: "Varios agentes trabajan a la vez y en Command View solo respondes a lo que te necesita"
     traditional: "Uno tras otro, en cola"
     multiThread: "En paralelo, sin esperarse"
-    description: "Claude Code, Codex, GitHub Copilot, OpenCode, Hermes y el resto de Agent CLI compatibles pueden ejecutar varias instancias a la vez. Propuestas, correcciones y revisiones tienen su propio carril, así que un resultado lento no frena al resto."
+    description: "Claude Code, Codex, GitHub Copilot, OpenCode, Hermes y el resto de Agent CLI compatibles pueden ejecutar varias instancias a la vez. Correcciones, revisiones y documentación tienen cada una su carril, las preguntas de los agentes se reúnen en Command View y un resultado lento no frena al resto."
     agentMatrix:
       title: Matriz de ejecución en paralelo
       badge: "Configuración de ejemplo"
@@ -178,9 +178,9 @@ workflowBoard:
     - "Archivando"
   completedState: "Completado"
 workflowSteps:
-  eyebrow: "Cómo funciona"
-  title: "Cada cambio sigue los mismos tres pasos"
-  description: "Nada de hilos de chat interminables. Cada cambio se convierte en una propuesta revisable, una ejecución trazable y conocimiento reutilizable."
+  eyebrow: "Para cambios mayores"
+  title: "Los cambios mayores siguen los mismos tres pasos"
+  description: "Las tareas pequeñas se hacen directamente. Cuando un cambio necesita acuerdo, se convierte en una propuesta que puedes revisar, una ejecución que puedes rastrear y conocimiento que puedes reutilizar, no en un hilo de chat interminable."
   loopLabel: "El archivo alimenta la siguiente propuesta"
   steps:
     proposal:

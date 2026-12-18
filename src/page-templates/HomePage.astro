@@ -177,7 +177,6 @@ const showcaseImages = {
           featuredVideos: pageCopy.featuredHomepageVideos,
         }}
       />
-      <WorkflowStepsSection copy={workflowStepsCopy} />
       <ShowcaseSection copy={showcaseCopy} images={showcaseImages} client:visible />
       <CompareArena locale={locale} />
       <FeaturesShowcase
@@ -185,6 +184,7 @@ const showcaseImages = {
         cliProfiles={cliProfiles}
         client:visible
       />
+      <WorkflowStepsSection copy={workflowStepsCopy} />
       <VideoShowcase
         eyebrow={pageCopy.supportingSection.eyebrow}
         title={pageCopy.supportingSection.title}

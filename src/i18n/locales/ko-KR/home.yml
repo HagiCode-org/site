@@ -35,10 +35,10 @@ features:
     title: "실제 개발 작업을 위해"
     subtitle: "여러 Agent가 병렬로 일하고, Command View로 한눈에 보고, MonoSpecs로 범위를 맞추며, 필요할 때 제안으로 변경을 확인합니다"
   smart:
-    title: 스마트
-    subtitle: "먼저 제안하고 그다음 실행합니다. 모든 변경에 근거가 남습니다"
+    title: "검토"
+    subtitle: "큰 변경은 먼저 제안, 그다음 실행: 모든 변경에 근거가 남습니다"
     artifactsTitle: "변경마다 남는 것"
-    description: "HagiCode는 코드와 대화만 하지 않습니다. 프로젝트의 실제 상태를 검토하고, 제안과 Spec 변경안을 작성하고, 엄격하게 검증한 뒤 작업을 순서대로 실행하고, 마지막으로 아카이브해 다음 변경에 경험을 넘깁니다."
+    description: "작은 일은 바로 Agent에게 맡깁니다. 변경이 크거나 여러 저장소에 걸치거나 확인이 필요하면, HagiCode가 먼저 프로젝트의 실제 상태를 살펴보고 제안과 Spec 변경을 작성하고, 엄격하게 검증한 뒤 작업을 순서대로 실행하고, 마지막에 보관해 다음 변경에 경험을 남깁니다."
     workflow:
       review:
         label: "검토"
@@ -67,10 +67,10 @@ features:
     paused: 일시정지됨 - 노드를 클릭해 전환
   convenient:
     title: 고효율
-    subtitle: "여러 Agent와 인스턴스를 병렬로 돌려 할당량이 놀지 않게 합니다"
+    subtitle: "여러 Agent가 동시에 일하고, Command View에서는 답해야 할 질문에만 답합니다"
     traditional: "하나씩 줄 서서 대기"
     multiThread: "나란히 진행, 서로 기다리지 않음"
-    description: "Claude Code, Codex, GitHub Copilot, OpenCode, Hermes 등 지원되는 Agent CLI는 각각 여러 인스턴스를 동시에 실행할 수 있습니다. 제안, 수정, 리뷰가 각자의 레인을 달리므로 느린 결과 하나가 전체를 멈추지 않습니다."
+    description: "Claude Code, Codex, GitHub Copilot, OpenCode, Hermes 등 지원되는 Agent CLI는 각각 여러 인스턴스를 동시에 실행할 수 있습니다. 수정, 리뷰, 문서가 각자 차선을 달리고 Agent의 질문은 Command View에 모이므로, 느린 결과 하나가 나머지를 멈추게 하지 않습니다."
     agentMatrix:
       title: 병렬 실행 매트릭스
       badge: "구성 예시"
@@ -178,9 +178,9 @@ workflowBoard:
     - "보관 중"
   completedState: "완료"
 workflowSteps:
-  eyebrow: "작동 방식"
-  title: "모든 변경은 같은 세 단계를 따릅니다"
-  description: "끝없는 채팅 스레드가 아닙니다. 각 변경은 검토할 수 있는 제안, 추적할 수 있는 실행, 재사용할 수 있는 지식이 됩니다."
+  eyebrow: "큰 변경의 진행 방식"
+  title: "큰 변경은 같은 세 단계로 진행됩니다"
+  description: "작은 일은 바로 실행합니다. 맞춰 볼 필요가 있을 때는 변경이 검토할 수 있는 제안, 추적할 수 있는 실행, 재사용할 수 있는 지식이 되어, 끝없는 채팅으로 흩어지지 않습니다."
   loopLabel: "보관한 내용이 다음 제안의 출발점이 됩니다"
   steps:
     proposal:

@@ -836,8 +836,8 @@ export default function FeaturesShowcase({ copy, cliProfiles = [] }: Props) {
         </div>
 
         <div className={styles.zonesContainer}>
-          <SmartFeature copy={copy.smart} />
           <ConvenientFeature copy={copy.convenient} cliProfiles={cliProfiles} />
+          <SmartFeature copy={copy.smart} />
           <WorkspaceFeature copy={copy.workspace} />
         </div>
       </div>

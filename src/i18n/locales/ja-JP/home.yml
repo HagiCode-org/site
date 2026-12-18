@@ -35,10 +35,10 @@ features:
     title: "実際の開発のために"
     subtitle: "複数 Agent が並列で動き、Command View で全体を一目で把握し、MonoSpecs で範囲をそろえ、必要なときは提案で変更を確認します"
   smart:
-    title: スマート
-    subtitle: "まず提案、次に実行。すべての変更に根拠が残る"
+    title: "確認"
+    subtitle: "大きな変更はまず提案、次に実行。すべての変更に根拠が残る"
     artifactsTitle: "変更ごとに残るもの"
-    description: "HagiCode はコードとただ会話するのではありません。プロジェクトの実際の状態を確認し、提案と Spec の差分を書き、厳密に検証してからタスクを順に実行し、最後にアーカイブして次の変更へ知見を引き継ぎます。"
+    description: "小さな作業はそのまま Agent に任せます。変更が大きいとき、複数のリポジトリにまたがるとき、確認が必要なときは、HagiCode がまずプロジェクトの実際の状態を確認し、提案と Spec の差分を書き、厳密に検証してからタスクを順に実行し、最後にアーカイブして次の変更へ知見を引き継ぎます。"
     workflow:
       review:
         label: "レビュー"
@@ -67,10 +67,10 @@ features:
     paused: 一時停止中 - ノードをクリックして切り替え
   convenient:
     title: 効率的
-    subtitle: "複数の Agent・インスタンスを並列に動かし、クォータを遊ばせない"
+    subtitle: "複数の Agent が同時に動き、答えるべき質問だけ Command View で答える"
     traditional: "1 つずつ順番待ち"
     multiThread: "並走して、互いに待たない"
-    description: "Claude Code、Codex、GitHub Copilot、OpenCode、Hermes など対応済みの Agent CLI は、それぞれ複数のインスタンスを同時に動かせます。提案・修正・レビューが別々のレーンを走るので、遅い結果が全体を止めません。"
+    description: "Claude Code、Codex、GitHub Copilot、OpenCode、Hermes など対応済みの Agent CLI は、それぞれ複数のインスタンスを同時に動かせます。修正・レビュー・ドキュメントが別々のレーンを走り、Agent の質問は Command View に集まるので、遅い結果が全体を止めません。"
     agentMatrix:
       title: 並列実行マトリクス
       badge: "構成例"
@@ -178,9 +178,9 @@ workflowBoard:
     - "保存中"
   completedState: "完了"
 workflowSteps:
-  eyebrow: "しくみ"
-  title: "すべての変更は、同じ 3 ステップで進みます"
-  description: "終わりのないチャットではありません。変更はレビューできる提案、追跡できる実行、再利用できる知見になります。"
+  eyebrow: "大きな変更の進め方"
+  title: "大きな変更は、同じ 3 ステップで進みます"
+  description: "小さな作業はそのまま実行します。すり合わせが必要なときは、変更がレビューできる提案、追跡できる実行、再利用できる知見になり、終わりのないチャットにはなりません。"
   loopLabel: "保存した内容が次の提案の起点になります"
   steps:
     proposal:
