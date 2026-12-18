@@ -87,7 +87,6 @@ export default function ShowcaseSection({ copy, images }: Props) {
                       fallbackLabel={copy.controls.imageUnavailable}
                       width={screenshot.sources.width}
                       height={screenshot.sources.height}
-                      loading={index === 0 ? 'eager' : 'lazy'}
                     />
                   </span>
                   <span className={styles.enlarge} aria-hidden="true">

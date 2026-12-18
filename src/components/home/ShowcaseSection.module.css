@@ -108,13 +108,26 @@
     0 12px 20px -14px rgba(2, 6, 23, 0.32);
 }
 
+/* Each capture ships in both site themes; the one that does not match the page theme is not displayed, so a lazy image is never fetched. */
+.variantDark {
+  display: none !important;
+}
+
+[data-theme='dark'] .variantDark {
+  display: block !important;
+}
+
+[data-theme='dark'] .variantLight {
+  display: none !important;
+}
+
 [data-theme='dark'] .shot {
   box-shadow: inset 0 0 0 1px var(--cx-line);
 }
 
 .shotImage {
   display: block;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   background: var(--cx-stage);
 }
 

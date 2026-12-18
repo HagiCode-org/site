@@ -1,7 +1,7 @@
 import { flushSync } from 'react-dom'
 import { useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
 import type { HomepageShowcaseCopy } from '@/lib/homepage-section-copy'
-import { ChevronIcon, CloseIcon, EASE_OUT, Shot, ZoomIcon, formatOrder, prefersReducedMotion, type ScreenshotItem } from './ShowcaseParts'
+import { ChevronIcon, CloseIcon, EASE_OUT, Shot, ZoomIcon, formatOrder, prefersReducedMotion, useSiteTheme, type ScreenshotItem } from './ShowcaseParts'
 import styles from './ShowcaseSection.module.css'
 
 interface Props {
@@ -37,6 +37,7 @@ function clamp01(value: number) {
 }
 
 export default function ShowcaseLightbox({ screenshots, index, copy, getOrigin, onNavigate, onClose }: Props) {
+  const theme = useSiteTheme()
   const dialogRef = useRef<HTMLDialogElement>(null)
   const scrimRef = useRef<HTMLDivElement>(null)
   const topRef = useRef<HTMLDivElement>(null)
@@ -316,10 +317,10 @@ export default function ShowcaseLightbox({ screenshots, index, copy, getOrigin, 
           }}
         >
           <span className={styles.lbLayer} key={`thumb-${shot.id}`}>
-            <Shot sources={shot.sources.thumb} alt="" fallbackLabel="" />
+            <Shot sources={shot.sources.thumb} only={theme} alt="" fallbackLabel="" />
           </span>
           <span className={`${styles.lbLayer} ${styles.lbFull}`} key={`full-${shot.id}`} data-ready={fullReady === index ? 'true' : undefined}>
-            <Shot sources={shot.sources} sizes={zoom ? `${shot.sources.width}px` : '100vw'} alt={shot.alt} fallbackLabel={copy.controls.imageUnavailable} onSettled={() => setFullReady(index)} />
+            <Shot sources={shot.sources} only={theme} sizes={zoom ? `${shot.sources.width}px` : '100vw'} alt={shot.alt} fallbackLabel={copy.controls.imageUnavailable} onSettled={() => setFullReady(index)} />
           </span>
         </div>
       </div>
@@ -357,7 +358,7 @@ export default function ShowcaseLightbox({ screenshots, index, copy, getOrigin, 
 
       <div hidden aria-hidden="true">
         {neighbours.map((i) => (
-          <Shot key={screenshots[i].id} sources={screenshots[i].sources} sizes="100vw" alt="" fallbackLabel="" loading="eager" />
+          <Shot key={screenshots[i].id} sources={screenshots[i].sources} only={theme} sizes="100vw" alt="" fallbackLabel="" loading="eager" />
         ))}
       </div>
     </dialog>

@@ -6,10 +6,15 @@
  */
 import type { HomepageCapabilitiesCopy, HomepageCapabilityKey } from '@/lib/homepage-extra-copy';
 
-interface CaptureSources {
+interface CaptureVariant {
   avif: string;
-  webp: string;
   src: string;
+}
+
+/** One capture in both site themes; CSS shows the one that matches `data-theme`. */
+interface CaptureSources {
+  dark: CaptureVariant;
+  light: CaptureVariant;
   width: number;
   height: number;
 }
@@ -42,18 +47,19 @@ const SIZES = '(min-width: 64rem) 560px, 100vw';
                 <p class="caps__solution">{item.description}</p>
               </div>
               <figure class="caps__figure">
-                <picture>
-                  <source type="image/avif" srcset={capture.image.avif} sizes={SIZES} />
-                  <source type="image/webp" srcset={capture.image.webp} sizes={SIZES} />
-                  <img
-                    src={capture.image.src}
-                    alt={capture.alt}
-                    width={capture.image.width}
-                    height={capture.image.height}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
+                {(['dark', 'light'] as const).map((theme) => (
+                  <picture class={`caps__shot caps__shot--${theme}`}>
+                    <source type="image/avif" srcset={capture.image[theme].avif} sizes={SIZES} />
+                    <img
+                      src={capture.image[theme].src}
+                      alt={capture.alt}
+                      width={capture.image.width}
+                      height={capture.image.height}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                ))}
               </figure>
             </li>
           );
@@ -161,6 +167,23 @@ const SIZES = '(min-width: 64rem) 560px, 100vw';
     border: 1px solid var(--color-border);
     border-radius: 0.9rem;
     background: var(--color-surface);
+  }
+
+  /* The capture of the other theme is not displayed, so its lazy image is never fetched. */
+  .caps__shot {
+    display: block;
+  }
+
+  .caps__shot--dark {
+    display: none;
+  }
+
+  :global([data-theme='dark']) .caps__shot--dark {
+    display: block;
+  }
+
+  :global([data-theme='dark']) .caps__shot--light {
+    display: none;
   }
 
   .caps__figure img {

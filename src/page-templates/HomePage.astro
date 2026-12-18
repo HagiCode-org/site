@@ -18,18 +18,6 @@ import MicrosoftStoreBadgeScript from '@/components/MicrosoftStoreBadgeScript.as
 import SeoAlternateLinks from '@/components/SeoAlternateLinks.astro';
 import { serializeJsonLd } from '@hagicode/hagilight-core/seo';
 import { buildEntityStructuredData } from '@/lib/entity-structured-data';
-import showcaseCommandWall from '../assets/img/home/showcase-command-wall.avif';
-import showcaseProjectMatrix from '../assets/img/home/showcase-project-matrix.avif';
-import showcaseSessionBoard from '../assets/img/home/showcase-session-board.avif';
-import showcaseProposalWorkflow from '../assets/img/home/showcase-proposal-workflow.avif';
-import showcaseAgentRoster from '../assets/img/home/showcase-agent-roster.avif';
-import showcaseAgentCli from '../assets/img/home/showcase-agent-cli.avif';
-import showcaseSkillsGallery from '../assets/img/home/showcase-skills-gallery.avif';
-import showcaseVault from '../assets/img/home/showcase-vault.avif';
-import showcaseTokenUsage from '../assets/img/home/showcase-token-usage.avif';
-import showcaseAchievements from '../assets/img/home/showcase-achievements.avif';
-import showcaseGitManagement from '../assets/img/home/showcase-git-management.avif';
-import showcaseScheduledPlans from '../assets/img/home/showcase-scheduled-plans.avif';
 import { getImage } from 'astro:assets';
 import '@/styles/homepage.css';
 
@@ -37,6 +25,8 @@ import type { ImageMetadata } from 'astro';
 import type { SiteLocale } from '@/i18n/locale-metadata';
 import { SITE_ORIGIN, getAbsoluteSiteUrl } from '@/lib/locale-routing';
 import {
+  SHOWCASE_SCREENSHOT_KEYS,
+  type ShowcaseScreenshotKey,
   getHomepageFeaturesCopy,
   getHomepageShowcaseCopy,
   getHomepageWorkflowStepsCopy,
@@ -83,41 +73,46 @@ const SKIP_TO_CONTENT_LABELS: Record<string, string> = {
 };
 const skipToContentLabel = SKIP_TO_CONTENT_LABELS[locale] ?? SKIP_TO_CONTENT_LABELS['en-US'];
 
-/** Stage and lightbox take a responsive set up to the capture's own width; the filmstrip takes one 480 px rendition. */
-const SHOWCASE_WIDTHS = [960, 1600, 2400];
+/**
+ * Every capture ships in English and Simplified Chinese, each in the dark and the light site theme (1920x1080 AVIF, taken by
+ * scripts/docs-shots in the shutter repository). The page shows the language of its locale, and CSS shows the theme.
+ * The full-size file is served as it is; only the filmstrip rendition is resized. Import by glob, with no query: the files must
+ * stay processed assets with a hash in their name (see HomePage.images.test.ts).
+ */
+const showcaseFiles = import.meta.glob<ImageMetadata>('../assets/img/home/showcase/*.avif', { eager: true, import: 'default' });
+const shotLanguage = locale === 'zh-CN' ? 'zh' : 'en';
+const kebab = (key: string) => key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+const THEMES = ['dark', 'light'] as const;
 
-async function getShowcaseImageSources(source: ImageMetadata) {
-  const widths = SHOWCASE_WIDTHS.filter((width) => width < source.width).concat(source.width);
-  const [avif, webp, thumbAvif, thumbWebp] = await Promise.all([
-    getImage({ src: source, format: 'avif', widths }),
-    getImage({ src: source, format: 'webp', widths }),
-    getImage({ src: source, format: 'avif', width: 480 }),
-    getImage({ src: source, format: 'webp', width: 480 }),
-  ]);
+function getShowcaseFile(key: ShowcaseScreenshotKey, theme: (typeof THEMES)[number], language = shotLanguage): ImageMetadata {
+  const file = showcaseFiles[`../assets/img/home/showcase/${kebab(key)}-${language}-${theme}.avif`];
+  if (!file) {
+    throw new Error(`Missing homepage capture ${kebab(key)}-${language}-${theme}.avif`);
+  }
+  return file;
+}
+
+async function getShowcaseImageSources(key: ShowcaseScreenshotKey) {
+  const sets = await Promise.all(
+    THEMES.map(async (theme) => {
+      const source = getShowcaseFile(key, theme);
+      const thumb = await getImage({ src: source, format: 'avif', width: 480 });
+      return [theme, { full: { avif: source.src, src: source.src }, thumb: { avif: thumb.src, src: thumb.src }, width: source.width, height: source.height }] as const;
+    }),
+  );
+  const byTheme = Object.fromEntries(sets) as Record<(typeof THEMES)[number], (typeof sets)[number][1]>;
   return {
-    avif: avif.srcSet.attribute,
-    webp: webp.srcSet.attribute,
-    src: webp.src,
-    width: source.width,
-    height: source.height,
-    thumb: { avif: thumbAvif.src, webp: thumbWebp.src, src: thumbWebp.src },
+    dark: byTheme.dark.full,
+    light: byTheme.light.full,
+    width: byTheme.dark.width,
+    height: byTheme.dark.height,
+    thumb: { dark: byTheme.dark.thumb, light: byTheme.light.thumb },
   };
 }
 
-const showcaseImages = {
-  commandWall: await getShowcaseImageSources(showcaseCommandWall),
-  projectMatrix: await getShowcaseImageSources(showcaseProjectMatrix),
-  sessionBoard: await getShowcaseImageSources(showcaseSessionBoard),
-  proposalWorkflow: await getShowcaseImageSources(showcaseProposalWorkflow),
-  agentRoster: await getShowcaseImageSources(showcaseAgentRoster),
-  agentCli: await getShowcaseImageSources(showcaseAgentCli),
-  skillsGallery: await getShowcaseImageSources(showcaseSkillsGallery),
-  vault: await getShowcaseImageSources(showcaseVault),
-  tokenUsage: await getShowcaseImageSources(showcaseTokenUsage),
-  achievements: await getShowcaseImageSources(showcaseAchievements),
-  gitManagement: await getShowcaseImageSources(showcaseGitManagement),
-  scheduledPlans: await getShowcaseImageSources(showcaseScheduledPlans),
-};
+const showcaseImages = Object.fromEntries(
+  await Promise.all(SHOWCASE_SCREENSHOT_KEYS.map(async (key) => [key, await getShowcaseImageSources(key)] as const)),
+) as Record<ShowcaseScreenshotKey, Awaited<ReturnType<typeof getShowcaseImageSources>>>;
 
 const showcaseAlt = (id: string) => showcaseCopy.screenshots.find((shot) => shot.id === id)?.alt ?? '';
 const capabilityCaptures = {
@@ -127,7 +122,7 @@ const capabilityCaptures = {
 };
 
 /** 1200x630 crop of the Command View capture, so a shared link shows the product and not a bare icon. */
-const socialImage = await getImage({ src: showcaseCommandWall, format: 'jpeg', width: 1200, height: 630, fit: 'cover', position: 'left top' });
+const socialImage = await getImage({ src: getShowcaseFile('commandWall', 'dark', 'en'), format: 'jpeg', width: 1200, height: 630, fit: 'cover', position: 'left top' });
 const socialImageUrl = new URL(socialImage.src, SITE_ORIGIN).toString();
 const socialImageAlt = showcaseAlt('commandWall');
 ---

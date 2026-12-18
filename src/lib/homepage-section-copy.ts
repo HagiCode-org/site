@@ -4,36 +4,40 @@ import { getLinkWithLocale } from '@/lib/shared/links'
 
 type LocaleInput = string | null | undefined
 
-type ShowcaseScreenshotKey =
-  | 'commandWall'
-  | 'projectMatrix'
-  | 'sessionBoard'
-  | 'agentRoster'
-  | 'agentCli'
-  | 'scheduledPlans'
-  | 'gitManagement'
-  | 'skillsGallery'
-  | 'vault'
-  | 'proposalWorkflow'
-  | 'tokenUsage'
-  | 'achievements'
-
-// Order is the story: dispatch and watch (wall, matrix, board), who does the work (agents), what runs while you are away
-// (scheduled plans), what it touches (Git, skills, vaults), the optional proposal gate, then the quiet extras.
-const SHOWCASE_SCREENSHOT_KEYS: ShowcaseScreenshotKey[] = [
+/**
+ * The product tour, in story order: dispatch and watch (wall, matrix, board), propose and talk to an agent, review and
+ * commit what it changed, who does the work, what it knows (skills, Vault), what runs while you are away, how work is
+ * planned and specified, then usage and the quiet extras. Each key has a capture in `src/assets/img/home/showcase/`
+ * (`<kebab-key>-<en|zh>-<dark|light>.avif`), taken by `scripts/docs-shots` in the `shutter` repository.
+ */
+export const SHOWCASE_SCREENSHOT_KEYS = [
   'commandWall',
   'projectMatrix',
   'sessionBoard',
+  'proposalWorkflow',
+  'conversation',
+  'sessionDiff',
+  'gitManagement',
   'agentRoster',
   'agentCli',
-  'scheduledPlans',
-  'gitManagement',
   'skillsGallery',
   'vault',
-  'proposalWorkflow',
+  'scheduledPlans',
+  'plansQuota',
+  'saga',
+  'backlog',
+  'hagitask',
+  'openspec',
+  'monospecs',
+  'smartScope',
+  'promptLibrary',
   'tokenUsage',
+  'battleReport',
   'achievements',
-]
+  'themePicker',
+] as const
+
+export type ShowcaseScreenshotKey = (typeof SHOWCASE_SCREENSHOT_KEYS)[number]
 
 function getNamespacedString(locale: LocaleInput, namespace: 'common' | 'home', key: string) {
   const resolvedLocale = resolveSiteLocale(locale)

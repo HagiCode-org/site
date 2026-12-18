@@ -14,12 +14,13 @@ import type { ScreenshotId, ShowcaseImageSources } from './ShowcaseParts'
 const copy = getHomepageShowcaseCopy('en-US')
 
 function sourcesFor(id: string): ShowcaseImageSources {
-  const set = { avif: `/${id}.avif 960w`, webp: `/${id}.webp 960w`, src: `/${id}.webp` }
+  const set = (theme: string, suffix = '') => ({ avif: `/${id}-${theme}${suffix}.avif`, src: `/${id}-${theme}${suffix}.avif` })
   return {
-    ...set,
-    width: 2400,
-    height: 1500,
-    thumb: { avif: `/${id}-t.avif`, webp: `/${id}-t.webp`, src: `/${id}-t.webp` },
+    dark: set('dark'),
+    light: set('light'),
+    width: 1920,
+    height: 1080,
+    thumb: { dark: set('dark', '-t'), light: set('light', '-t') },
   }
 }
 
@@ -94,12 +95,17 @@ describe('homepage showcase', () => {
     expect(shotButtons()).toHaveLength(copy.screenshots.length)
   })
 
-  it('loads the first capture eagerly and the rest lazily', async () => {
+  it('ships every capture in both themes and loads them lazily, so the hidden theme is never fetched', async () => {
     await mount()
 
-    const loading = entries().map((entry) => entry.querySelector('img')?.getAttribute('loading'))
-    expect(loading[0]).toBe('eager')
-    expect(loading.slice(1).every((value) => value === 'lazy')).toBe(true)
+    for (const entry of entries()) {
+      const variants = [...entry.querySelectorAll<HTMLPictureElement>('picture')]
+      expect(variants.map((picture) => picture.dataset.themeVariant)).toEqual(['dark', 'light'])
+      expect([...entry.querySelectorAll('img')].every((img) => img.getAttribute('loading') === 'lazy')).toBe(true)
+    }
+    const first = entries()[0]
+    expect(first.querySelector('picture[data-theme-variant="dark"] img')?.getAttribute('src')).toBe(`/${copy.screenshots[0].id}-dark.avif`)
+    expect(first.querySelector('picture[data-theme-variant="light"] img')?.getAttribute('src')).toBe(`/${copy.screenshots[0].id}-light.avif`)
   })
 
   it('gives each capture a button that names its action and the capture', async () => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test'
 
 import { SUPPORTED_SITE_LOCALES } from '@/i18n/locale-metadata'
-import { getHomepageShowcaseCopy, getHomepageWorkflowStepsCopy } from './homepage-section-copy'
+import { getHomepageShowcaseCopy, getHomepageWorkflowStepsCopy, SHOWCASE_SCREENSHOT_KEYS } from './homepage-section-copy'
 
 describe('homepage showcase copy', () => {
   it('reads localized screenshot copy from the common namespace', () => {
@@ -16,14 +16,15 @@ describe('homepage showcase copy', () => {
     expect(chineseCopy.screenshots[2]?.alt).toContain('HagiCode 会话看板')
   })
 
-  it('lists twelve feature areas with real copy in every locale', () => {
+  it('lists twenty-four feature areas with real copy in every locale', () => {
     for (const locale of SUPPORTED_SITE_LOCALES) {
       const { screenshots } = getHomepageShowcaseCopy(locale)
 
       expect(
         screenshots.map((screenshot) => screenshot.id),
         locale,
-      ).toEqual(['commandWall', 'projectMatrix', 'sessionBoard', 'agentRoster', 'agentCli', 'scheduledPlans', 'gitManagement', 'skillsGallery', 'vault', 'proposalWorkflow', 'tokenUsage', 'achievements'])
+      ).toEqual([...SHOWCASE_SCREENSHOT_KEYS])
+      expect(screenshots, locale).toHaveLength(24)
       for (const screenshot of screenshots) {
         for (const field of ['title', 'description', 'alt'] as const) {
           expect(screenshot[field], `${locale}:${screenshot.id}.${field}`).toBeTruthy()
