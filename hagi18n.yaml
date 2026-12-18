@@ -23,6 +23,11 @@ auditIdenticalAllowlist:
     - activityMetrics.dockerHub # 品牌名
     - activityMetrics.starHistory.value # 德语通用借词
     - showcase.screenshots.vault.title # 产品功能名
+    - showcase.screenshots.hagitask.title # 产品名
+    - showcase.screenshots.openspec.title # 产品名
+    - showcase.screenshots.monospecs.title # 产品名
+    - showcase.screenshots.smartScope.title # 产品名
+    - showcase.screenshots.backlog.title # 德法西葡通用借词
     - desktopHero.title # 品牌名
     - desktopHero.windowsStore.eyebrow # 品牌名
     - desktopHero.assetTypes.windowsMsix # 技术标识
