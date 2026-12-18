@@ -116,6 +116,12 @@
   box-sizing: border-box;
 }
 
+.heroMain {
+  display: grid;
+  gap: inherit;
+  min-width: 0;
+}
+
 .heroIntro {
   display: grid;
   gap: 1.35rem;
@@ -838,9 +844,13 @@
  */
 @media (min-width: 1200px) {
   .heroShell {
+    row-gap: clamp(2.75rem, 5vw, 4.5rem);
+  }
+
+  /* The sticky intro lives in this row only, so it lets go before the infographic scrolls in underneath it. */
+  .heroMain {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     column-gap: clamp(2.5rem, 4vw, 4rem);
-    row-gap: clamp(2.75rem, 5vw, 4.5rem);
     align-items: start;
   }
 
@@ -882,9 +892,6 @@
     padding-inline-end: calc(clamp(1rem, 2.5vw, 1.4rem) + clamp(0rem, 1vw, 1rem));
   }
 
-  .infographic {
-    grid-column: 1 / -1;
-  }
 }
 
 @media (max-width: 767px) {

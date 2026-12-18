@@ -143,95 +143,98 @@ export default function HeroSection({
       <div className={styles.bgPulse} aria-hidden="true" />
 
       <div className={styles.heroShell}>
-        <div className={styles.heroIntro}>
-          <div className={styles.copyColumn}>
-            <h1 className={styles.heroTitle}>
-              {/* One run of the proposal workflow: outline (proposed) -> solid (executed) -> lit rail (archived). */}
-              <span ref={titleRunRef} className={styles.titleRun} data-run="intro">
-                {/* The outline layer is drawn from data-text so the h1's text stays "HagiCode". */}
-                <span className={styles.titleGhost} aria-hidden="true">
-                  <span data-text="Hagi" />
-                  <span data-text="code" />
+        <div className={styles.heroMain}>
+          <div className={styles.heroIntro}>
+            <div className={styles.copyColumn}>
+              <h1 className={styles.heroTitle}>
+                {/* One run of the proposal workflow: outline (proposed) -> solid (executed) -> lit rail (archived). */}
+                <span ref={titleRunRef} className={styles.titleRun} data-run="intro">
+                  {/* The outline layer is drawn from data-text so the h1's text stays "HagiCode". */}
+                  <span className={styles.titleGhost} aria-hidden="true">
+                    <span data-text="Hagi" />
+                    <span data-text="code" />
+                  </span>
+                  <span className={styles.titleSolid}>
+                    <span className={styles.titleWord}>Hagi</span>
+                    <span className={styles.titleAccent}>code</span>
+                  </span>
+                  <span className={styles.titleBeam} aria-hidden="true" />
+                  <span className={styles.titleRail} aria-hidden="true">
+                    <i style={{ '--at': 0 } as CSSProperties} />
+                    <i style={{ '--at': 0.5 } as CSSProperties} />
+                    <i style={{ '--at': 1 } as CSSProperties} />
+                  </span>
                 </span>
-                <span className={styles.titleSolid}>
-                  <span className={styles.titleWord}>Hagi</span>
-                  <span className={styles.titleAccent}>code</span>
-                </span>
-                <span className={styles.titleBeam} aria-hidden="true" />
-                <span className={styles.titleRail} aria-hidden="true">
-                  <i style={{ '--at': 0 } as CSSProperties} />
-                  <i style={{ '--at': 0.5 } as CSSProperties} />
-                  <i style={{ '--at': 1 } as CSSProperties} />
-                </span>
-              </span>
-            </h1>
+              </h1>
 
-            {/* The pitch in words, visible at every width: the wall below proves it, the flow strip after it
-                spells out the four steps. */}
-            <div className={styles.copyText}>
-              <p className={styles.heroHeadline}>{copy.headline}</p>
-              <p className={styles.heroDescription}>{copy.subheadline}</p>
+              {/* The pitch in words, visible at every width: the wall below proves it, the flow strip after it
+                  spells out the four steps. */}
+              <div className={styles.copyText}>
+                <p className={styles.heroHeadline}>{copy.headline}</p>
+                <p className={styles.heroDescription}>{copy.subheadline}</p>
+              </div>
+            </div>
+
+            <div className={styles.heroActions} role="group" aria-label={ctaGroupLabel}>
+              {/* One dock for every way in. Once the wordmark run is archived, a beam crosses the dock's rail
+                  and arms the primary segment: the same proposal -> execution -> archive vocabulary. */}
+              <div className={`${styles.launchDock} ${showWindowsStoreButton ? '' : styles.launchDockSolo}`}>
+                <span className={styles.dockRail} aria-hidden="true">
+                  <i className={styles.dockBeam} />
+                </span>
+
+                {showWindowsStoreButton && (
+                  <div className={styles.storeCta}>
+                    <MicrosoftStoreBadge
+                      href={windowsStoreLink.href}
+                      locale={locale}
+                      size={windowsStoreBadgeSize}
+                      aria-label={windowsStoreAriaLabel}
+                      className={`${styles.windowsStoreBadgeButton} ${styles.windowsStoreBadgePrimary}`}
+                      badgeClassName={styles.windowsStoreBadgeElement}
+                      badgeAttributes={{
+                        'data-windows-store-entry': 'site-home-hero',
+                        ...heroGaAttributes('store', 'microsoftStore', windowsStoreLink.href),
+                      }}
+                    />
+                    <p className={styles.storeCtaCaption}>
+                      <span className={styles.storeCtaTag}>{copy.storeRecommended}</span>
+                      <span className={styles.storeCtaNote}>{copy.storeNote}</span>
+                    </p>
+                  </div>
+                )}
+
+                <div className={styles.dockMain}>
+                  <a href={desktopUrl} className={styles.buttonPrimary} {...heroGaAttributes('navigation', 'openDesktopPage')}>
+                    <DownloadIcon className={styles.buttonIcon} />
+                    <span className={styles.buttonTextStack}>
+                      <span className={styles.buttonPrimaryLabel}>{copy.buttons.desktopApp}</span>
+                      <span className={styles.buttonPrimaryMeta}>{primaryButtonHint}</span>
+                    </span>
+                    <ArrowIcon className={styles.buttonArrow} />
+                  </a>
+
+                  <a className={styles.docsLink} href={docsUrl} {...heroGaAttributes('navigation', 'productDocs')}>
+                    <span>{copy.buttons.learnMore}</span>
+                    <ArrowIcon className={styles.docsLinkArrow} />
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div className={styles.heroActions} role="group" aria-label={ctaGroupLabel}>
-            {/* One dock for every way in. Once the wordmark run is archived, a beam crosses the dock's rail
-                and arms the primary segment: the same proposal -> execution -> archive vocabulary. */}
-            <div className={`${styles.launchDock} ${showWindowsStoreButton ? '' : styles.launchDockSolo}`}>
-              <span className={styles.dockRail} aria-hidden="true">
-                <i className={styles.dockBeam} />
-              </span>
+          <div className={styles.heroStage}>
+            <div className={styles.posterFrame}>
+              <CommandWall copy={wallCopy} />
 
-              {showWindowsStoreButton && (
-                <div className={styles.storeCta}>
-                  <MicrosoftStoreBadge
-                    href={windowsStoreLink.href}
-                    locale={locale}
-                    size={windowsStoreBadgeSize}
-                    aria-label={windowsStoreAriaLabel}
-                    className={`${styles.windowsStoreBadgeButton} ${styles.windowsStoreBadgePrimary}`}
-                    badgeClassName={styles.windowsStoreBadgeElement}
-                    badgeAttributes={{
-                      'data-windows-store-entry': 'site-home-hero',
-                      ...heroGaAttributes('store', 'microsoftStore', windowsStoreLink.href),
-                    }}
-                  />
-                  <p className={styles.storeCtaCaption}>
-                    <span className={styles.storeCtaTag}>{copy.storeRecommended}</span>
-                    <span className={styles.storeCtaNote}>{copy.storeNote}</span>
-                  </p>
+              {productOverviewVideo && (
+                <div className={styles.videoSlot}>
+                  <ProductOverviewVideoSection locale={locale} copy={productOverviewVideo.copy} featuredVideos={productOverviewVideo.featuredVideos} placement="hero" />
                 </div>
               )}
-
-              <div className={styles.dockMain}>
-                <a href={desktopUrl} className={styles.buttonPrimary} {...heroGaAttributes('navigation', 'openDesktopPage')}>
-                  <DownloadIcon className={styles.buttonIcon} />
-                  <span className={styles.buttonTextStack}>
-                    <span className={styles.buttonPrimaryLabel}>{copy.buttons.desktopApp}</span>
-                    <span className={styles.buttonPrimaryMeta}>{primaryButtonHint}</span>
-                  </span>
-                  <ArrowIcon className={styles.buttonArrow} />
-                </a>
-
-                <a className={styles.docsLink} href={docsUrl} {...heroGaAttributes('navigation', 'productDocs')}>
-                  <span>{copy.buttons.learnMore}</span>
-                  <ArrowIcon className={styles.docsLinkArrow} />
-                </a>
-              </div>
             </div>
           </div>
-        </div>
 
-        <div className={styles.heroStage}>
-          <div className={styles.posterFrame}>
-            <CommandWall copy={wallCopy} />
-
-            {productOverviewVideo && (
-              <div className={styles.videoSlot}>
-                <ProductOverviewVideoSection locale={locale} copy={productOverviewVideo.copy} featuredVideos={productOverviewVideo.featuredVideos} placement="hero" />
-              </div>
-            )}
-          </div>
         </div>
 
         <div className={styles.infographic}>
