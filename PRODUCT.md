@@ -16,11 +16,15 @@ HagiCode's public site serves developers, tech leads, indie teams, and self-host
 
 ## Product Purpose
 
-The site is the public narrative and conversion surface for the HagiCode ecosystem. It should explain HagiCode as an operational workspace for repository understanding, proposal-driven change, execution, and reusable knowledge, then direct visitors into the right next step without flattening the product into a single slogan. Success means the system feels legible, credible, and worth exploring further.
+The site is the public narrative and conversion surface for the HagiCode ecosystem. It should explain HagiCode as an operational workspace for directing several Agent sessions at once, across one or many repositories, then direct visitors to install it without flattening the product into a single slogan. Success means the system feels legible, credible, and worth exploring further.
 
 ## Positioning
 
-HagiCode is proposal-driven: changes move through proposal, execution, and reusable knowledge rather than open-ended chat. That workflow is the claim a code-chat tool could not truthfully copy, and the site's story should be built around it.
+HagiCode is a workspace for commanding several Agents in parallel. Models now finish long tasks on their own, so the bottleneck moves from "can it write this" to "how many things can I run and keep track of at once". HagiCode answers that: dispatch many sessions, see them all on one wall (Command View and the project x status matrix), answer only the questions that need you, then accept and commit with Super Commit. It works with the Agent CLIs and models people already use (16 supported), keeps running unattended through scheduled plans and Backlog, and treats several repositories as one project through MonoSpecs. Proposals are an optional gate for large or cross-repository changes, not the default path. This matches the Docs product overview (`repos/docs`, `product-overview.mdx`), which is the narrative authority; the site must not claim more than it says.
+
+## Primary Action
+
+Every top-of-page call to action means install HagiCode, on whichever platform the visitor uses: Microsoft Store on Windows, Desktop for Windows, macOS and Linux, or the container route. The hero shows the install paths side by side and does not rank one platform as the real one. Docs is a secondary link, never the primary button.
 
 ## Brand Personality
 
