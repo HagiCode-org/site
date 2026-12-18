@@ -64,7 +64,7 @@ activityMetrics:
     cta: View full chart
 showcase:
   title: "See HagiCode at work"
-  description: "Twelve areas of the product, shown in the English dark interface across five dark themes: Command View, the matrix, the board, agents, skills, vaults, usage, achievements, Git, scheduled plans and the proposal gate."
+  description: "Twenty-four areas of the product, from Command View and the proposal gate to Git, skills, plans and usage. Every capture follows your light or dark theme and is shown in the English interface."
   controls:
     previous: Previous
     next: Next
@@ -94,39 +94,87 @@ showcase:
     proposalWorkflow:
       title: "Proposal gate"
       description: "For bigger or cross-repository changes: a spec delta, ordered tasks and a stage tracker to review before any code runs. Small jobs skip it."
-      alt: "HagiCode proposal conversation showing a spec delta table, a task checklist and the proposal stage tracker"
-    agentRoster:
-      title: "Agent roster"
-      description: "Give each agent an avatar and a job, grouped by the Agent CLI behind it, then choose who takes the next task."
-      alt: "HagiCode Agents workspace listing twelve agents grouped by Claude Code, Codex, OpenCode, Gemini and Hermes"
-    agentCli:
-      title: "Agent CLI management"
-      description: "Claude Code, Codex, GitHub Copilot, OpenCode and more sit side by side with their versions and health checks."
-      alt: "HagiCode AgentCLI management table showing each supported Agent CLI with its version and healthy status"
-    skillsGallery:
-      title: "Skills gallery"
-      description: "Browse trusted skill sources, including built-in skills, and see at a glance which skills are already on this machine."
-      alt: "HagiCode skill gallery listing skills with their source, install counts and an Installed locally badge"
-    vault:
-      title: "Vault"
-      description: "Keep team playbooks, contracts and references in vaults, then browse the files and preview them without leaving the app."
-      alt: "HagiCode vault browser with a vault list, a file tree and a Markdown preview of a review guideline"
-    tokenUsage:
-      title: "Token usage"
-      description: "Today's tokens and cost live in the status bar, and a level ladder marks how heavy the day has been."
-      alt: "HagiCode status bar with today's token total and cost, and a popover listing token usage levels from Breath to Radiance"
-    achievements:
-      title: "Achievement hall"
-      description: "Daily goals, online growth and lifetime tracks turn steady progress into something you can see."
-      alt: "HagiCode achievement hall showing daily completion rate, today's loot and the online growth lane"
+      alt: "HagiCode proposal drawer with a request typed in, the repositories and vaults the proposal may use, and a Submit button, over the session board"
+    conversation:
+      title: "Conversation"
+      description: "Open any session to read what the agent did, follow its tool calls and edits, and reply from the composer."
+      alt: "HagiCode conversation view of a running session: the agent's reply, a file edit it made, and the message composer with model status"
+    sessionDiff:
+      title: "Session diff"
+      description: "See exactly which lines an agent changed in a file, before you accept or commit anything."
+      alt: "HagiCode session diff page: a unified diff of src/totals.ts with removed lines in red and added lines in green"
     gitManagement:
       title: "Git management"
       description: "Check branch, sync state and uncommitted changes across a project's repositories, then commit, push or pull from one panel."
       alt: "HagiCode project Git tab listing four repositories with branch and sync status and a repository brief"
+    agentRoster:
+      title: "Agent roster"
+      description: "Give each agent an avatar and a job, grouped by the Agent CLI behind it, then choose who takes the next task."
+      alt: "HagiCode Agents workspace listing ten agents grouped by Claude Code, Codex and OpenCode, each with its model"
+    agentCli:
+      title: "Agent CLI and model"
+      description: "Equip each agent with the CLI and the model it runs: Claude Code, Codex, GitHub Copilot, OpenCode and more."
+      alt: "HagiCode agent editor with the Agent CLI picker open: Claude Code, Codex, GitHub Copilot, OpenCode, Hermes and other CLIs, plus the model and runtime settings"
+    skillsGallery:
+      title: "Skills library"
+      description: "Team and built-in skills live in one library. Pick a skill to preview it, and switch it on or off."
+      alt: "HagiCode skills library listing team skills with a switch on each card, and a preview of the release-notes skill with its path"
+    vault:
+      title: "Vault"
+      description: "Keep team playbooks, contracts and references in vaults, then browse the files and preview them without leaving the app."
+      alt: "HagiCode vault browser with a vault list, a file tree and a Markdown preview of a review guideline"
     scheduledPlans:
       title: "Scheduled plans"
-      description: "Start proposals and HagiTasks from a calendar: nightly audits, weekly drafts and one-off release prep."
-      alt: "HagiCode scheduled plans calendar for October with nightly, weekly and one-time plans"
+      description: "Start proposals and HagiTasks on a schedule: nightly audits, weekly drafts and one-off release prep."
+      alt: "HagiCode scheduled plans list with recurring and quota-triggered plans, each with its schedule, next run and an on/off switch"
+    plansQuota:
+      title: "Quota-aware plans"
+      description: "Run a plan when the quota window is about to reset, so spare capacity does not go to waste."
+      alt: "HagiCode quota view of scheduled plans: a chart of the Claude five-hour window and the plans that trigger inside it"
+    saga:
+      title: "Saga"
+      description: "A long job becomes a Saga: several sessions share one goal, one progress bar and one place to continue."
+      alt: "HagiCode Saga view with a progress bar for release-notes-refresh, its stages and a session tab"
+    backlog:
+      title: "Backlog"
+      description: "Stories, tasks and bugs with milestones, due dates and owners, so planned work and agent work share one board."
+      alt: "HagiCode Backlog board in four columns, To do, In progress, In review and Done, with milestone and due-date filters"
+    hagitask:
+      title: "HagiTask"
+      description: "Install task packages that give agents a ready-made way to do a job, from creating a proposal to writing release notes."
+      alt: "HagiCode HagiTask workspace listing installed task packages such as Create Proposal, Create Saga conversation and Release summary, each with an enable switch"
+    openspec:
+      title: "OpenSpec"
+      description: "Every change keeps its proposal, design and tasks next to the code, so the spec stays in step with what shipped."
+      alt: "HagiCode project OpenSpec tab listing active and archived changes, with the proposal of the selected change on the right"
+    monospecs:
+      title: "MonoSpecs"
+      description: "One project can span many repositories. MonoSpecs lists them in one file, so every agent and every tool sees the same set."
+      alt: "HagiCode MonoSpecs tab showing the configuration overview and the status and editor of four child repositories"
+    smartScope:
+      title: "Smart Scope"
+      description: "Describe the request and Smart Scope picks the repositories to edit and the ones to only read."
+      alt: "HagiCode proposal drawer where Smart Scope has selected one repository to edit and one to read, with the reason for each"
+    promptLibrary:
+      title: "Prompt library"
+      description: "Keep project prompts as files in the repository, group them in collections and reuse them in any session."
+      alt: "HagiCode project Prompts tab with a prompt collection, its prompts and the front matter of the selected prompt"
+    tokenUsage:
+      title: "Token usage"
+      description: "See tokens and cost by hour, day and model, and when each plan's quota window resets."
+      alt: "HagiCode Token Monitor report with the quota window, an hourly heat map and a daily token chart"
+    battleReport:
+      title: "Daily report"
+      description: "Yesterday in numbers: sessions, proposals, work per project and the token bill, so you start the day knowing where things stand."
+      alt: "HagiCode daily report page with the work activity bars, completion rate and the most active projects"
+    achievements:
+      title: "Achievement hall"
+      description: "Daily goals, online growth and lifetime tracks turn steady progress into something you can see."
+      alt: "HagiCode daily report achievement panel: nine of seventeen achievements unlocked, the latest unlock and what is still locked"
+    themePicker:
+      title: "Themes"
+      description: "Dozens of colour schemes in light and dark, with an automatic switch that follows the time of day or your system."
+      alt: "HagiCode theme picker with theme families and their previews, plus the automatic switch settings"
 installOptions:
   sectionTitle: Choose Your Installation Method
   sectionDescription: Choose the most suitable installation method based on your usage scenario

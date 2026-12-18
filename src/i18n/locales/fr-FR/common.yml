@@ -64,7 +64,7 @@ activityMetrics:
     cta: Voir le graphique complet
 showcase:
   title: "HagiCode au travail"
-  description: "Douze zones du produit, montrées dans l'interface sombre en anglais sur cinq thèmes sombres : vue Commande, matrice, tableau, agents, skills, vaults, usage, succès, Git, plans planifiés et porte de proposition."
+  description: "Vingt-quatre domaines du produit, de la vue de commande et de la porte de proposition à Git, aux skills, aux plans et à la consommation. Chaque capture suit votre thème clair ou sombre, en interface anglaise."
   controls:
     previous: Precedent
     next: Suivant
@@ -94,39 +94,87 @@ showcase:
     proposalWorkflow:
       title: "Porte de proposition"
       description: "Pour les changements plus grands ou multi-dépôts : un delta de spécification, des tâches ordonnées et un suivi d'étapes à relire avant toute exécution de code. Les petites tâches s'en passent."
-      alt: "Conversation de proposition HagiCode avec un tableau de delta de spécification, une liste de tâches et le suivi des étapes"
-    agentRoster:
-      title: "Équipe d'agents"
-      description: "Donnez à chaque agent un avatar et un rôle, regroupés par l'Agent CLI qui l'anime, puis choisissez qui prend la prochaine tâche."
-      alt: "Espace Agents de HagiCode listant douze agents regroupés par Claude Code, Codex, OpenCode, Gemini et Hermes"
-    agentCli:
-      title: "Gestion des Agent CLI"
-      description: "Claude Code, Codex, GitHub Copilot, OpenCode et d'autres sont réunis avec leur version et leur contrôle de santé."
-      alt: "Tableau de gestion AgentCLI de HagiCode avec la version et l'état de chaque Agent CLI pris en charge"
-    skillsGallery:
-      title: "Galerie de compétences"
-      description: "Parcourez des sources de compétences fiables, dont les compétences intégrées, et repérez d'un coup d'œil celles déjà présentes sur cette machine."
-      alt: "Galerie de compétences HagiCode avec source, nombre d'installations et badge Installé localement"
-    vault:
-      title: "Vault"
-      description: "Gardez playbooks d'équipe, contrats et références dans des vaults, puis parcourez et prévisualisez les fichiers sans quitter l'application."
-      alt: "Navigateur de vault HagiCode avec liste des vaults, arborescence et aperçu Markdown d'une consigne de revue"
-    tokenUsage:
-      title: "Consommation de tokens"
-      description: "Les tokens et le coût du jour restent dans la barre d'état, et une échelle de niveaux indique l'intensité de la journée."
-      alt: "Barre d'état HagiCode avec le total de tokens et le coût du jour, et une infobulle listant les niveaux de Breath à Radiance"
-    achievements:
-      title: "Salle des succès"
-      description: "Objectifs quotidiens, croissance en ligne et séries cumulées rendent visible une progression régulière."
-      alt: "Salle des succès HagiCode avec le taux de réussite du jour, le butin du jour et la voie de croissance en ligne"
+      alt: "Tiroir de proposition HagiCode : demande saisie, dépôts et vaults utilisables, bouton d'envoi, devant le tableau de sessions"
+    conversation:
+      title: "Échange avec l'agent"
+      description: "Ouvrez une session pour lire ce que l'agent a fait, suivre ses appels d'outils et ses modifications, puis répondre depuis le champ de saisie."
+      alt: "Vue de conversation HagiCode d'une session en cours : réponse de l'agent, une modification de fichier et le champ de saisie avec l'état du modèle"
+    sessionDiff:
+      title: "Diff de session"
+      description: "Voyez exactement quelles lignes un agent a modifiées dans un fichier, avant d'accepter ou de valider quoi que ce soit."
+      alt: "Page de diff de session HagiCode : diff unifié de src/totals.ts, lignes supprimées en rouge et ajoutées en vert"
     gitManagement:
       title: "Gestion Git"
       description: "Contrôlez branche, synchronisation et modifications non validées de tous les dépôts d'un projet, puis validez, poussez ou tirez depuis un seul panneau."
       alt: "Onglet Git d'un projet HagiCode listant quatre dépôts avec branche, état de synchronisation et résumé du dépôt"
+    agentRoster:
+      title: "Équipe d'agents"
+      description: "Donnez à chaque agent un avatar et un rôle, regroupés par l'Agent CLI qui l'anime, puis choisissez qui prend la prochaine tâche."
+      alt: "Espace Agents de HagiCode : dix agents regroupés par Claude Code, Codex et OpenCode, chacun avec son modèle"
+    agentCli:
+      title: "Agent CLI et modèle"
+      description: "Équipez chaque agent de la CLI et du modèle qu'il utilise : Claude Code, Codex, GitHub Copilot, OpenCode et d'autres."
+      alt: "Éditeur d'agent HagiCode avec le sélecteur AgentCLI ouvert : Claude Code, Codex, GitHub Copilot, OpenCode, Hermes et d'autres, avec le modèle et les réglages d'exécution"
+    skillsGallery:
+      title: "Bibliothèque de skills"
+      description: "Les skills d'équipe et intégrés sont dans une seule bibliothèque. Choisissez-en un pour l'aperçu, puis activez-le ou désactivez-le."
+      alt: "Bibliothèque de skills HagiCode : skills d'équipe avec un interrupteur par carte, et aperçu du skill release-notes avec son chemin"
+    vault:
+      title: "Vault"
+      description: "Gardez playbooks d'équipe, contrats et références dans des vaults, puis parcourez et prévisualisez les fichiers sans quitter l'application."
+      alt: "Navigateur de vault HagiCode avec liste des vaults, arborescence et aperçu Markdown d'une consigne de revue"
     scheduledPlans:
       title: "Plans planifiés"
-      description: "Lancez propositions et HagiTasks depuis un calendrier : audits de nuit, brouillons hebdomadaires, préparation de version ponctuelle."
-      alt: "Calendrier des plans planifiés de HagiCode en octobre avec plans nocturnes, hebdomadaires et ponctuels"
+      description: "Lancez des propositions et des HagiTasks selon un calendrier : audits de nuit, brouillons hebdomadaires et préparation ponctuelle de version."
+      alt: "Liste des plans planifiés HagiCode : plans récurrents et plans déclenchés par quota, chacun avec son horaire, sa prochaine exécution et un interrupteur"
+    plansQuota:
+      title: "Plans selon le quota"
+      description: "Lancez un plan juste avant la réinitialisation de la fenêtre de quota, pour ne rien gaspiller."
+      alt: "Vue quota des plans HagiCode : graphique de la fenêtre de cinq heures de Claude et plans qui se déclenchent dedans"
+    saga:
+      title: "Saga pour les longues tâches"
+      description: "Une longue tâche devient une Saga : plusieurs sessions partagent un objectif, une barre de progression et un seul endroit pour continuer."
+      alt: "Vue Saga de HagiCode : barre de progression de release-notes-refresh, ses étapes et un onglet de session"
+    backlog:
+      title: "Backlog"
+      description: "Récits, tâches et bugs avec jalons, échéances et responsables : le travail planifié et celui des agents sur un même tableau."
+      alt: "Tableau Backlog HagiCode en quatre colonnes (À faire, En cours, En revue, Terminé) avec filtres de jalon et d'échéance"
+    hagitask:
+      title: "HagiTask"
+      description: "Installez des paquets de tâches qui donnent aux agents une méthode prête à l'emploi, de la création d'une proposition à la rédaction des notes de version."
+      alt: "Espace HagiTask de HagiCode listant les paquets installés (créer une proposition, créer une conversation Saga, résumé de version) avec un interrupteur chacun"
+    openspec:
+      title: "OpenSpec"
+      description: "Chaque changement garde sa proposition, sa conception et ses tâches à côté du code : la spécification reste alignée sur ce qui est livré."
+      alt: "Onglet OpenSpec d'un projet HagiCode : changements actifs et archivés, avec la proposition du changement sélectionné à droite"
+    monospecs:
+      title: "MonoSpecs"
+      description: "Un projet peut couvrir plusieurs dépôts. MonoSpecs les liste dans un seul fichier : chaque agent et chaque outil voit le même ensemble."
+      alt: "Onglet MonoSpecs de HagiCode : aperçu de la configuration, état et éditeur de quatre dépôts enfants"
+    smartScope:
+      title: "Smart Scope"
+      description: "Décrivez la demande : Smart Scope choisit les dépôts à modifier et ceux à lire seulement."
+      alt: "Tiroir de proposition HagiCode : Smart Scope a choisi un dépôt à modifier et un à lire, chacun avec sa raison"
+    promptLibrary:
+      title: "Bibliothèque de prompts"
+      description: "Gardez les prompts du projet sous forme de fichiers dans le dépôt, regroupez-les en collections et réutilisez-les dans n'importe quelle session."
+      alt: "Onglet Prompts d'un projet HagiCode : une collection de prompts, ses prompts et l'en-tête du prompt sélectionné"
+    tokenUsage:
+      title: "Consommation de tokens"
+      description: "Consultez les tokens et le coût par heure, jour et modèle, ainsi que la réinitialisation de la fenêtre de quota de chaque forfait."
+      alt: "Rapport Token Monitor de HagiCode : fenêtre de quota, carte thermique horaire et graphique quotidien des tokens"
+    battleReport:
+      title: "Rapport quotidien"
+      description: "La veille en chiffres : sessions, propositions, travail par projet et coût en tokens, pour démarrer la journée en sachant où en sont les choses."
+      alt: "Page du rapport quotidien HagiCode : barres d'activité, taux d'achèvement et projets les plus actifs"
+    achievements:
+      title: "Salle des succès"
+      description: "Objectifs quotidiens, croissance en ligne et séries cumulées rendent visible une progression régulière."
+      alt: "Panneau de succès du rapport quotidien HagiCode : neuf succès sur dix-sept débloqués, le dernier et ceux encore verrouillés"
+    themePicker:
+      title: "Thèmes"
+      description: "Des dizaines de thèmes clairs et sombres, avec un basculement automatique selon l'heure ou votre système."
+      alt: "Sélecteur de thèmes HagiCode : familles de thèmes avec aperçus et réglages du basculement automatique"
 installOptions:
   sectionTitle: Choisissez votre méthode d'installation
   sectionDescription: Choisissez la méthode d'installation la mieux adaptée à votre scénario d'utilisation

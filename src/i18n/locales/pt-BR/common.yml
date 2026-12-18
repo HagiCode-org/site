@@ -64,7 +64,7 @@ activityMetrics:
     cta: Ver o gráfico completo
 showcase:
   title: "HagiCode em ação"
-  description: "Doze áreas do produto, mostradas na interface escura em inglês em cinco temas escuros: visualização de comando, matriz, quadro, agentes, skills, vaults, uso, conquistas, Git, planos agendados e o portão de proposta."
+  description: "Vinte e quatro áreas do produto, da visão de comandos e do portão de propostas a Git, skills, planos e consumo. Cada captura segue seu tema claro ou escuro e aparece na interface em inglês."
   controls:
     previous: Anterior
     next: Proximo
@@ -94,39 +94,87 @@ showcase:
     proposalWorkflow:
       title: "Portão de proposta"
       description: "Para mudanças maiores ou entre repositórios: um delta de especificação, tarefas ordenadas e um acompanhamento de etapas para revisar antes de qualquer código rodar. Tarefas pequenas pulam essa etapa."
-      alt: "Conversa de proposta do HagiCode com tabela de delta de especificação, lista de tarefas e acompanhamento das etapas"
-    agentRoster:
-      title: "Elenco de agentes"
-      description: "Dê a cada agente um avatar e uma função, agrupados pelo Agent CLI por trás dele, e escolha quem assume a próxima tarefa."
-      alt: "Espaço de Agentes do HagiCode com doze agentes agrupados por Claude Code, Codex, OpenCode, Gemini e Hermes"
-    agentCli:
-      title: "Gerenciamento de Agent CLI"
-      description: "Claude Code, Codex, GitHub Copilot, OpenCode e outros aparecem lado a lado, com versão e verificação de integridade."
-      alt: "Tabela de gerenciamento de AgentCLI do HagiCode com a versão e o estado de cada Agent CLI compatível"
-    skillsGallery:
-      title: "Galeria de habilidades"
-      description: "Explore fontes confiáveis de habilidades, incluindo as integradas, e veja de relance quais já estão nesta máquina."
-      alt: "Galeria de habilidades do HagiCode com fonte, número de instalações e selo Instalada localmente"
-    vault:
-      title: "Vault"
-      description: "Guarde playbooks da equipe, contratos e referências em vaults, navegue pelos arquivos e visualize-os sem sair do aplicativo."
-      alt: "Navegador de vaults do HagiCode com lista de vaults, árvore de arquivos e pré-visualização em Markdown de uma diretriz de revisão"
-    tokenUsage:
-      title: "Consumo de tokens"
-      description: "Os tokens e o custo de hoje ficam na barra de status, e uma escada de níveis mostra o quão intenso foi o dia."
-      alt: "Barra de status do HagiCode com o total de tokens e o custo de hoje, e um popover com os níveis de Breath a Radiance"
-    achievements:
-      title: "Salão de conquistas"
-      description: "Metas diárias, crescimento online e trilhas acumuladas tornam visível o progresso constante."
-      alt: "Salão de conquistas do HagiCode com a taxa de conclusão diária, o butim de hoje e a faixa de crescimento online"
+      alt: "Gaveta de propostas do HagiCode com um pedido digitado, os repositórios e vaults disponíveis e um botão de envio, sobre o quadro de sessões"
+    conversation:
+      title: "Conversa"
+      description: "Abra qualquer sessão para ler o que o agente fez, acompanhar as chamadas de ferramentas e edições e responder pelo campo de mensagem."
+      alt: "Visão de conversa do HagiCode de uma sessão em andamento: a resposta do agente, uma edição de arquivo e o campo de mensagem com o estado do modelo"
+    sessionDiff:
+      title: "Diff da sessão"
+      description: "Veja exatamente quais linhas um agente alterou em um arquivo, antes de aceitar ou fazer commit."
+      alt: "Página de diff da sessão do HagiCode: diff unificado de src/totals.ts com linhas removidas em vermelho e adicionadas em verde"
     gitManagement:
       title: "Gerenciamento de Git"
       description: "Confira branch, sincronização e alterações não commitadas de todos os repositórios de um projeto e faça commit, push ou pull em um só painel."
       alt: "Aba Git de um projeto do HagiCode com quatro repositórios, seu branch, estado de sincronização e resumo"
+    agentRoster:
+      title: "Elenco de agentes"
+      description: "Dê a cada agente um avatar e uma função, agrupados pelo Agent CLI por trás dele, e escolha quem assume a próxima tarefa."
+      alt: "Espaço de Agents do HagiCode com dez agentes agrupados por Claude Code, Codex e OpenCode, cada um com seu modelo"
+    agentCli:
+      title: "Agent CLI e modelo"
+      description: "Equipe cada agente com a CLI e o modelo que ele executa: Claude Code, Codex, GitHub Copilot, OpenCode e mais."
+      alt: "Editor de agentes do HagiCode com o seletor de AgentCLI aberto: Claude Code, Codex, GitHub Copilot, OpenCode, Hermes e outras, com o modelo e as configurações de execução"
+    skillsGallery:
+      title: "Biblioteca de skills"
+      description: "Skills da equipe e integrados ficam em uma só biblioteca. Escolha um para visualizar e ative ou desative."
+      alt: "Biblioteca de skills do HagiCode com os skills da equipe, um interruptor em cada cartão e a visualização do skill release-notes com seu caminho"
+    vault:
+      title: "Vault"
+      description: "Guarde playbooks da equipe, contratos e referências em vaults, navegue pelos arquivos e visualize-os sem sair do aplicativo."
+      alt: "Navegador de vaults do HagiCode com lista de vaults, árvore de arquivos e pré-visualização em Markdown de uma diretriz de revisão"
     scheduledPlans:
       title: "Planos agendados"
-      description: "Inicie propostas e HagiTasks por um calendário: auditorias noturnas, rascunhos semanais e preparação pontual de versões."
-      alt: "Calendário de planos agendados do HagiCode em outubro com planos noturnos, semanais e pontuais"
+      description: "Inicie propostas e HagiTasks por agendamento: auditorias noturnas, rascunhos semanais e preparação pontual de versões."
+      alt: "Lista de planos agendados do HagiCode com planos recorrentes e por cota, cada um com horário, próxima execução e interruptor"
+    plansQuota:
+      title: "Planos por cota"
+      description: "Execute um plano pouco antes de a janela de cota reiniciar, para não desperdiçar capacidade."
+      alt: "Visão de cota dos planos do HagiCode: gráfico da janela de cinco horas do Claude e os planos disparados nela"
+    saga:
+      title: "Saga para tarefas longas"
+      description: "Um trabalho longo vira uma Saga: várias sessões compartilham um objetivo, uma barra de progresso e um só lugar para continuar."
+      alt: "Visão de Saga do HagiCode com a barra de progresso de release-notes-refresh, suas etapas e uma aba de sessão"
+    backlog:
+      title: "Backlog"
+      description: "Histórias, tarefas e bugs com marcos, prazos e responsáveis: o trabalho planejado e o dos agentes em um só quadro."
+      alt: "Quadro Backlog do HagiCode em quatro colunas (A fazer, Em andamento, Em revisão, Concluído) com filtros de marco e prazo"
+    hagitask:
+      title: "HagiTask"
+      description: "Instale pacotes de tarefas que dão aos agentes um jeito pronto de fazer um trabalho, de criar uma proposta a escrever notas de versão."
+      alt: "Espaço HagiTask do HagiCode com os pacotes instalados (criar proposta, criar conversa Saga, resumo de versão), cada um com seu interruptor"
+    openspec:
+      title: "OpenSpec"
+      description: "Cada mudança guarda sua proposta, design e tarefas ao lado do código, e a especificação acompanha o que foi entregue."
+      alt: "Aba OpenSpec de um projeto do HagiCode com mudanças ativas e arquivadas e a proposta da mudança selecionada à direita"
+    monospecs:
+      title: "MonoSpecs"
+      description: "Um projeto pode abranger muitos repositórios. O MonoSpecs os lista em um arquivo, e cada agente e ferramenta vê o mesmo conjunto."
+      alt: "Aba MonoSpecs do HagiCode com a visão geral da configuração e o estado e editor de quatro repositórios filhos"
+    smartScope:
+      title: "Smart Scope"
+      description: "Descreva o pedido e o Smart Scope escolhe os repositórios a editar e os que só serão lidos."
+      alt: "Gaveta de propostas do HagiCode: o Smart Scope escolheu um repositório para editar e outro para ler, com o motivo de cada um"
+    promptLibrary:
+      title: "Biblioteca de prompts"
+      description: "Guarde os prompts do projeto como arquivos no repositório, agrupe-os em coleções e reutilize em qualquer sessão."
+      alt: "Aba Prompts de um projeto do HagiCode com uma coleção, seus prompts e o front matter do prompt selecionado"
+    tokenUsage:
+      title: "Consumo de tokens"
+      description: "Veja tokens e custo por hora, dia e modelo, e quando a janela de cota de cada plano reinicia."
+      alt: "Relatório do Token Monitor do HagiCode com a janela de cota, um mapa de calor por hora e um gráfico diário de tokens"
+    battleReport:
+      title: "Relatório diário"
+      description: "O dia anterior em números: sessões, propostas, trabalho por projeto e gasto de tokens, para começar sabendo como as coisas estão."
+      alt: "Página do relatório diário do HagiCode com as barras de atividade, a taxa de conclusão e os projetos mais ativos"
+    achievements:
+      title: "Salão de conquistas"
+      description: "Metas diárias, crescimento online e trilhas acumuladas tornam visível o progresso constante."
+      alt: "Painel de conquistas do relatório diário do HagiCode: nove de dezessete desbloqueadas, a mais recente e as ainda bloqueadas"
+    themePicker:
+      title: "Temas"
+      description: "Dezenas de esquemas de cores em claro e escuro, com troca automática pelo horário ou pelo sistema."
+      alt: "Seletor de temas do HagiCode com famílias de temas, suas visualizações e as configurações de troca automática"
 installOptions:
   sectionTitle: Escolha seu método de instalação
   sectionDescription: Escolha o método de instalação mais adequado ao seu cenário de uso

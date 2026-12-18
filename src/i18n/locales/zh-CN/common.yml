@@ -64,7 +64,7 @@ activityMetrics:
     cta: 查看完整图表
 showcase:
   title: "看看 HagiCode 如何工作"
-  description: "产品的十二个区域，均为英文深色界面，覆盖五种深色主题：指挥视图、矩阵、看板、Agent、技能、Vault、用量、成就、Git、计划任务和提案把关。"
+  description: "产品的二十四个区域，从指挥视图、提案把关到 Git、技能、计划任务和用量。每张截图都跟随你选择的亮色或暗色主题，并显示简体中文界面。"
   controls:
     previous: 上一张
     next: 下一张
@@ -94,39 +94,87 @@ showcase:
     proposalWorkflow:
       title: "提案把关"
       description: "改动面大或跨仓库时：先给出规格变更、有序任务和阶段跟踪，供你在代码运行前审阅。小事不需要这一步。"
-      alt: "HagiCode 提案对话，展示规格增量表格、任务清单和提案阶段进度"
-    agentRoster:
-      title: "Agent 阵容"
-      description: "给每个 Agent 一个头像和一份职责，按背后的 Agent CLI 分组，再决定谁来接下一个任务。"
-      alt: "HagiCode Agents 工作区，十二个 Agent 按 Claude Code、Codex、OpenCode、Gemini、Hermes 分组"
-    agentCli:
-      title: "Agent CLI 管理"
-      description: "Claude Code、Codex、GitHub Copilot、OpenCode 等并排列出，附带版本号与健康检查结果。"
-      alt: "HagiCode AgentCLI 管理表格，列出各个受支持的 Agent CLI 及其版本和健康状态"
-    skillsGallery:
-      title: "技能图库"
-      description: "浏览可信的技能来源，含内置技能，并一眼看出哪些技能已经装在本机。"
-      alt: "HagiCode 技能图库，列出技能的来源、安装量以及“已在本地安装”标记"
-    vault:
-      title: "Vault"
-      description: "把团队手册、契约和参考资料放进 Vault，直接在应用内浏览文件并预览内容。"
-      alt: "HagiCode Vault 浏览器，包含 Vault 列表、文件树和一份评审规范的 Markdown 预览"
-    tokenUsage:
-      title: "Token 用量"
-      description: "今日 Token 与费用常驻状态栏，等级阶梯标示这一天用得有多满。"
-      alt: "HagiCode 状态栏显示今日 Token 总量与费用，弹层列出从 Breath 到 Radiance 的用量等级"
-    achievements:
-      title: "成就大厅"
-      description: "每日目标、在线成长和终身成就，把稳定的推进变成看得见的进度。"
-      alt: "HagiCode 成就大厅，展示每日完成率、今日收益和在线成长栏"
+      alt: "HagiCode 提案抽屉：已填写请求内容，列出提案可用的仓库和 Vault，并有提交按钮，背后是会话看板"
+    conversation:
+      title: "会话对话"
+      description: "打开任意会话，查看 Agent 做了什么、调用了哪些工具、改了哪些文件，并在输入框里直接回复。"
+      alt: "HagiCode 会话视图：一个运行中的会话，显示 Agent 的回复、它做的一次文件修改，以及带模型状态的消息输入框"
+    sessionDiff:
+      title: "会话差异"
+      description: "在接受或提交之前，看清 Agent 在文件里到底改了哪几行。"
+      alt: "HagiCode 会话差异页：src/totals.ts 的统一差异，删除的行为红色，新增的行为绿色"
     gitManagement:
       title: "Git 管理"
       description: "在一个面板里查看项目各仓库的分支、同步状态和未提交改动，并完成提交、推送或拉取。"
       alt: "HagiCode 项目 Git 标签页，列出四个仓库的分支与同步状态以及仓库简报"
+    agentRoster:
+      title: "Agent 阵容"
+      description: "给每个 Agent 一个头像和一份职责，按背后的 Agent CLI 分组，再决定谁来接下一个任务。"
+      alt: "HagiCode Agents 工作台：十个 Agent 按 Claude Code、Codex 和 OpenCode 分组，每个都标明所用模型"
+    agentCli:
+      title: "Agent CLI 与模型"
+      description: "给每个 Agent 装备它运行所用的 CLI 和模型：Claude Code、Codex、GitHub Copilot、OpenCode 等。"
+      alt: "HagiCode Agent 编辑器，AgentCLI 选择器已展开：Claude Code、Codex、GitHub Copilot、OpenCode、Hermes 等，旁边是模型和运行参数"
+    skillsGallery:
+      title: "技能库"
+      description: "团队技能和内置技能放在同一个库里。选中一个技能即可预览，并随时启用或停用。"
+      alt: "HagiCode 技能库：团队技能列表，每张卡片带开关，右侧是 release-notes 技能的预览和路径"
+    vault:
+      title: "Vault"
+      description: "把团队手册、契约和参考资料放进 Vault，直接在应用内浏览文件并预览内容。"
+      alt: "HagiCode Vault 浏览器，包含 Vault 列表、文件树和一份评审规范的 Markdown 预览"
     scheduledPlans:
       title: "定时计划"
-      description: "用日历安排提案与 HagiTask：夜间审计、每周草稿、一次性的发布准备。"
-      alt: "HagiCode 定时计划十月日历，包含每晚、每周和一次性计划"
+      description: "按计划启动提案和 HagiTask：夜间审计、每周草稿和一次性的发布准备。"
+      alt: "HagiCode 计划任务列表：周期性计划和按额度触发的计划，每项都有执行规则、下次运行时间和启停开关"
+    plansQuota:
+      title: "按额度触发的计划"
+      description: "在额度窗口即将重置时运行计划，让用不完的额度不被浪费。"
+      alt: "HagiCode 计划任务的额度视图：Claude 五小时窗口的图表，以及在窗口内触发的计划"
+    saga:
+      title: "Saga 多步任务"
+      description: "长任务可以做成 Saga：多个会话共用一个目标、一条进度，在同一处接着做。"
+      alt: "HagiCode Saga 视图：release-notes-refresh 的进度条、各个阶段和一个会话标签页"
+    backlog:
+      title: "待办看板"
+      description: "故事、任务和缺陷带着里程碑、截止日期和负责人，计划中的工作和 Agent 的工作在同一块看板上。"
+      alt: "HagiCode 待办看板：待办、进行中、待评审、已完成四列，上方有里程碑和到期时间筛选"
+    hagitask:
+      title: "HagiTask 任务包"
+      description: "安装任务包，让 Agent 用现成的方式完成一类工作，从创建提案到撰写发布说明。"
+      alt: "HagiCode HagiTask 工作台：已安装的任务包列表，如创建提案、创建 Saga 对话、发布摘要，每个都有启用开关"
+    openspec:
+      title: "OpenSpec 规格"
+      description: "每个改动都把提案、设计和任务放在代码旁边，规格始终与实际交付的内容一致。"
+      alt: "HagiCode 项目的 OpenSpec 标签页：进行中和已归档的改动列表，右侧是所选改动的提案"
+    monospecs:
+      title: "MonoSpecs 多仓库"
+      description: "一个项目可以跨多个仓库。MonoSpecs 用一个文件列出它们，让每个 Agent 和每个工具看到同一组仓库。"
+      alt: "HagiCode MonoSpecs 标签页：配置概览，以及四个子仓库的状态和编辑区"
+    smartScope:
+      title: "智能范围"
+      description: "描述需求，智能范围会选出要修改的仓库，以及只需阅读的仓库。"
+      alt: "HagiCode 提案抽屉：智能范围选出一个可编辑的仓库和一个只读的仓库，并给出各自的理由"
+    promptLibrary:
+      title: "提示词库"
+      description: "把项目提示词存成仓库里的文件，按集合分组，在任何会话里复用。"
+      alt: "HagiCode 项目的提示词标签页：一个提示词集合、其中的提示词，以及所选提示词的头部信息"
+    tokenUsage:
+      title: "Token 用量"
+      description: "按小时、按天、按模型查看 token 和费用，也能看到每个套餐的额度窗口何时重置。"
+      alt: "HagiCode Token Monitor 报告：额度窗口、按小时的热力图和每日 token 柱状图"
+    battleReport:
+      title: "每日战报"
+      description: "用数字回顾昨天：会话、提案、各项目的工作量和 token 开销，开工前就知道进展如何。"
+      alt: "HagiCode 每日战报页面：工作活动进度条、完成率和最活跃的项目"
+    achievements:
+      title: "成就大厅"
+      description: "每日目标、在线成长和终身成就，把稳定的推进变成看得见的进度。"
+      alt: "HagiCode 每日战报的成就面板：十七项成就已解锁九项，显示最近解锁的成就和尚未解锁的项目"
+    themePicker:
+      title: "主题"
+      description: "几十种配色，都有亮色和暗色版本，还能随时间或系统设置自动切换。"
+      alt: "HagiCode 主题选择器：各个主题族及其预览，旁边是自动切换设置"
 installOptions:
   sectionTitle: 选择您的安装方式
   sectionDescription: 根据您的使用场景，选择最适合的安装方式

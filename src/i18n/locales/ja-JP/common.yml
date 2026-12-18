@@ -64,7 +64,7 @@ activityMetrics:
     cta: グラフ全体を見る
 showcase:
   title: "HagiCode の動きを見る"
-  description: "製品の12の領域を英語のダークUIで、5つのダークテーマにわたって紹介します：コマンドビュー、マトリクス、ボード、エージェント、スキル、Vault、使用量、実績、Git、スケジュール計画、提案ゲート。"
+  description: "コマンドビューや提案のゲートから Git、スキル、定期プラン、使用量まで、製品の 24 の領域を紹介します。画像はライト・ダークのテーマに合わせて切り替わり、英語の画面で表示されます。"
   controls:
     previous: 前へ
     next: 次へ
@@ -94,39 +94,87 @@ showcase:
     proposalWorkflow:
       title: "提案ゲート"
       description: "大きな変更やリポジトリをまたぐ変更では、仕様の差分、順序付きタスク、段階トラッカーをコード実行前に確認できます。小さな作業では省略できます。"
-      alt: "仕様差分の表、タスクチェックリスト、提案ステージの進行を表示した HagiCode の提案会話"
-    agentRoster:
-      title: "エージェント一覧"
-      description: "各エージェントにアバターと役割を与え、背後の Agent CLI ごとに整理。次のタスクを任せる相手を選べます。"
-      alt: "Claude Code、Codex、OpenCode、Gemini、Hermes ごとに12のエージェントを並べた HagiCode のエージェント画面"
-    agentCli:
-      title: "Agent CLI 管理"
-      description: "Claude Code、Codex、GitHub Copilot、OpenCode などをバージョンとヘルスチェックの結果とともに並べて管理します。"
-      alt: "対応する各 Agent CLI のバージョンと正常状態を表示した HagiCode の AgentCLI 管理テーブル"
-    skillsGallery:
-      title: "スキルギャラリー"
-      description: "信頼できるスキルの提供元を閲覧し、内蔵スキルを含め、このマシンに入っているスキルを一目で確認できます。"
-      alt: "スキルの提供元、インストール数、ローカルにインストール済みのバッジを並べた HagiCode のスキルギャラリー"
-    vault:
-      title: "Vault"
-      description: "チームのプレイブック、契約、参考資料を Vault にまとめ、アプリを離れずにファイルを参照・プレビューできます。"
-      alt: "Vault 一覧、ファイルツリー、レビュー指針の Markdown プレビューを備えた HagiCode の Vault ブラウザー"
-    tokenUsage:
-      title: "トークン使用量"
-      description: "今日のトークン数とコストをステータスバーに常時表示。レベルのはしごで、その日の使い込みが分かります。"
-      alt: "今日のトークン合計とコストを表示するステータスバーと、Breath から Radiance までの使用レベルを並べたポップオーバー"
-    achievements:
-      title: "実績ホール"
-      description: "デイリー目標、オンライン成長、通算トラックが、着実な前進を目に見える形にします。"
-      alt: "デイリー達成率、今日の報酬、オンライン成長レーンを表示した HagiCode の実績ホール"
+      alt: "HagiCode の提案ドロワー：入力済みのリクエスト、提案で使えるリポジトリと Vault、送信ボタンが並び、背後にセッションボードがあります"
+    conversation:
+      title: "会話"
+      description: "セッションを開けば、エージェントが何をしたか、どのツールを呼び何を編集したかが読め、入力欄からそのまま返信できます。"
+      alt: "HagiCode の会話ビュー：実行中のセッションで、エージェントの返信、ファイル編集、モデル状態付きの入力欄が見えます"
+    sessionDiff:
+      title: "セッションの差分"
+      description: "承認やコミットの前に、エージェントがファイルのどの行を変えたかを正確に確認できます。"
+      alt: "HagiCode のセッション差分ページ：src/totals.ts の統合 diff。削除行は赤、追加行は緑で表示されます"
     gitManagement:
       title: "Git 管理"
       description: "プロジェクトの全リポジトリのブランチ、同期状態、未コミットの変更を確認し、1つのパネルからコミット・プッシュ・プルできます。"
       alt: "4つのリポジトリのブランチと同期状態、リポジトリ概要を表示した HagiCode のプロジェクト Git タブ"
+    agentRoster:
+      title: "エージェント一覧"
+      description: "各エージェントにアバターと役割を与え、背後の Agent CLI ごとに整理。次のタスクを任せる相手を選べます。"
+      alt: "HagiCode の Agents ワークスペース：10 体のエージェントを Claude Code、Codex、OpenCode ごとに分け、モデルも表示しています"
+    agentCli:
+      title: "Agent CLI とモデル"
+      description: "各エージェントに、動かす CLI とモデルを装備します。Claude Code、Codex、GitHub Copilot、OpenCode などから選べます。"
+      alt: "HagiCode のエージェントエディタ：AgentCLI の選択欄に Claude Code、Codex、GitHub Copilot、OpenCode、Hermes などが並び、モデルと実行設定も見えます"
+    skillsGallery:
+      title: "スキルライブラリ"
+      description: "チームのスキルと組み込みスキルを 1 つのライブラリで管理します。スキルを選ぶとプレビューでき、オン・オフも切り替えられます。"
+      alt: "HagiCode のスキルライブラリ：チームスキルが並び各カードにスイッチがあり、release-notes スキルのプレビューとパスが右に表示されます"
+    vault:
+      title: "Vault"
+      description: "チームのプレイブック、契約、参考資料を Vault にまとめ、アプリを離れずにファイルを参照・プレビューできます。"
+      alt: "Vault 一覧、ファイルツリー、レビュー指針の Markdown プレビューを備えた HagiCode の Vault ブラウザー"
     scheduledPlans:
       title: "スケジュール計画"
-      description: "提案や HagiTask をカレンダーから起動。夜間の監査、毎週の下書き、単発のリリース準備に使えます。"
-      alt: "夜間、毎週、単発の計画を並べた HagiCode の10月のスケジュール計画カレンダー"
+      description: "提案や HagiTask をスケジュールで起動します。夜間の監査、週次のドラフト、単発のリリース準備など。"
+      alt: "HagiCode の定期プラン一覧：定期実行とクォータ連動のプランが並び、各プランにスケジュール、次回実行、オン・オフのスイッチがあります"
+    plansQuota:
+      title: "クォータ連動プラン"
+      description: "クォータ枠がリセットされる直前にプランを走らせ、余った枠を無駄にしません。"
+      alt: "HagiCode の定期プランのクォータビュー：Claude の 5 時間枠のグラフと、その枠内で動くプラン"
+    saga:
+      title: "Saga（長いタスク）"
+      description: "長い仕事は Saga にできます。複数のセッションが 1 つの目標と進捗を共有し、同じ場所から続きを進められます。"
+      alt: "HagiCode の Saga ビュー：release-notes-refresh の進捗バー、各ステージ、セッションタブ"
+    backlog:
+      title: "バックログ"
+      description: "ストーリー、タスク、バグをマイルストーン・期限・担当者つきで管理し、計画した作業とエージェントの作業を 1 つのボードで見られます。"
+      alt: "HagiCode のバックログボード：未着手・進行中・レビュー待ち・完了の 4 列と、マイルストーンや期限のフィルタ"
+    hagitask:
+      title: "HagiTask"
+      description: "タスクパッケージを入れると、提案の作成からリリースノートの執筆まで、エージェントが決まった手順で仕事をこなします。"
+      alt: "HagiCode の HagiTask ワークスペース：提案の作成、Saga 会話の作成、リリース概要などのインストール済みパッケージと有効化スイッチ"
+    openspec:
+      title: "OpenSpec"
+      description: "変更ごとに提案・設計・タスクをコードの隣に置くので、仕様は出荷した内容と常に一致します。"
+      alt: "HagiCode プロジェクトの OpenSpec タブ：進行中とアーカイブ済みの変更の一覧と、選んだ変更の提案"
+    monospecs:
+      title: "MonoSpecs"
+      description: "1 つのプロジェクトが複数のリポジトリにまたがれます。MonoSpecs が 1 つのファイルに列挙するので、どのエージェントもツールも同じ一覧を見ます。"
+      alt: "HagiCode の MonoSpecs タブ：設定の概要と、4 つの子リポジトリの状態および編集欄"
+    smartScope:
+      title: "スマートスコープ"
+      description: "依頼を書くと、スマートスコープが編集するリポジトリと読むだけのリポジトリを選びます。"
+      alt: "HagiCode の提案ドロワー：スマートスコープが編集用 1 つ、参照用 1 つのリポジトリを選び、それぞれの理由を示しています"
+    promptLibrary:
+      title: "プロンプトライブラリ"
+      description: "プロジェクトのプロンプトをリポジトリ内のファイルとして保管し、コレクションにまとめて、どのセッションでも再利用できます。"
+      alt: "HagiCode プロジェクトのプロンプトタブ：プロンプトのコレクション、その中のプロンプト、選択中のプロンプトのフロントマター"
+    tokenUsage:
+      title: "トークン使用量"
+      description: "時間・日・モデルごとのトークンと費用、各プランのクォータ枠がいつリセットされるかを確認できます。"
+      alt: "HagiCode の Token Monitor レポート：クォータ枠、時間別ヒートマップ、日別トークン棒グラフ"
+    battleReport:
+      title: "デイリーレポート"
+      description: "昨日を数字で振り返ります。セッション、提案、プロジェクトごとの作業量、トークン費用がわかり、状況を把握して一日を始められます。"
+      alt: "HagiCode のデイリーレポート：作業アクティビティのバー、完了率、最も活発なプロジェクト"
+    achievements:
+      title: "実績ホール"
+      description: "デイリー目標、オンライン成長、通算トラックが、着実な前進を目に見える形にします。"
+      alt: "HagiCode のデイリーレポートの実績パネル：17 件中 9 件が解除済みで、直近の解除と未解除の項目が見えます"
+    themePicker:
+      title: "テーマ"
+      description: "数十種類の配色にライトとダークがあり、時間帯やシステム設定に合わせて自動で切り替えられます。"
+      alt: "HagiCode のテーマ選択：テーマファミリーとプレビュー、自動切り替えの設定"
 installOptions:
   sectionTitle: インストール方法を選択
   sectionDescription: 利用シナリオに応じて最適な方法を選んでください

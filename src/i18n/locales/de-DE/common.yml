@@ -64,7 +64,7 @@ activityMetrics:
     cta: Gesamtes Diagramm ansehen
 showcase:
   title: "HagiCode bei der Arbeit"
-  description: "Zwölf Bereiche des Produkts in der englischen dunklen Oberfläche über fünf dunkle Themes: Befehlsansicht, Matrix, Board, Agenten, Skills, Vaults, Nutzung, Erfolge, Git, geplante Pläne und die Vorschlags-Schranke."
+  description: "Vierundzwanzig Bereiche des Produkts, von Befehlsansicht und Vorschlags-Gate bis Git, Skills, Pläne und Verbrauch. Jede Aufnahme folgt deinem hellen oder dunklen Design und zeigt die englische Oberfläche."
   controls:
     previous: Zurueck
     next: Weiter
@@ -94,39 +94,87 @@ showcase:
     proposalWorkflow:
       title: "Vorschlags-Schranke"
       description: "Für größere oder repositoryübergreifende Änderungen: ein Spec-Delta, geordnete Aufgaben und ein Phasen-Tracker zur Prüfung, bevor Code läuft. Kleine Aufgaben überspringen das."
-      alt: "HagiCode-Vorschlagsunterhaltung mit Spezifikationsdelta-Tabelle, Aufgabenliste und Phasenanzeige des Vorschlags"
-    agentRoster:
-      title: "Agent-Aufstellung"
-      description: "Geben Sie jedem Agent ein Avatarbild und eine Aufgabe, gruppiert nach der dahinterliegenden Agent-CLI, und waehlen Sie, wer die naechste Aufgabe uebernimmt."
-      alt: "HagiCode-Agent-Arbeitsbereich mit zwoelf Agents, gruppiert nach Claude Code, Codex, OpenCode, Gemini und Hermes"
-    agentCli:
-      title: "Agent-CLI-Verwaltung"
-      description: "Claude Code, Codex, GitHub Copilot, OpenCode und weitere stehen nebeneinander, mit Version und Gesundheitspruefung."
-      alt: "HagiCode-Tabelle zur AgentCLI-Verwaltung mit Version und Status jeder unterstuetzten Agent-CLI"
-    skillsGallery:
-      title: "Skill-Galerie"
-      description: "Stoebern Sie in vertrauenswuerdigen Skill-Quellen, darunter integrierte Skills, und erkennen Sie sofort, welche Skills schon auf diesem Rechner sind."
-      alt: "HagiCode-Skill-Galerie mit Skills, Quelle, Installationszahlen und dem Hinweis Lokal installiert"
-    vault:
-      title: "Vault"
-      description: "Halten Sie Team-Playbooks, Vertraege und Referenzen in Vaults, durchsuchen Sie die Dateien und zeigen Sie sie an, ohne die App zu verlassen."
-      alt: "HagiCode-Vault-Browser mit Vault-Liste, Dateibaum und Markdown-Vorschau einer Review-Richtlinie"
-    tokenUsage:
-      title: "Token-Nutzung"
-      description: "Die Tokens und Kosten von heute stehen in der Statusleiste, und eine Stufenleiter zeigt, wie intensiv der Tag war."
-      alt: "HagiCode-Statusleiste mit Token-Summe und Kosten von heute sowie ein Popover mit den Nutzungsstufen von Breath bis Radiance"
-    achievements:
-      title: "Erfolgshalle"
-      description: "Tagesziele, Online-Wachstum und Langzeitreihen machen stetigen Fortschritt sichtbar."
-      alt: "HagiCode-Erfolgshalle mit Tagesabschlussquote, heutiger Beute und der Spur fuer Online-Wachstum"
+      alt: "HagiCode Vorschlags-Schublade mit eingegebener Anfrage, den nutzbaren Repositories und Vaults und einer Senden-Schaltfläche vor dem Sitzungsboard"
+    conversation:
+      title: "Unterhaltung"
+      description: "Öffne eine Sitzung, lies, was der Agent getan hat, verfolge Werkzeugaufrufe und Änderungen und antworte direkt im Eingabefeld."
+      alt: "HagiCode Unterhaltungsansicht einer laufenden Sitzung: Antwort des Agenten, eine Dateiänderung und das Eingabefeld mit Modellstatus"
+    sessionDiff:
+      title: "Sitzungs-Diff"
+      description: "Sieh genau, welche Zeilen ein Agent in einer Datei geändert hat, bevor du etwas übernimmst oder committest."
+      alt: "HagiCode Sitzungs-Diff: ein einheitliches Diff von src/totals.ts mit entfernten Zeilen in Rot und neuen in Grün"
     gitManagement:
       title: "Git-Verwaltung"
       description: "Pruefen Sie Branch, Sync-Status und uncommittete Aenderungen aller Repositories eines Projekts und committen, pushen oder pullen Sie in einem Panel."
       alt: "HagiCode-Git-Tab eines Projekts mit vier Repositories samt Branch, Sync-Status und Repository-Kurzinfo"
+    agentRoster:
+      title: "Agent-Aufstellung"
+      description: "Geben Sie jedem Agent ein Avatarbild und eine Aufgabe, gruppiert nach der dahinterliegenden Agent-CLI, und waehlen Sie, wer die naechste Aufgabe uebernimmt."
+      alt: "HagiCode Agents-Arbeitsbereich mit zehn Agenten, gruppiert nach Claude Code, Codex und OpenCode, jeweils mit Modell"
+    agentCli:
+      title: "Agent-CLI und Modell"
+      description: "Gib jedem Agenten die CLI und das Modell, mit denen er läuft: Claude Code, Codex, GitHub Copilot, OpenCode und mehr."
+      alt: "HagiCode Agent-Editor mit geöffneter AgentCLI-Auswahl: Claude Code, Codex, GitHub Copilot, OpenCode, Hermes und weitere, dazu Modell- und Laufzeiteinstellungen"
+    skillsGallery:
+      title: "Skill-Bibliothek"
+      description: "Team- und integrierte Skills liegen in einer Bibliothek. Wähle einen Skill für die Vorschau und schalte ihn ein oder aus."
+      alt: "HagiCode Skill-Bibliothek mit Team-Skills und einem Schalter pro Karte sowie der Vorschau des Skills release-notes samt Pfad"
+    vault:
+      title: "Vault"
+      description: "Halten Sie Team-Playbooks, Vertraege und Referenzen in Vaults, durchsuchen Sie die Dateien und zeigen Sie sie an, ohne die App zu verlassen."
+      alt: "HagiCode-Vault-Browser mit Vault-Liste, Dateibaum und Markdown-Vorschau einer Review-Richtlinie"
     scheduledPlans:
       title: "Geplante Laeufe"
-      description: "Starten Sie Vorschlaege und HagiTasks per Kalender: naechtliche Audits, woechentliche Entwuerfe und einmalige Release-Vorbereitung."
-      alt: "HagiCode-Kalender fuer geplante Laeufe im Oktober mit naechtlichen, woechentlichen und einmaligen Plaenen"
+      description: "Starte Vorschläge und HagiTasks nach Zeitplan: nächtliche Prüfungen, wöchentliche Entwürfe und einmalige Release-Vorbereitung."
+      alt: "HagiCode Liste geplanter Pläne mit wiederkehrenden und kontingentgesteuerten Plänen, je mit Zeitplan, nächstem Lauf und Schalter"
+    plansQuota:
+      title: "Kontingentgesteuerte Pläne"
+      description: "Starte einen Plan, kurz bevor das Kontingentfenster zurückgesetzt wird, damit nichts verfällt."
+      alt: "HagiCode Kontingentansicht der Pläne: Diagramm des Fünf-Stunden-Fensters von Claude und die darin startenden Pläne"
+    saga:
+      title: "Saga für lange Aufgaben"
+      description: "Eine lange Aufgabe wird zur Saga: mehrere Sitzungen teilen ein Ziel, einen Fortschrittsbalken und einen Ort zum Weitermachen."
+      alt: "HagiCode Saga-Ansicht mit Fortschrittsbalken für release-notes-refresh, den Phasen und einem Sitzungs-Tab"
+    backlog:
+      title: "Backlog"
+      description: "Stories, Aufgaben und Bugs mit Meilensteinen, Fälligkeiten und Zuständigen: geplante Arbeit und Agentenarbeit auf einem Board."
+      alt: "HagiCode Backlog-Board mit vier Spalten (Offen, In Arbeit, In Prüfung, Erledigt) und Filtern für Meilenstein und Fälligkeit"
+    hagitask:
+      title: "HagiTask"
+      description: "Installiere Aufgabenpakete, mit denen Agenten eine Arbeit auf vorbereitete Weise erledigen, vom Vorschlag bis zu den Release Notes."
+      alt: "HagiCode HagiTask-Arbeitsbereich mit installierten Paketen wie Vorschlag erstellen, Saga-Unterhaltung erstellen und Release-Zusammenfassung, je mit Schalter"
+    openspec:
+      title: "OpenSpec"
+      description: "Jede Änderung hält Vorschlag, Entwurf und Aufgaben neben dem Code, sodass die Spezifikation zum Ausgelieferten passt."
+      alt: "HagiCode OpenSpec-Tab eines Projekts mit aktiven und archivierten Änderungen und dem Vorschlag der gewählten Änderung rechts"
+    monospecs:
+      title: "MonoSpecs"
+      description: "Ein Projekt kann viele Repositories umfassen. MonoSpecs listet sie in einer Datei, sodass jeder Agent und jedes Werkzeug dieselbe Menge sieht."
+      alt: "HagiCode MonoSpecs-Tab mit Konfigurationsübersicht sowie Status und Editor von vier Unter-Repositories"
+    smartScope:
+      title: "Smart Scope"
+      description: "Beschreibe die Anfrage, und Smart Scope wählt die Repositories zum Bearbeiten und die nur zum Lesen."
+      alt: "HagiCode Vorschlags-Schublade: Smart Scope hat ein Repository zum Bearbeiten und eines zum Lesen gewählt, jeweils mit Begründung"
+    promptLibrary:
+      title: "Prompt-Bibliothek"
+      description: "Lege Projekt-Prompts als Dateien im Repository ab, gruppiere sie in Sammlungen und nutze sie in jeder Sitzung wieder."
+      alt: "HagiCode Prompts-Tab eines Projekts mit einer Prompt-Sammlung, ihren Prompts und dem Front Matter des gewählten Prompts"
+    tokenUsage:
+      title: "Token-Nutzung"
+      description: "Sieh Tokens und Kosten pro Stunde, Tag und Modell und wann das Kontingentfenster jedes Tarifs zurückgesetzt wird."
+      alt: "HagiCode Token-Monitor-Bericht mit Kontingentfenster, stündlicher Heatmap und Tagesdiagramm der Tokens"
+    battleReport:
+      title: "Tagesbericht"
+      description: "Der gestrige Tag in Zahlen: Sitzungen, Vorschläge, Arbeit je Projekt und Token-Kosten, damit du weißt, wo du stehst."
+      alt: "HagiCode Tagesbericht mit Balken zur Arbeitsaktivität, Abschlussquote und den aktivsten Projekten"
+    achievements:
+      title: "Erfolgshalle"
+      description: "Tagesziele, Online-Wachstum und Langzeitreihen machen stetigen Fortschritt sichtbar."
+      alt: "Erfolgsbereich im HagiCode Tagesbericht: neun von siebzehn Erfolgen freigeschaltet, der letzte und was noch gesperrt ist"
+    themePicker:
+      title: "Designs"
+      description: "Dutzende Farbschemata in Hell und Dunkel, mit automatischem Wechsel nach Tageszeit oder System."
+      alt: "HagiCode Design-Auswahl mit Designfamilien und Vorschauen sowie den Einstellungen für den automatischen Wechsel"
 installOptions:
   sectionTitle: Wählen Sie Ihre Installationsmethode
   sectionDescription: Wählen Sie die für Ihr Einsatzszenario passendste Installationsmethode
