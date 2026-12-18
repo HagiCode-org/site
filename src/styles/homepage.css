@@ -120,13 +120,13 @@ main.homepage section div.container,
   box-sizing: border-box;
 }
 
-/* 背景装饰元素保持全宽 */
-.homepage > section > [class*='bg'],
-.homepage > section > [class*='floating'],
-.homepage > section > [class*='hud'],
-.homepage > section > [class*='techOrb'],
-.homepage > section > [class*='bgMesh'],
-.homepage > section > [class*='bgGradient'] {
+/* 背景装饰元素保持全宽。
+ * 只匹配 CSS Modules 生成的 `_bgGrid_hash` 形式的类名（带下划线前缀）：Astro 的作用域类名 `astro-<hash>` 可能
+ * 恰好含有 "bg"/"hud" 字符，裸子串匹配会误伤内容容器并把它变成绝对定位。 */
+.homepage > section > [class*='_bg'],
+.homepage > section > [class*='_floating'],
+.homepage > section > [class*='_hud'],
+.homepage > section > [class*='_techOrb'] {
   max-width: none !important;
   margin: 0 !important;
   padding: 0 !important;
