@@ -45,20 +45,28 @@ export interface HomepageHeroCopy {
   ctaGroupLabel: string
 }
 
-export interface HomepageWorkflowBoardCopy {
+export interface HomepageCommandWallCopy {
   title: string
   description: string
   illustrative: string
-  /** Screen-reader summary of the diagram; `{agents}` and `{stages}` are replaced with localized lists. */
+  /** Screen-reader label of the tile list. */
   diagramLabel: string
-  loopLabel: string
-  pause: string
-  play: string
-  headerSummary: string
-  tasks: string[]
-  steps: string[]
-  activeStates: string[]
-  completedState: string
+  status: {
+    needsYou: string
+    running: string
+  }
+  /** Shown on a tile after the visitor picks an option; `{answer}` is the chosen option. */
+  answered: string
+  allClear: string
+  replay: string
+  tiles: {
+    rounding: { title: string; question: string; options: string[] }
+    theme: { title: string; question: string; options: string[] }
+    sync: { title: string; line: string }
+    search: { title: string; line: string }
+    webhook: { title: string; line: string }
+    docs: { title: string; line: string }
+  }
 }
 
 export interface HomepageInteractiveCopy {
@@ -66,7 +74,7 @@ export interface HomepageInteractiveCopy {
   themeToggle: HomepageThemeToggleCopy
   languageSwitcher: HomepageLanguageSwitcherCopy
   hero: HomepageHeroCopy
-  workflowBoard: HomepageWorkflowBoardCopy
+  commandWall: HomepageCommandWallCopy
 }
 
 function resolveLocale(locale: SiteLocale) {
@@ -136,24 +144,27 @@ export function getHomepageHeroCopy(locale: SiteLocale): HomepageHeroCopy {
   }
 }
 
-export function getHeroWorkflowBoardCopy(locale: SiteLocale): HomepageWorkflowBoardCopy {
+export function getHeroCommandWallCopy(locale: SiteLocale): HomepageCommandWallCopy {
   const resolvedLocale = resolveLocale(locale)
-  const read = (key: string) => requireLocaleResourceString(resolvedLocale, 'home', `workflowBoard.${key}`)
-  const readList = (key: string) => [0, 1, 2, 3].map((index) => read(`${key}.${index}`))
+  const read = (key: string) => requireLocaleResourceString(resolvedLocale, 'home', `commandWall.${key}`)
 
   return {
     title: read('title'),
     description: read('description'),
     illustrative: read('illustrative'),
     diagramLabel: read('diagramLabel'),
-    loopLabel: read('loopLabel'),
-    pause: read('pause'),
-    play: read('play'),
-    headerSummary: read('headerSummary'),
-    tasks: readList('tasks'),
-    steps: readList('steps'),
-    activeStates: readList('activeStates'),
-    completedState: read('completedState'),
+    status: { needsYou: read('status.needsYou'), running: read('status.running') },
+    answered: read('answered'),
+    allClear: read('allClear'),
+    replay: read('replay'),
+    tiles: {
+      rounding: { title: read('tiles.rounding.title'), question: read('tiles.rounding.question'), options: [read('tiles.rounding.options.0'), read('tiles.rounding.options.1')] },
+      theme: { title: read('tiles.theme.title'), question: read('tiles.theme.question'), options: [read('tiles.theme.options.0'), read('tiles.theme.options.1')] },
+      sync: { title: read('tiles.sync.title'), line: read('tiles.sync.line') },
+      search: { title: read('tiles.search.title'), line: read('tiles.search.line') },
+      webhook: { title: read('tiles.webhook.title'), line: read('tiles.webhook.line') },
+      docs: { title: read('tiles.docs.title'), line: read('tiles.docs.line') },
+    },
   }
 }
 
@@ -163,6 +174,6 @@ export function getHomepageInteractiveCopy(locale: SiteLocale): HomepageInteract
     themeToggle: getHomepageThemeToggleCopy(locale),
     languageSwitcher: getHomepageLanguageSwitcherCopy(locale),
     hero: getHomepageHeroCopy(locale),
-    workflowBoard: getHeroWorkflowBoardCopy(locale),
+    commandWall: getHeroCommandWallCopy(locale),
   }
 }

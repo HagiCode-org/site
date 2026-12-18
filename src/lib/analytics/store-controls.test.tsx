@@ -154,7 +154,7 @@ describe('Store control wiring guard', () => {
   it.each([
     [
       'the hero Store badge',
-      () => <HeroSection locale="en-US" copy={getHomepageInteractiveCopy('en-US').hero} workflowBoardCopy={getHomepageInteractiveCopy('en-US').workflowBoard} agentChoices={[]} />,
+      () => <HeroSection locale="en-US" copy={getHomepageInteractiveCopy('en-US').hero} wallCopy={getHomepageInteractiveCopy('en-US').commandWall} agentChoices={[]} />,
     ],
     ['the compact install button shortcuts', () => <InstallButton locale="en" variant="compact" version={version} platforms={groupAssetsByPlatform(version.assets)} />],
     ['the desktop Windows Store row', () => <DesktopHeroWindowsStoreRow locale="en" href={storeUrl} />],

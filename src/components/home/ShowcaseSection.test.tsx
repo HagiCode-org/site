@@ -96,7 +96,7 @@ describe('homepage showcase', () => {
     expect(tabs()).toHaveLength(copy.screenshots.length)
     expect(selectedTitle()).toBe(copy.screenshots[0].title)
     expect(activeCaption()).toBe(copy.screenshots[0].title)
-    expect(counter()).toBe('01 / 10')
+    expect(counter()).toBe('01 / 12')
     expect(layers()).toHaveLength(1)
     expect(document.querySelector('dialog')).toBeNull()
   })
@@ -111,14 +111,14 @@ describe('homepage showcase', () => {
 
     await settle()
     expect(activeCaption()).toBe(copy.screenshots[3].title)
-    expect(counter()).toBe('04 / 10')
+    expect(counter()).toBe('04 / 12')
     expect(layers().map((layer) => layer.dataset.phase)).toEqual(['rest'])
   })
 
   it('ends on the last choice after a run of fast clicks, with one layer left', async () => {
     await mount()
 
-    for (const index of [6, 1, 8, 2, 9]) {
+    for (const index of [6, 1, 8, 2, 11]) {
       await act(async () => {
         tabs()[index].click()
         await vi.advanceTimersByTimeAsync(80)
@@ -126,8 +126,8 @@ describe('homepage showcase', () => {
     }
 
     await settle()
-    expect(selectedTitle()).toBe(copy.screenshots[9].title)
-    expect(activeCaption()).toBe(copy.screenshots[9].title)
+    expect(selectedTitle()).toBe(copy.screenshots[11].title)
+    expect(activeCaption()).toBe(copy.screenshots[11].title)
     expect(layers().map((layer) => layer.dataset.phase)).toEqual(['rest'])
   })
 
@@ -144,9 +144,9 @@ describe('homepage showcase', () => {
     await press('ArrowRight')
     expect(selectedTitle()).toBe(copy.screenshots[1].title)
     await press('End')
-    expect(selectedTitle()).toBe(copy.screenshots[9].title)
+    expect(selectedTitle()).toBe(copy.screenshots[11].title)
     await press('ArrowRight')
-    expect(selectedTitle()).toBe(copy.screenshots[9].title)
+    expect(selectedTitle()).toBe(copy.screenshots[11].title)
     await press('Home')
     expect(selectedTitle()).toBe(copy.screenshots[0].title)
   })
@@ -158,7 +158,7 @@ describe('homepage showcase', () => {
     expect(previous.disabled).toBe(true)
     expect(next.disabled).toBe(false)
 
-    await act(async () => tabs()[9].click())
+    await act(async () => tabs()[11].click())
     expect(previous.disabled).toBe(false)
     expect(next.disabled).toBe(true)
   })

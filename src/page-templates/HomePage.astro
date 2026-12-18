@@ -15,6 +15,8 @@ import MicrosoftStoreBadgeScript from '@/components/MicrosoftStoreBadgeScript.as
 import SeoAlternateLinks from '@/components/SeoAlternateLinks.astro';
 import { serializeJsonLd } from '@hagicode/hagilight-core/seo';
 import { buildEntityStructuredData } from '@/lib/entity-structured-data';
+import showcaseCommandWall from '../assets/img/home/showcase-command-wall.avif';
+import showcaseProjectMatrix from '../assets/img/home/showcase-project-matrix.avif';
 import showcaseSessionBoard from '../assets/img/home/showcase-session-board.avif';
 import showcaseProposalWorkflow from '../assets/img/home/showcase-proposal-workflow.avif';
 import showcaseAgentRoster from '../assets/img/home/showcase-agent-roster.avif';
@@ -89,6 +91,8 @@ async function getShowcaseImageSources(source: ImageMetadata) {
 }
 
 const showcaseImages = {
+  commandWall: await getShowcaseImageSources(showcaseCommandWall),
+  projectMatrix: await getShowcaseImageSources(showcaseProjectMatrix),
   sessionBoard: await getShowcaseImageSources(showcaseSessionBoard),
   proposalWorkflow: await getShowcaseImageSources(showcaseProposalWorkflow),
   agentRoster: await getShowcaseImageSources(showcaseAgentRoster),
@@ -171,7 +175,7 @@ const showcaseImages = {
         client:idle
         locale={locale}
         copy={interactiveCopy.hero}
-        workflowBoardCopy={interactiveCopy.workflowBoard}
+        wallCopy={interactiveCopy.commandWall}
         productOverviewVideo={{
           copy: pageCopy.productOverviewVideoCopy,
           featuredVideos: pageCopy.featuredHomepageVideos,

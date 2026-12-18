@@ -29,7 +29,7 @@ const featuredVideos: FeaturedVideosByProvider = {
 describe('HeroSection', () => {
   it('has no Steam button and leads with the Microsoft Store badge', () => {
     const copy = getHomepageInteractiveCopy('en-US')
-    const markup = renderToStaticMarkup(<HeroSection locale="en-US" copy={copy.hero} workflowBoardCopy={copy.workflowBoard} />)
+    const markup = renderToStaticMarkup(<HeroSection locale="en-US" copy={copy.hero} wallCopy={copy.commandWall} />)
 
     expect(markup).toContain('data-windows-store-entry="site-home-hero"')
     expect(markup).toContain('<ms-store-badge')
@@ -37,14 +37,15 @@ describe('HeroSection', () => {
     expect(markup).toContain('language="en-us"')
     expect(markup).toContain('size="large"')
     expect(markup.indexOf('ms-store-badge')).toBeLessThan(markup.indexOf('Install Desktop App'))
-    expect(markup).toContain('Recommended')
+    expect(markup).toContain('Auto-updates')
+    expect(markup).not.toContain('Recommended')
     expect(markup).not.toContain('data-steam-entry="site-home-hero"')
     expect(markup).not.toContain('>Steam<')
   })
 
   it('keeps the wordmark readable as one "Hagicode" heading with a decorative outline layer', () => {
     const copy = getHomepageInteractiveCopy('en-US')
-    const markup = renderToStaticMarkup(<HeroSection locale="en-US" copy={copy.hero} workflowBoardCopy={copy.workflowBoard} />)
+    const markup = renderToStaticMarkup(<HeroSection locale="en-US" copy={copy.hero} wallCopy={copy.commandWall} />)
     const heading = markup.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? ''
     const readable = heading.replace(/<span[^>]*aria-hidden="true"[^>]*>(?:<span[^>]*><\/span>)*<\/span>/g, '').replace(/<[^>]+>/g, '')
 
@@ -55,7 +56,7 @@ describe('HeroSection', () => {
 
   it('leads with the parallel-agents headline instead of generic taglines', () => {
     const copy = getHomepageInteractiveCopy('en-US')
-    const markup = renderToStaticMarkup(<HeroSection locale="en-US" copy={copy.hero} workflowBoardCopy={copy.workflowBoard} />)
+    const markup = renderToStaticMarkup(<HeroSection locale="en-US" copy={copy.hero} wallCopy={copy.commandWall} />)
 
     expect(markup).toContain('Run several agents in parallel. You direct, you accept')
     expect(markup).toContain('run many sessions in parallel')
@@ -63,11 +64,11 @@ describe('HeroSection', () => {
     expect(markup).not.toContain('Not globally unique')
   })
 
-  it('draws the pitch as a live HTML infographic and keeps the headline text in the DOM', () => {
+  it('shows the pitch in words and draws the four steps as a live HTML infographic', () => {
     const copy = getHomepageInteractiveCopy('en-US')
-    const markup = renderToStaticMarkup(<HeroSection locale="en-US" copy={copy.hero} workflowBoardCopy={copy.workflowBoard} />)
+    const markup = renderToStaticMarkup(<HeroSection locale="en-US" copy={copy.hero} wallCopy={copy.commandWall} />)
 
-    expect(markup).toContain('data-has-visual="true"')
+    expect(markup).not.toContain('data-has-visual')
     expect(markup).toContain('data-hero-infographic')
     expect(markup).toContain(`aria-label="${copy.hero.infographic.alt}"`)
     expect(markup).not.toContain('<picture>')
@@ -82,7 +83,7 @@ describe('HeroSection', () => {
 
   it('lists every supported Agent CLI in the infographic without stating a count', () => {
     const copy = getHomepageInteractiveCopy('en-US')
-    const markup = renderToStaticMarkup(<HeroSection locale="en-US" copy={copy.hero} workflowBoardCopy={copy.workflowBoard} />)
+    const markup = renderToStaticMarkup(<HeroSection locale="en-US" copy={copy.hero} wallCopy={copy.commandWall} />)
 
     for (const cli of SUPPORTED_AGENT_CLIS) {
       expect(markup).toContain(cli.name)
@@ -94,19 +95,19 @@ describe('HeroSection', () => {
   it('renders localized infographic text for every locale', () => {
     for (const locale of ['zh-CN', 'ja-JP', 'ru-RU'] as const) {
       const copy = getHomepageInteractiveCopy(locale)
-      const markup = renderToStaticMarkup(<HeroSection locale={locale} copy={copy.hero} workflowBoardCopy={copy.workflowBoard} />)
+      const markup = renderToStaticMarkup(<HeroSection locale={locale} copy={copy.hero} wallCopy={copy.commandWall} />)
       expect(markup).toContain(copy.hero.infographic.stages[0].title)
       expect(markup).toContain(copy.hero.infographic.agentsLabel)
     }
   })
 
-  it('keeps the product video above the workflow board and leaves the agent entry to the compare arena', () => {
+  it('keeps the command wall above the product video and leaves the agent entry to the compare arena', () => {
     const copy = getHomepageInteractiveCopy('en-US')
     const markup = renderToStaticMarkup(
       <HeroSection
         locale="en-US"
         copy={copy.hero}
-        workflowBoardCopy={copy.workflowBoard}
+        wallCopy={copy.commandWall}
         productOverviewVideo={{
           copy: { title: 'Hagicode video' },
           featuredVideos,
@@ -114,23 +115,25 @@ describe('HeroSection', () => {
       />,
     )
 
-    expect(markup.indexOf('data-video-placement="hero"')).toBeLessThan(markup.indexOf('hero-workflow-title'))
+    expect(markup.indexOf('data-command-wall')).toBeLessThan(markup.indexOf('data-video-placement="hero"'))
     expect(markup).not.toContain('-vs-hagicode/')
     expect(markup).toContain('YouTube player: Hagicode YouTube')
     expect(markup).not.toContain('Open on YouTube')
     expect(markup).not.toContain('Open on Bilibili')
   })
 
-  it('renders the agent lanes board in the hero stage', () => {
+  it('renders the command wall in the hero stage: six sessions, two waiting for an answer', () => {
     const copy = getHomepageInteractiveCopy('en-US')
-    const markup = renderToStaticMarkup(<HeroSection locale="en-US" copy={copy.hero} workflowBoardCopy={copy.workflowBoard} />)
+    const markup = renderToStaticMarkup(<HeroSection locale="en-US" copy={copy.hero} wallCopy={copy.commandWall} />)
 
-    expect(markup).not.toContain('Smart')
-    expect(markup).toContain('Many agents, every stage, always running')
-    expect(markup).toContain('Illustrative run')
-    expect(markup).toContain('Claude Code')
-    expect(markup).toContain('Archive feeds the next proposal')
+    expect(markup).toContain('Six sessions, one wall')
+    expect(markup).toContain('Illustrative example')
+    expect(markup.match(/data-tile="/g)).toHaveLength(6)
+    expect(markup.match(/data-state="ask"/g)?.length).toBeGreaterThanOrEqual(2)
+    expect(markup).toContain('Round each line')
+    expect(markup).toContain('Follow the system')
+    expect(markup).not.toContain('Many agents, every stage, always running')
+    expect(markup).not.toContain('Archive feeds the next proposal')
     expect(markup).not.toContain('10x Parallel Management Efficiency')
-    expect(markup).not.toContain('Live Efficiency')
   })
 })

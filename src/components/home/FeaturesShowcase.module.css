@@ -209,51 +209,8 @@
 }
 
 /* 扫描线效果 - 暗色模式增强 */
-.scanline {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 255, 255, 0.02) 2px, rgba(0, 255, 255, 0.02) 4px);
-  transition: opacity 0.5s ease;
-}
-
-[data-theme='dark'] .scanline {
-  opacity: 0.08;
-}
-
-.featureZone:hover .scanline {
-  opacity: 0.14;
-}
 
 /* 数据流动画 */
-.dataFlow {
-  position: absolute;
-  top: 0;
-  right: 60px;
-  width: 2px;
-  height: 100%;
-  background: linear-gradient(to bottom, transparent, var(--color-primary) 50%, transparent);
-  opacity: 0.3;
-  animation: dataFlowPulse 3s ease-in-out infinite;
-}
-
-[data-theme='dark'] .dataFlow {
-  background: linear-gradient(to bottom, transparent, var(--color-secondary) 50%, transparent);
-  opacity: 0.4;
-}
-
-@keyframes dataFlowPulse {
-  0%,
-  100% {
-    opacity: 0.2;
-    transform: translateY(-20%);
-  }
-  50% {
-    opacity: 0.5;
-    transform: translateY(20%);
-  }
-}
 
 [data-theme='dark'] .featureZone {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%), rgba(20, 25, 50, 0.66);
@@ -261,25 +218,6 @@
 }
 
 /* Theme variants with gradient accents - 科技感配色 */
-.featureZone.smart {
-  background: linear-gradient(180deg, rgba(0, 128, 255, 0.06) 0%, rgba(0, 128, 255, 0.015) 100%), var(--color-surface-glass);
-  border-color: rgba(0, 128, 255, 0.14);
-}
-
-.featureZone.smart:hover {
-  border-color: var(--color-primary);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
-}
-
-[data-theme='dark'] .featureZone.smart {
-  background: linear-gradient(180deg, rgba(0, 128, 255, 0.12) 0%, rgba(0, 128, 255, 0.03) 100%), rgba(20, 25, 50, 0.66);
-}
-
-[data-theme='dark'] .featureZone.smart:hover {
-  border-color: var(--color-secondary);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
-}
 
 .featureZone.convenient {
   background: linear-gradient(180deg, rgba(0, 255, 255, 0.05) 0%, rgba(34, 197, 94, 0.015) 100%), var(--color-surface-glass);
@@ -332,55 +270,6 @@
 }
 
 /* 科技感装饰元素 */
-.techDecoration {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 100px;
-  height: 100px;
-  pointer-events: none;
-  opacity: 0.3;
-  animation: techPulse 3s ease-in-out infinite;
-}
-
-@keyframes techPulse {
-  0%,
-  100% {
-    opacity: 0.3;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.6;
-    transform: scale(1.05);
-  }
-}
-
-.techDecoration::before,
-.techDecoration::after {
-  content: '';
-  position: absolute;
-  background: var(--color-primary);
-}
-
-[data-theme='dark'] .techDecoration::before,
-[data-theme='dark'] .techDecoration::after {
-  background: var(--color-secondary);
-  box-shadow: var(--shadow-glow-cyan);
-}
-
-.techDecoration::before {
-  top: 10px;
-  right: 10px;
-  width: 30px;
-  height: 1px;
-}
-
-.techDecoration::after {
-  top: 10px;
-  right: 10px;
-  width: 1px;
-  height: 30px;
-}
 
 .featureContent {
   display: grid;
@@ -416,21 +305,12 @@
   font-family: var(--font-display);
 }
 
-.featureZone.smart .featureTitle {
-  color: var(--color-primary-dark);
-}
-
 .featureZone.convenient .featureTitle {
   color: color-mix(in srgb, var(--color-secondary) 50%, var(--color-text));
 }
 
 .featureZone.workspace .featureTitle {
   color: var(--color-accent);
-}
-
-[data-theme='dark'] .featureZone.smart .featureTitle {
-  color: var(--color-secondary);
-  text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
 }
 
 [data-theme='dark'] .featureZone.convenient .featureTitle {
@@ -469,316 +349,11 @@
    What each OpenSpec stage leaves on disk. Rows fill in as the stage clock advances.
    ========================================================================== */
 
-.artifactPanel {
-  display: grid;
-  gap: 0.85rem;
-  padding: 1.25rem 1.25rem 1.1rem;
-  background: var(--color-surface-hover);
-  border-radius: var(--radius-lg, 0.75rem);
-  border: 1px solid var(--color-border);
-}
-
-.artifactHeader {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.35rem 1rem;
-}
-
-.artifactTitle {
-  font-size: 0.9375rem;
-  font-weight: 700;
-  color: var(--color-text);
-}
-
-.artifactStage {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--color-primary);
-}
-
-[data-theme='dark'] .artifactStage {
-  color: var(--color-secondary);
-}
-
-.artifactTree {
-  display: grid;
-  gap: 0.2rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.artifactRow {
-  display: grid;
-  grid-template-columns: 1rem minmax(0, 1fr);
-  align-items: center;
-  gap: 0.65rem;
-  padding: 0.42rem 0.65rem;
-  border-radius: 0.5rem;
-  color: var(--color-text-secondary);
-  transition:
-    background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.artifactRow[data-depth='1'] {
-  margin-left: 1.5rem;
-}
-
-.artifactRow[data-state='done'],
-.artifactRow[data-state='active'] {
-  color: var(--color-text);
-}
-
-.artifactRow[data-state='active'] {
-  background: rgba(0, 128, 255, 0.1);
-}
-
-[data-theme='dark'] .artifactRow[data-state='active'] {
-  background: rgba(34, 211, 238, 0.12);
-}
-
-.artifactMarker {
-  width: 1rem;
-  height: 1rem;
-  color: var(--color-text-secondary);
-  transition: color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.artifactRow[data-state='done'] .artifactMarker {
-  color: var(--color-success);
-}
-
-.artifactRow[data-state='active'] .artifactMarker {
-  color: var(--color-primary);
-}
-
-[data-theme='dark'] .artifactRow[data-state='active'] .artifactMarker {
-  color: var(--color-secondary);
-}
-
-.artifactMarkerRing {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: artifactRing 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-}
-
-@keyframes artifactRing {
-  from {
-    transform: scale(0.8);
-    opacity: 0.9;
-  }
-
-  to {
-    transform: scale(1.35);
-    opacity: 0;
-  }
-}
-
-.artifactPath {
-  min-width: 0;
-  font-family: var(--font-code, ui-monospace, monospace);
-  font-size: 0.875rem;
-  line-height: 1.45;
-  overflow-wrap: break-word;
-  color: inherit;
-  background: none;
-  padding: 0;
-}
-
-.artifactRow[data-state='active'] .artifactPath {
-  font-weight: 700;
-}
-
-.artifactPrompt {
-  color: var(--color-text-secondary);
-}
-
 /* ==========================================================================
    Smart Feature - Workflow Animation
    ========================================================================== */
 
-.workflowAnimation {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  height: 100%;
-  justify-content: center;
-  position: relative;
-}
-
-.workflowBoard {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.7rem;
-}
-
-.workflowCard {
-  position: relative;
-  width: 100%;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  align-items: start;
-  gap: 0.58rem;
-  padding: 0.8rem;
-  border-radius: 1rem;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  background: rgba(255, 255, 255, 0.58);
-  text-align: left;
-  cursor: pointer;
-  overflow: hidden;
-  transition:
-    border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.workflowCard:hover {
-  transform: translateY(-2px);
-}
-
-.workflowCard[data-state='active'] {
-  border-color: rgba(0, 128, 255, 0.28);
-  background: rgba(0, 128, 255, 0.08);
-  box-shadow: 0 16px 34px -28px rgba(0, 128, 255, 0.35);
-}
-
-.workflowCard[data-state='done'] {
-  border-color: rgba(34, 197, 94, 0.2);
-}
-
-[data-theme='dark'] .workflowCard {
-  border-color: rgba(255, 255, 255, 0.08);
-  background: rgba(8, 15, 32, 0.44);
-}
-
-[data-theme='dark'] .workflowCard[data-state='active'] {
-  border-color: rgba(34, 211, 238, 0.28);
-  background: rgba(34, 211, 238, 0.09);
-}
-
-.workflowStepMarker {
-  position: relative;
-  width: 2.8rem;
-  height: 2.8rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 1rem;
-  background: rgba(15, 23, 42, 0.06);
-  color: var(--color-text-secondary);
-  flex-shrink: 0;
-}
-
-.workflowIcon {
-  width: 1.2rem;
-  height: 1.2rem;
-}
-
-[data-theme='dark'] .workflowStepMarker {
-  background: rgba(255, 255, 255, 0.07);
-}
-
-.workflowCard[data-state='active'] .workflowStepMarker {
-  color: var(--color-primary);
-}
-
-[data-theme='dark'] .workflowCard[data-state='active'] .workflowStepMarker {
-  color: var(--color-secondary);
-}
-
-.workflowCard[data-state='done'] .workflowStepMarker {
-  color: var(--color-success);
-}
-
-.workflowStepIndex {
-  position: absolute;
-  right: 0.38rem;
-  bottom: 0.28rem;
-  font-size: 0.58rem;
-  line-height: 1;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: currentColor;
-  opacity: 0.72;
-}
-
-.workflowStepPulse {
-  position: absolute;
-  inset: -0.15rem;
-  border-radius: 1.15rem;
-  border: 1px solid currentColor;
-}
-
-.workflowCardContent {
-  display: grid;
-  gap: 0.2rem;
-  min-width: 0;
-  align-content: start;
-}
-
-.workflowLabel {
-  font-size: 0.9375rem;
-  font-weight: 700;
-  color: var(--color-text);
-}
-
-.workflowDesc {
-  font-size: 0.875rem;
-  line-height: 1.6;
-  color: var(--color-text-secondary);
-}
-
-.workflowStepMeter {
-  position: relative;
-  height: 0.5rem;
-  border-radius: 999px;
-  overflow: hidden;
-  background: rgba(15, 23, 42, 0.08);
-}
-
-.workflowStepMeterFill {
-  width: 100%;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, rgba(0, 128, 255, 0.9) 0%, rgba(0, 204, 204, 0.88) 100%);
-}
-
-.workflowCardGlow {
-  position: absolute;
-  inset: auto -8% -35% auto;
-  width: 60%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 204, 204, 0.35) 0%, rgba(0, 204, 204, 0) 68%);
-  pointer-events: none;
-}
-
 /* 暂停指示器 */
-.pausedIndicator {
-  position: absolute;
-  top: -1.5rem;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 0.25rem 0.75rem;
-  background: var(--color-surface);
-  border: 1px solid var(--color-primary);
-  border-radius: var(--radius-full, 9999px);
-  font-size: 0.7rem;
-  color: var(--color-primary);
-  white-space: nowrap;
-  pointer-events: none;
-}
-
-[data-theme='dark'] .pausedIndicator {
-  background: rgba(0, 255, 255, 0.1);
-  border-color: var(--color-secondary);
-  color: var(--color-secondary);
-}
 
 /* ==========================================================================
    Convenient Feature - Quota Comparison
@@ -1763,10 +1338,6 @@
     gap: 2rem;
   }
 
-  .workflowBoard {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .agentMatrix {
     grid-template-columns: 1fr;
   }
@@ -1857,32 +1428,6 @@
     gap: 0.75rem;
   }
 
-  .artifactPanel {
-    padding: 1rem 0.75rem;
-  }
-
-  .artifactRow {
-    gap: 0.5rem;
-    padding: 0.38rem 0.5rem;
-  }
-
-  .artifactRow[data-depth='1'] {
-    margin-left: 0.75rem;
-  }
-
-  .artifactPath {
-    font-size: 0.8125rem;
-  }
-
-  .galleryCard[data-kind='dungeon'],
-  .galleryCard[data-kind='hero'] {
-    flex-basis: 11rem;
-  }
-
-  .achievementGrid {
-    grid-template-columns: 1fr;
-  }
-
   .quotaComparison {
     flex-direction: column;
     gap: 0.85rem;
@@ -1913,12 +1458,6 @@
   .featuresShowcase .showcaseTitle {
     font-size: clamp(1.7rem, 8vw, 2.1rem);
   }
-
-  .workflowCard,
-  .achievementCard,
-  .reportCard {
-    padding: 0.9rem;
-  }
 }
 
 /* ==========================================================================
@@ -1938,12 +1477,6 @@
     transition: none;
   }
 
-  
-
-  .artifactMarkerRing {
-    animation: none;
-  }
-
   .titleAccent,
   .artifactRow,
   .artifactMarker,
@@ -1952,9 +1485,5 @@
   .achievementCard {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
-  }
-
-  .galleryTrack {
-    animation: none !important;
   }
 }

@@ -5,11 +5,10 @@ import { getLinkWithLocale } from '@/lib/shared/links'
 import { getBundledWindowsStoreLink, loadWindowsStoreLink } from '@/lib/shared/windows-store-link'
 import MicrosoftStoreBadge from '@/components/common/MicrosoftStoreBadge'
 import HeroInfographic from './HeroInfographic'
-import HeroWorkflowBoard from './HeroWorkflowBoard'
+import CommandWall from './CommandWall'
 import ProductOverviewVideoSection from './ProductOverviewVideoSection'
 import type { FeaturedVideosByProvider } from './video-showcase-model'
-import type { HomepageHeroCopy, HomepageWorkflowBoardCopy } from '@/lib/homepage-runtime-copy'
-import { getEntityDefinition } from '@hagicode/hagilight-core/entity-definition'
+import type { HomepageHeroCopy, HomepageCommandWallCopy } from '@/lib/homepage-runtime-copy'
 
 interface HeroSectionProps {
   desktopVersion?: unknown
@@ -19,7 +18,7 @@ interface HeroSectionProps {
   [key: string]: unknown
   locale: string
   copy: HomepageHeroCopy
-  workflowBoardCopy: HomepageWorkflowBoardCopy
+  wallCopy: HomepageCommandWallCopy
   productOverviewVideo?: {
     copy: {
       title: string
@@ -67,7 +66,7 @@ export default function HeroSection({
   desktopChannels,
   locale,
   copy,
-  workflowBoardCopy,
+  wallCopy,
   productOverviewVideo,
 }: HeroSectionProps) {
   const [windowsStoreLink, setWindowsStoreLink] = useState(() => getBundledWindowsStoreLink())
@@ -167,17 +166,11 @@ export default function HeroSection({
               </span>
             </h1>
 
-            {/* The pitch is drawn as a live infographic (HeroInfographic). From 1080px up this text is visually hidden
-                but stays in the DOM for crawlers and screen readers; below that the infographic stacks as cards and
-                the text shows above it. */}
-            <div className={styles.copyText} data-has-visual="true">
+            {/* The pitch in words, visible at every width: the wall below proves it, the flow strip after it
+                spells out the four steps. */}
+            <div className={styles.copyText}>
               <p className={styles.heroHeadline}>{copy.headline}</p>
               <p className={styles.heroDescription}>{copy.subheadline}</p>
-              <p className={styles.heroDefinition}>{getEntityDefinition(locale)}</p>
-            </div>
-
-            <div className={styles.infographic}>
-              <HeroInfographic copy={copy.infographic} />
             </div>
           </div>
 
@@ -231,16 +224,18 @@ export default function HeroSection({
 
         <div className={styles.heroStage}>
           <div className={styles.posterFrame}>
-            <div className={styles.stagePanel}>
-              {productOverviewVideo && (
-                <div className={styles.videoSlot}>
-                  <ProductOverviewVideoSection locale={locale} copy={productOverviewVideo.copy} featuredVideos={productOverviewVideo.featuredVideos} placement="hero" />
-                </div>
-              )}
-            </div>
+            <CommandWall copy={wallCopy} />
 
-            <HeroWorkflowBoard locale={locale} copy={workflowBoardCopy} />
+            {productOverviewVideo && (
+              <div className={styles.videoSlot}>
+                <ProductOverviewVideoSection locale={locale} copy={productOverviewVideo.copy} featuredVideos={productOverviewVideo.featuredVideos} placement="hero" />
+              </div>
+            )}
           </div>
+        </div>
+
+        <div className={styles.infographic}>
+          <HeroInfographic copy={copy.infographic} />
         </div>
       </div>
     </section>

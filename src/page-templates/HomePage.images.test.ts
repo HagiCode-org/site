@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vite-plus/test'
 
 const showcaseScreenshots = [
+  'showcase-command-wall',
+  'showcase-project-matrix',
   'showcase-session-board',
   'showcase-proposal-workflow',
   'showcase-agent-roster',

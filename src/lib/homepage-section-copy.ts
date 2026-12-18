@@ -4,19 +4,35 @@ import { getLinkWithLocale } from '@/lib/shared/links'
 
 type LocaleInput = string | null | undefined
 
-type ShowcaseScreenshotKey = 'sessionBoard' | 'proposalWorkflow' | 'agentRoster' | 'agentCli' | 'skillsGallery' | 'vault' | 'tokenUsage' | 'achievements' | 'gitManagement' | 'scheduledPlans'
+type ShowcaseScreenshotKey =
+  | 'commandWall'
+  | 'projectMatrix'
+  | 'sessionBoard'
+  | 'agentRoster'
+  | 'agentCli'
+  | 'scheduledPlans'
+  | 'gitManagement'
+  | 'skillsGallery'
+  | 'vault'
+  | 'proposalWorkflow'
+  | 'tokenUsage'
+  | 'achievements'
 
+// Order is the story: dispatch and watch (wall, matrix, board), who does the work (agents), what runs while you are away
+// (scheduled plans), what it touches (Git, skills, vaults), the optional proposal gate, then the quiet extras.
 const SHOWCASE_SCREENSHOT_KEYS: ShowcaseScreenshotKey[] = [
+  'commandWall',
+  'projectMatrix',
   'sessionBoard',
-  'proposalWorkflow',
   'agentRoster',
   'agentCli',
+  'scheduledPlans',
+  'gitManagement',
   'skillsGallery',
   'vault',
+  'proposalWorkflow',
   'tokenUsage',
   'achievements',
-  'gitManagement',
-  'scheduledPlans',
 ]
 
 function getNamespacedString(locale: LocaleInput, namespace: 'common' | 'home', key: string) {
@@ -97,18 +113,6 @@ export interface HomepageFeaturesCopy {
     title: string
     subtitle: string
   }
-  smart: {
-    title: string
-    subtitle: string
-    artifactsTitle: string
-    description: string
-    paused: string
-    workflowStages: Array<{
-      key: string
-      label: string
-      desc: string
-    }>
-  }
   convenient: {
     title: string
     subtitle: string
@@ -180,18 +184,6 @@ export function getHomepageFeaturesCopy(locale: LocaleInput): HomepageFeaturesCo
     showcase: {
       title: getHomeString(resolvedLocale, 'features.showcase.title'),
       subtitle: getHomeString(resolvedLocale, 'features.showcase.subtitle'),
-    },
-    smart: {
-      title: getHomeString(resolvedLocale, 'features.smart.title'),
-      subtitle: getHomeString(resolvedLocale, 'features.smart.subtitle'),
-      artifactsTitle: getHomeString(resolvedLocale, 'features.smart.artifactsTitle'),
-      description: getHomeString(resolvedLocale, 'features.smart.description'),
-      paused: getHomeString(resolvedLocale, 'features.smart.paused'),
-      workflowStages: ['review', 'scaffold', 'spec', 'design', 'tasks', 'validate', 'apply', 'archive'].map((key) => ({
-        key,
-        label: getHomeString(resolvedLocale, 'features.smart.workflow.' + key + '.label'),
-        desc: getHomeString(resolvedLocale, 'features.smart.workflow.' + key + '.desc'),
-      })),
     },
     convenient: {
       title: getHomeString(resolvedLocale, 'features.convenient.title'),

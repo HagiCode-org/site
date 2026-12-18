@@ -1,7 +1,6 @@
 /**
- * FeaturesShowcase: the three focus cards of the homepage.
+ * FeaturesShowcase: the two focus cards of the homepage. The proposal gate has its own section after it (WorkflowStepsSection).
  *
- * - Smart: proposal-driven changes. The artifact tree shows what each OpenSpec stage writes to disk.
  * - Efficient: many agents and instances in parallel lanes instead of one queue, and the Agent CLIs HagiCode supports.
  * - Workspace: MonoSpecs, Vault, Skills and Super Commit, the pieces around a change (Docs "core features").
  *
@@ -54,17 +53,6 @@ const AwardIcon = ({ className = '' }: IconProps) => (
     <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
   </svg>
 )
-
-const workflowIcons: Record<string, React.ReactElement> = {
-  review: <BrainIcon className={styles.workflowIcon} />,
-  scaffold: <TargetIcon className={styles.workflowIcon} />,
-  spec: <TargetIcon className={styles.workflowIcon} />,
-  design: <BrainIcon className={styles.workflowIcon} />,
-  tasks: <ZapIcon className={styles.workflowIcon} />,
-  validate: <TargetIcon className={styles.workflowIcon} />,
-  apply: <ZapIcon className={styles.workflowIcon} />,
-  archive: <AwardIcon className={styles.workflowIcon} />,
-}
 
 function SupportedCliIcon({ providerKey }: CliIconProps) {
   switch (providerKey) {
@@ -223,176 +211,6 @@ function renderInlineCode(text: string): React.ReactNode {
     ) : (
       part
     ),
-  )
-}
-
-const zeroPad = (value: number) => String(value).padStart(2, '0')
-
-type ArtifactRow = {
-  key: string
-  path: string
-  kind: 'dir' | 'file' | 'command'
-  depth: 0 | 1
-  /** First stage at which the row exists on disk (index into workflowStages). */
-  born: number
-  /** Stages in which the row is being read or written. */
-  active: number[]
-}
-
-// Mirrors the order of workflowStages: review, scaffold, spec, design, tasks, validate, apply, archive.
-const artifactRows: ArtifactRow[] = [
-  { key: 'specs', path: 'openspec/specs/', kind: 'dir', depth: 0, born: 0, active: [0] },
-  { key: 'change', path: 'openspec/changes/<change-id>/', kind: 'dir', depth: 0, born: 1, active: [1] },
-  { key: 'proposal', path: 'proposal.md', kind: 'file', depth: 1, born: 1, active: [1] },
-  { key: 'design', path: 'design.md', kind: 'file', depth: 1, born: 1, active: [3] },
-  { key: 'tasks', path: 'tasks.md', kind: 'file', depth: 1, born: 1, active: [4, 6] },
-  { key: 'delta', path: 'specs/<capability>/spec.md', kind: 'file', depth: 1, born: 2, active: [2] },
-  { key: 'validate', path: 'openspec validate --strict', kind: 'command', depth: 0, born: 5, active: [5] },
-  { key: 'archive', path: 'openspec/changes/archive/', kind: 'dir', depth: 0, born: 7, active: [7] },
-]
-
-function ArtifactMarker({ state }: { state: 'idle' | 'done' | 'active' }) {
-  return (
-    <svg className={styles.artifactMarker} viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      {state === 'done' ? (
-        <>
-          <circle cx="8" cy="8" r="7" fill="currentColor" opacity="0.16" />
-          <path d="m4.8 8.3 2.1 2.1 4.3-4.6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-        </>
-      ) : state === 'active' ? (
-        <>
-          <circle className={styles.artifactMarkerRing} cx="8" cy="8" r="6.5" stroke="currentColor" strokeWidth="1.5" />
-          <circle cx="8" cy="8" r="3" fill="currentColor" />
-        </>
-      ) : (
-        <circle cx="8" cy="8" r="6.25" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2.4 2.6" />
-      )}
-    </svg>
-  )
-}
-
-function SmartFeature({ copy }: { copy: HomepageFeaturesCopy['smart'] }) {
-  const prefersReducedMotion = useReducedMotion()
-  const [activeStage, setActiveStage] = useState(0)
-  const [isPaused, setIsPaused] = useState(false)
-
-  const stages = copy.workflowStages
-
-  useEffect(() => {
-    if (isPaused || prefersReducedMotion) {
-      return undefined
-    }
-
-    const interval = setInterval(() => {
-      setActiveStage((prev) => (prev + 1) % stages.length)
-    }, 1700)
-
-    return () => clearInterval(interval)
-  }, [isPaused, prefersReducedMotion, stages.length])
-
-  const currentStage = stages[activeStage]
-  const progressRatio = (activeStage + 1) / stages.length
-
-  return (
-    <motion.div className={`${styles.featureZone} ${styles.smart}`} onMouseEnter={() => setIsPaused(true)} onMouseLeave={() => setIsPaused(false)}>
-      <div className={styles.hudCorner} data-position="top-left" />
-      <div className={styles.hudCorner} data-position="top-right" />
-      <div className={styles.hudCorner} data-position="bottom-left" />
-      <div className={styles.hudCorner} data-position="bottom-right" />
-      <div className={styles.scanline} />
-      <div className={styles.featurePattern} />
-      <div className={styles.featureContent}>
-        <div className={styles.featureText}>
-          <div>
-            <h2 className={styles.featureTitle}>{copy.title}</h2>
-            <p className={styles.featureSubtitle}>{copy.subtitle}</p>
-          </div>
-
-          <div className={styles.artifactPanel}>
-            <div className={styles.artifactHeader}>
-              <span className={styles.artifactTitle}>{copy.artifactsTitle}</span>
-              <motion.span
-                key={currentStage.key}
-                className={styles.artifactStage}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              >
-                {zeroPad(activeStage + 1)} / {zeroPad(stages.length)} · {currentStage.label}
-              </motion.span>
-            </div>
-            <ul className={styles.artifactTree}>
-              {artifactRows.map((row) => {
-                const state = row.active.includes(activeStage) ? 'active' : activeStage >= row.born ? 'done' : 'idle'
-
-                return (
-                  <li key={row.key} className={styles.artifactRow} data-state={state} data-kind={row.kind} data-depth={row.depth} aria-current={state === 'active' ? 'step' : undefined}>
-                    <ArtifactMarker state={state} />
-                    <code className={styles.artifactPath}>
-                      {row.kind === 'command' ? (
-                        <span className={styles.artifactPrompt} aria-hidden="true">
-                          ${' '}
-                        </span>
-                      ) : null}
-                      {row.path}
-                    </code>
-                  </li>
-                )
-              })}
-            </ul>
-          </div>
-
-          <p className={styles.featureDesc}>{copy.description}</p>
-        </div>
-
-        <div className={styles.workflowAnimation}>
-          <div className={styles.workflowBoard}>
-            {stages.map((stage, index) => (
-              <button
-                type="button"
-                key={stage.key}
-                className={styles.workflowCard}
-                data-state={index < activeStage ? 'done' : index === activeStage ? 'active' : 'idle'}
-                onClick={() => {
-                  setActiveStage(index)
-                  setIsPaused(true)
-                }}
-              >
-                <div className={styles.workflowStepMarker}>
-                  {workflowIcons[stage.key] || <ZapIcon className={styles.workflowIcon} />}
-                  <span className={styles.workflowStepIndex}>{zeroPad(index + 1)}</span>
-                  {index === activeStage && !prefersReducedMotion ? (
-                    <motion.span className={styles.workflowStepPulse} animate={{ scale: [1, 1.24, 1], opacity: [0.26, 0, 0.26] }} transition={{ duration: 1.4, repeat: Infinity, ease: 'easeOut' }} />
-                  ) : null}
-                </div>
-                <div className={styles.workflowCardContent}>
-                  <span className={styles.workflowLabel}>{stage.label}</span>
-                  <span className={styles.workflowDesc}>{stage.desc}</span>
-                </div>
-                <div className={styles.workflowStepMeter}>
-                  <motion.span
-                    className={styles.workflowStepMeterFill}
-                    style={{ transformOrigin: 'left center' }}
-                    animate={{
-                      scaleX: index < activeStage ? 1 : index === activeStage ? 0.72 : 0.18,
-                    }}
-                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  />
-                </div>
-                {index === activeStage && !prefersReducedMotion ? (
-                  <motion.span className={styles.workflowCardGlow} animate={{ opacity: [0.08, 0.18, 0.08] }} transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }} />
-                ) : null}
-              </button>
-            ))}
-          </div>
-          {isPaused ? (
-            <motion.div className={styles.pausedIndicator} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-              <span>{copy.paused}</span>
-            </motion.div>
-          ) : null}
-        </div>
-      </div>
-    </motion.div>
   )
 }
 
@@ -837,7 +655,6 @@ export default function FeaturesShowcase({ copy, cliProfiles = [] }: Props) {
 
         <div className={styles.zonesContainer}>
           <ConvenientFeature copy={copy.convenient} cliProfiles={cliProfiles} />
-          <SmartFeature copy={copy.smart} />
           <WorkspaceFeature copy={copy.workspace} />
         </div>
       </div>

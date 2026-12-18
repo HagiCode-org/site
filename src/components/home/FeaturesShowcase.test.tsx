@@ -9,11 +9,12 @@ import { getHomepageCliProfiles } from '@/lib/structured-articles.mjs'
 import FeaturesShowcase from './FeaturesShowcase'
 
 describe('FeaturesShowcase', () => {
-  it('renders the three focus cards without unsourced numbers or retired content', () => {
+  it('renders the two focus cards without unsourced numbers, retired content or the OpenSpec stage animation', () => {
     const markup = renderToStaticMarkup(<FeaturesShowcase copy={getHomepageFeaturesCopy('en')} />)
 
-    expect(markup).toContain('Propose big changes first, then execute')
-    expect(markup).toContain('What each change leaves behind')
+    expect(markup).not.toContain('Propose big changes first, then execute')
+    expect(markup).not.toContain('openspec validate')
+    expect(markup).not.toContain('What each change leaves behind')
     expect(markup).toContain('Run many agents in parallel and answer only what needs you')
     expect(markup).toContain('Example setup')
     expect(markup).toContain('Repositories, references, skills and commits in one project')

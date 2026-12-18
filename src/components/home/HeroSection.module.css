@@ -2,7 +2,7 @@
   position: relative;
   overflow: clip;
   min-height: 100vh;
-  padding: clamp(6.4rem, 10vw, 8rem) 0 clamp(3.8rem, 6vw, 5rem);
+  padding: clamp(5.6rem, 8vw, 6.4rem) 0 clamp(3.8rem, 6vw, 5rem);
   color: var(--hero-text, var(--color-text));
   background:
     radial-gradient(circle at 50% 0%, var(--hero-glow-top, rgba(0, 128, 255, 0.12)), transparent 34%),
@@ -137,7 +137,7 @@
   position: relative;
   z-index: 1;
   display: grid;
-  gap: clamp(1.8rem, 4vw, 2.8rem);
+  gap: clamp(1.2rem, 2.4vw, 1.8rem);
   width: min(100%, calc(var(--site-content-max, 1200px) + 20px));
   margin: 0 auto;
   padding: 0 clamp(1rem, 3vw, 2rem);
@@ -216,7 +216,7 @@
   justify-items: center;
   margin: 0 0 0.12em;
   font-family: var(--font-display);
-  font-size: clamp(4.2rem, 9.4vw, 7rem);
+  font-size: clamp(3.4rem, 6.4vw, 5rem);
   line-height: 0.9;
   letter-spacing: -0.035em;
 }
@@ -376,9 +376,9 @@
 
 .heroHeadline {
   width: 100%;
-  max-width: 26em;
+  max-width: 24em;
   margin: 0;
-  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  font-size: clamp(1.75rem, 3.6vw, 3rem);
   line-height: 1.12;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -411,8 +411,7 @@
   color: var(--hero-muted);
 }
 
-/* Text and infographic for the pitch. From 1080px up the words live in the infographic and the text stays in the
-   DOM for crawlers and screen readers; below that the text shows and the infographic stacks as cards. */
+/* The pitch in words, visible at every width. The wall below proves it; the infographic after the stage spells out the four steps. */
 .copyText {
   display: grid;
   gap: 1rem;
@@ -423,21 +422,7 @@
 .infographic {
   width: 100%;
   max-width: 70rem;
-  margin: 0;
-}
-
-@media (min-width: 1080px) {
-  .copyText[data-has-visual='true'] {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    border: 0;
-  }
+  margin: 0 auto;
 }
 
 .storyBlock {
