@@ -1,0 +1,163 @@
+---
+/**
+ * Homepage FAQ. Native <details> so it works without JS and is keyboard accessible. The same questions
+ * and answers are emitted as FAQPage JSON-LD by the page template. Copy is `home.faq.*`, taken from docs.
+ */
+import type { HomepageFaqCopy } from '@/lib/homepage-extra-copy';
+
+interface Props {
+  copy: HomepageFaqCopy;
+}
+
+const { copy } = Astro.props;
+---
+
+<section class="faq" aria-labelledby="faq-title" data-homepage-section="faq">
+  <div class="faq__inner">
+    <header class="faq__header">
+      <h2 id="faq-title" class="faq__title">{copy.title}</h2>
+      <p class="faq__description">{copy.description}</p>
+    </header>
+
+    <div class="faq__list">
+      {
+        copy.items.map((item) => (
+          <details class="faq__item" data-faq={item.key}>
+            <summary class="faq__question">{item.question}</summary>
+            <p class="faq__answer">
+              {item.answer}
+              {item.key === 'data' && (
+                <>
+                  {' '}
+                  <a class="faq__link" href={copy.privacy.href}>{copy.privacy.label}</a>
+                </>
+              )}
+            </p>
+          </details>
+        ))
+      }
+    </div>
+
+    <a class="faq__more" href={copy.more.href}>{copy.more.label} →</a>
+  </div>
+</section>
+
+<style>
+  .faq {
+    width: 100%;
+    padding: 4.5rem 0 4.5rem;
+    background: var(--color-background);
+    color: var(--color-text);
+  }
+
+  .faq__inner {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .faq__header {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0 0 2rem;
+  }
+
+  .faq__title {
+    text-align: left;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .faq__description {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--color-text-secondary);
+  }
+
+  .faq__list {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .faq__item {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .faq__question {
+    position: relative;
+    display: block;
+    padding: 1.1rem 2.5rem 1.1rem 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.4;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq__question::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__question::after {
+    content: '+';
+    position: absolute;
+    right: 0.5rem;
+    top: 50%;
+    translate: 0 -50%;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--color-primary);
+  }
+
+  .faq__item[open] > .faq__question::after {
+    content: '−';
+  }
+
+  .faq__question:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .faq__answer {
+    margin: 0;
+    padding: 0 2.5rem 1.25rem 0;
+    line-height: 1.7;
+    text-wrap: pretty;
+    color: var(--color-text-secondary);
+  }
+
+  .faq__link,
+  .faq__more {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .faq__link:hover,
+  .faq__more:hover,
+  .faq__link:focus-visible,
+  .faq__more:focus-visible {
+    text-decoration: underline;
+  }
+
+  .faq__more {
+    display: inline-block;
+    margin-top: 1.5rem;
+  }
+
+  @media (max-width: 860px) {
+    .faq {
+      padding: 3rem 0;
+    }
+
+    .faq__inner {
+      padding: 0 1rem;
+    }
+  }
+</style>

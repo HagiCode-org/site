@@ -79,7 +79,6 @@ export interface HomepageShowcaseCopy {
     previewState: string
     previous: string
     next: string
-    railLabel: string
     selectPrefix: string
     closeFullscreen: string
   }
@@ -164,7 +163,6 @@ export function getHomepageShowcaseCopy(locale: LocaleInput): HomepageShowcaseCo
       previewState: getCommonString(resolvedLocale, 'showcase.controls.previewState'),
       previous: getCommonString(resolvedLocale, 'showcase.controls.previous'),
       next: getCommonString(resolvedLocale, 'showcase.controls.next'),
-      railLabel: getCommonString(resolvedLocale, 'showcase.controls.railLabel'),
       selectPrefix: getCommonString(resolvedLocale, 'showcase.controls.selectPrefix'),
       closeFullscreen: getCommonString(resolvedLocale, 'showcase.controls.closeFullscreen'),
     },

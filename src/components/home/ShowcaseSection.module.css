@@ -34,79 +34,188 @@
   color: var(--color-text-secondary);
 }
 
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}
-
 /*
- * The screening room: one console-dark frame, as wide as the viewport can hold at the captures'
- * 16:10, so the whole frame (bar, capture, caption) fits on screen. The captures are all dark UI,
- * so the frame stays dark in both themes.
+ * The reel: every capture in one column, in reading order, each beside its caption. The page's own scroll
+ * is the only navigation. Captures are all dark UI, so each frame stays dark in both themes.
  */
-.cinema {
+.showcaseSection {
   --cx-bar: #0a0f1e;
   --cx-stage: #05080f;
   --cx-line: rgba(148, 163, 184, 0.16);
   --cx-text: #f8fafc;
   --cx-muted: #cbd5e1;
-  --showcase-enter-duration: 560ms;
   --showcase-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.25rem;
-  width: min(100%, max(40rem, calc((100dvh - 16rem) * 1.6)), 75rem);
-  margin-inline: auto;
+  --reel-gap: clamp(3.5rem, 7vw, 6rem);
 }
 
-.frame {
-  overflow: hidden;
+.reel {
+  display: grid;
+  gap: var(--reel-gap);
+  width: min(100%, 75rem);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.entryBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.1rem;
+}
+
+/* Title and description sit tight against their own capture; the generous gap is only between entries. */
+.caption {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.captionTitle {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  font-weight: 800;
+  line-height: 1.25;
+  text-wrap: balance;
+  font-family: var(--font-display);
+  color: var(--color-text);
+}
+
+.captionText {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 1rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+  color: var(--color-text-secondary);
+}
+
+.shot {
+  appearance: none;
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
   border-radius: 14px;
-  background: var(--cx-bar);
+  overflow: hidden;
+  background: var(--cx-stage);
   color: var(--cx-text);
+  font: inherit;
+  cursor: zoom-in;
   box-shadow:
     0 32px 56px -28px rgba(2, 6, 23, 0.5),
     0 12px 20px -14px rgba(2, 6, 23, 0.32);
 }
 
-[data-theme='dark'] .frame {
+[data-theme='dark'] .shot {
   box-shadow: inset 0 0 0 1px var(--cx-line);
 }
 
-/* ---- Bar ---- */
+.shotImage {
+  display: block;
+  aspect-ratio: 16 / 10;
+  background: var(--cx-stage);
+}
 
-.bar {
-  display: flex;
+.shotImage picture,
+.shotImage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.shotImage img {
+  object-fit: contain;
+}
+
+/* The enlarge hint sits on the capture's corner: hidden until hover or focus on a mouse, always visible on touch. */
+.enlarge {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  gap: 0.5rem;
   min-height: 2.75rem;
-  padding: 0.25rem 0.5rem 0.25rem 1.1rem;
-  border-bottom: 1px solid var(--cx-line);
+  min-width: 2.75rem;
+  padding: 0 0.85rem;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(10, 15, 30, 0.82);
+  box-shadow: inset 0 0 0 1px var(--cx-line);
+  color: var(--cx-text);
+  font-size: 0.86rem;
+  font-weight: 700;
+  pointer-events: none;
+  transition:
+    opacity 200ms var(--showcase-ease),
+    transform 200ms var(--showcase-ease);
 }
 
-.counter {
-  margin: 0;
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  font-variant-numeric: tabular-nums;
-  color: var(--cx-muted);
+@media (hover: hover) {
+  .enlarge {
+    opacity: 0;
+    transform: translateY(0.35rem);
+  }
+
+  .shot:hover .enlarge,
+  .shot:focus-visible .enlarge {
+    opacity: 1;
+    transform: none;
+  }
 }
+
+.shot:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 4px;
+}
+
+/* One authored moment: each entry settles in as it enters the viewport. Browsers without scroll timelines show it at rest. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .entry {
+      animation: reelIn linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@keyframes reelIn {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Wide: caption and capture share a row, caption in a narrow column so the capture keeps most of the width. */
+@media (min-width: 64rem) {
+  .entryBody {
+    grid-template-columns: minmax(15rem, 1fr) minmax(0, 2.6fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  .caption {
+    position: sticky;
+    top: 6rem;
+    padding-top: 0.5rem;
+  }
+}
+
+/* ---- Lightbox chrome ---- */
 
 .counterNow {
   color: var(--cx-text);
   font-weight: 800;
 }
 
-.enlarge,
 .lbButton {
   appearance: none;
   display: inline-flex;
@@ -129,7 +238,6 @@
     color 180ms var(--showcase-ease);
 }
 
-.enlarge:hover,
 .lbButton:hover {
   background: rgba(248, 250, 252, 0.09);
   color: var(--cx-text);
@@ -140,34 +248,6 @@
   color: var(--cx-text);
 }
 
-/* ---- Stage ---- */
-
-.stage {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background: var(--cx-stage);
-}
-
-.layer {
-  position: absolute;
-  inset: 0;
-  display: block;
-}
-
-.layer picture {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.layer img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
 .fallback {
   display: flex;
   align-items: center;
@@ -175,155 +255,6 @@
   width: 100%;
   height: 100%;
   font-size: 0.92rem;
-  color: var(--cx-muted);
-}
-
-/*
- * A slide change is two layers: the capture on stage and the next one, mounted invisible until it
- * is decoded. The next one then travels in from the side it was reached from while the old one
- * drifts out the other way. It is fully opaque by 55% so the dark stage never shows through.
- */
-.layer[data-phase='wait'] {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.layer[data-phase='enter'] {
-  z-index: 2;
-  will-change: transform, opacity;
-  animation: showcaseIn var(--showcase-enter-duration) var(--showcase-ease) both;
-}
-
-.layer[data-phase='leave'] {
-  z-index: 1;
-  will-change: transform, opacity;
-  animation: showcaseOut var(--showcase-enter-duration) var(--showcase-ease) both;
-}
-
-@keyframes showcaseIn {
-  0% {
-    opacity: 0;
-    transform: translate3d(calc(var(--dir) * 5%), 0, 0) scale(0.985);
-  }
-
-  55% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes showcaseOut {
-  from {
-    opacity: 1;
-    transform: none;
-  }
-
-  to {
-    opacity: 0;
-    transform: translate3d(calc(var(--dir) * -3.5%), 0, 0) scale(0.99);
-  }
-}
-
-/* The only loading state: a hairline that appears if the next capture is slow, never for a cached one. */
-.stage::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 4;
-  width: 32%;
-  height: 2px;
-  background: var(--color-primary);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.stage[data-busy='true']::after {
-  animation: showcaseLoading 1.1s linear 220ms infinite;
-}
-
-@keyframes showcaseLoading {
-  0% {
-    opacity: 1;
-    transform: translateX(-100%);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateX(313%);
-  }
-}
-
-.stageHit {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: zoom-in;
-  touch-action: pan-y;
-}
-
-/* ---- Foot: the caption and the step buttons ---- */
-
-.foot {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 1rem 2rem;
-  padding: 1.1rem 1.25rem 1.2rem;
-  border-top: 1px solid var(--cx-line);
-}
-
-/* All ten captions share one grid cell, so the foot is always as tall as the longest one and never jumps. */
-.captions {
-  display: grid;
-  min-width: 0;
-}
-
-.caption {
-  grid-area: 1 / 1;
-  display: grid;
-  align-content: start;
-  gap: 0.4rem;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(0.5rem);
-  transition:
-    opacity 220ms var(--showcase-ease),
-    transform 220ms var(--showcase-ease),
-    visibility 0s linear 220ms;
-}
-
-.caption[data-active='true'] {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition:
-    opacity 420ms var(--showcase-ease) 160ms,
-    transform 420ms var(--showcase-ease) 160ms,
-    visibility 0s;
-}
-
-.captionTitle {
-  margin: 0;
-  font-size: clamp(1.2rem, 2vw, 1.5rem);
-  line-height: 1.25;
-  font-family: var(--font-display);
-  color: var(--cx-text);
-}
-
-.captionText {
-  margin: 0;
-  max-width: 68ch;
-  font-size: 0.98rem;
-  line-height: 1.65;
-  text-wrap: pretty;
   color: var(--cx-muted);
 }
 
@@ -361,133 +292,10 @@
   cursor: not-allowed;
 }
 
-.enlarge:focus-visible,
-.iconButton:focus-visible,
-.stageHit:focus-visible,
-.lbButton:focus-visible {
-  outline: 2px solid #7dd3fc;
-  outline-offset: -2px;
-}
-
+.lbButton:focus-visible,
 .iconButton:focus-visible {
+  outline: 2px solid #7dd3fc;
   outline-offset: 2px;
-}
-
-/* ---- Filmstrip ---- */
-
-.stripWrap {
-  position: relative;
-  --strip-fade: 2.5rem;
-}
-
-.strip {
-  position: relative;
-  display: flex;
-  gap: 0.9rem;
-  padding: 0.5rem 0.35rem 0.75rem;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
-}
-
-.strip::-webkit-scrollbar {
-  display: none;
-}
-
-.stripWrap[data-start='false'] .strip {
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--strip-fade));
-  mask-image: linear-gradient(90deg, transparent, #000 var(--strip-fade));
-}
-
-.stripWrap[data-end='false'] .strip {
-  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - var(--strip-fade)), transparent);
-  mask-image: linear-gradient(90deg, #000 calc(100% - var(--strip-fade)), transparent);
-}
-
-.stripWrap[data-start='false'][data-end='false'] .strip {
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--strip-fade), #000 calc(100% - var(--strip-fade)), transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 var(--strip-fade), #000 calc(100% - var(--strip-fade)), transparent);
-}
-
-.tab {
-  appearance: none;
-  flex: 0 0 10.5rem;
-  display: grid;
-  align-content: start;
-  gap: 0.6rem;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  text-align: left;
-  font: inherit;
-  color: var(--color-text-secondary);
-  cursor: pointer;
-  scroll-snap-align: center;
-  transition: color 200ms var(--showcase-ease);
-}
-
-.tabThumb {
-  display: block;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border-radius: 8px;
-  background: var(--cx-stage);
-  opacity: 0.58;
-  box-shadow: 0 0 0 2px transparent;
-  transition:
-    opacity 240ms var(--showcase-ease),
-    transform 240ms var(--showcase-ease),
-    box-shadow 240ms var(--showcase-ease);
-}
-
-.tabThumb picture,
-.tabThumb img {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.tabThumb img {
-  object-fit: cover;
-}
-
-.tabThumb .fallback {
-  font-size: 0.7rem;
-}
-
-.tabTitle {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  font-size: 0.88rem;
-  font-weight: 700;
-  line-height: 1.35;
-  text-wrap: balance;
-}
-
-.tab:hover .tabThumb {
-  opacity: 0.9;
-  transform: translateY(-2px);
-}
-
-.tab[aria-selected='true'] {
-  color: var(--color-text);
-}
-
-.tab[aria-selected='true'] .tabThumb {
-  opacity: 1;
-  box-shadow: 0 0 0 2px var(--color-primary);
-}
-
-.tab:focus-visible {
-  outline: none;
-}
-
-.tab:focus-visible .tabThumb {
-  outline: 2px solid var(--color-text);
-  outline-offset: 4px;
 }
 
 /* ---- Lightbox ---- */
@@ -654,8 +462,6 @@
   color: #cbd5e1;
 }
 
-/* ---- Small screens ---- */
-
 @media (max-width: 767px) {
   .showcaseSection {
     padding: 3.25rem 0 3.5rem;
@@ -665,30 +471,13 @@
     margin-bottom: 1.75rem;
   }
 
-  .cinema {
-    gap: 1rem;
-  }
-
-  .frame {
+  .shot {
     border-radius: 12px;
   }
 
   .enlargeText,
   .lbButtonText {
     display: none;
-  }
-
-  .foot {
-    grid-template-columns: 1fr;
-    padding: 1rem 1rem 1.1rem;
-  }
-
-  .navGroup {
-    justify-content: flex-end;
-  }
-
-  .tab {
-    flex-basis: 8.5rem;
   }
 
   .lbViewport {
@@ -710,30 +499,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .layer[data-phase='enter'],
-  .layer[data-phase='leave'] {
-    animation: none;
-    will-change: auto;
-  }
-
-  .stage[data-busy='true']::after {
-    animation: none;
-    opacity: 1;
-    width: 100%;
-  }
-
-  .caption,
-  .caption[data-active='true'],
-  .tab,
-  .tabThumb,
   .enlarge,
   .lbButton,
   .iconButton,
   .lbFull {
     transition: none;
-  }
-
-  .tab:hover .tabThumb {
-    transform: none;
   }
 }

@@ -38,24 +38,8 @@ async function mount() {
   return container
 }
 
-/**
- * Jsdom never loads images, so a capture settles through the 3 s fallback, then the entry runs. React only
- * schedules the entry's timer once the first act has flushed, hence two steps.
- */
-async function settle() {
-  await act(async () => {
-    await vi.advanceTimersByTimeAsync(3500)
-  })
-  await act(async () => {
-    await vi.advanceTimersByTimeAsync(1500)
-  })
-}
-
-const tabs = () => [...(container as HTMLDivElement).querySelectorAll<HTMLButtonElement>('[role="tab"]')]
-const selectedTitle = () => tabs().find((tab) => tab.getAttribute('aria-selected') === 'true')?.textContent
-const counter = () => (container as HTMLDivElement).querySelector<HTMLElement>('[class*="counter"]')?.textContent?.replace(/\s+/g, ' ').trim()
-const layers = () => [...(container as HTMLDivElement).querySelectorAll<HTMLElement>('[data-phase]')]
-const activeCaption = () => (container as HTMLDivElement).querySelector('[data-active="true"] h3')?.textContent
+const entries = () => [...(container as HTMLDivElement).querySelectorAll<HTMLLIElement>('ol > li')]
+const shotButtons = () => [...(container as HTMLDivElement).querySelectorAll<HTMLButtonElement>('ol button')]
 
 describe('homepage showcase', () => {
   beforeAll(() => {
@@ -63,6 +47,10 @@ describe('homepage showcase', () => {
     Object.defineProperty(Element.prototype, 'animate', {
       configurable: true,
       value: () => ({ finished: Promise.resolve() }),
+    })
+    Object.defineProperty(Element.prototype, 'scrollIntoView', {
+      configurable: true,
+      value: () => undefined,
     })
     Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
       configurable: true,
@@ -90,92 +78,48 @@ describe('homepage showcase', () => {
     vi.useRealTimers()
   })
 
-  it('lists every screenshot as a tab and a caption, starting on the first', async () => {
+  it('stacks every screenshot vertically, each with its own title and description, in order', async () => {
     await mount()
 
-    expect(tabs()).toHaveLength(copy.screenshots.length)
-    expect(selectedTitle()).toBe(copy.screenshots[0].title)
-    expect(activeCaption()).toBe(copy.screenshots[0].title)
-    expect(counter()).toBe('01 / 12')
-    expect(layers()).toHaveLength(1)
+    expect(entries()).toHaveLength(copy.screenshots.length)
+    expect(entries().map((entry) => entry.querySelector('h3')?.textContent)).toEqual(copy.screenshots.map((shot) => shot.title))
+    expect(entries().map((entry) => entry.querySelector('p')?.textContent)).toEqual(copy.screenshots.map((shot) => shot.description))
     expect(document.querySelector('dialog')).toBeNull()
   })
 
-  it('selects at once and moves the stage once the next capture has settled', async () => {
+  it('has no horizontal gallery controls left', async () => {
     await mount()
 
-    await act(async () => tabs()[3].click())
-    expect(selectedTitle()).toBe(copy.screenshots[3].title)
-    expect(activeCaption()).toBe(copy.screenshots[0].title)
-    expect(layers().map((layer) => layer.dataset.phase)).toEqual(['rest', 'wait'])
-
-    await settle()
-    expect(activeCaption()).toBe(copy.screenshots[3].title)
-    expect(counter()).toBe('04 / 12')
-    expect(layers().map((layer) => layer.dataset.phase)).toEqual(['rest'])
+    expect((container as HTMLDivElement).querySelector('[role="tablist"], [role="tab"], [role="tabpanel"]')).toBeNull()
+    expect(shotButtons()).toHaveLength(copy.screenshots.length)
   })
 
-  it('ends on the last choice after a run of fast clicks, with one layer left', async () => {
+  it('loads the first capture eagerly and the rest lazily', async () => {
     await mount()
 
-    for (const index of [6, 1, 8, 2, 11]) {
-      await act(async () => {
-        tabs()[index].click()
-        await vi.advanceTimersByTimeAsync(80)
-      })
-    }
-
-    await settle()
-    expect(selectedTitle()).toBe(copy.screenshots[11].title)
-    expect(activeCaption()).toBe(copy.screenshots[11].title)
-    expect(layers().map((layer) => layer.dataset.phase)).toEqual(['rest'])
+    const loading = entries().map((entry) => entry.querySelector('img')?.getAttribute('loading'))
+    expect(loading[0]).toBe('eager')
+    expect(loading.slice(1).every((value) => value === 'lazy')).toBe(true)
   })
 
-  it('moves between tabs with the arrow, Home and End keys', async () => {
+  it('gives each capture a button that names its action and the capture', async () => {
     await mount()
 
-    const press = async (key: string) => {
-      const selected = tabs().find((tab) => tab.getAttribute('aria-selected') === 'true') as HTMLButtonElement
-      await act(async () => {
-        selected.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }))
-      })
-    }
-
-    await press('ArrowRight')
-    expect(selectedTitle()).toBe(copy.screenshots[1].title)
-    await press('End')
-    expect(selectedTitle()).toBe(copy.screenshots[11].title)
-    await press('ArrowRight')
-    expect(selectedTitle()).toBe(copy.screenshots[11].title)
-    await press('Home')
-    expect(selectedTitle()).toBe(copy.screenshots[0].title)
+    expect(shotButtons()[2].getAttribute('aria-label')).toBe(`${copy.controls.openFullscreen}${copy.screenshots[2].title}`)
   })
 
-  it('disables the step buttons at either end', async () => {
+  it('opens the capture that was clicked in a modal dialog, steps through it and closes on Escape', async () => {
     await mount()
 
-    const [previous, next] = [...(container as HTMLDivElement).querySelectorAll<HTMLButtonElement>('[class*="navGroup"] button')]
-    expect(previous.disabled).toBe(true)
-    expect(next.disabled).toBe(false)
-
-    await act(async () => tabs()[11].click())
-    expect(previous.disabled).toBe(false)
-    expect(next.disabled).toBe(true)
-  })
-
-  it('opens a modal dialog from the enlarge button, steps through it and closes on Escape', async () => {
-    await mount()
-
-    await act(async () => (container as HTMLDivElement).querySelector<HTMLButtonElement>('[class*="enlarge"]')?.click())
+    await act(async () => shotButtons()[4].click())
     const dialog = document.querySelector('dialog') as HTMLDialogElement
     expect(dialog.hasAttribute('open')).toBe(true)
-    expect(dialog.getAttribute('aria-label')).toBe(copy.screenshots[0].title)
+    expect(dialog.getAttribute('aria-label')).toBe(copy.screenshots[4].title)
 
     await act(async () => {
       dialog.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }))
     })
-    expect(dialog.getAttribute('aria-label')).toBe(copy.screenshots[1].title)
-    expect(selectedTitle()).toBe(copy.screenshots[1].title)
+    expect(dialog.getAttribute('aria-label')).toBe(copy.screenshots[5].title)
 
     await act(async () => {
       dialog.dispatchEvent(new Event('cancel', { bubbles: false, cancelable: true }))

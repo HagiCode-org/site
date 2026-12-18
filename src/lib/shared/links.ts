@@ -139,6 +139,21 @@ export const SITE_LINKS = {
     prod: 'https://docs.hagicode.com/product-overview/',
     external: false,
   } as LinkConfig,
+  faq: {
+    dev: 'https://docs.hagicode.com/faq/',
+    prod: 'https://docs.hagicode.com/faq/',
+    external: false,
+  } as LinkConfig,
+  privacyPolicy: {
+    dev: 'https://docs.hagicode.com/legal/privacy-policy/',
+    prod: 'https://docs.hagicode.com/legal/privacy-policy/',
+    external: false,
+  } as LinkConfig,
+  releases: {
+    dev: 'https://github.com/HagiCode-org/releases/releases',
+    prod: 'https://github.com/HagiCode-org/releases/releases',
+    external: true,
+  } as LinkConfig,
   desktop: {
     dev: '/desktop/',
     prod: '/desktop/',

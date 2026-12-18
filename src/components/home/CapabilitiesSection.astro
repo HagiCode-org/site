@@ -1,0 +1,214 @@
+---
+/**
+ * Three capabilities that make many agents manageable, each as problem -> what HagiCode does, with the
+ * real product capture beside it. Static markup; copy is `home.capabilities.*`, images and alt text are the
+ * same captures the showcase uses.
+ */
+import type { HomepageCapabilitiesCopy, HomepageCapabilityKey } from '@/lib/homepage-extra-copy';
+
+interface CaptureSources {
+  avif: string;
+  webp: string;
+  src: string;
+  width: number;
+  height: number;
+}
+
+interface Props {
+  copy: HomepageCapabilitiesCopy;
+  captures: Record<HomepageCapabilityKey, { image: CaptureSources; alt: string }>;
+}
+
+const { copy, captures } = Astro.props;
+const SIZES = '(min-width: 64rem) 560px, 100vw';
+---
+
+<section class="caps" aria-labelledby="capabilities-title" data-homepage-section="capabilities">
+  <div class="caps__inner">
+    <header class="caps__header">
+      <h2 id="capabilities-title" class="caps__title">{copy.title}</h2>
+      <p class="caps__description">{copy.description}</p>
+    </header>
+
+    <ol class="caps__list">
+      {
+        copy.items.map((item) => {
+          const capture = captures[item.key];
+          return (
+            <li class="caps__item" data-capability={item.key}>
+              <div class="caps__text">
+                <h3 class="caps__item-title">{item.title}</h3>
+                <p class="caps__problem">{item.problem}</p>
+                <p class="caps__solution">{item.description}</p>
+              </div>
+              <figure class="caps__figure">
+                <picture>
+                  <source type="image/avif" srcset={capture.image.avif} sizes={SIZES} />
+                  <source type="image/webp" srcset={capture.image.webp} sizes={SIZES} />
+                  <img
+                    src={capture.image.src}
+                    alt={capture.alt}
+                    width={capture.image.width}
+                    height={capture.image.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </figure>
+            </li>
+          );
+        })
+      }
+    </ol>
+
+    <p class="caps__also">
+      {copy.also}
+      <a class="caps__link" href={copy.link.href}>{copy.link.label} →</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .caps {
+    width: 100%;
+    padding: 4.5rem 0 3rem;
+    background: var(--color-background);
+    color: var(--color-text);
+  }
+
+  .caps__inner {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--site-content-max, 1200px);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .caps__header {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 48rem;
+    margin: 0 0 3rem;
+  }
+
+  .caps__title {
+    text-align: left;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .caps__description {
+    margin: 0;
+    max-width: 60ch;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+  }
+
+  .caps__list {
+    display: grid;
+    gap: 3.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .caps__item {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .caps__item:nth-child(even) .caps__text {
+    order: 2;
+  }
+
+  .caps__text {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .caps__item-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .caps__problem {
+    margin: 0;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  .caps__solution {
+    margin: 0;
+    line-height: 1.7;
+    text-wrap: pretty;
+    color: var(--color-text-secondary);
+  }
+
+  .caps__figure {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 0.9rem;
+    background: var(--color-surface);
+  }
+
+  .caps__figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .caps__also {
+    margin: 3rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: baseline;
+    color: var(--color-text-secondary);
+  }
+
+  .caps__link {
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+
+  .caps__link:hover,
+  .caps__link:focus-visible {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 860px) {
+    .caps {
+      padding: 3rem 0 2rem;
+    }
+
+    .caps__inner {
+      padding: 0 1rem;
+    }
+
+    .caps__list {
+      gap: 2.5rem;
+    }
+
+    .caps__item {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .caps__item:nth-child(even) .caps__text {
+      order: 0;
+    }
+  }
+</style>
