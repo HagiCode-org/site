@@ -1,0 +1,22 @@
+{
+  "updatedAt": "2026-12-18T16:02:25.394Z",
+  "releases": {
+    "recent": [
+      {
+        "tag": "0.2.13",
+        "publishedAt": "2026-12-18T02:51:25.000Z"
+      },
+      {
+        "tag": "0.2.12",
+        "publishedAt": "2026-12-16T09:01:12.000Z"
+      },
+      {
+        "tag": "0.2.11",
+        "publishedAt": "2026-12-14T20:07:12.000Z"
+      }
+    ],
+    "countInWindow": 11,
+    "windowDays": 30
+  },
+  "containerPulls": 30253
+}
