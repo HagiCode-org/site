@@ -29,25 +29,25 @@ describe('site i18n translation lookup', () => {
     }
   })
 
-  it('localizes the workflow board title outside the base locale', () => {
-    const englishTitle = 'Many agents, every stage, always running'
+  it('localizes the command wall title outside the base locale', () => {
+    const englishTitle = 'Six sessions, one wall'
 
-    expect(getTranslation('zh-CN', { resources: serverResources }).t('workflowBoard.title')).toBe('多个 Agent，每个阶段，持续运行')
-    expect(getTranslation('zh-Hant', { resources: serverResources }).t('workflowBoard.title')).toBe('多個 Agent，每個階段，持續運行')
-    expect(getTranslation('ja-JP', { resources: serverResources }).t('workflowBoard.title')).not.toBe(englishTitle)
-    expect(getTranslation('ko-KR', { resources: serverResources }).t('workflowBoard.title')).not.toBe(englishTitle)
-    expect(getTranslation('de-DE', { resources: serverResources }).t('workflowBoard.title')).not.toBe(englishTitle)
-    expect(getTranslation('fr-FR', { resources: serverResources }).t('workflowBoard.title')).not.toBe(englishTitle)
-    expect(getTranslation('es-ES', { resources: serverResources }).t('workflowBoard.title')).not.toBe(englishTitle)
-    expect(getTranslation('pt-BR', { resources: serverResources }).t('workflowBoard.title')).not.toBe(englishTitle)
-    expect(getTranslation('ru-RU', { resources: serverResources }).t('workflowBoard.title')).not.toBe(englishTitle)
+    expect(getTranslation('zh-CN', { resources: serverResources }).t('commandWall.title')).toBe('六个会话，一块墙')
+    expect(getTranslation('zh-Hant', { resources: serverResources }).t('commandWall.title')).toBe('六個會話，一面牆')
+    expect(getTranslation('ja-JP', { resources: serverResources }).t('commandWall.title')).not.toBe(englishTitle)
+    expect(getTranslation('ko-KR', { resources: serverResources }).t('commandWall.title')).not.toBe(englishTitle)
+    expect(getTranslation('de-DE', { resources: serverResources }).t('commandWall.title')).not.toBe(englishTitle)
+    expect(getTranslation('fr-FR', { resources: serverResources }).t('commandWall.title')).not.toBe(englishTitle)
+    expect(getTranslation('es-ES', { resources: serverResources }).t('commandWall.title')).not.toBe(englishTitle)
+    expect(getTranslation('pt-BR', { resources: serverResources }).t('commandWall.title')).not.toBe(englishTitle)
+    expect(getTranslation('ru-RU', { resources: serverResources }).t('commandWall.title')).not.toBe(englishTitle)
   })
 
   it('supports page-scoped resource subsets with locale fallback intact', () => {
     const homeOnlyResources = getPageTranslationResources('zh-Hant', ['home'])
     const { t } = getTranslation('zh-Hant', { resources: homeOnlyResources })
 
-    expect(t('workflowBoard.title')).toBe('多個 Agent，每個階段，持續運行')
+    expect(t('commandWall.title')).toBe('六個會話，一面牆')
     expect(t('navbar.home')).toBe('navbar.home')
   })
 })

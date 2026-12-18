@@ -1,7 +1,7 @@
 hero:
   headline: "同時派出多個 Agent，你只負責指揮與驗收"
   subheadline: "面向專案開發的 AI 工作台：沿用你已有的 Agent CLI 與模型，多個會話並行執行，一面牆看全局，Agent 提問時就地回答；計畫任務讓它們無人值守地推進，大改動再用提案把關。"
-  storeRecommended: "推薦取得方式"
+  storeRecommended: "自動更新"
   storeNote: 從 Microsoft Store 可以訂閱最新版本，保持最新。
   ctaButton: 立即開始
   buttons:
@@ -34,37 +34,6 @@ features:
   showcase:
     title: "為真實開發工作而生"
     subtitle: "多 Agent 並行推進，指揮檢視一眼看全局，MonoSpecs 統一多儲存庫範圍，提案按需把關"
-  smart:
-    title: "把關"
-    subtitle: "大改動先提案、再執行：每次改動都有據可查"
-    artifactsTitle: "每次改動留下的東西"
-    description: "小事直接交給 Agent。改動面大、涉及多個儲存庫或需要確認時，HagiCode 會先審閱專案的真實現況，寫下提案與 Spec 變更，嚴格驗證後再依任務執行，最後歸檔，把這次的經驗留給下一次改動。"
-    workflow:
-      review:
-        label: "審閱"
-        desc: "對照專案現況、現有 spec 與相關程式碼，先確認真實脈絡。"
-      scaffold:
-        label: "腳手架"
-        desc: "選定 change-id，並產生 proposal.md、tasks.md、design.md 草稿。"
-      spec:
-        label: "Spec"
-        desc: "把變更拆成 capability 與 spec delta，明確新增或修改的要求。"
-      design:
-        label: "設計"
-        desc: "跨系統或有取捨時補充 design.md，提前寫清結構與權衡。"
-      tasks:
-        label: "任務"
-        desc: "將實作切成有順序、可驗證、可並行的任務清單。"
-      validate:
-        label: "驗證"
-        desc: "以 strict 模式執行 openspec validate，先讓提案驗證通過。"
-      apply:
-        label: "執行"
-        desc: "讀取 proposal、design、tasks，依序實作並持續勾選完成項。"
-      archive:
-        label: "歸檔"
-        desc: "變更完成後歸檔 proposal 資產，把經驗沉澱回長期規範。"
-    paused: 已暫停 - 點擊節點切換
   convenient:
     title: 高效
     subtitle: "多個 Agent 同時開工，在指揮檢視裡只回答該回答的"
@@ -152,31 +121,42 @@ homepageVideos:
     windowsStoreLabel: Microsoft Store
     windowsStoreAriaLabel: 在 Microsoft Store 上開啟 HagiCode
     ctaGroupLabel: 首頁主要操作
-workflowBoard:
-  title: "多個 Agent，每個階段，持續運行"
-  description: "每個 Agent 各自把任務走完構思、提案、執行、歸檔。一輪歸檔，下一輪立刻開始，所有階段同時都有工作在推進。"
-  illustrative: "示意動畫"
-  diagramLabel: "{agents} 各自把一項任務推進過{stages}。"
-  loopLabel: "歸檔沉澱為下一次提案的起點"
-  pause: "暫停動畫"
-  play: "播放動畫"
-  headerSummary: "Agent / 任務"
-  tasks:
-    - "新增 CRUD 模組"
-    - "全面程式碼審查"
-    - "API 文件生成"
-    - "測試案例編排"
-  steps:
-    - "構思"
-    - "生成提案"
-    - "執行提案"
-    - "歸檔提案"
-  activeStates:
-    - "構思中"
-    - "提案中"
-    - "執行中"
-    - "歸檔中"
-  completedState: "已完成"
+commandWall:
+  title: "六個會話，一面牆"
+  description: "這是指揮視圖：每個會話是一塊即時磁貼。執行中的繼續跑，需要你拿主意的，直接在磁貼上提問。"
+  illustrative: "示意：專案皆為虛構。試著回答一個提問。"
+  diagramLabel: "一面牆上的六個 Agent 會話：四個執行中，兩個等你回答。在等待中的磁貼上選一個選項即可回答。"
+  status:
+    needsYou: "需要你"
+    running: "執行中"
+  answered: "你選了：{answer}。繼續執行。"
+  allClear: "全部已回答，其餘會話繼續執行。"
+  replay: "再來一次"
+  tiles:
+    rounding:
+      title: "發票該用哪種捨入規則？"
+      question: "PDF 逐行捨入，API 依總和捨入。以哪個為準？"
+      options:
+        - "逐行捨入"
+        - "依總和捨入"
+    theme:
+      title: "設定頁的深色模式"
+      question: "跟隨系統主題，還是加一個手動開關？"
+      options:
+        - "跟隨系統"
+        - "加手動開關"
+    sync:
+      title: "修復離線同步衝突"
+      line: "改用修訂計數而不是裝置時鐘來比較。"
+    search:
+      title: "為筆記加上搜尋索引"
+      line: "正在加入全文索引表與背景重建。"
+    webhook:
+      title: "失敗的 Webhook 自動重試"
+      line: "退避排程已就位，還有兩個測試未通過。"
+    docs:
+      title: "重寫安裝指南"
+      line: "正在起草 macOS 章節，接著是 Linux。"
 workflowSteps:
   eyebrow: "大改動的做法"
   title: "大改動，走同樣三步"

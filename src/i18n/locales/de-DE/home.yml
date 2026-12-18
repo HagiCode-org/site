@@ -1,7 +1,7 @@
 hero:
   headline: "Mehrere Agents parallel losschicken, Sie steuern und nehmen ab"
   subheadline: "Ein KI-Arbeitsplatz für die Projektentwicklung. Nutzen Sie Ihre vorhandenen Agent-CLIs und Modelle weiter: Viele Sitzungen laufen parallel, eine Wand zeigt alles, Fragen eines Agents beantworten Sie direkt dort, geplante Aufgaben arbeiten ohne Aufsicht weiter, und Vorschläge sichern größere Änderungen ab."
-  storeRecommended: "Empfohlen"
+  storeRecommended: "Automatische Updates"
   storeNote: Abonnieren Sie über den Microsoft Store, um immer auf dem neuesten Stand zu bleiben.
   ctaButton: Jetzt starten
   buttons:
@@ -34,37 +34,6 @@ features:
   showcase:
     title: "Gemacht für echte Entwicklungsarbeit"
     subtitle: "Agents arbeiten parallel, die Command View zeigt alles auf einen Blick, MonoSpecs legt den Umfang fest, und Vorschläge sichern Änderungen ab, wenn es nötig ist"
-  smart:
-    title: "Kontrolle"
-    subtitle: "Größere Änderungen erst vorschlagen, dann ausführen: Jede Änderung hinterlässt eine Spur"
-    artifactsTitle: "Was jede Änderung hinterlässt"
-    description: "Kleine Aufgaben gehen direkt an einen Agent. Ist eine Änderung groß, betrifft mehrere Repositories oder braucht eine Freigabe, prüft HagiCode zuerst den tatsächlichen Projektstand, schreibt einen Vorschlag samt Spec-Änderungen, validiert streng, führt die Aufgaben der Reihe nach aus und archiviert zuletzt, was es gelernt hat, für die nächste Änderung."
-    workflow:
-      review:
-        label: "Review"
-        desc: "Projektstand, bestehende Specs und zugehörigen Code prüfen, bevor etwas entworfen wird."
-      scaffold:
-        label: "Gerüst"
-        desc: "Eine change-id wählen und proposal.md, tasks.md sowie bei Bedarf design.md anlegen."
-      spec:
-        label: "Spec"
-        desc: "Die Änderung in Spec-Deltas pro Capability mit klaren Anforderungen übersetzen."
-      design:
-        label: "Design"
-        desc: "Architektur und Abwägungen in design.md festhalten, wenn die Änderung mehrere Systeme berührt."
-      tasks:
-        label: "Aufgaben"
-        desc: "Die Arbeit in kleine, prüfbare Punkte mit klarer Reihenfolge und Parallelität zerlegen."
-      validate:
-        label: "Validieren"
-        desc: "openspec validate im strict-Modus ausführen und vor der Umsetzung alle Befunde beheben."
-      apply:
-        label: "Umsetzen"
-        desc: "Proposal, Design und Tasks lesen und der Reihe nach umsetzen, erledigte Punkte abhaken."
-      archive:
-        label: "Archiv"
-        desc: "Die fertige Änderung archivieren und das Ergebnis in die langfristige Spec-Historie zurückführen."
-    paused: Pausiert - Knoten anklicken, um zu wechseln
   convenient:
     title: Effizient
     subtitle: "Mehrere Agents arbeiten gleichzeitig, in der Command View beantworten Sie nur, was Sie brauchen"
@@ -152,31 +121,42 @@ homepageVideos:
     windowsStoreLabel: Microsoft Store
     windowsStoreAriaLabel: HagiCode im Microsoft Store öffnen
     ctaGroupLabel: Primäre Homepage-Aktionen
-workflowBoard:
-  title: "Viele Agenten, jede Phase, dauerhaft in Bewegung"
-  description: "Jeder Agent führt seine eigene Aufgabe durch Idee, Vorschlag, Ausführung und Archivierung. Sobald ein Lauf archiviert ist, beginnt der nächste. So ist in jeder Phase gleichzeitig Arbeit im Gang."
-  illustrative: "Beispielablauf"
-  diagramLabel: "{agents} führen jeweils eine Aufgabe durch diese Phasen: {stages}."
-  loopLabel: "Das Archiv speist den nächsten Vorschlag"
-  pause: "Animation pausieren"
-  play: "Animation abspielen"
-  headerSummary: "Agent / Aufgabe"
-  tasks:
-    - "Neues CRUD-Modul"
-    - "Umfassender Code-Review"
-    - "API-Dokumentation"
-    - "Testfall-Paket"
-  steps:
-    - "Idee entwickeln"
-    - "Vorschlag erstellen"
-    - "Ausführen"
-    - "Archivieren"
-  activeStates:
-    - "Ideenphase"
-    - "Vorschlag läuft"
-    - "Ausführung läuft"
-    - "Archivierung läuft"
-  completedState: "Abgeschlossen"
+commandWall:
+  title: "Sechs Sitzungen, eine Wand"
+  description: "Das ist die Befehlsansicht. Jede Sitzung ist eine Live-Kachel. Laufende arbeiten weiter, was eine Entscheidung braucht, fragt direkt auf der Kachel."
+  illustrative: "Beispiel mit erfundenen Projekten. Beantworte eine Frage."
+  diagramLabel: "Sechs Agent-Sitzungen auf einer Wand: vier laufen, zwei warten auf deine Antwort. Wähle auf einer wartenden Kachel eine Option, um zu antworten."
+  status:
+    needsYou: "Braucht dich"
+    running: "Läuft"
+  answered: "Du hast gewählt: {answer}. Es geht weiter."
+  allClear: "Alles beantwortet. Der Rest läuft weiter."
+  replay: "Nochmal"
+  tiles:
+    rounding:
+      title: "Welche Rundungsregel gilt für Rechnungen?"
+      question: "Das PDF rundet jede Zeile, die API rundet die Summe. Was gilt?"
+      options:
+        - "Jede Zeile runden"
+        - "Summe runden"
+    theme:
+      title: "Dunkelmodus für die Einstellungen"
+      question: "Dem Systemdesign folgen oder einen manuellen Schalter anbieten?"
+      options:
+        - "Dem System folgen"
+        - "Schalter anbieten"
+    sync:
+      title: "Offline-Sync-Konflikt beheben"
+      line: "Vergleicht Revisionszähler statt Geräteuhren."
+    search:
+      title: "Suchindex für Notizen hinzufügen"
+      line: "Legt eine Volltexttabelle und einen Neuaufbau im Hintergrund an."
+    webhook:
+      title: "Fehlgeschlagene Webhooks wiederholen"
+      line: "Backoff steht, zwei Tests schlagen noch fehl."
+    docs:
+      title: "Installationsanleitung neu schreiben"
+      line: "Entwirft den macOS-Abschnitt, danach Linux."
 workflowSteps:
   eyebrow: "Bei größeren Änderungen"
   title: "Größere Änderungen folgen denselben drei Schritten"

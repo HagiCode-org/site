@@ -1,7 +1,7 @@
 hero:
   headline: "여러 Agent를 동시에 보내고, 당신은 지휘와 검수만 합니다"
   subheadline: "프로젝트 개발을 위한 AI 워크벤치입니다. 이미 쓰는 Agent CLI와 모델을 그대로 연결하고, 여러 세션을 병렬로 실행하며, 한 화면의 벽에서 전체를 보고, Agent의 질문에는 그 자리에서 답합니다. 계획 작업은 자리를 비워도 계속 진행되고, 큰 변경은 제안으로 확인합니다."
-  storeRecommended: "추천"
+  storeRecommended: "자동 업데이트"
   storeNote: Microsoft Store에서 구독하면 항상 최신 버전을 유지할 수 있습니다.
   ctaButton: 시작하기
   buttons:
@@ -34,37 +34,6 @@ features:
   showcase:
     title: "실제 개발 작업을 위해"
     subtitle: "여러 Agent가 병렬로 일하고, Command View로 한눈에 보고, MonoSpecs로 범위를 맞추며, 필요할 때 제안으로 변경을 확인합니다"
-  smart:
-    title: "검토"
-    subtitle: "큰 변경은 먼저 제안, 그다음 실행: 모든 변경에 근거가 남습니다"
-    artifactsTitle: "변경마다 남는 것"
-    description: "작은 일은 바로 Agent에게 맡깁니다. 변경이 크거나 여러 저장소에 걸치거나 확인이 필요하면, HagiCode가 먼저 프로젝트의 실제 상태를 살펴보고 제안과 Spec 변경을 작성하고, 엄격하게 검증한 뒤 작업을 순서대로 실행하고, 마지막에 보관해 다음 변경에 경험을 남깁니다."
-    workflow:
-      review:
-        label: "검토"
-        desc: "무엇이든 쓰기 전에 프로젝트 현황, 기존 spec, 관련 코드를 먼저 확인합니다."
-      scaffold:
-        label: "스캐폴드"
-        desc: "change-id를 정하고 proposal.md, tasks.md, 필요하면 design.md를 만듭니다."
-      spec:
-        label: "Spec"
-        desc: "변경을 capability 단위의 spec 델타로 옮겨 요구사항을 분명히 합니다."
-      design:
-        label: "설계"
-        desc: "여러 시스템에 걸친 변경은 구조와 트레이드오프를 design.md에 남깁니다."
-      tasks:
-        label: "작업"
-        desc: "작업을 순서와 병렬 가능 여부가 드러나는 작고 검증 가능한 항목으로 나눕니다."
-      validate:
-        label: "검증"
-        desc: "openspec validate를 strict 모드로 실행해 실행 전에 모든 문제를 해결합니다."
-      apply:
-        label: "실행"
-        desc: "proposal, design, tasks를 읽고 순서대로 구현하며 완료 항목을 체크합니다."
-      archive:
-        label: "아카이브"
-        desc: "완료된 변경을 아카이브하고 결과를 장기 spec 이력에 되돌려 줍니다."
-    paused: 일시정지됨 - 노드를 클릭해 전환
   convenient:
     title: 고효율
     subtitle: "여러 Agent가 동시에 일하고, Command View에서는 답해야 할 질문에만 답합니다"
@@ -152,31 +121,42 @@ homepageVideos:
     windowsStoreLabel: Microsoft Store
     windowsStoreAriaLabel: Microsoft Store에서 HagiCode 열기
     ctaGroupLabel: 홈페이지 기본 동작
-workflowBoard:
-  title: "여러 Agent가 모든 단계에서 멈추지 않고 실행됩니다"
-  description: "각 Agent가 자신의 작업을 구상, 제안, 실행, 보관까지 진행합니다. 한 건이 보관되면 다음 건이 시작되어, 모든 단계에서 작업이 동시에 이어집니다."
-  illustrative: "동작 예시"
-  diagramLabel: "각 Agent({agents})가 작업 하나를 {stages} 순서로 진행합니다."
-  loopLabel: "보관한 내용이 다음 제안의 출발점이 됩니다"
-  pause: "애니메이션 일시정지"
-  play: "애니메이션 재생"
-  headerSummary: "Agent / 작업"
-  tasks:
-    - "신규 CRUD 모듈"
-    - "전체 코드 리뷰"
-    - "API 문서 생성"
-    - "테스트 케이스 구성"
-  steps:
-    - "구상"
-    - "제안"
-    - "실행"
-    - "보관"
-  activeStates:
-    - "구상 중"
-    - "제안 중"
-    - "실행 중"
-    - "보관 중"
-  completedState: "완료"
+commandWall:
+  title: "여섯 세션, 한 화면"
+  description: "커맨드 뷰입니다. 세션마다 실시간 타일이 하나씩 있습니다. 실행 중인 세션은 계속 진행하고, 결정이 필요한 세션은 타일에서 바로 묻습니다."
+  illustrative: "예시입니다. 프로젝트는 가상입니다. 질문에 답해 보세요."
+  diagramLabel: "한 화면에 에이전트 세션 여섯 개: 네 개는 실행 중이고 두 개는 답변을 기다립니다. 대기 중인 타일에서 선택지를 고르면 답할 수 있습니다."
+  status:
+    needsYou: "답변 필요"
+    running: "실행 중"
+  answered: "선택: {answer}. 계속 진행합니다."
+  allClear: "모두 답했습니다. 나머지는 계속 실행됩니다."
+  replay: "다시 해 보기"
+  tiles:
+    rounding:
+      title: "청구서 반올림 규칙은 무엇인가요?"
+      question: "PDF는 줄마다, API는 합계에서 반올림합니다. 어느 쪽을 따를까요?"
+      options:
+        - "줄마다 반올림"
+        - "합계에서 반올림"
+    theme:
+      title: "설정 화면 다크 모드"
+      question: "시스템 테마를 따를까요, 수동 스위치를 추가할까요?"
+      options:
+        - "시스템 따르기"
+        - "스위치 추가"
+    sync:
+      title: "오프라인 동기화 충돌 수정"
+      line: "기기 시계 대신 리비전 번호로 비교하는 중입니다."
+    search:
+      title: "노트에 검색 인덱스 추가"
+      line: "전문 검색 테이블과 백그라운드 재구축을 추가하는 중입니다."
+    webhook:
+      title: "실패한 웹훅 재시도"
+      line: "백오프 일정은 적용됐고 테스트 두 개가 아직 실패합니다."
+    docs:
+      title: "설치 가이드 다시 쓰기"
+      line: "macOS 섹션 초안을 쓰는 중이고, 다음은 Linux입니다."
 workflowSteps:
   eyebrow: "큰 변경의 진행 방식"
   title: "큰 변경은 같은 세 단계로 진행됩니다"

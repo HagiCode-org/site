@@ -65,7 +65,7 @@ activityMetrics:
     cta: 전체 차트 보기
 showcase:
   title: "HagiCode가 일하는 모습"
-  description: "제품의 열 가지 영역을 영어 다크 인터페이스와 다섯 가지 다크 테마로 보여 드립니다. 세션 보드, 제안, 에이전트, 스킬, Vault, 사용량, 업적, Git, 예약 계획입니다."
+  description: "제품의 열두 영역을 영어 다크 UI로, 다섯 가지 다크 테마에 걸쳐 보여 줍니다: 커맨드 뷰, 매트릭스, 보드, 에이전트, 스킬, Vault, 사용량, 업적, Git, 예약 계획, 제안 게이트."
   controls:
     previous: 이전
     next: 다음
@@ -81,13 +81,21 @@ showcase:
     zoomOut: "화면에 맞추기"
     closeFullscreen: 전체 화면 닫기
   screenshots:
+    commandWall:
+      title: "커맨드 뷰"
+      description: "세션마다 최신 출력을 보여 주는 실시간 타일이 있습니다. 에이전트의 질문은 해당 타일에 나타나고, 그 자리에서 답하면 됩니다."
+      alt: "HagiCode 커맨드 뷰: 왼쪽에 세션 목록, 오른쪽에 프로젝트 네 개에 걸친 실시간 세션 타일 열 개. 실행 중인 것도, 답변을 기다리는 것도 있습니다"
+    projectMatrix:
+      title: "프로젝트 × 상태 매트릭스"
+      description: "프로젝트마다 한 행, 상태마다 한 열입니다. 프로젝트가 많을 때 어느 프로젝트가 나를 기다리는지 가장 빨리 알 수 있습니다."
+      alt: "HagiCode 매트릭스 뷰: 프로젝트별 행과 대기, 진행 중, 보관됨 열, 각 칸에 세션이 나열됨"
     sessionBoard:
       title: "세션 보드"
       description: "제안, 실행 중인 에이전트, 보관된 작업을 한 보드에 모아 대기·실행·완료를 한눈에 확인합니다."
       alt: "제안 및 검토, 실행, 보관 세 개의 레인과 프로젝트 빠른 작업 패널이 있는 HagiCode 세션 보드"
     proposalWorkflow:
-      title: "제안 워크플로"
-      description: "모든 변경은 제안에서 시작합니다. 사양 변경분, 순서가 정해진 작업, 단계 진행 상황을 코드가 실행되기 전에 검토합니다."
+      title: "제안 게이트"
+      description: "큰 변경이나 여러 저장소에 걸친 변경에서는 스펙 변경, 순서가 있는 작업, 단계 트래커를 코드가 실행되기 전에 검토합니다. 작은 작업은 건너뜁니다."
       alt: "사양 변경 표, 작업 체크리스트, 제안 단계 진행 상황을 보여 주는 HagiCode 제안 대화"
     agentRoster:
       title: "에이전트 명단"

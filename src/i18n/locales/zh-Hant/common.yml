@@ -65,7 +65,7 @@ activityMetrics:
     cta: 查看完整圖表
 showcase:
   title: "看看 HagiCode 如何運作"
-  description: "十個產品區域，全部採用英文暗色介面，涵蓋五套暗色主題：工作階段看板、提案、Agent、技能、Vault、用量、成就、Git 與排程計畫。"
+  description: "產品的十二個區域，皆為英文深色介面，涵蓋五種深色主題：指揮視圖、矩陣、看板、Agent、技能、Vault、用量、成就、Git、排程計畫與提案把關。"
   controls:
     previous: 上一張
     next: 下一張
@@ -81,13 +81,21 @@ showcase:
     zoomOut: "符合螢幕"
     closeFullscreen: 關閉全螢幕
   screenshots:
+    commandWall:
+      title: "指揮視圖"
+      description: "每個會話是一塊即時磁貼，顯示最新輸出。Agent 的提問會出現在它自己的磁貼上，你就地回答。"
+      alt: "HagiCode 指揮視圖：左側是會話清單，右側是橫跨四個專案的十塊即時會話磁貼，有的執行中，有的等回覆"
+    projectMatrix:
+      title: "專案 × 狀態矩陣"
+      description: "每個專案一列，每種狀態一欄。專案很多時，這是看出哪個專案需要你的最快方式。"
+      alt: "HagiCode 矩陣視圖：每個專案一列，欄為待處理、進行中與已封存，各儲存格列出對應會話"
     sessionBoard:
       title: "工作階段看板"
       description: "提案、執行中的 Agent 與已封存的工作放在同一塊看板上，等待、執行、完成一目了然。"
       alt: "HagiCode 工作階段看板，包含提案與審閱、執行、已封存三欄，右側是專案快速操作面板"
     proposalWorkflow:
-      title: "提案工作流程"
-      description: "每個變更都從提案開始：規格增量、有序任務與階段進度，在程式碼執行之前先由你審閱。"
+      title: "提案把關"
+      description: "改動範圍大或跨儲存庫時：先給出規格變更、有序任務與階段追蹤，供你在程式碼執行前審閱。小事不需要這一步。"
       alt: "HagiCode 提案對話，顯示規格增量表格、任務清單與提案階段進度"
     agentRoster:
       title: "Agent 陣容"

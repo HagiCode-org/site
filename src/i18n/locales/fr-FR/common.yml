@@ -65,7 +65,7 @@ activityMetrics:
     cta: Voir le graphique complet
 showcase:
   title: "HagiCode au travail"
-  description: "Dix zones du produit, présentées dans l'interface sombre en anglais et cinq thèmes sombres : tableau de sessions, propositions, agents, compétences, vaults, consommation, succès, Git et plans planifiés."
+  description: "Douze zones du produit, montrées dans l'interface sombre en anglais sur cinq thèmes sombres : vue Commande, matrice, tableau, agents, skills, vaults, usage, succès, Git, plans planifiés et porte de proposition."
   controls:
     previous: Precedent
     next: Suivant
@@ -81,13 +81,21 @@ showcase:
     zoomOut: "Ajuster à l'écran"
     closeFullscreen: Fermer le plein ecran
   screenshots:
+    commandWall:
+      title: "Vue Commande"
+      description: "Chaque session est une tuile en direct avec sa dernière sortie. La question d'un agent apparaît sur sa tuile, et vous y répondez sur place."
+      alt: "Vue Commande de HagiCode : la liste des sessions à gauche, un mur de dix tuiles en direct sur quatre projets à droite, certaines en cours, d'autres en attente de réponse"
+    projectMatrix:
+      title: "Matrice projet et statut"
+      description: "Une ligne par projet, une colonne par statut. Avec beaucoup de projets, c'est le moyen le plus rapide de voir lequel a besoin de vous."
+      alt: "Vue matrice de HagiCode avec une ligne par projet et les colonnes En attente, En cours et Archivé, les sessions listées dans chaque cellule"
     sessionBoard:
       title: "Tableau des sessions"
       description: "Propositions, agents en cours d'exécution et travaux archivés partagent un même tableau : on voit ce qui attend, ce qui tourne et ce qui est terminé."
       alt: "Tableau des sessions HagiCode avec les colonnes Proposition et revue, Exécution et Archivé à côté du panneau d'actions rapides du projet"
     proposalWorkflow:
-      title: "Flux de proposition"
-      description: "Chaque changement commence par une proposition : delta de spécification, tâches ordonnées et suivi des étapes, à relire avant toute exécution de code."
+      title: "Porte de proposition"
+      description: "Pour les changements plus grands ou multi-dépôts : un delta de spécification, des tâches ordonnées et un suivi d'étapes à relire avant toute exécution de code. Les petites tâches s'en passent."
       alt: "Conversation de proposition HagiCode avec un tableau de delta de spécification, une liste de tâches et le suivi des étapes"
     agentRoster:
       title: "Équipe d'agents"

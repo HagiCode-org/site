@@ -65,7 +65,7 @@ activityMetrics:
     cta: Ver el gráfico completo
 showcase:
   title: "HagiCode en acción"
-  description: "Diez áreas del producto, mostradas en la interfaz oscura en inglés con cinco temas oscuros: tablero de sesiones, propuestas, agentes, habilidades, vaults, consumo, logros, Git y planes programados."
+  description: "Doce áreas del producto, mostradas en la interfaz oscura en inglés a lo largo de cinco temas oscuros: vista de comando, matriz, tablero, agentes, skills, vaults, uso, logros, Git, planes programados y la puerta de propuesta."
   controls:
     previous: Anterior
     next: Siguiente
@@ -81,13 +81,21 @@ showcase:
     zoomOut: "Ajustar a la pantalla"
     closeFullscreen: Cerrar pantalla completa
   screenshots:
+    commandWall:
+      title: "Vista de comando"
+      description: "Cada sesión es una tarjeta en vivo con su última salida. La pregunta de un agente aparece en su tarjeta y la respondes allí mismo."
+      alt: "Vista de comando de HagiCode: la lista de sesiones a la izquierda y un muro de diez tarjetas en vivo de cuatro proyectos a la derecha, algunas en marcha y otras esperando respuesta"
+    projectMatrix:
+      title: "Matriz de proyecto y estado"
+      description: "Una fila por proyecto y una columna por estado. Con muchos proyectos, es la forma más rápida de ver cuál te necesita."
+      alt: "Vista de matriz de HagiCode con una fila por proyecto y columnas Pendiente, En curso y Archivado, con las sesiones en cada celda"
     sessionBoard:
       title: "Tablero de sesiones"
       description: "Propuestas, agentes en ejecución y trabajo archivado comparten un tablero, así que ves de un vistazo qué espera, qué se ejecuta y qué está terminado."
       alt: "Tablero de sesiones de HagiCode con los carriles Propuesta y revisión, Ejecución y Archivado junto al panel de acciones rápidas del proyecto"
     proposalWorkflow:
-      title: "Flujo de propuestas"
-      description: "Cada cambio empieza como propuesta: delta de especificación, tareas ordenadas y seguimiento de etapas que revisas antes de ejecutar código."
+      title: "Puerta de propuesta"
+      description: "Para cambios grandes o entre repositorios: un delta de especificación, tareas ordenadas y un seguimiento de etapas que revisas antes de que se ejecute código. Las tareas pequeñas se la saltan."
       alt: "Conversación de propuesta de HagiCode con tabla de delta de especificación, lista de tareas y seguimiento de etapas"
     agentRoster:
       title: "Plantilla de agentes"

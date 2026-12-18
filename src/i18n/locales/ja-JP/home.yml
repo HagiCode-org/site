@@ -1,7 +1,7 @@
 hero:
   headline: "複数の Agent を同時に走らせ、あなたは指揮と検収に集中する"
   subheadline: "プロジェクト開発のための AI ワークベンチ。使い慣れた Agent CLI とモデルをそのまま使い、複数のセッションを並列で動かし、1 面のウォールで全体を把握し、Agent の質問にはその場で答えます。計画タスクで離席中も作業を進め、大きな変更は提案で確認します。"
-  storeRecommended: "おすすめ"
+  storeRecommended: "自動更新"
   storeNote: Microsoft Store から購読して、常に最新バージョンを保てます。
   ctaButton: 使い始める
   buttons:
@@ -34,37 +34,6 @@ features:
   showcase:
     title: "実際の開発のために"
     subtitle: "複数 Agent が並列で動き、Command View で全体を一目で把握し、MonoSpecs で範囲をそろえ、必要なときは提案で変更を確認します"
-  smart:
-    title: "確認"
-    subtitle: "大きな変更はまず提案、次に実行。すべての変更に根拠が残る"
-    artifactsTitle: "変更ごとに残るもの"
-    description: "小さな作業はそのまま Agent に任せます。変更が大きいとき、複数のリポジトリにまたがるとき、確認が必要なときは、HagiCode がまずプロジェクトの実際の状態を確認し、提案と Spec の差分を書き、厳密に検証してからタスクを順に実行し、最後にアーカイブして次の変更へ知見を引き継ぎます。"
-    workflow:
-      review:
-        label: "レビュー"
-        desc: "何かを書く前に、プロジェクトの現状・既存の spec・関連コードを確認します。"
-      scaffold:
-        label: "雛形"
-        desc: "change-id を決め、proposal.md・tasks.md・必要なら design.md を作成します。"
-      spec:
-        label: "Spec"
-        desc: "変更を capability 単位の spec 差分に落とし、要件を明確にします。"
-      design:
-        label: "設計"
-        desc: "複数システムにまたがる変更では、構成とトレードオフを design.md に残します。"
-      tasks:
-        label: "タスク"
-        desc: "作業を、順序と並列可否が分かる小さく検証可能な項目に分けます。"
-      validate:
-        label: "検証"
-        desc: "openspec validate を strict モードで実行し、実行前にすべての指摘を解消します。"
-      apply:
-        label: "実行"
-        desc: "proposal・design・tasks を読み、順に実装しながら完了項目にチェックを入れます。"
-      archive:
-        label: "アーカイブ"
-        desc: "完了した変更をアーカイブし、結果を長期的な spec の履歴へ還元します。"
-    paused: 一時停止中 - ノードをクリックして切り替え
   convenient:
     title: 効率的
     subtitle: "複数の Agent が同時に動き、答えるべき質問だけ Command View で答える"
@@ -152,31 +121,42 @@ homepageVideos:
     windowsStoreLabel: Microsoft Store
     windowsStoreAriaLabel: Microsoft Store で HagiCode を開く
     ctaGroupLabel: ホームページの主要アクション
-workflowBoard:
-  title: "複数の Agent が、すべての段階で動き続ける"
-  description: "各 Agent が自分のタスクを発想、提案、実行、保存まで進めます。1 本が保存されると次が始まり、すべての段階で作業が同時に進み続けます。"
-  illustrative: "動作イメージ"
-  diagramLabel: "{agents} がそれぞれ 1 つのタスクを「{stages}」の順に進めます。"
-  loopLabel: "保存した内容が次の提案の起点になります"
-  pause: "アニメーションを一時停止"
-  play: "アニメーションを再生"
-  headerSummary: "Agent / タスク"
-  tasks:
-    - "新規 CRUD モジュール"
-    - "包括的コードレビュー"
-    - "API ドキュメント生成"
-    - "テストケース作成"
-  steps:
-    - "発想"
-    - "提案"
-    - "実行"
-    - "保存"
-  activeStates:
-    - "発想中"
-    - "提案中"
-    - "実行中"
-    - "保存中"
-  completedState: "完了"
+commandWall:
+  title: "6つのセッションを1枚のウォールに"
+  description: "これがコマンドビューです。各セッションがライブタイルになり、実行中のものは進み続け、判断が要るものはタイル上でそのまま質問します。"
+  illustrative: "例示です。プロジェクトは架空のものです。質問に答えてみてください。"
+  diagramLabel: "1枚のウォールに6つのエージェントセッション。4つは実行中、2つはあなたの回答待ちです。待機中のタイルで選択肢を選ぶと回答できます。"
+  status:
+    needsYou: "回答待ち"
+    running: "実行中"
+  answered: "選択：{answer}。続行します。"
+  allClear: "すべて回答済み。残りは実行を続けます。"
+  replay: "もう一度"
+  tiles:
+    rounding:
+      title: "請求書の丸めルールはどちら？"
+      question: "PDF は行ごと、API は合計で丸めています。どちらを採用しますか？"
+      options:
+        - "行ごとに丸める"
+        - "合計で丸める"
+    theme:
+      title: "設定画面のダークモード"
+      question: "システムのテーマに従うか、手動スイッチを追加しますか？"
+      options:
+        - "システムに従う"
+        - "スイッチを追加"
+    sync:
+      title: "オフライン同期の競合を修正"
+      line: "デバイス時計ではなくリビジョン番号で比較しています。"
+    search:
+      title: "ノートに検索インデックスを追加"
+      line: "全文検索テーブルとバックグラウンド再構築を追加中。"
+    webhook:
+      title: "失敗した Webhook を再試行"
+      line: "バックオフは実装済み。テスト2件がまだ失敗しています。"
+    docs:
+      title: "インストールガイドを書き直す"
+      line: "macOS の章を下書き中。次は Linux。"
 workflowSteps:
   eyebrow: "大きな変更の進め方"
   title: "大きな変更は、同じ 3 ステップで進みます"

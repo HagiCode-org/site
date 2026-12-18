@@ -1,7 +1,7 @@
 hero:
   headline: "Lancer plusieurs agents en parallèle : vous dirigez et vous validez"
   subheadline: "Un espace de travail IA pour le développement de projets. Gardez les CLI d'agents et les modèles que vous utilisez déjà : plusieurs sessions en parallèle, un mur pour tout voir, réponse à la question d'un agent sur place, des plans qui avancent sans surveillance, et des propositions pour encadrer les gros changements."
-  storeRecommended: "Recommandé"
+  storeRecommended: "Mises à jour auto"
   storeNote: Abonnez-vous via le Microsoft Store pour rester sur la version la plus récente.
   ctaButton: Commencer
   buttons:
@@ -34,37 +34,6 @@ features:
   showcase:
     title: "Conçu pour le vrai travail de développement"
     subtitle: "Les agents avancent en parallèle, Command View montre tout d'un coup d'œil, MonoSpecs unifie le périmètre et les propositions encadrent les changements au besoin"
-  smart:
-    title: "Contrôle"
-    subtitle: "Proposer d'abord les gros changements, puis exécuter : chaque changement laisse une trace"
-    artifactsTitle: "Ce que chaque changement laisse derrière lui"
-    description: "Les petites tâches vont directement à un agent. Quand un changement est large, touche plusieurs dépôts ou demande une validation, HagiCode examine d'abord l'état réel du projet, rédige une proposition et des deltas de spec, les valide strictement, exécute les tâches dans l'ordre, puis archive ce qu'il a appris pour le changement suivant."
-    workflow:
-      review:
-        label: "Revue"
-        desc: "Examiner l'état du projet, les specs existantes et le code concerné avant de rédiger quoi que ce soit."
-      scaffold:
-        label: "Squelette"
-        desc: "Choisir un change-id et créer proposal.md, tasks.md et, si besoin, design.md."
-      spec:
-        label: "Spec"
-        desc: "Traduire le changement en deltas de spec par capability, avec des exigences explicites."
-      design:
-        label: "Conception"
-        desc: "Consigner l'architecture et les compromis dans design.md quand le changement touche plusieurs systèmes."
-      tasks:
-        label: "Tâches"
-        desc: "Découper le travail en petits éléments vérifiables, avec l'ordre et le parallélisme explicités."
-      validate:
-        label: "Validation"
-        desc: "Lancer openspec validate en mode strict et lever tous les points avant l'exécution."
-      apply:
-        label: "Exécution"
-        desc: "Lire proposal, design et tasks, puis implémenter dans l’ordre en cochant les éléments terminés."
-      archive:
-        label: "Archive"
-        desc: "Archiver le changement terminé et réinjecter le résultat dans l'historique de spec à long terme."
-    paused: En pause - cliquez sur un nœud pour basculer
   convenient:
     title: Efficace
     subtitle: "Plusieurs agents travaillent en même temps ; dans Command View, vous ne répondez qu'à ce qui vous concerne"
@@ -152,31 +121,42 @@ homepageVideos:
     windowsStoreLabel: Microsoft Store
     windowsStoreAriaLabel: Ouvrir HagiCode dans le Microsoft Store
     ctaGroupLabel: Actions principales de la page d'accueil
-workflowBoard:
-  title: "Plusieurs agents, chaque étape, toujours en cours"
-  description: "Chaque agent mène sa propre tâche de l'idée à l'archivage, en passant par la proposition et l'exécution. Dès qu'un cycle est archivé, le suivant démarre : le travail avance à toutes les étapes en même temps."
-  illustrative: "Exemple animé"
-  diagramLabel: "{agents} mènent chacun une tâche à travers ces étapes : {stages}."
-  loopLabel: "L'archive alimente la proposition suivante"
-  pause: "Mettre l'animation en pause"
-  play: "Lancer l'animation"
-  headerSummary: "Agent / Tâche"
-  tasks:
-    - "Nouveau module CRUD"
-    - "Revue de code complète"
-    - "Documentation API"
-    - "Pack de cas de test"
-  steps:
-    - "Imaginer"
-    - "Proposer"
-    - "Exécuter"
-    - "Archiver"
-  activeStates:
-    - "Idéation"
-    - "Proposition"
-    - "Exécution"
-    - "Archivage"
-  completedState: "Terminé"
+commandWall:
+  title: "Six sessions, un seul mur"
+  description: "Voici la vue Commande. Chaque session est une tuile en direct. Celles qui tournent continuent, celles qui ont besoin d'une décision posent leur question sur la tuile."
+  illustrative: "Exemple avec des projets fictifs. Essayez de répondre à une question."
+  diagramLabel: "Six sessions d'agents sur un mur : quatre tournent, deux attendent votre réponse. Choisissez une option sur une tuile en attente pour répondre."
+  status:
+    needsYou: "Besoin de vous"
+    running: "En cours"
+  answered: "Vous avez choisi : {answer}. Reprise."
+  allClear: "Tout est répondu. Le reste continue de tourner."
+  replay: "Rejouer"
+  tiles:
+    rounding:
+      title: "Quelle règle d'arrondi pour les factures ?"
+      question: "Le PDF arrondit chaque ligne, l'API arrondit la somme. Laquelle choisir ?"
+      options:
+        - "Arrondir chaque ligne"
+        - "Arrondir la somme"
+    theme:
+      title: "Mode sombre de l'écran des réglages"
+      question: "Suivre le thème du système ou ajouter un interrupteur manuel ?"
+      options:
+        - "Suivre le système"
+        - "Ajouter un interrupteur"
+    sync:
+      title: "Corriger le conflit de synchro hors ligne"
+      line: "Compare les compteurs de révision plutôt que les horloges."
+    search:
+      title: "Ajouter un index de recherche aux notes"
+      line: "Ajout d'une table plein texte et d'une reconstruction en arrière-plan."
+    webhook:
+      title: "Relancer les webhooks en échec"
+      line: "Le backoff est en place, deux tests échouent encore."
+    docs:
+      title: "Réécrire le guide d'installation"
+      line: "Rédaction de la section macOS, puis Linux."
 workflowSteps:
   eyebrow: "Pour les gros changements"
   title: "Les gros changements suivent les mêmes trois étapes"

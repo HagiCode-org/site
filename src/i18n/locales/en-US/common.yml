@@ -65,7 +65,7 @@ activityMetrics:
     cta: View full chart
 showcase:
   title: "See HagiCode at work"
-  description: "Ten areas of the product, shown in the English dark interface across five dark themes: the board, proposals, agents, skills, vaults, usage, achievements, Git and scheduled plans."
+  description: "Twelve areas of the product, shown in the English dark interface across five dark themes: Command View, the matrix, the board, agents, skills, vaults, usage, achievements, Git, scheduled plans and the proposal gate."
   controls:
     previous: Previous
     next: Next
@@ -81,13 +81,21 @@ showcase:
     zoomOut: "Fit to screen"
     closeFullscreen: Close fullscreen
   screenshots:
+    commandWall:
+      title: "Command View"
+      description: "Every session is a live tile with its latest output. A question from an agent shows up on its tile, and you answer it there."
+      alt: "HagiCode Command View: a session list on the left and a wall of ten live session tiles over four projects, some running and some waiting for a reply"
+    projectMatrix:
+      title: "Project and status matrix"
+      description: "One row per project, one column per status. With many projects, this is the quickest way to see which one needs you."
+      alt: "HagiCode matrix view with a row for each project and columns for Pending, In Progress and Archived, listing sessions in each cell"
     sessionBoard:
       title: "Session board"
       description: "Proposals, running agents and archived work share one board, so you can see what is waiting, what is executing and what is done."
       alt: "HagiCode session board with Proposal & Review, Execution and Archived lanes beside a project quick-actions panel"
     proposalWorkflow:
-      title: "Proposal workflow"
-      description: "Every change starts as a proposal: a spec delta, ordered tasks and a stage tracker that you review before any code runs."
+      title: "Proposal gate"
+      description: "For bigger or cross-repository changes: a spec delta, ordered tasks and a stage tracker to review before any code runs. Small jobs skip it."
       alt: "HagiCode proposal conversation showing a spec delta table, a task checklist and the proposal stage tracker"
     agentRoster:
       title: "Agent roster"

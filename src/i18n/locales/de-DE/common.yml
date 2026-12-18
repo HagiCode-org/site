@@ -65,7 +65,7 @@ activityMetrics:
     cta: Gesamtes Diagramm ansehen
 showcase:
   title: "HagiCode bei der Arbeit"
-  description: "Zehn Produktbereiche in der englischen dunklen Oberflaeche und fuenf dunklen Themes: Sitzungsboard, Vorschlaege, Agents, Skills, Vaults, Nutzung, Erfolge, Git und geplante Laeufe."
+  description: "Zwölf Bereiche des Produkts in der englischen dunklen Oberfläche über fünf dunkle Themes: Befehlsansicht, Matrix, Board, Agenten, Skills, Vaults, Nutzung, Erfolge, Git, geplante Pläne und die Vorschlags-Schranke."
   controls:
     previous: Zurueck
     next: Weiter
@@ -81,13 +81,21 @@ showcase:
     zoomOut: "An Bildschirm anpassen"
     closeFullscreen: Vollbild schliessen
   screenshots:
+    commandWall:
+      title: "Befehlsansicht"
+      description: "Jede Sitzung ist eine Live-Kachel mit der neuesten Ausgabe. Eine Frage eines Agenten erscheint auf seiner Kachel, und du beantwortest sie dort."
+      alt: "HagiCode Befehlsansicht: links die Sitzungsliste, rechts eine Wand aus zehn Live-Kacheln über vier Projekte, einige laufen, einige warten auf Antwort"
+    projectMatrix:
+      title: "Matrix aus Projekt und Status"
+      description: "Eine Zeile je Projekt, eine Spalte je Status. Bei vielen Projekten sieht man hier am schnellsten, welches dich braucht."
+      alt: "HagiCode Matrixansicht mit einer Zeile je Projekt und den Spalten Ausstehend, In Arbeit und Archiviert, die Sitzungen stehen in den Zellen"
     sessionBoard:
       title: "Sitzungsboard"
       description: "Vorschlaege, laufende Agents und archivierte Arbeit teilen sich ein Board. So sehen Sie sofort, was wartet, was laeuft und was erledigt ist."
       alt: "HagiCode-Sitzungsboard mit den Spuren Vorschlag und Pruefung, Ausfuehrung und Archiv neben einem Schnellaktionen-Panel des Projekts"
     proposalWorkflow:
-      title: "Vorschlags-Workflow"
-      description: "Jede Aenderung beginnt als Vorschlag: Spezifikationsdelta, geordnete Aufgaben und Phasenanzeige, die Sie pruefen, bevor Code laeuft."
+      title: "Vorschlags-Schranke"
+      description: "Für größere oder repositoryübergreifende Änderungen: ein Spec-Delta, geordnete Aufgaben und ein Phasen-Tracker zur Prüfung, bevor Code läuft. Kleine Aufgaben überspringen das."
       alt: "HagiCode-Vorschlagsunterhaltung mit Spezifikationsdelta-Tabelle, Aufgabenliste und Phasenanzeige des Vorschlags"
     agentRoster:
       title: "Agent-Aufstellung"

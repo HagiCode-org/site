@@ -1,7 +1,7 @@
 hero:
   headline: "Run several agents in parallel. You direct, you accept"
   subheadline: "An AI workspace for project development. Keep the Agent CLIs and models you already use: run many sessions in parallel, see everything on one wall, answer an agent's question right where it asks, let plans keep working while you are away, and use proposals as a gate for bigger changes."
-  storeRecommended: "Recommended"
+  storeRecommended: "Auto-updates"
   storeNote: Subscribe on Microsoft Store to stay on the latest version.
   ctaButton: Get Started
   buttons:
@@ -34,37 +34,6 @@ features:
   showcase:
     title: "Built for real development work"
     subtitle: "Agents work in parallel, Command View shows it all at a glance, MonoSpecs unifies the scope, and proposals gate changes when you need them"
-  smart:
-    title: "Control"
-    subtitle: "Propose big changes first, then execute: every change leaves a trail"
-    artifactsTitle: "What each change leaves behind"
-    description: "Small jobs go straight to an agent. When a change is large, spans several repositories or needs sign-off, HagiCode first reviews the real project state, writes a proposal and spec deltas, validates them strictly, runs the tasks in order, then archives what it learned for the next change."
-    workflow:
-      review:
-        label: Review
-        desc: Inspect the current project state, existing specs, and related code before drafting anything.
-      scaffold:
-        label: Scaffold
-        desc: Choose a change-id and create proposal.md, tasks.md, and design.md when needed.
-      spec:
-        label: Spec
-        desc: Translate the change into capability-level spec deltas with explicit requirements.
-      design:
-        label: Design
-        desc: Capture architecture and trade-offs in design.md when the change spans systems.
-      tasks:
-        label: Tasks
-        desc: Break the work into small, verifiable items with ordering and parallelism made clear.
-      validate:
-        label: Validate
-        desc: Run openspec validate in strict mode and clear every issue before execution.
-      apply:
-        label: Apply
-        desc: Read proposal, design, and tasks, then implement in order while checking items off.
-      archive:
-        label: Archive
-        desc: Move the completed change into archive and feed the outcome back into the long-term spec history.
-    paused: Paused - Click node to switch
   convenient:
     title: Efficient
     subtitle: "Run many agents in parallel and answer only what needs you in Command View"
@@ -152,31 +121,42 @@ homepageVideos:
     windowsStoreLabel: Microsoft Store
     windowsStoreAriaLabel: Open HagiCode on Microsoft Store
     ctaGroupLabel: Primary homepage actions
-workflowBoard:
-  title: "Many agents, every stage, always running"
-  description: "Each agent takes its own task through ideate, propose, execute and archive. When one run is archived the next begins, so work keeps moving through every stage at once."
-  illustrative: "Illustrative run"
-  diagramLabel: "{agents} each run a task through {stages}."
-  loopLabel: "Archive feeds the next proposal"
-  pause: "Pause animation"
-  play: "Play animation"
-  headerSummary: "Agent / Task"
-  tasks:
-    - "New CRUD Module"
-    - "Comprehensive Code Review"
-    - "API Documentation"
-    - "Test Case Pack"
-  steps:
-    - "Ideate"
-    - "Propose"
-    - "Execute"
-    - "Archive"
-  activeStates:
-    - "Ideating"
-    - "Proposing"
-    - "Executing"
-    - "Archiving"
-  completedState: "Complete"
+commandWall:
+  title: "Six sessions, one wall"
+  description: "This is Command View. Every session is a live tile. Running ones keep going; the ones that need a decision ask right on the tile."
+  illustrative: "Illustrative example with made-up projects. Try answering a question."
+  diagramLabel: "Six agent sessions on one wall: four are running and two are waiting for your answer. Choose an option on a waiting tile to answer it."
+  status:
+    needsYou: "Needs you"
+    running: "Running"
+  answered: "You chose: {answer}. Continuing."
+  allClear: "Everything answered. The rest keeps running."
+  replay: "Replay"
+  tiles:
+    rounding:
+      title: "Which invoice rounding rule applies?"
+      question: "The PDF rounds each line; the API rounds the sum. Which one wins?"
+      options:
+        - "Round each line"
+        - "Round the sum"
+    theme:
+      title: "Dark mode for the settings screen"
+      question: "Follow the system theme, or add a manual switch?"
+      options:
+        - "Follow the system"
+        - "Add a switch"
+    sync:
+      title: "Fix the offline sync conflict"
+      line: "Comparing revision counters instead of device clocks."
+    search:
+      title: "Add a search index to notes"
+      line: "Adding a full-text table and a background rebuild."
+    webhook:
+      title: "Retry failed webhook deliveries"
+      line: "Backoff schedule in place; two tests still failing."
+    docs:
+      title: "Rewrite the install guide"
+      line: "Drafting the macOS section, then Linux."
 workflowSteps:
   eyebrow: "For bigger changes"
   title: "Bigger changes follow the same three steps"
