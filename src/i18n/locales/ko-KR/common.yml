@@ -13,7 +13,6 @@ themeToggle:
   theme: 테마
   darkMode: 다크 모드로 전환
   lightMode: 라이트 모드로 전환
-  lunarNewYearMode: 음력 설 테마로 전환
 languageSwitcher:
   label: 언어
   dialogTitle: 언어 선택

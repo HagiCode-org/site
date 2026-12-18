@@ -13,7 +13,6 @@ themeToggle:
   theme: Тема
   darkMode: Переключить на тёмный режим
   lightMode: Переключить на светлый режим
-  lunarNewYearMode: Переключить на тему лунного Нового года
 languageSwitcher:
   label: Язык
   dialogTitle: Выберите язык

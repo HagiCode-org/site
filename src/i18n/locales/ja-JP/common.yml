@@ -13,7 +13,6 @@ themeToggle:
   theme: テーマ
   darkMode: ダークモードに切り替え
   lightMode: ライトモードに切り替え
-  lunarNewYearMode: 旧正月テーマに切り替え
 languageSwitcher:
   label: 言語
   dialogTitle: 言語を選択

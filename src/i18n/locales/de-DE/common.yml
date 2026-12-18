@@ -13,7 +13,6 @@ themeToggle:
   theme: Farbschema
   darkMode: Zum dunklen Modus wechseln
   lightMode: Zum hellen Modus wechseln
-  lunarNewYearMode: Zum Mondneujahr-Design wechseln
 languageSwitcher:
   label: Sprache
   dialogTitle: Sprache auswählen

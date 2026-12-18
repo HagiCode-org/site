@@ -13,7 +13,6 @@ themeToggle:
   theme: 主題
   darkMode: 切換到深色模式
   lightMode: 切換到淺色模式
-  lunarNewYearMode: 切換到農曆新年主題
 languageSwitcher:
   label: 語言
   dialogTitle: 選擇語言
