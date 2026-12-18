@@ -69,7 +69,6 @@ showcase:
     previous: 이전
     next: 다음
     current: 대표 화면
-    railLabel: 제품 스크린샷 탐색
     selectPrefix: '전환: '
     activeState: 현재 표시 중
     previewState: 미리보기

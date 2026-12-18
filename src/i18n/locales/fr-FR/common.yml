@@ -69,7 +69,6 @@ showcase:
     previous: Precedent
     next: Suivant
     current: Vue mise en avant
-    railLabel: Navigation des captures du produit
     selectPrefix: 'Basculer vers : '
     activeState: Affiche maintenant
     previewState: Apercu

@@ -69,7 +69,6 @@ showcase:
     previous: 前へ
     next: 次へ
     current: 注目ビュー
-    railLabel: 製品スクリーンショットナビゲーション
     selectPrefix: '切り替え先: '
     activeState: 表示中
     previewState: プレビュー

@@ -69,7 +69,6 @@ showcase:
     previous: Назад
     next: Далее
     current: Основной экран
-    railLabel: Навигация по скриншотам продукта
     selectPrefix: 'Переключить на: '
     activeState: Показано сейчас
     previewState: Предпросмотр

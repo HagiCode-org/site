@@ -1,6 +1,6 @@
 hero:
   headline: "Lanza varios agentes en paralelo: tú diriges y das el visto bueno"
-  subheadline: "Un espacio de trabajo con IA para el desarrollo de proyectos. Sigue usando los Agent CLI y los modelos que ya tienes: varias sesiones en paralelo, un muro para verlo todo, respuestas a las preguntas de un agente justo donde aparecen, planes que avanzan sin supervisión y propuestas para dar el visto bueno a los cambios mayores."
+  subheadline: "Un espacio de trabajo con IA para el desarrollo de proyectos. Sigue usando los Agent CLI y los modelos que ya tienes, ejecuta varias sesiones en paralelo y responde solo a las que te necesitan."
   storeRecommended: "Actualización automática"
   storeNote: Suscríbete desde Microsoft Store para mantenerte en la versión más reciente.
   ctaButton: Empezar
@@ -172,3 +172,73 @@ workflowSteps:
     archive:
       label: "Archivo"
       description: "Los cambios terminados se archivan en tus especificaciones. La siguiente propuesta las lee primero, de modo que parte de lo que el equipo ya aprendió."
+proof:
+  title: "En constante entrega"
+  latest:
+    label: "Última versión"
+    note: "Publicada el {date}"
+  cadence:
+    label: "Versiones de los últimos {days} días"
+    note: "Versiones estables en GitHub"
+  pulls:
+    label: "Descargas de la imagen de contenedor"
+    note: "Docker Hub, acumulado"
+  recentTitle: "Versiones recientes"
+  allReleases: "Todas las versiones"
+  source: "Cifras públicas, actualizadas al compilar el sitio el {date}."
+useCases:
+  title: "Encuentra tu forma de empezar"
+  description: "Tres formas de usar HagiCode, desde una tarde ocupada hasta una noche sin supervisión."
+  note: "¿Solo necesitas completar unas líneas en tu editor? Tus herramientas actuales bastan."
+  items:
+    solo:
+      title: "Varias tareas, una tarde"
+      description: "Hay que hacer una corrección, una revisión y un documento. Lánzalos juntos, responde solo a la pregunta que te bloquea y acepta los resultados."
+    multi:
+      title: "Varios repositorios, un proyecto"
+      description: "MonoSpecs trata tus repositorios como un solo proyecto, y Super Commit envía cada cambio al repositorio correcto como Conventional Commits limpios."
+    away:
+      title: "El trabajo sigue cuando no estás"
+      description: "Los planes programados y el Backlog mantienen a los agentes ocupados toda la noche. Por la mañana, el muro muestra qué terminó y qué te necesita."
+capabilities:
+  title: "Lo que mantiene manejables a muchos agentes"
+  description: "Tres piezas que hacen utilizables a diario las sesiones en paralelo."
+  items:
+    scheduledPlans:
+      title: "Planes programados y Backlog"
+      problem: "Los agentes se detienen en cuanto te vas."
+      description: "Pon el trabajo en el Backlog y deja que los planes programados lo ejecuten según tu calendario, sin nadie mirando."
+    superCommit:
+      title: "Super Commit"
+      problem: "El trabajo en paralelo acaba en un diff enredado."
+      description: "Lee tus cambios actuales y los agrupa en Conventional Commits, cada uno en el repositorio correcto."
+    skills:
+      title: "Skills y Vault"
+      problem: "Todos los agentes necesitan el mismo contexto."
+      description: "Un panel para las skills de esta máquina, más carpetas de solo lectura fuera del repositorio que los agentes pueden explorar."
+  also: "También incluye MonoSpecs para proyectos con varios repositorios y una app móvil que se conecta a tu servidor con un código QR."
+  link: "Leer la descripción del producto"
+faq:
+  title: "Preguntas antes de instalar"
+  description: "Respuestas breves, tomadas de la documentación."
+  more: "Más respuestas en la documentación"
+  privacy: "Leer la política de privacidad"
+  items:
+    free:
+      q: "¿HagiCode es gratis?"
+      a: "Las funciones principales son gratuitas. Desktop y Microsoft Store son dos formas de obtener el mismo producto, no dos planes de pago. Microsoft Store también ofrece Turbo Engine, una compra única aparte que sube el límite de propuestas simultáneas y añade temas de documentación o atribución personalizada."
+    agentCli:
+      q: "¿Tengo que cambiar mi Agent CLI o mi modelo?"
+      a: "No. HagiCode funciona con los Agent CLI y modelos que ya usas, como Claude Code, Codex, GitHub Copilot y OpenCode, y ejecuta varios en paralelo."
+    where:
+      q: "¿Dónde se ejecuta?"
+      a: "Desktop instala, inicia y gestiona un HagiCode Server local en Windows, macOS y Linux. En Windows también puedes instalarlo desde Microsoft Store, y hay una vía con contenedor. La app móvil se conecta a tu servidor con un código QR."
+    proposals:
+      q: "¿Tengo que escribir propuestas?"
+      a: "No. Las tareas pequeñas van directas a un agente. Una propuesta es una puerta opcional para cambios grandes o que afectan a varios repositorios."
+    chat:
+      q: "¿En qué se diferencia de chatear con un agente de código?"
+      a: "Un chat es un solo hilo. HagiCode es la capa superior: lanza varias sesiones, míralas en un muro, responde solo a lo que te necesita y acepta y confirma con Super Commit."
+    data:
+      q: "¿Qué datos recoge HagiCode?"
+      a: "La política de privacidad enumera las categorías de datos de hagicode.com y sus subdominios y cuánto se conservan. Las solicitudes a un modelo se rigen por las condiciones del Agent CLI y del proveedor que elijas."

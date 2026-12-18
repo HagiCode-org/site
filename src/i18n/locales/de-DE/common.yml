@@ -69,7 +69,6 @@ showcase:
     previous: Zurueck
     next: Weiter
     current: Hervorgehobene Ansicht
-    railLabel: Navigation fuer Produkt-Screenshots
     selectPrefix: 'Wechseln zu: '
     activeState: Jetzt sichtbar
     previewState: Vorschau

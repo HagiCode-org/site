@@ -69,7 +69,6 @@ showcase:
     previous: Previous
     next: Next
     current: Featured view
-    railLabel: Product screenshot navigation
     selectPrefix: 'Switch to: '
     activeState: Showing now
     previewState: Preview

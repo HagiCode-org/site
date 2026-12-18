@@ -69,7 +69,6 @@ showcase:
     previous: Anterior
     next: Siguiente
     current: Vista destacada
-    railLabel: Navegacion de capturas del producto
     selectPrefix: 'Cambiar a: '
     activeState: Mostrando ahora
     previewState: Vista previa

@@ -69,7 +69,6 @@ showcase:
     previous: 上一張
     next: 下一張
     current: 目前主圖
-    railLabel: 產品截圖導覽
     selectPrefix: 切換到：
     activeState: 目前顯示
     previewState: 點擊預覽

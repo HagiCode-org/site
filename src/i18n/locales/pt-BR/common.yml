@@ -69,7 +69,6 @@ showcase:
     previous: Anterior
     next: Proximo
     current: Visual em destaque
-    railLabel: Navegacao de capturas do produto
     selectPrefix: 'Alternar para: '
     activeState: Exibindo agora
     previewState: Previa

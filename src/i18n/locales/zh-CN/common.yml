@@ -69,7 +69,6 @@ showcase:
     previous: 上一张
     next: 下一张
     current: 当前主图
-    railLabel: 产品截图导航
     selectPrefix: 切换到：
     activeState: 当前展示
     previewState: 点击预览

@@ -1,6 +1,6 @@
 hero:
   headline: "同時派出多個 Agent，你只負責指揮與驗收"
-  subheadline: "面向專案開發的 AI 工作台：沿用你已有的 Agent CLI 與模型，多個會話並行執行，一面牆看全局，Agent 提問時就地回答；計畫任務讓它們無人值守地推進，大改動再用提案把關。"
+  subheadline: "面向專案開發的 AI 工作台：沿用你已有的 Agent CLI 與模型，多個會話並行執行，只回答真正需要你的那幾個。"
   storeRecommended: "自動更新"
   storeNote: 從 Microsoft Store 可以訂閱最新版本，保持最新。
   ctaButton: 立即開始
@@ -172,3 +172,73 @@ workflowSteps:
     archive:
       label: "歸檔"
       description: "完成的改動會歸檔回你的規範裡，下一次提案會先讀取這些規範，從團隊已累積的經驗出發。"
+proof:
+  title: "持續交付中"
+  latest:
+    label: "最新版本"
+    note: "發布於 {date}"
+  cadence:
+    label: "近 {days} 天發布次數"
+    note: "GitHub 上的正式版本"
+  pulls:
+    label: "容器映像拉取次數"
+    note: "Docker Hub，累計"
+  recentTitle: "最近的版本"
+  allReleases: "全部版本"
+  source: "公開數據，於 {date} 建置網站時更新。"
+useCases:
+  title: "找到適合你的用法"
+  description: "三種常見用法，從忙碌的下午到無人值守的夜晚。"
+  note: "只需要在編輯器裡補幾行程式碼？你現在的工具就夠了。"
+  items:
+    solo:
+      title: "一個下午，同時推進幾件事"
+      description: "一個修復、一次審查、一篇文件都要做。讓它們一起開工，只回答卡住你的那個問題，最後驗收結果。"
+    multi:
+      title: "多個倉庫，一個專案"
+      description: "MonoSpecs 把多個倉庫當作一個專案，Super Commit 把每處變更依 Conventional Commits 提交到正確的倉庫。"
+    away:
+      title: "你不在時，工作繼續"
+      description: "計畫任務與 Backlog 讓 Agent 通宵工作。隔天早上，一面牆告訴你哪些完成了、哪些需要你。"
+capabilities:
+  title: "讓許多 Agent 保持可控的幾樣東西"
+  description: "三個功能，讓並行會話成為你每天都能用的工作方式。"
+  items:
+    scheduledPlans:
+      title: "計畫任務與 Backlog"
+      problem: "你一離開，Agent 就閒下來。"
+      description: "把工作排進 Backlog，讓計畫任務依你的時間表去執行，不需要有人盯著。"
+    superCommit:
+      title: "Super Commit"
+      problem: "並行工作最後變成一團亂的 diff。"
+      description: "讀取目前的變更，依 Conventional Commits 分組，並提交到各自正確的倉庫。"
+    skills:
+      title: "技能與 Vault"
+      problem: "每個 Agent 都需要同樣的上下文。"
+      description: "一個面板管理本機的技能，再加上倉庫之外、Agent 可以瀏覽的唯讀資料夾。"
+  also: "另外還有：面向多倉庫專案的 MonoSpecs，以及掃碼即可連接伺服器的行動應用。"
+  link: "閱讀產品概覽"
+faq:
+  title: "安裝前的幾個問題"
+  description: "簡短回答，均來自文件。"
+  more: "更多問答請見文件"
+  privacy: "閱讀隱私權政策"
+  items:
+    free:
+      q: "HagiCode 免費嗎？"
+      a: "核心功能免費。桌面版與 Microsoft Store 是取得同一款產品的兩種方式，不是兩個付費方案。Microsoft Store 另有 Turbo Engine，這是單獨的一次性購買，可提高提案並行上限，並提供文件主題、自訂署名等增強功能。"
+    agentCli:
+      q: "我需要更換自己的 Agent CLI 或模型嗎？"
+      a: "不需要。HagiCode 與你已在使用的 Agent CLI 和模型搭配運作，例如 Claude Code、Codex、GitHub Copilot 與 OpenCode，並可讓多個並排執行。"
+    where:
+      q: "它在哪裡執行？"
+      a: "桌面版在 Windows、macOS 與 Linux 上安裝、啟動並管理本機的 HagiCode Server。Windows 使用者也可以從 Microsoft Store 安裝，另外還有容器方式。行動應用掃碼即可連接你的伺服器。"
+    proposals:
+      q: "我一定要寫提案嗎？"
+      a: "不用。小任務直接交給 Agent。提案只是大型或跨倉庫變更時可選的把關環節。"
+    chat:
+      q: "它和與編碼 Agent 聊天有什麼不同？"
+      a: "聊天只有一條執行緒。HagiCode 是它之上的一層：派發多個會話，在一面牆上查看，只回答需要你的問題，再用 Super Commit 驗收並提交。"
+    data:
+      q: "HagiCode 會收集哪些資料？"
+      a: "隱私權政策列出了 hagicode.com 及其子網域涉及的資料類別與保存期限。向模型發出的請求，依你所選 Agent CLI 與服務商的條款處理。"

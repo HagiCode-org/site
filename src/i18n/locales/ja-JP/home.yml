@@ -1,6 +1,6 @@
 hero:
   headline: "複数の Agent を同時に走らせ、あなたは指揮と検収に集中する"
-  subheadline: "プロジェクト開発のための AI ワークベンチ。使い慣れた Agent CLI とモデルをそのまま使い、複数のセッションを並列で動かし、1 面のウォールで全体を把握し、Agent の質問にはその場で答えます。計画タスクで離席中も作業を進め、大きな変更は提案で確認します。"
+  subheadline: "プロジェクト開発のための AI ワークベンチ。使い慣れた Agent CLI とモデルをそのまま使い、複数のセッションを並列で動かし、判断が必要なものだけに答えます。"
   storeRecommended: "自動更新"
   storeNote: Microsoft Store から購読して、常に最新バージョンを保てます。
   ctaButton: 使い始める
@@ -172,3 +172,73 @@ workflowSteps:
     archive:
       label: "アーカイブ"
       description: "完了した変更は仕様へアーカイブされます。次の提案はその仕様を最初に読み込み、チームがすでに得た知見から始まります。"
+proof:
+  title: "継続的にリリース中"
+  latest:
+    label: "最新リリース"
+    note: "{date} にリリース"
+  cadence:
+    label: "直近 {days} 日間のリリース数"
+    note: "GitHub の正式リリース"
+  pulls:
+    label: "コンテナイメージの取得回数"
+    note: "Docker Hub、累計"
+  recentTitle: "最近のリリース"
+  allReleases: "すべてのリリース"
+  source: "公開されている数値です。{date} のサイトビルド時に更新しました。"
+useCases:
+  title: "自分に合った使い方を探す"
+  description: "忙しい午後から無人の夜まで、よくある 3 つの使い方です。"
+  note: "エディタで数行を仕上げたいだけなら、今のツールで十分です。"
+  items:
+    solo:
+      title: "ひとつの午後に、複数の作業を"
+      description: "修正、レビュー、ドキュメントが同時に必要です。まとめて開始し、詰まっている質問にだけ答え、最後に結果を承認します。"
+    multi:
+      title: "複数のリポジトリを、ひとつのプロジェクトに"
+      description: "MonoSpecs は複数のリポジトリを 1 つのプロジェクトとして扱い、Super Commit は各変更を Conventional Commits として正しいリポジトリへコミットします。"
+    away:
+      title: "離席中も作業は続く"
+      description: "計画タスクと Backlog で、Agent は夜通し働きます。翌朝、ウォールが完了したものと対応が必要なものを示します。"
+capabilities:
+  title: "多数の Agent を扱いやすくする仕組み"
+  description: "並列セッションを毎日使える形にする 3 つの機能です。"
+  items:
+    scheduledPlans:
+      title: "計画タスクと Backlog"
+      problem: "席を外すと Agent は止まってしまいます。"
+      description: "Backlog に作業を積み、計画タスクにスケジュールどおり実行させます。見張りは不要です。"
+    superCommit:
+      title: "Super Commit"
+      problem: "並列作業の結果がひとつの絡んだ diff になります。"
+      description: "現在の変更を読み取り、Conventional Commits に分けて、それぞれ正しいリポジトリにコミットします。"
+    skills:
+      title: "スキルと Vault"
+      problem: "どの Agent にも同じ文脈が必要です。"
+      description: "このマシンのスキルをひとつのパネルで管理し、リポジトリ外の読み取り専用フォルダも Agent が参照できます。"
+  also: "ほかに、複数リポジトリのプロジェクト向けの MonoSpecs と、QR コードでサーバーに接続するモバイルアプリがあります。"
+  link: "製品概要を読む"
+faq:
+  title: "インストール前の質問"
+  description: "ドキュメントに基づく短い回答です。"
+  more: "ドキュメントでさらに読む"
+  privacy: "プライバシーポリシーを読む"
+  items:
+    free:
+      q: "HagiCode は無料ですか？"
+      a: "コア機能は無料です。デスクトップ版と Microsoft Store は同じ製品を入手する 2 つの方法で、有料プランの違いではありません。Microsoft Store には別途、買い切りの Turbo Engine があり、提案の同時実行数の上限引き上げや、ドキュメントテーマ、カスタム表記などが使えます。"
+    agentCli:
+      q: "Agent CLI やモデルを乗り換える必要はありますか？"
+      a: "ありません。HagiCode は Claude Code、Codex、GitHub Copilot、OpenCode など、すでに使っている Agent CLI とモデルと連携し、複数を並べて動かせます。"
+    where:
+      q: "どこで動きますか？"
+      a: "デスクトップ版は Windows、macOS、Linux でローカルの HagiCode Server をインストール、起動、管理します。Windows では Microsoft Store からも入手でき、コンテナ版もあります。モバイルアプリは QR コードでサーバーに接続します。"
+    proposals:
+      q: "提案を書く必要はありますか？"
+      a: "ありません。小さな作業は Agent に直接任せます。提案は、大きな変更やリポジトリをまたぐ変更のための任意の確認ステップです。"
+    chat:
+      q: "コーディング Agent とのチャットと何が違いますか？"
+      a: "チャットはひとつのスレッドです。HagiCode はその上の層で、複数のセッションを開始し、1 面のウォールで見渡し、判断が必要な質問にだけ答え、Super Commit で承認とコミットを行います。"
+    data:
+      q: "HagiCode はどんなデータを収集しますか？"
+      a: "プライバシーポリシーに、hagicode.com とそのサブドメインで扱うデータの種類と保持期間を記載しています。モデルへのリクエストは、選んだ Agent CLI と提供元の規約に従って処理されます。"
