@@ -1,6 +1,6 @@
 hero:
-  headline: "先读懂仓库，再划清范围，最后可追踪地执行"
-  subheadline: "面向项目开发的 AI 工作台：沿用你已有的 Agent CLI 和模型，普通会话只读理解，复杂变更走提案，多个仓库按一个项目管理。"
+  headline: "同时派出多个 Agent，你只负责指挥和验收"
+  subheadline: "面向项目开发的 AI 工作台：沿用你已有的 Agent CLI 和模型，多个会话并行运行，一块墙看全局，Agent 提问时就地回答；计划任务让它们无人值守地推进，大改动再用提案把关。"
   storeRecommended: "推荐获取方式"
   storeNote: 从 Microsoft Store 可以订阅最新版本，保持最新。
   ctaButton: 立即开始
@@ -14,26 +14,26 @@ hero:
     description: HagiCode 技术支持 QQ 群
     joinButton: 立即加入
   infographic:
-    alt: HagiCode 工作流：先用只读会话理解，再用提案与 MonoSpecs 划清范围，多个 Agent CLI 并行执行并在看板上跟踪，最后用 Super Commit 和归档留下上下文。
+    alt: "HagiCode 工作流：同时派出多个任务，在指挥视图里并行跟踪多个 Agent CLI，只回答需要你回答的提问，最后用 Super Commit 验收并提交。"
     agentsLabel: 沿用你的 Agent CLI
     sessions: 会话
     stages:
       understand:
-        title: 先理解
-        caption: 普通会话默认只读
+        title: 派出任务
+        caption: 多个会话同时开工
       scope:
-        title: 再定范围
-        caption: 提案与 MonoSpecs 跨仓库
+        title: 一眼看全局
+        caption: 指挥视图与项目矩阵
       execute:
-        title: 执行与跟踪
-        caption: 多 Agent 并行，看板可查
+        title: 回答提问
+        caption: 只处理需要你的会话
       keep:
-        title: 留下上下文
-        caption: Super Commit 与归档
+        title: 验收并提交
+        caption: Super Commit 与提案记录
 features:
   showcase:
     title: "为真实开发工作而生"
-    subtitle: "提案让每次改动可审阅，MonoSpecs 统一多仓库范围，多 Agent 并行让工作持续推进"
+    subtitle: "多 Agent 并行推进，指挥视图一眼看全局，MonoSpecs 统一多仓库范围，提案按需把关"
   smart:
     title: 智能
     subtitle: "先提案、再执行：每次改动都有据可查"

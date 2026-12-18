@@ -1,6 +1,6 @@
 hero:
-  headline: "Entender el repositorio, acotar el alcance y ejecutar con trazabilidad"
-  subheadline: "Un espacio de trabajo con IA para el desarrollo de proyectos. Sigue usando los Agent CLI y los modelos que ya tienes: sesiones de solo lectura para entender, propuestas para cambios mayores y varios repositorios gestionados como un solo proyecto."
+  headline: "Lanza varios agentes en paralelo: tú diriges y das el visto bueno"
+  subheadline: "Un espacio de trabajo con IA para el desarrollo de proyectos. Sigue usando los Agent CLI y los modelos que ya tienes: varias sesiones en paralelo, un muro para verlo todo, respuestas a las preguntas de un agente justo donde aparecen, planes que avanzan sin supervisión y propuestas para dar el visto bueno a los cambios mayores."
   storeRecommended: "Recomendado"
   storeNote: Suscríbete desde Microsoft Store para mantenerte en la versión más reciente.
   ctaButton: Empezar
@@ -14,26 +14,26 @@ hero:
     description: Grupo QQ de soporte técnico de HagiCode
     joinButton: Unirse ahora
   infographic:
-    alt: "Flujo de HagiCode: primero entender con sesiones de solo lectura, acotar el alcance con propuestas y MonoSpecs, ejecutar varios Agent CLI en paralelo y seguirlos en un tablero, y conservar el contexto con Super Commit y el archivo."
+    alt: "Flujo de HagiCode: lanzar varias tareas a la vez, seguir varios Agent CLI en paralelo en Command View, responder solo a las preguntas que te necesitan y aceptar y confirmar con Super Commit."
     agentsLabel: Tu Agent CLI, tal cual
     sessions: Sesiones
     stages:
       understand:
-        title: Primero entender
-        caption: Sesiones de solo lectura por defecto
+        title: Lanzar tareas
+        caption: Varias sesiones arrancan a la vez
       scope:
-        title: Luego acotar
-        caption: Propuestas y MonoSpecs entre repositorios
+        title: Verlo todo de un vistazo
+        caption: Command View y matriz de proyectos
       execute:
-        title: Ejecutar y seguir
-        caption: Varios agentes en paralelo, un tablero
+        title: Responder preguntas
+        caption: Solo las sesiones que te necesitan
       keep:
-        title: Conservar el contexto
-        caption: Super Commit y archivo
+        title: Aceptar y confirmar
+        caption: Super Commit y registro de propuestas
 features:
   showcase:
     title: "Pensado para el trabajo de desarrollo real"
-    subtitle: "Las propuestas hacen revisable cada cambio, MonoSpecs unifica el alcance y los agentes en paralelo mantienen el trabajo en marcha"
+    subtitle: "Los agentes trabajan en paralelo, Command View lo muestra todo de un vistazo, MonoSpecs unifica el alcance y las propuestas dan el visto bueno cuando hace falta"
   smart:
     title: Inteligente
     subtitle: "Primero proponer, después ejecutar: cada cambio deja rastro"

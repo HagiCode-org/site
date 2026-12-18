@@ -1,6 +1,6 @@
 hero:
-  headline: "먼저 저장소를 이해하고, 범위를 정한 뒤, 추적 가능하게 실행합니다"
-  subheadline: "프로젝트 개발을 위한 AI 워크벤치입니다. 이미 쓰는 Agent CLI와 모델을 그대로 연결하고, 일반 세션은 읽기 전용으로 이해하고, 큰 변경은 제안으로 진행하며, 여러 저장소를 하나의 프로젝트로 관리합니다."
+  headline: "여러 Agent를 동시에 보내고, 당신은 지휘와 검수만 합니다"
+  subheadline: "프로젝트 개발을 위한 AI 워크벤치입니다. 이미 쓰는 Agent CLI와 모델을 그대로 연결하고, 여러 세션을 병렬로 실행하며, 한 화면의 벽에서 전체를 보고, Agent의 질문에는 그 자리에서 답합니다. 계획 작업은 자리를 비워도 계속 진행되고, 큰 변경은 제안으로 확인합니다."
   storeRecommended: "추천"
   storeNote: Microsoft Store에서 구독하면 항상 최신 버전을 유지할 수 있습니다.
   ctaButton: 시작하기
@@ -14,26 +14,26 @@ hero:
     description: HagiCode 기술 지원 QQ 그룹
     joinButton: 지금 참여
   infographic:
-    alt: "HagiCode 워크플로: 읽기 전용 세션으로 이해하고, 제안과 MonoSpecs로 범위를 정하고, 여러 Agent CLI를 병렬로 실행해 보드에서 추적한 뒤, Super Commit과 보관으로 맥락을 남깁니다."
+    alt: "HagiCode 워크플로: 여러 작업을 동시에 보내고, Command View에서 여러 Agent CLI를 병렬로 추적하고, 내가 답해야 하는 질문에만 답한 뒤, Super Commit으로 검수하고 커밋합니다."
     agentsLabel: 쓰던 Agent CLI 그대로
     sessions: 세션
     stages:
       understand:
-        title: 먼저 이해
-        caption: 일반 세션은 기본이 읽기 전용
+        title: 작업 보내기
+        caption: 여러 세션을 동시에 시작
       scope:
-        title: 범위 정하기
-        caption: 제안과 MonoSpecs로 여러 저장소를
+        title: 한눈에 보기
+        caption: Command View와 프로젝트 매트릭스
       execute:
-        title: 실행과 추적
-        caption: 여러 Agent 병렬 실행, 보드로 확인
+        title: 질문에 답하기
+        caption: 내가 필요한 세션만 처리
       keep:
-        title: 맥락 남기기
-        caption: Super Commit과 보관
+        title: 검수하고 커밋
+        caption: Super Commit과 제안 기록
 features:
   showcase:
     title: "실제 개발 작업을 위해"
-    subtitle: "제안으로 변경을 검토할 수 있게 하고, MonoSpecs로 범위를 맞추고, 여러 Agent의 병렬 실행으로 작업을 멈추지 않게 합니다"
+    subtitle: "여러 Agent가 병렬로 일하고, Command View로 한눈에 보고, MonoSpecs로 범위를 맞추며, 필요할 때 제안으로 변경을 확인합니다"
   smart:
     title: 스마트
     subtitle: "먼저 제안하고 그다음 실행합니다. 모든 변경에 근거가 남습니다"

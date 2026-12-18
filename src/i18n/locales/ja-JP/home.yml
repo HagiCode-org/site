@@ -1,6 +1,6 @@
 hero:
-  headline: "まずリポジトリを理解し、範囲を決め、追跡できる形で実行する"
-  subheadline: "プロジェクト開発のための AI ワークベンチ。使い慣れた Agent CLI とモデルをそのまま使い、通常セッションは読み取り専用で理解、大きな変更は提案へ、複数のリポジトリは 1 つのプロジェクトとして管理します。"
+  headline: "複数の Agent を同時に走らせ、あなたは指揮と検収に集中する"
+  subheadline: "プロジェクト開発のための AI ワークベンチ。使い慣れた Agent CLI とモデルをそのまま使い、複数のセッションを並列で動かし、1 面のウォールで全体を把握し、Agent の質問にはその場で答えます。計画タスクで離席中も作業を進め、大きな変更は提案で確認します。"
   storeRecommended: "おすすめ"
   storeNote: Microsoft Store から購読して、常に最新バージョンを保てます。
   ctaButton: 使い始める
@@ -14,26 +14,26 @@ hero:
     description: HagiCode 技術サポート QQ グループ
     joinButton: 今すぐ参加
   infographic:
-    alt: HagiCode のワークフロー：読み取り専用セッションで理解し、提案と MonoSpecs で範囲を決め、複数の Agent CLI を並列実行してボードで追跡し、Super Commit とアーカイブで文脈を残します。
+    alt: "HagiCode のワークフロー：複数のタスクを同時に送り出し、Command View で複数の Agent CLI を並列に追跡し、自分が答える必要のある質問だけに回答し、最後に Super Commit で検収してコミットします。"
     agentsLabel: お使いの Agent CLI をそのまま
     sessions: セッション
     stages:
       understand:
-        title: まず理解
-        caption: 通常セッションは既定で読み取り専用
+        title: タスクを送り出す
+        caption: 複数のセッションを同時に開始
       scope:
-        title: 次に範囲を決める
-        caption: 提案と MonoSpecs で複数リポジトリへ
+        title: 全体を一目で
+        caption: Command View とプロジェクトマトリクス
       execute:
-        title: 実行と追跡
-        caption: 複数 Agent を並列実行、ボードで確認
+        title: 質問に答える
+        caption: 自分が必要なセッションだけ対応
       keep:
-        title: 文脈を残す
-        caption: Super Commit とアーカイブ
+        title: 検収してコミット
+        caption: Super Commit と提案の記録
 features:
   showcase:
     title: "実際の開発のために"
-    subtitle: "提案で変更をレビュー可能にし、MonoSpecs で範囲をそろえ、複数 Agent の並列実行で作業を止めません"
+    subtitle: "複数 Agent が並列で動き、Command View で全体を一目で把握し、MonoSpecs で範囲をそろえ、必要なときは提案で変更を確認します"
   smart:
     title: スマート
     subtitle: "まず提案、次に実行。すべての変更に根拠が残る"

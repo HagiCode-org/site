@@ -1,6 +1,6 @@
 hero:
-  headline: "Erst das Repository verstehen, dann den Umfang festlegen, dann nachvollziehbar ausführen"
-  subheadline: "Ein KI-Arbeitsplatz für die Projektentwicklung. Nutzen Sie Ihre vorhandenen Agent-CLIs und Modelle weiter: schreibgeschützte Sitzungen zum Verstehen, Vorschläge für größere Änderungen und mehrere Repositories als ein Projekt."
+  headline: "Mehrere Agents parallel losschicken, Sie steuern und nehmen ab"
+  subheadline: "Ein KI-Arbeitsplatz für die Projektentwicklung. Nutzen Sie Ihre vorhandenen Agent-CLIs und Modelle weiter: Viele Sitzungen laufen parallel, eine Wand zeigt alles, Fragen eines Agents beantworten Sie direkt dort, geplante Aufgaben arbeiten ohne Aufsicht weiter, und Vorschläge sichern größere Änderungen ab."
   storeRecommended: "Empfohlen"
   storeNote: Abonnieren Sie über den Microsoft Store, um immer auf dem neuesten Stand zu bleiben.
   ctaButton: Jetzt starten
@@ -14,26 +14,26 @@ hero:
     description: HagiCode QQ-Gruppe für technischen Support
     joinButton: Jetzt beitreten
   infographic:
-    alt: "HagiCode-Ablauf: erst mit schreibgeschützten Sitzungen verstehen, den Umfang mit Vorschlägen und MonoSpecs festlegen, viele Agent-CLIs parallel ausführen und auf einem Board verfolgen, den Kontext mit Super Commit und Archiv bewahren."
+    alt: "HagiCode-Ablauf: mehrere Aufgaben gleichzeitig losschicken, viele Agent-CLIs parallel in der Command View verfolgen, nur die Fragen beantworten, die Sie brauchen, und das Ergebnis mit Super Commit abnehmen und committen."
     agentsLabel: Ihre Agent-CLI, wie gewohnt
     sessions: Sitzungen
     stages:
       understand:
-        title: Erst verstehen
-        caption: Normale Sitzungen sind schreibgeschützt
+        title: Aufgaben losschicken
+        caption: Mehrere Sitzungen starten zugleich
       scope:
-        title: Umfang festlegen
-        caption: Vorschläge und MonoSpecs über mehrere Repos
+        title: Alles im Blick
+        caption: Command View und Projektmatrix
       execute:
-        title: Ausführen und verfolgen
-        caption: Viele Agents parallel, ein Board
+        title: Fragen beantworten
+        caption: Nur Sitzungen, die Sie brauchen
       keep:
-        title: Kontext bewahren
-        caption: Super Commit und Archiv
+        title: Abnehmen und committen
+        caption: Super Commit und Vorschlagsprotokoll
 features:
   showcase:
     title: "Gemacht für echte Entwicklungsarbeit"
-    subtitle: "Vorschläge machen Änderungen prüfbar, MonoSpecs legt den Umfang fest, parallele Agents halten die Arbeit in Bewegung"
+    subtitle: "Agents arbeiten parallel, die Command View zeigt alles auf einen Blick, MonoSpecs legt den Umfang fest, und Vorschläge sichern Änderungen ab, wenn es nötig ist"
   smart:
     title: Smart
     subtitle: "Erst vorschlagen, dann ausführen: Jede Änderung hinterlässt eine Spur"

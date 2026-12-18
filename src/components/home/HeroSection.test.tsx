@@ -53,12 +53,12 @@ describe('HeroSection', () => {
     expect(heading.match(/aria-hidden="true"/g)?.length).toBeGreaterThanOrEqual(3)
   })
 
-  it('leads with the understand-scope-execute headline instead of generic taglines', () => {
+  it('leads with the parallel-agents headline instead of generic taglines', () => {
     const copy = getHomepageInteractiveCopy('en-US')
     const markup = renderToStaticMarkup(<HeroSection locale="en-US" copy={copy.hero} workflowBoardCopy={copy.workflowBoard} />)
 
-    expect(markup).toContain('Understand the repo, set the scope, then execute changes you can trace')
-    expect(markup).toContain('read-only sessions to understand')
+    expect(markup).toContain('Run several agents in parallel. You direct, you accept')
+    expect(markup).toContain('run many sessions in parallel')
     expect(markup).not.toContain('OpenSpec')
     expect(markup).not.toContain('Not globally unique')
   })
@@ -72,7 +72,7 @@ describe('HeroSection', () => {
     expect(markup).toContain(`aria-label="${copy.hero.infographic.alt}"`)
     expect(markup).not.toContain('<picture>')
     expect(markup).not.toContain('<img')
-    expect(markup).toContain('Understand the repo, set the scope, then execute changes you can trace')
+    expect(markup).toContain('Run several agents in parallel. You direct, you accept')
     for (const stage of copy.hero.infographic.stages) {
       expect(markup).toContain(`>${stage.title}</h2>`)
       expect(markup).toContain(stage.caption)
