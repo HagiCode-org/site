@@ -130,9 +130,9 @@ export default function CommandWall({ copy }: CommandWallProps) {
         <svg className={styles.svg} viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} focusable="false" aria-hidden="true">
           <defs>
             <linearGradient id={gradientId} x1="0" x2="1" y1="0" y2="0">
-              <stop offset="0" stopColor="var(--run)" stopOpacity="0" />
-              <stop offset="0.6" stopColor="var(--run)" />
-              <stop offset="1" stopColor="var(--run-b)" />
+              <stop offset="0" style={{ stopColor: 'var(--wall-run)', stopOpacity: 0 }} />
+              <stop offset="0.6" style={{ stopColor: 'var(--wall-run)' }} />
+              <stop offset="1" style={{ stopColor: 'var(--wall-run-b)' }} />
             </linearGradient>
           </defs>
 

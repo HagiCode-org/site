@@ -12,8 +12,8 @@
   --ink: var(--hero-text, var(--color-text));
   --ink-muted: var(--hero-muted, var(--color-text-secondary));
   --line: var(--hero-line, var(--color-border));
-  --run: var(--color-primary, #0080ff);
-  --run-b: #00cccc;
+  --wall-run: var(--color-primary, #0080ff);
+  --wall-run-b: #00cccc;
   --ask: color-mix(in srgb, #6c5ce7 78%, var(--ink));
   --tile-bg: color-mix(in srgb, var(--hero-panel-strong, #fff) 88%, transparent);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -83,7 +83,7 @@
 }
 
 .counterRun .counterNumber {
-  color: color-mix(in srgb, var(--run) 80%, var(--ink));
+  color: color-mix(in srgb, var(--wall-run) 80%, var(--ink));
 }
 
 /* ---------- Figure ---------- */
@@ -130,7 +130,7 @@
 
 .dot {
   fill: transparent;
-  stroke: color-mix(in srgb, var(--run) 78%, var(--ink));
+  stroke: color-mix(in srgb, var(--wall-run) 78%, var(--ink));
   stroke-width: 2;
   transition-property: fill, stroke;
 }
