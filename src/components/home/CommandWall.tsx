@@ -1,13 +1,16 @@
 /**
- * Hero "command wall": six agent sessions on one wall, the way Command View shows them. Four are running, two are
- * waiting for an answer. Choosing an option on a waiting tile answers it in place; the tile goes back to running and the
- * "need you" count drops. That is the whole claim of the product in one gesture: dispatch many, answer only what needs you.
+ * Hero "command wall": six agent sessions on one wall, drawn as a small looping figure instead of a block of copy.
  *
- * Everything is authored demo data (project, file and tool names are made up, labelled "illustrative"). First paint is the
- * complete wall, so it reads with no script; the only client state is which waiting tiles were answered. Motion is CSS
- * only (a sweep on running tiles, a pulse on the status dot) and stops under `prefers-reduced-motion`.
+ * It is a demo, not something to read, so there is no prose on it. Each tile is a session: a running one types lines and
+ * carries a sweep; one that needs a decision shows a question and two answers. The loop hands decisions out and takes them
+ * back one by one (a waiting tile gets answered, flips to running, another one asks), which is the whole claim of the
+ * product in motion: dispatch many, answer only what needs you.
+ *
+ * First paint is frame 0 (two waiting, four running) and reads with no script. After hydration a single timer advances
+ * the frame; it pauses while the figure is off screen or the tab is hidden, and never starts under
+ * `prefers-reduced-motion`. State is always named in words in the header counters, never by colour alone.
  */
-import { useId, useState, type CSSProperties } from 'react'
+import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
 import styles from './CommandWall.module.css'
 import type { HomepageCommandWallCopy } from '@/lib/homepage-runtime-copy'
 
@@ -16,44 +19,102 @@ interface CommandWallProps {
 }
 
 type TileKey = keyof HomepageCommandWallCopy['tiles']
+/** run: working; ask: waiting for an answer; pick: an answer is being given, one beat before the tile flips to run. */
+type TileState = 'run' | 'ask' | 'pick'
 
-type TileDef =
-  | { key: TileKey; kind: 'run'; project: string; tool: string; period: number; offset: number }
-  | { key: TileKey; kind: 'ask'; project: string; tool: string; period: number; offset: number }
-
-// Project and tool names are product-style identifiers, not localized copy. Waiting tiles come first, as in Command View.
-const TILES: TileDef[] = [
-  { key: 'rounding', kind: 'ask', project: 'billing-api', tool: 'Read src/invoice/total.ts', period: 7, offset: 0 },
-  { key: 'theme', kind: 'ask', project: 'orbit-mobile', tool: 'Read app/settings/theme.ts', period: 9, offset: 2 },
-  { key: 'sync', kind: 'run', project: 'orbit-notes', tool: 'Edit src/sync/merge.ts', period: 6.5, offset: 1 },
-  { key: 'search', kind: 'run', project: 'orbit-notes', tool: 'Write db/migrations/0042_notes_fts.sql', period: 8, offset: 3.5 },
-  { key: 'webhook', kind: 'run', project: 'billing-api', tool: 'Bash pnpm run test -- webhooks', period: 7.5, offset: 5 },
-  { key: 'docs', kind: 'run', project: 'orbit-docs', tool: 'Edit docs/install/macos.md', period: 9.5, offset: 0.5 },
+// Tile order is the on-screen order (3 x 2). Widths are the placeholder-bar proportions that give each tile its own rhythm.
+const TILES: Array<{ key: TileKey; title: number; bars: [number, number, number]; pick: 0 | 1 }> = [
+  { key: 'rounding', title: 78, bars: [140, 100, 120], pick: 0 },
+  { key: 'theme', title: 96, bars: [124, 142, 92], pick: 1 },
+  { key: 'sync', title: 66, bars: [144, 88, 118], pick: 0 },
+  { key: 'search', title: 88, bars: [110, 140, 96], pick: 0 },
+  { key: 'webhook', title: 72, bars: [136, 112, 128], pick: 1 },
+  { key: 'docs', title: 84, bars: [118, 96, 140], pick: 0 },
 ]
 
-function format(template: string, values: Record<string, string | number>) {
-  return template.replace(/\{(\w+)\}/g, (match, name: string) => (name in values ? String(values[name]) : match))
-}
+// One letter per tile: R running, A asking, P answer being picked. Frame 0 is the server-rendered state.
+const FRAMES = [
+  'AARRRR',
+  'AARRRR',
+  'PARRRR',
+  'RARRRR',
+  'RARRRR',
+  'RPRRRR',
+  'RRRRRR',
+  'RRRRRR',
+  'RRRARR',
+  'RRRAAR',
+  'RRRPAR',
+  'RRRRAR',
+  'RRRRPR',
+  'RRRRRR',
+  'RRRRRR',
+  'RRARRR',
+].map((frame) => [...frame].map((letter): TileState => (letter === 'A' ? 'ask' : letter === 'P' ? 'pick' : 'run')))
+
+const TICK_MS = 1150
+
+const TILE_W = 184
+const TILE_H = 130
+const GAP = 16
+const PAD = 8
+const VIEW_W = PAD * 2 + TILE_W * 3 + GAP * 2
+const VIEW_H = PAD * 2 + TILE_H * 2 + GAP
 
 export default function CommandWall({ copy }: CommandWallProps) {
   const titleId = useId()
-  const [answers, setAnswers] = useState<Partial<Record<TileKey, number>>>({})
+  const gradientId = `wall-sweep-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+  const figureRef = useRef<HTMLElement>(null)
+  const [frame, setFrame] = useState(0)
 
-  const askTiles = TILES.filter((tile) => tile.kind === 'ask')
-  const waiting = askTiles.filter((tile) => answers[tile.key] === undefined).length
+  useEffect(() => {
+    const figure = figureRef.current
+    if (!figure || typeof window === 'undefined') return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    let onScreen = true
+    let timer: ReturnType<typeof setInterval> | undefined
+
+    const stop = () => {
+      if (timer !== undefined) clearInterval(timer)
+      timer = undefined
+    }
+    const sync = () => {
+      if (onScreen && !document.hidden) {
+        timer ??= setInterval(() => setFrame((current) => (current + 1) % FRAMES.length), TICK_MS)
+      } else {
+        stop()
+      }
+    }
+
+    const observer = typeof IntersectionObserver === 'undefined'
+      ? undefined
+      : new IntersectionObserver(([entry]) => {
+          onScreen = entry?.isIntersecting ?? true
+          sync()
+        })
+    observer?.observe(figure)
+    document.addEventListener('visibilitychange', sync)
+    sync()
+
+    return () => {
+      stop()
+      observer?.disconnect()
+      document.removeEventListener('visibilitychange', sync)
+    }
+  }, [])
+
+  const states = FRAMES[frame] ?? FRAMES[0]!
+  const waiting = states.filter((state) => state !== 'run').length
   const running = TILES.length - waiting
-  const allAnswered = waiting === 0
 
   return (
     <section className={styles.wall} aria-labelledby={titleId} data-command-wall>
       <header className={styles.header}>
-        <div className={styles.headerText}>
-          <h2 id={titleId} className={styles.title}>
-            {copy.title}
-          </h2>
-          <p className={styles.description}>{copy.description}</p>
-        </div>
-        <div className={styles.counters}>
+        <h2 id={titleId} className={styles.title}>
+          {copy.title}
+        </h2>
+        <div className={styles.counters} aria-hidden="true">
           <span className={`${styles.counter} ${styles.counterAsk}`} data-count="ask">
             <span className={styles.counterNumber}>{waiting}</span>
             <span>{copy.status.needsYou}</span>
@@ -65,74 +126,61 @@ export default function CommandWall({ copy }: CommandWallProps) {
         </div>
       </header>
 
-      <ul className={styles.tiles} aria-label={copy.diagramLabel}>
-        {TILES.map((tile) => {
-          const text = copy.tiles[tile.key]
-          const answeredIndex = answers[tile.key]
-          const isWaiting = tile.kind === 'ask' && answeredIndex === undefined
-          const options = 'options' in text ? text.options : []
-          const timeline = { '--period': `${tile.period}s`, '--offset': `${-tile.offset}s` } as CSSProperties
-          const line =
-            tile.kind === 'ask' && answeredIndex !== undefined
-              ? format(copy.answered, { answer: options[answeredIndex] ?? '' })
-              : tile.kind === 'ask'
-                ? ''
-                : 'line' in text
-                  ? text.line
-                  : ''
+      <figure ref={figureRef} className={styles.figure} role="img" aria-label={`${copy.title}: ${copy.status.running} / ${copy.status.needsYou}`}>
+        <svg className={styles.svg} viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} focusable="false" aria-hidden="true">
+          <defs>
+            <linearGradient id={gradientId} x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stopColor="var(--run)" stopOpacity="0" />
+              <stop offset="0.6" stopColor="var(--run)" />
+              <stop offset="1" stopColor="var(--run-b)" />
+            </linearGradient>
+          </defs>
 
-          return (
-            <li key={tile.key} className={styles.tile} data-state={isWaiting ? 'ask' : 'run'} data-tile={tile.key} style={timeline}>
-              <div className={styles.tileTop}>
-                <span className={styles.project}>{tile.project}</span>
-                <span className={styles.status} data-state={isWaiting ? 'ask' : 'run'}>
-                  <span className={styles.statusDot} aria-hidden="true" />
-                  {isWaiting ? copy.status.needsYou : copy.status.running}
-                </span>
-              </div>
-              <h3 className={styles.tileTitle}>{text.title}</h3>
+          {TILES.map((tile, index) => {
+            const state = states[index] ?? 'run'
+            const x = PAD + (index % 3) * (TILE_W + GAP)
+            const y = PAD + Math.floor(index / 3) * (TILE_H + GAP)
+            const style = { '--i': index, '--d': `${-(((index * 7) % 33) / 10)}s` } as CSSProperties
 
-              {isWaiting ? (
-                <div className={styles.question}>
-                  <p className={styles.questionText}>{'question' in text ? text.question : ''}</p>
-                  <div className={styles.options} role="group" aria-label={'question' in text ? text.question : undefined}>
-                    {options.map((option, index) => (
-                      <button
-                        key={option}
-                        type="button"
-                        className={styles.option}
-                        onClick={() => setAnswers((current) => ({ ...current, [tile.key]: index }))}
-                      >
-                        {option}
-                      </button>
+            return (
+              <g key={tile.key} className={styles.tile} data-tile={tile.key} data-state={state} transform={`translate(${x} ${y})`}>
+                <g className={styles.tileMotion} style={style}>
+                  <rect className={styles.frame} x="0.75" y="0.75" width={TILE_W - 1.5} height={TILE_H - 1.5} rx="12" />
+
+                  {/* Header row: status dot, a title and a project chip, all placeholder bars. */}
+                  <circle className={styles.pulse} cx="20" cy="22" r="5.5" />
+                  <circle className={styles.dot} cx="20" cy="22" r="5.5" />
+                  <rect className={styles.ghost} x="34" y="18" width={tile.title} height="8" rx="4" />
+                  <rect className={styles.ghostFaint} x={TILE_W - 42} y="18" width="26" height="8" rx="4" />
+
+                  {/* Running: three lines being typed, and a sweep underneath. */}
+                  <g className={styles.runLayer}>
+                    {tile.bars.map((width, barIndex) => (
+                      <rect key={barIndex} className={styles.bar} style={{ '--b': barIndex } as CSSProperties} x="16" y={50 + barIndex * 20} width={width} height="8" rx="4" />
                     ))}
-                  </div>
-                </div>
-              ) : (
-                <div className={styles.output}>
-                  <p className={styles.outputLine}>{line}</p>
-                  <p className={styles.tool}>
-                    <span aria-hidden="true">▸</span> {tile.tool}
-                  </p>
-                  <span className={styles.sweep} aria-hidden="true" />
-                </div>
-              )}
-            </li>
-          )
-        })}
-      </ul>
+                    <rect className={styles.track} x="16" y="112" width="152" height="3" rx="1.5" />
+                    <rect className={styles.runner} x="16" y="112" width="44" height="3" rx="1.5" fill={`url(#${gradientId})`} />
+                  </g>
 
-      <footer className={styles.footer}>
-        <p className={styles.note}>{copy.illustrative}</p>
-        <p className={styles.live} role="status" aria-live="polite">
-          {allAnswered ? copy.allClear : ''}
-        </p>
-        {Object.keys(answers).length > 0 && (
-          <button type="button" className={styles.replay} onClick={() => setAnswers({})}>
-            {copy.replay}
-          </button>
-        )}
-      </footer>
+                  {/* Waiting: a question and two answers. */}
+                  <g className={styles.askLayer}>
+                    <circle className={styles.bubble} cx="36" cy="72" r="17" />
+                    <path className={styles.mark} d="M30.8 66.6a5.4 5.4 0 1 1 8.1 4.7c-1.8 1-2.8 2-2.8 3.9" />
+                    <circle className={styles.markDot} cx="36.1" cy="81" r="1.5" />
+                    {[0, 1].map((option) => (
+                      <g key={option} className={styles.option} data-picked={option === tile.pick}>
+                        <rect className={styles.optionRipple} x="66" y={50 + option * 28} width="102" height="22" rx="11" />
+                        <rect className={styles.optionPill} x="66" y={50 + option * 28} width="102" height="22" rx="11" />
+                        <rect className={styles.optionLabel} x="80" y={58.5 + option * 28} width={option === 0 ? 54 : 68} height="5" rx="2.5" />
+                      </g>
+                    ))}
+                  </g>
+                </g>
+              </g>
+            )
+          })}
+        </svg>
+      </figure>
     </section>
   )
 }

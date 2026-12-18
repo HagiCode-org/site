@@ -122,16 +122,14 @@ describe('HeroSection', () => {
     expect(markup).not.toContain('Open on Bilibili')
   })
 
-  it('renders the command wall in the hero stage: six sessions, two waiting for an answer', () => {
+  it('renders the command wall in the hero stage as a figure: six sessions, two waiting for an answer', () => {
     const copy = getHomepageInteractiveCopy('en-US')
     const markup = renderToStaticMarkup(<HeroSection locale="en-US" copy={copy.hero} wallCopy={copy.commandWall} />)
 
     expect(markup).toContain('Six sessions, one wall')
-    expect(markup).toContain('Illustrative example')
     expect(markup.match(/data-tile="/g)).toHaveLength(6)
     expect(markup.match(/data-state="ask"/g)?.length).toBeGreaterThanOrEqual(2)
-    expect(markup).toContain('Round each line')
-    expect(markup).toContain('Follow the system')
+    expect(markup).not.toContain('Round each line')
     expect(markup).not.toContain('Many agents, every stage, always running')
     expect(markup).not.toContain('Archive feeds the next proposal')
     expect(markup).not.toContain('10x Parallel Management Efficiency')

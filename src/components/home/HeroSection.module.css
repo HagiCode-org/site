@@ -76,8 +76,8 @@
 
 .bgAurora {
   background:
-    radial-gradient(circle at 18% 18%, var(--hero-aurora-a), transparent 28%), radial-gradient(circle at 82% 14%, var(--hero-aurora-b), transparent 24%),
-    radial-gradient(circle at 50% 76%, var(--hero-aurora-c), transparent 26%);
+    radial-gradient(circle at 14% 22%, var(--hero-aurora-a), transparent 28%), radial-gradient(circle at 78% 30%, var(--hero-aurora-b), transparent 30%),
+    radial-gradient(circle at 70% 78%, var(--hero-aurora-c), transparent 28%);
   filter: blur(34px);
   opacity: 0.55;
 }
@@ -119,7 +119,8 @@
 .heroIntro {
   display: grid;
   gap: 1.35rem;
-  justify-items: center;
+  justify-items: start;
+  min-width: 0;
 }
 
 .eyebrowRow {
@@ -156,10 +157,10 @@
   display: grid;
   gap: 1rem;
   align-content: start;
-  justify-items: center;
+  justify-items: start;
   width: 100%;
   max-width: none;
-  text-align: center;
+  text-align: left;
 }
 
 .routeKicker {
@@ -185,7 +186,7 @@
 
 .heroTitle {
   display: grid;
-  justify-items: center;
+  justify-items: start;
   margin: 0 0 0.12em;
   font-family: var(--font-display);
   font-size: clamp(3.4rem, 6.4vw, 5rem);
@@ -387,7 +388,7 @@
 .copyText {
   display: grid;
   gap: 1rem;
-  justify-items: center;
+  justify-items: start;
   width: 100%;
 }
 
@@ -596,6 +597,23 @@
   overflow: hidden;
 }
 
+/*
+ * Before the island hydrates, the server-rendered badge is the 381px "large" one (the script only picks "small" on a
+ * phone once it runs). Scale that first paint down to fit instead of clipping it; the rule lets go the moment the
+ * attribute becomes "small". `zoom` is applied to the shadow tree too, which a width cannot do.
+ */
+@media (max-width: 479px) {
+  .windowsStoreBadgeElement[size='large'] {
+    zoom: 0.8;
+  }
+}
+
+@media (max-width: 359px) {
+  .windowsStoreBadgeElement[size='large'] {
+    zoom: 0.68;
+  }
+}
+
 .windowsStoreBadgeElement :global(ms-store-badge) {
   display: block;
   box-sizing: border-box;
@@ -735,6 +753,7 @@
 .heroStage {
   display: grid;
   gap: 1rem;
+  min-width: 0;
 }
 
 .posterFrame {
@@ -811,6 +830,63 @@
   z-index: 1;
 }
 
+/*
+ * Desktop: an asymmetric product-site hero. Copy and the way in sit in a narrow left column (5fr) that stays pinned
+ * while the stage (7fr) scrolls past it; the stage bleeds off the right edge of the viewport so the page reads as
+ * "the product keeps going", not as a centered poster. The infographic spans both columns underneath.
+ * Below 1200px the columns stack: the 381px Microsoft Store badge needs the left column to be at least ~470px wide.
+ */
+@media (min-width: 1200px) {
+  .heroShell {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2.5rem, 4vw, 4rem);
+    row-gap: clamp(2.75rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .heroIntro {
+    position: sticky;
+    top: 6.5rem;
+    align-self: start;
+    gap: 1.2rem;
+    padding-top: 0.5rem;
+  }
+
+  .copyColumn {
+    gap: 0.8rem;
+  }
+
+  .copyText {
+    gap: 0.75rem;
+  }
+
+  .heroHeadline {
+    max-width: 15em;
+    font-size: clamp(1.75rem, 2.3vw, 2.2rem);
+  }
+
+  .heroDescription {
+    max-width: 31rem;
+    font-size: 1.05rem;
+    line-height: 1.55;
+  }
+
+  /* The right edge of the stage meets the viewport edge: the shell's own padding plus half of what the viewport has beyond the shell. */
+  .heroStage {
+    margin-inline-end: calc(-1 * (max(0px, (100vw - var(--site-content-max, 1200px) - 20px) / 2) + clamp(1rem, 3vw, 2rem)));
+  }
+
+  .posterFrame {
+    border-radius: 2rem 0 0 2rem;
+    border-inline-end: 0;
+    padding-inline-end: calc(clamp(1rem, 2.5vw, 1.4rem) + clamp(0rem, 1vw, 1rem));
+  }
+
+  .infographic {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 767px) {
   .heroSection {
     min-height: auto;
@@ -869,6 +945,28 @@
   .stageHeaderRow {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+/*
+ * The stage arrives right behind the wordmark run (which ends at 0.45s + 2s): the frame settles in from the right and
+ * the wall's tiles are dispatched one after another (see CommandWall). Both use backwards fill only, so a browser
+ * that skips the animation shows the finished layout.
+ */
+@keyframes stageArrive {
+  from {
+    opacity: 0;
+    translate: 2.5rem 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .posterFrame {
+    animation: stageArrive 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.35s backwards;
   }
 }
 

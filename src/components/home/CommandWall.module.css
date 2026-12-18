@@ -1,24 +1,27 @@
 /*
- * Hero command wall. Sits inside the hero poster frame and borrows the hero's --hero-* tokens, so it follows the light,
- * and dark themes with no overrides of its own.
+ * Hero command wall: a small looping figure of six agent sessions. Sits inside the hero poster frame and borrows the
+ * hero's --hero-* tokens, so it follows the light and dark themes with no overrides of its own.
  *
- * Meaning never rides on colour alone: a waiting tile says "Needs you" in words, carries a filled dot and a raised border,
- * and offers two real buttons; a running tile says "Running", has a hollow ring and a sweep. The signal blue/cyan/green
- * only appears where something is moving. Motion is a sweep and a pulse; both stop under prefers-reduced-motion.
+ * There is no prose on it. A waiting tile has a violet question mark, a raised border and two answers; a running tile has
+ * typed lines and a moving sweep. The counters in the header say the same in words, so meaning never rides on colour
+ * alone. The signal blue/cyan only appears where something is moving. Everything that moves stops under
+ * prefers-reduced-motion and the figure is then the finished frame.
  */
 
 .wall {
   --ink: var(--hero-text, var(--color-text));
   --ink-muted: var(--hero-muted, var(--color-text-secondary));
   --line: var(--hero-line, var(--color-border));
-  --run: var(--color-primary);
+  --run: var(--color-primary, #0080ff);
+  --run-b: #00cccc;
   --ask: color-mix(in srgb, #6c5ce7 78%, var(--ink));
   --tile-bg: color-mix(in srgb, var(--hero-panel-strong, #fff) 88%, transparent);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   position: relative;
   z-index: 1;
   display: grid;
-  gap: 1.1rem;
+  gap: 0.9rem;
   width: 100%;
   min-width: 0;
   color: var(--ink);
@@ -27,35 +30,20 @@
 .header {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.9rem 2rem;
-}
-
-.headerText {
-  display: grid;
-  gap: 0.4rem;
-  max-width: 42rem;
+  gap: 0.6rem 1.5rem;
 }
 
 .title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.02em;
   text-wrap: balance;
   word-break: auto-phrase;
-}
-
-.description {
-  margin: 0;
-  font-size: 0.98rem;
-  line-height: 1.6;
-  text-wrap: pretty;
-  word-break: auto-phrase;
-  color: var(--ink-muted);
 }
 
 .counters {
@@ -68,19 +56,22 @@
   display: inline-flex;
   align-items: baseline;
   gap: 0.45rem;
-  padding: 0.4rem 0.8rem;
+  padding: 0.35rem 0.75rem;
   border-radius: 9999px;
   border: 1px solid var(--line);
   background: var(--hero-pill, transparent);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 700;
+  transition: border-color 300ms ease;
 }
 
 .counterNumber {
+  min-width: 1ch;
   font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
+  text-align: center;
 }
 
 .counterAsk {
@@ -95,314 +86,286 @@
   color: color-mix(in srgb, var(--run) 80%, var(--ink));
 }
 
-/* ---------- Tiles ---------- */
+/* ---------- Figure ---------- */
 
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
+.figure {
   margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
-.tile {
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  grid-template-rows: auto auto 1fr;
-  gap: 0.55rem;
-  min-width: 0;
-  min-height: 9.75rem;
-  padding: 0.85rem 0.95rem 0.95rem;
-  border-radius: 0.75rem;
-  border: 1px solid var(--line);
-  background: var(--tile-bg);
-  transition:
-    border-color 220ms ease,
-    box-shadow 220ms ease;
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
 
-.tile[data-state='ask'] {
-  border-color: color-mix(in srgb, var(--ask) 62%, var(--line));
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ask) 22%, transparent);
+.tileMotion {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
-.tileTop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  min-width: 0;
+/* Every SVG shape that changes with state shares one pace, so a flip reads as a single move. */
+.frame,
+.dot,
+.runLayer,
+.askLayer,
+.optionPill,
+.optionLabel {
+  transition-duration: 380ms;
+  transition-timing-function: ease;
 }
 
-.project {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.74rem;
-  letter-spacing: 0.01em;
-  color: var(--ink-muted);
+.frame {
+  fill: var(--tile-bg);
+  stroke: var(--line);
+  stroke-width: 1;
+  transition-property: stroke, stroke-width;
 }
 
-.status {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.02em;
+.tile[data-state='ask'] .frame,
+.tile[data-state='pick'] .frame {
+  stroke: color-mix(in srgb, var(--ask) 70%, var(--line));
+  stroke-width: 1.75;
 }
 
-.statusDot {
-  box-sizing: border-box;
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 50%;
+.dot {
+  fill: transparent;
+  stroke: color-mix(in srgb, var(--run) 78%, var(--ink));
+  stroke-width: 2;
+  transition-property: fill, stroke;
 }
 
-.status[data-state='ask'] {
-  color: var(--ask);
+.tile[data-state='ask'] .dot,
+.tile[data-state='pick'] .dot {
+  fill: var(--ask);
+  stroke: var(--ask);
 }
 
-.status[data-state='ask'] .statusDot {
-  background: var(--ask);
+.pulse {
+  fill: none;
+  stroke: var(--ask);
+  stroke-width: 1.5;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
-.status[data-state='run'] {
-  color: color-mix(in srgb, var(--run) 78%, var(--ink));
+.ghost {
+  fill: color-mix(in srgb, var(--ink) 24%, transparent);
 }
 
-.status[data-state='run'] .statusDot {
-  border: 2px solid currentColor;
-  animation: dot-pulse var(--period, 7s) ease-in-out var(--offset, 0s) infinite;
+.ghostFaint {
+  fill: color-mix(in srgb, var(--ink) 11%, transparent);
 }
 
-.tileTitle {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.3;
-  text-wrap: balance;
-  word-break: auto-phrase;
+/* ---------- Layers: running and waiting trade places ---------- */
+
+.runLayer,
+.askLayer {
+  transition-property: opacity, translate;
 }
 
-/* ---------- Waiting tile ---------- */
-
-.question {
-  display: grid;
-  align-content: start;
-  gap: 0.6rem;
+.askLayer {
+  opacity: 0;
+  translate: 0 6px;
+  pointer-events: none;
 }
 
-.questionText {
-  margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.5;
-  color: var(--ink-muted);
-  text-wrap: pretty;
+.tile[data-state='ask'] .runLayer,
+.tile[data-state='pick'] .runLayer {
+  opacity: 0;
+  translate: 0 -6px;
 }
 
-.options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
+.tile[data-state='ask'] .askLayer,
+.tile[data-state='pick'] .askLayer {
+  opacity: 1;
+  translate: 0 0;
 }
 
-.option {
-  min-height: 2.25rem;
-  padding: 0.35rem 0.8rem;
-  border-radius: 0.5rem;
-  border: 1px solid color-mix(in srgb, var(--ask) 60%, var(--line));
-  background: transparent;
-  color: var(--ink);
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 700;
-  line-height: 1.25;
-  text-align: left;
-  cursor: pointer;
-  transition:
-    background-color 160ms ease,
-    transform 160ms cubic-bezier(0.2, 0.7, 0.2, 1);
+/* ---------- Running ---------- */
+
+.bar {
+  fill: color-mix(in srgb, var(--ink) 17%, transparent);
+  transform-box: fill-box;
+  transform-origin: left center;
 }
 
-.option:hover {
-  background: color-mix(in srgb, var(--ask) 14%, transparent);
+.track {
+  fill: color-mix(in srgb, var(--ink) 8%, transparent);
 }
 
-.option:active {
-  transform: scale(0.98);
+.runner {
+  transform-box: fill-box;
 }
 
-.option:focus-visible,
-.replay:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+/* ---------- Waiting ---------- */
+
+.bubble {
+  fill: color-mix(in srgb, var(--ask) 14%, transparent);
+  stroke: var(--ask);
+  stroke-width: 1.75;
 }
 
-/* ---------- Running tile ---------- */
-
-.output {
-  position: relative;
-  display: grid;
-  align-content: start;
-  gap: 0.45rem;
-  padding-bottom: 0.4rem;
+.mark {
+  fill: none;
+  stroke: var(--ask);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.outputLine {
-  margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.5;
-  color: var(--ink-muted);
-  text-wrap: pretty;
+.markDot {
+  fill: var(--ask);
 }
 
-.tool {
-  margin: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  padding: 0.3rem 0.5rem;
-  border-radius: 0.4rem;
-  background: color-mix(in srgb, var(--ink) 6%, transparent);
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.74rem;
-  color: var(--ink-muted);
+.optionPill {
+  fill: transparent;
+  stroke: color-mix(in srgb, var(--ask) 62%, var(--line));
+  stroke-width: 1.5;
+  transition-property: fill, stroke;
 }
 
-.sweep {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -0.1rem;
-  height: 2px;
-  overflow: hidden;
-  border-radius: 2px;
-  background: color-mix(in srgb, var(--ink) 8%, transparent);
+.optionLabel {
+  fill: color-mix(in srgb, var(--ink) 30%, transparent);
+  transition-property: fill;
 }
 
-.sweep::after {
-  content: '';
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 38%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, var(--hero-beam-a, #0080ff), var(--hero-beam-b, #00b8c4), var(--hero-beam-c, #1fae55));
-  animation: sweep var(--period, 7s) cubic-bezier(0.4, 0, 0.2, 1) var(--offset, 0s) infinite;
+.optionRipple {
+  fill: none;
+  stroke: var(--ask);
+  stroke-width: 1.5;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  pointer-events: none;
 }
 
-/* ---------- Footer ---------- */
-
-.footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1rem;
-  min-height: 1.75rem;
+/* The answer being given: the chosen option fills in. */
+.tile[data-state='pick'] .option[data-picked='true'] .optionPill {
+  fill: color-mix(in srgb, var(--ask) 24%, transparent);
+  stroke: var(--ask);
 }
 
-.note {
-  margin: 0;
-  font-size: 0.8rem;
-  color: var(--hero-soft, var(--ink-muted));
+.tile[data-state='pick'] .option[data-picked='true'] .optionLabel {
+  fill: var(--ask);
 }
 
-.live {
-  margin: 0;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: color-mix(in srgb, var(--color-success, #22c55e) 70%, var(--ink));
-}
+/* ---------- Motion ---------- */
 
-.live:empty {
-  display: none;
-}
-
-.replay {
-  margin-left: auto;
-  min-height: 2rem;
-  padding: 0.2rem 0.7rem;
-  border-radius: 0.5rem;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--ink);
-  font: inherit;
-  font-size: 0.82rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.replay:hover {
-  background: color-mix(in srgb, var(--ink) 7%, transparent);
-}
-
-@keyframes sweep {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(263%);
-  }
-}
-
-@keyframes dot-pulse {
+@keyframes typeLine {
   0%,
+  8% {
+    transform: scaleX(0.12);
+  }
+  46%,
+  82% {
+    transform: scaleX(1);
+  }
   100% {
+    transform: scaleX(0.12);
+  }
+}
+
+@keyframes sweepAcross {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 108px 0;
+  }
+}
+
+@keyframes askPulse {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+@keyframes answerRipple {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22, 1.9);
+  }
+}
+
+@keyframes tileDispatch {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+    scale: 0.96;
+  }
+  to {
     opacity: 1;
-  }
-  50% {
-    opacity: 0.45;
-  }
-}
-
-@media (max-width: 899px) {
-  .tiles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    translate: 0 0;
+    scale: 1;
   }
 }
 
-@media (max-width: 559px) {
-  .tiles {
-    grid-template-columns: minmax(0, 1fr);
+@media (prefers-reduced-motion: no-preference) {
+  /* Once the hero stage has arrived, the six sessions come alive one after another, the way a run is handed out. */
+  .tileMotion {
+    animation: tileDispatch 0.7s var(--ease-out) backwards;
+    animation-delay: calc(0.95s + var(--i, 0) * 0.09s);
   }
 
-  .tile {
-    min-height: 0;
+  .bar {
+    animation: typeLine 4.6s ease-in-out infinite;
+    animation-delay: calc(var(--d, 0s) + var(--b, 0) * 0.45s);
   }
 
-  .replay {
-    margin-left: 0;
+  .runner {
+    animation: sweepAcross 2.4s ease-in-out infinite alternate;
+    animation-delay: var(--d, 0s);
+  }
+
+  .tile[data-state='ask'] .pulse {
+    animation: askPulse 1.9s ease-out infinite;
+  }
+
+  .tile[data-state='pick'] .option[data-picked='true'] .optionRipple {
+    animation: answerRipple 0.9s var(--ease-out) forwards;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sweep::after {
-    animation: none;
-    width: 38%;
-    transform: translateX(80%);
-  }
-
-  .status[data-state='run'] .statusDot {
-    animation: none;
-  }
-
-  .tile,
-  .option {
+  .frame,
+  .dot,
+  .runLayer,
+  .askLayer,
+  .optionPill,
+  .optionLabel,
+  .counter {
     transition: none;
+  }
+
+  .runner {
+    translate: 64px 0;
   }
 }
 
 @media (forced-colors: active) {
-  .tile[data-state='ask'] {
-    border-color: Highlight;
+  .frame {
+    stroke: CanvasText;
   }
 
-  .option {
-    border-color: ButtonText;
+  .tile[data-state='ask'] .frame,
+  .tile[data-state='pick'] .frame {
+    stroke: Highlight;
+  }
+
+  .mark,
+  .bubble,
+  .optionPill {
+    stroke: Highlight;
   }
 }
