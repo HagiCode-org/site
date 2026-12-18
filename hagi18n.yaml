@@ -51,6 +51,7 @@ auditIdenticalAllowlist:
     - desktop.title # 德语通用借词
     - desktop.faq.title # 通用缩写FAQ
   home.yml:
+    - capabilities.items.superCommit.title # 产品功能名
     - homepageVideos.hero.windowsStoreLabel # 品牌名
     - features.smart.workflow.spec.label # OpenSpec术语
     - features.convenient.agentMatrix.agents.claude.name # 品牌名
