@@ -307,22 +307,6 @@
     0 0 25px rgba(255, 107, 107, 0.4);
 }
 
-/* 农历新年主题按钮 */
-[data-theme='lunar-new-year'] .btn-primary {
-  background: linear-gradient(135deg, #ff8f00 0%, #ffd54f 100%);
-  box-shadow:
-    0 4px 15px rgba(255, 143, 0, 0.4),
-    0 0 25px rgba(255, 193, 7, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
-}
-
-[data-theme='lunar-new-year'] .btn-primary:hover {
-  background: linear-gradient(135deg, #ffa000 0%, #ffe082 100%);
-  box-shadow:
-    0 6px 20px rgba(255, 143, 0, 0.5),
-    0 0 40px rgba(255, 193, 7, 0.5);
-}
-
 /* 减少动画模式 */
 @media (prefers-reduced-motion: reduce) {
   .btn-primary,

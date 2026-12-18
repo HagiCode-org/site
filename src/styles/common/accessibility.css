@@ -38,9 +38,3 @@
   outline-offset: 2px;
 }
 
-/* 新年主题 focus-visible 样式 */
-[data-theme='lunar-new-year'] :focus-visible {
-  outline: 2px solid #ffc107;
-  outline-offset: 2px;
-  box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.3);
-}

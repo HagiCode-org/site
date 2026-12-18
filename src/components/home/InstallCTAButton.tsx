@@ -17,7 +17,7 @@ interface InstallCTAButtonProps {
  * 统一安装入口 CTA 按钮
  * - 使用渐变背景和发光效果突出显示
  * - 支持 Framer Motion 入场和悬停动画
- * - 自动适配所有主题（亮色/暗色/新年）
+ * - 自动适配所有主题（亮色/暗色）
  * - 响应式设计，移动端和桌面端均有良好表现
  */
 export default function InstallCTAButton({ className = '' }: InstallCTAButtonProps) {

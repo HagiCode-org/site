@@ -66,34 +66,6 @@
   --hero-beam-c: #4ade80;
 }
 
-[data-theme='lunar-new-year'] .heroSection {
-  --hero-text: #fff3cb;
-  --hero-muted: rgba(255, 232, 130, 0.88);
-  --hero-soft: rgba(255, 213, 79, 0.74);
-  --hero-bg-start: #3f1111;
-  --hero-bg-mid: #551515;
-  --hero-bg-end: #250808;
-  --hero-glow-top: rgba(229, 57, 53, 0.24);
-  --hero-aurora-a: rgba(229, 57, 53, 0.28);
-  --hero-aurora-b: rgba(255, 160, 0, 0.2);
-  --hero-aurora-c: rgba(255, 213, 79, 0.18);
-  --hero-grid: rgba(255, 213, 79, 0.12);
-  --hero-line: rgba(255, 213, 79, 0.2);
-  --hero-panel: rgba(82, 24, 24, 0.76);
-  --hero-panel-strong: rgba(96, 29, 29, 0.88);
-  --hero-panel-border: rgba(255, 213, 79, 0.24);
-  --hero-pill: rgba(91, 25, 25, 0.78);
-  --hero-pill-border: rgba(255, 213, 79, 0.24);
-  --hero-shadow: 0 30px 90px rgba(28, 6, 6, 0.32);
-  --hero-poster-shadow: 0 40px 120px rgba(28, 6, 6, 0.44);
-  --hero-title-main: #fff3cb;
-  --hero-title-accent: #ffd54f;
-  --hero-title-shadow: none;
-  --hero-beam-a: #ff6b57;
-  --hero-beam-b: #ffa000;
-  --hero-beam-c: #ffd54f;
-}
-
 .bgAurora,
 .bgGrid,
 .bgPulse {
@@ -484,12 +456,6 @@
   border-radius: 1rem;
   border: 1px solid color-mix(in srgb, var(--hero-title-accent) 34%, var(--hero-panel-border));
   background: var(--hero-panel);
-}
-
-[data-theme='lunar-new-year'] .launchDock {
-  --dock-fill-a: #b71c1c;
-  --dock-fill-b: #c2410c;
-  --dock-fill-c: #a85a00;
 }
 
 @container (min-width: 52rem) {

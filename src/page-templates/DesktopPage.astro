@@ -65,25 +65,9 @@ const entityStructuredData = buildEntityStructuredData({ locale, siteBase });
     <script is:inline set:html={desktopI18nBootstrap} />
     <script is:inline>
       (function() {
-        function isLunarNewYearPeriod() {
-          const now = new Date();
-          const year = now.getFullYear();
-          const month = now.getMonth() + 1;
-          const day = now.getDate();
-          if (year === 2025) {
-            if (month === 1 && day >= 29) return true;
-            if (month === 2 && day <= 12) return true;
-          }
-          if (year === 2026) {
-            if (month === 2 && day >= 17) return true;
-            if (month === 3 && day <= 3) return true;
-          }
-          return false;
-        }
-
         const stored = localStorage.getItem('starlight-theme');
         const system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        const theme = stored || (isLunarNewYearPeriod() ? 'lunar-new-year' : system);
+        const theme = stored === 'light' || stored === 'dark' ? stored : system;
         document.documentElement.setAttribute('data-theme', theme);
       })();
     </script>

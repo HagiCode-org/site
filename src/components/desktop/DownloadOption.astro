@@ -302,31 +302,6 @@ const currentLabel = options[defaultOption].label;
     color: #e0e0e0 !important;
   }
 
-  /* 新年主题下的非推荐按钮 */
-  [data-theme='lunar-new-year'] .download-option-wrapper:not(.download-option-wrapper--recommended) .btn-download-main {
-    background: linear-gradient(135deg, #4a2c2c 0%, #3a1f1f 100%);
-    border: 1px solid rgba(255, 193, 7, 0.3);
-    border-right: none;
-    color: #e0e0e0 !important;
-  }
-
-  [data-theme='lunar-new-year'] .download-option-wrapper:not(.download-option-wrapper--recommended) .btn-download-main:hover {
-    background: linear-gradient(135deg, #5a3c3c 0%, #4a2f2f 100%);
-    border-color: rgba(255, 193, 7, 0.5);
-  }
-
-  [data-theme='lunar-new-year'] .download-option-wrapper:not(.download-option-wrapper--recommended) .btn-label,
-  [data-theme='lunar-new-year'] .download-option-wrapper:not(.download-option-wrapper--recommended) .btn-sublabel {
-    color: #e0e0e0 !important;
-  }
-
-  [data-theme='lunar-new-year'] .download-option-wrapper:not(.download-option-wrapper--recommended) .btn-dropdown-toggle {
-    background: linear-gradient(135deg, #3a1f1f 0%, #2a1515 100%);
-    border: 1px solid rgba(255, 193, 7, 0.3);
-    border-left: 1px solid rgba(255, 193, 7, 0.4);
-    color: #e0e0e0 !important;
-  }
-
   /* 推荐版本的特殊样式 */
   .download-option-wrapper--recommended .btn-download-main {
     border: 2px solid var(--color-primary);
@@ -341,28 +316,6 @@ const currentLabel = options[defaultOption].label;
   .download-option-wrapper--recommended .btn-sublabel {
     color: #ffffff !important;
     font-weight: 700;
-  }
-
-  /* 新年主题 - 推荐按钮 */
-  [data-theme='lunar-new-year'] .download-option-wrapper--recommended .btn-download-main {
-    background: linear-gradient(135deg, #E53935 0%, #C62828 100%);
-    border-color: #FFD54F;
-    box-shadow:
-      0 0 30px rgba(229, 57, 53, 0.7),
-      0 0 40px rgba(255, 193, 7, 0.4);
-    /* 确保新年主题下文字也是白色 */
-    color: #ffffff !important;
-  }
-
-  [data-theme='lunar-new-year'] .download-option-wrapper--recommended .btn-label,
-  [data-theme='lunar-new-year'] .download-option-wrapper--recommended .btn-sublabel {
-    color: #ffffff !important;
-  }
-
-  [data-theme='lunar-new-year'] .download-option-wrapper--recommended .btn-dropdown-toggle {
-    background: linear-gradient(135deg, #C62828 0%, #B71C1C 100%);
-    border-left: 1px solid rgba(255, 193, 7, 0.3);
-    color: #ffffff !important;
   }
 
   /* 暗色主题 - 推荐按钮 */

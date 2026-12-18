@@ -154,36 +154,6 @@ main.homepage section > .bgGlow {
   color: #a7f3ff;
 }
 
-[data-theme='lunar-new-year'] .hero-runtime-note {
-  color: #ffe082;
-  background: linear-gradient(135deg, rgba(82, 24, 24, 0.9), rgba(99, 31, 31, 0.78)), radial-gradient(circle at 12% 0%, rgba(255, 213, 79, 0.22), transparent 50%);
-  border-color: rgba(255, 213, 79, 0.42);
-  box-shadow:
-    0 18px 50px rgba(0, 0, 0, 0.3),
-    0 0 28px rgba(255, 193, 7, 0.14);
-}
-
-[data-theme='lunar-new-year'] .hero-runtime-note::before {
-  background: linear-gradient(180deg, #ffd54f 0%, #e53935 100%);
-}
-
-[data-theme='lunar-new-year'] .hero-runtime-note__label {
-  color: #3d1212;
-  background: linear-gradient(135deg, #ffd54f 0%, #ffa000 100%);
-  border-color: rgba(255, 236, 179, 0.55);
-  box-shadow: 0 0 18px rgba(255, 193, 7, 0.3);
-}
-
-[data-theme='lunar-new-year'] .hero-runtime-note a {
-  color: #fff9c4;
-  text-shadow: 0 0 10px rgba(255, 193, 7, 0.38);
-}
-
-[data-theme='lunar-new-year'] .hero-runtime-note a:hover {
-  color: #ffffff;
-  text-shadow: 0 0 18px rgba(255, 213, 79, 0.7);
-}
-
 .hero-value-prop {
   display: flex;
   gap: 1rem;
@@ -452,10 +422,6 @@ main.homepage section > .bgGlow {
   color: var(--color-text-secondary) !important;
 }
 
-[data-theme='lunar-new-year'] .tab > [role='tab'] {
-  color: #ffe082 !important;
-}
-
 .tab [role='tab'][aria-selected='true'] {
   color: var(--color-primary) !important;
   font-weight: 600;
@@ -466,21 +432,12 @@ main.homepage section > .bgGlow {
   color: var(--color-primary) !important;
 }
 
-[data-theme='lunar-new-year'] .tab [role='tab'][aria-selected='true'] {
-  color: #ffd54f !important;
-  border-bottom-color: #ffd54f;
-}
-
 .tab > [role='tab']:hover {
   background: var(--color-surface);
 }
 
 [data-theme='dark'] .tab > [role='tab']:hover {
   background: var(--color-surface-hover);
-}
-
-[data-theme='lunar-new-year'] .tab > [role='tab']:hover {
-  background: #631f1f;
 }
 
 .tab > [role='tab']:focus-visible {
@@ -502,20 +459,12 @@ main.homepage section > .bgGlow {
   color: var(--color-text-secondary);
 }
 
-[data-theme='lunar-new-year'] [role='tabpanel'] {
-  color: #ffe082;
-}
-
 [role='tabpanel'] p {
   color: var(--color-text-secondary) !important;
 }
 
 [data-theme='dark'] [role='tabpanel'] p {
   color: var(--color-text-secondary) !important;
-}
-
-[data-theme='lunar-new-year'] [role='tabpanel'] p {
-  color: #ffe082 !important;
 }
 
 [role='tabpanel'] strong {
@@ -527,20 +476,12 @@ main.homepage section > .bgGlow {
   color: var(--color-text) !important;
 }
 
-[data-theme='lunar-new-year'] [role='tabpanel'] strong {
-  color: #fff9c4 !important;
-}
-
 [role='tabpanel'] h3 {
   color: var(--color-text) !important;
 }
 
 [data-theme='dark'] [role='tabpanel'] h3 {
   color: var(--color-text) !important;
-}
-
-[data-theme='lunar-new-year'] [role='tabpanel'] h3 {
-  color: #fff9c4 !important;
 }
 
 [role='tabpanel'] li {
@@ -551,20 +492,12 @@ main.homepage section > .bgGlow {
   color: var(--color-text-secondary) !important;
 }
 
-[data-theme='lunar-new-year'] [role='tabpanel'] li {
-  color: #ffe082 !important;
-}
-
 [role='tabpanel'] li strong {
   color: var(--color-text) !important;
 }
 
 [data-theme='dark'] [role='tabpanel'] li strong {
   color: var(--color-text) !important;
-}
-
-[data-theme='lunar-new-year'] [role='tabpanel'] li strong {
-  color: #fff9c4 !important;
 }
 
 /* ==========================================================================
@@ -617,11 +550,6 @@ main.homepage section > .bgGlow {
   color: var(--color-text);
 }
 
-[data-theme='lunar-new-year'] .requirements-content strong,
-[data-theme='lunar-new-year'] .guide-content strong {
-  color: #fff9c4;
-}
-
 .requirements-content code,
 .guide-content code {
   background: var(--color-surface-hover);
@@ -634,11 +562,6 @@ main.homepage section > .bgGlow {
 [data-theme='dark'] .requirements-content code,
 [data-theme='dark'] .guide-content code {
   color: #4ade80;
-}
-
-[data-theme='lunar-new-year'] .requirements-content code,
-[data-theme='lunar-new-year'] .guide-content code {
-  color: #ffd54f;
 }
 
 .guide-content ol {
@@ -658,10 +581,6 @@ main.homepage section > .bgGlow {
 
 [data-theme='dark'] .guide-content li strong {
   color: var(--color-text);
-}
-
-[data-theme='lunar-new-year'] .guide-content li strong {
-  color: #fff9c4;
 }
 
 .guide-content h3 {
@@ -1127,27 +1046,6 @@ main.homepage section > .bgGlow {
   color: rgba(255, 255, 255, 0.6);
 }
 
-/* Lunar New Year 主题样式 */
-[data-theme='lunar-new-year'] .step-card {
-  background: rgba(255, 193, 7, 0.05);
-  border-color: rgba(255, 193, 7, 0.2);
-}
-
-[data-theme='lunar-new-year'] .step-card:hover {
-  background: rgba(255, 193, 7, 0.08);
-  border-color: rgba(255, 87, 34, 0.4);
-  box-shadow: 0 4px 16px rgba(255, 87, 34, 0.2);
-}
-
-[data-theme='lunar-new-year'] .step-number {
-  background: linear-gradient(135deg, #ff1744 0%, #ff9100 50%, #ffd600 100%);
-  box-shadow: 0 4px 12px rgba(255, 23, 68, 0.3);
-}
-
-[data-theme='lunar-new-year'] .step-card p {
-  color: rgba(255, 255, 255, 0.7);
-}
-
 /* 响应式设计 - 平板端 */
 @media (max-width: 768px) {
   .steps-grid {
@@ -1245,9 +1143,6 @@ main.homepage section > .bgGlow {
     background: rgba(30, 30, 30, 0.95);
   }
 
-  [data-theme='lunar-new-year'] .step-card {
-    background: rgba(40, 30, 20, 0.95);
-  }
 }
 
 /* Entity definition under the desktop hero tagline: one sentence, same centred lead, wraps at any width. */

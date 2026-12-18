@@ -128,10 +128,6 @@
   color: var(--color-text);
 }
 
-[data-theme='lunar-new-year'] .faq-content strong {
-  color: #fff9c4;
-}
-
 .faq-content pre {
   background: var(--color-surface-hover);
   padding: 1rem;
@@ -156,10 +152,6 @@
 
 [data-theme='dark'] .faq-content code {
   color: #4ade80;
-}
-
-[data-theme='lunar-new-year'] .faq-content code {
-  color: #ffd54f;
 }
 
 .faq-content a {

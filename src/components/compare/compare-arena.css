@@ -17,8 +17,7 @@
   color: var(--color-text);
 }
 
-[data-theme='dark'] .arena,
-[data-theme='lunar-new-year'] .arena {
+[data-theme='dark'] .arena {
   --accent-darken: 0%;
 }
 

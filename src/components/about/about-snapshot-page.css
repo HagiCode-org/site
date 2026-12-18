@@ -37,15 +37,6 @@
     linear-gradient(180deg, #030712 0%, #07101f 42%, #030712 100%);
 }
 
-[data-theme='lunar-new-year'] .about-page {
-  --page-surface: color-mix(in srgb, var(--color-surface-glass) 92%, var(--color-background) 8%);
-  --page-surface-strong: color-mix(in srgb, var(--color-surface) 86%, var(--color-background) 14%);
-  --page-lift: 0 1px 2px rgba(34, 5, 5, 0.4), 0 16px 40px rgba(34, 5, 5, 0.32);
-  background:
-    radial-gradient(circle at top left, rgba(229, 57, 53, 0.2), transparent 32%), radial-gradient(circle at top right, rgba(255, 213, 79, 0.14), transparent 26%),
-    linear-gradient(180deg, #351010 0%, #471616 42%, var(--color-background) 100%);
-}
-
 .about-page ::selection {
   background: color-mix(in srgb, var(--color-primary) 38%, transparent);
   color: inherit;

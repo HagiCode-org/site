@@ -1,6 +1,6 @@
 /*
  * Hero command wall. Sits inside the hero poster frame and borrows the hero's --hero-* tokens, so it follows the light,
- * dark and Lunar New Year themes with no overrides of its own.
+ * and dark themes with no overrides of its own.
  *
  * Meaning never rides on colour alone: a waiting tile says "Needs you" in words, carries a filled dot and a raised border,
  * and offers two real buttons; a running tile says "Running", has a hollow ring and a sweep. The signal blue/cyan/green

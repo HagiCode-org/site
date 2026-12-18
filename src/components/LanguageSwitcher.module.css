@@ -250,20 +250,6 @@
   color: var(--color-secondary);
 }
 
-[data-theme='lunar-new-year'] .languageTrigger {
-  background: rgba(45, 10, 10, 0.85);
-  border-color: rgba(255, 160, 0, 0.4);
-}
-
-[data-theme='lunar-new-year'] .languageDialog {
-  background: rgba(45, 10, 10, 0.94);
-  border-color: rgba(255, 160, 0, 0.28);
-}
-
-[data-theme='lunar-new-year'] .languageOptionSelectedBadge {
-  color: #ffd166;
-}
-
 @media (max-width: 768px) {
   .languageTrigger {
     min-height: 36px;

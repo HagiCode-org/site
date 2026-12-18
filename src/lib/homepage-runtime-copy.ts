@@ -13,7 +13,6 @@ export interface HomepageNavbarCopy {
 export interface HomepageThemeToggleCopy {
   darkMode: string
   lightMode: string
-  lunarNewYearMode: string
 }
 
 export interface HomepageLanguageSwitcherCopy {
@@ -100,7 +99,6 @@ export function getHomepageThemeToggleCopy(locale: SiteLocale): HomepageThemeTog
   return {
     darkMode: requireLocaleResourceString(resolvedLocale, 'common', 'themeToggle.darkMode'),
     lightMode: requireLocaleResourceString(resolvedLocale, 'common', 'themeToggle.lightMode'),
-    lunarNewYearMode: requireLocaleResourceString(resolvedLocale, 'common', 'themeToggle.lunarNewYearMode'),
   }
 }
 

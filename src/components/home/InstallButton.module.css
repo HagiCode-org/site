@@ -1,7 +1,7 @@
 /**
  * InstallButton 样式 - 全局统一安装按钮
  * 支持完整模式（Hero）和紧凑模式（Header）
- * 支持亮色/暗色/农历新年主题
+ * 支持亮色/暗色主题
  */
 /* ==========================================================================
    安装按钮容器
@@ -789,108 +789,6 @@
   background: var(--dropdown-disabled-surface);
   border-color: var(--dropdown-disabled-border);
   color: var(--dropdown-disabled-text);
-}
-
-/* ==========================================================================
-   新年主题
-   ========================================================================== */
-[data-theme='lunar-new-year'] .installButtonWrapper {
-  --install-segment-shell-bg: rgba(127, 29, 29, 0.22);
-  --install-segment-shell-border: rgba(251, 191, 36, 0.28);
-  --install-segment-shell-shadow: 0 16px 32px rgba(127, 29, 29, 0.22);
-  --install-segment-surface-shadow: 0 8px 20px rgba(255, 145, 0, 0.24);
-  --install-segment-surface-shadow-hover: 0 12px 24px rgba(255, 145, 0, 0.32);
-  --install-segment-focus-ring: rgba(254, 240, 138, 0.78);
-}
-
-[data-theme='lunar-new-year'] .btnDownloadMain,
-[data-theme='lunar-new-year'] .sourceActionButton--accelerated {
-  /* 新年主题 - 高饱和度红金渐变填充 */
-  background: linear-gradient(135deg, #ff1744 0%, #ff9100 50%, #ffd600 100%);
-  background-size: 200% 200%;
-  border-color: rgba(255, 214, 102, 0.32);
-  box-shadow: 0 8px 20px rgba(255, 145, 0, 0.24);
-  animation: install-button-gradient-wave-lunar 3s ease-in-out infinite;
-}
-
-[data-theme='lunar-new-year'] .btnDropdownToggle {
-  background: linear-gradient(135deg, #ff1744 0%, #ff9100 50%, #ffd600 100%);
-  background-size: 200% 200%;
-  border-left-color: rgba(255, 193, 7, 0.3);
-  box-shadow: 0 8px 20px rgba(255, 145, 0, 0.24);
-  animation: install-button-gradient-wave-lunar 3s ease-in-out infinite;
-}
-
-[data-theme='lunar-new-year'] .btnDownloadMain:hover,
-[data-theme='lunar-new-year'] .sourceActionButton--accelerated:hover,
-[data-theme='lunar-new-year'] .btnDropdownToggle:hover {
-  background: linear-gradient(135deg, #ff2754 0%, #ffa110 50%, #ffe610 100%);
-  border-color: rgba(255, 226, 153, 0.42);
-  box-shadow: 0 12px 24px rgba(255, 145, 0, 0.32);
-}
-
-/* 新年主题的波动渐变动画 */
-@keyframes install-button-gradient-wave-lunar {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-[data-theme='lunar-new-year'] .dropdownMenu {
-  --dropdown-surface: #521818;
-  --dropdown-surface-strong: #681c1c;
-  --dropdown-border: rgba(251, 191, 36, 0.32);
-  --dropdown-header-divider: rgba(251, 191, 36, 0.24);
-  --dropdown-header-badge-surface: rgba(127, 29, 29, 0.92);
-  --dropdown-header-badge-border: rgba(252, 211, 77, 0.26);
-  --dropdown-header-badge-text: #fff7ed;
-  --dropdown-shadow: none;
-  --dropdown-header-surface: #7f1d1d;
-  --dropdown-header-text: #fde68a;
-  --dropdown-card-surface: #681c1c;
-  --dropdown-card-border: rgba(251, 191, 36, 0.24);
-  --dropdown-card-shadow: none;
-  --dropdown-card-hover-surface: #7f1d1d;
-  --dropdown-card-hover-border: rgba(253, 224, 71, 0.34);
-  --dropdown-card-hover-shadow: none;
-  --dropdown-text: #fff7ed;
-  --dropdown-muted: #fcd34d;
-  --dropdown-chip-surface: #92400e;
-  --dropdown-chip-border: rgba(252, 211, 77, 0.24);
-  --dropdown-chip-text: #fef3c7;
-  --dropdown-chip-hover-surface: #b45309;
-  --dropdown-chip-hover-border: rgba(253, 224, 71, 0.34);
-  --dropdown-chip-default-surface: #92400e;
-  --dropdown-chip-default-border: rgba(252, 211, 77, 0.24);
-  --dropdown-chip-default-text: #fef3c7;
-  --dropdown-badge-surface: rgba(255, 251, 235, 0.14);
-  --dropdown-disabled-surface: rgba(120, 53, 15, 0.35);
-  --dropdown-disabled-border: rgba(251, 191, 36, 0.35);
-  --dropdown-disabled-text: #fcd34d;
-  --dropdown-disabled-accent: #fde68a;
-  --dropdown-utility-surface: rgba(146, 64, 14, 0.32);
-  --dropdown-utility-border: rgba(252, 211, 77, 0.24);
-}
-
-[data-theme='lunar-new-year'] .dropdownItemDisabled {
-  background: var(--dropdown-disabled-surface);
-  border-color: var(--dropdown-disabled-border);
-  color: var(--dropdown-disabled-text);
-}
-
-[data-theme='lunar-new-year'] .dropdownItem:first-child .dropdownSourceActionDefault {
-  border-color: #b91c1c;
-  background: #b91c1c;
-}
-
-[data-theme='lunar-new-year'] .dropdownItem:first-child .dropdownSourceActionDefault:hover {
-  background: #991b1b;
 }
 
 @media (max-width: 380px) {

@@ -203,32 +203,6 @@
   filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.5));
 }
 
-/* 农历新年主题 */
-[data-theme='lunar-new-year'] .statCard:hover {
-  border-color: rgba(255, 193, 7, 0.5);
-  box-shadow:
-    0 20px 40px rgba(255, 193, 7, 0.15),
-    0 0 60px rgba(255, 193, 7, 0.1);
-}
-
-[data-theme='lunar-new-year'] .testimonialCard:hover {
-  border-color: rgba(255, 193, 7, 0.3);
-  box-shadow:
-    0 20px 40px rgba(255, 193, 7, 0.1),
-    0 0 40px rgba(255, 193, 7, 0.05);
-}
-
-[data-theme='lunar-new-year'] .statValue {
-  background: linear-gradient(135deg, #ffd54f 0%, #ff8f00 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-[data-theme='lunar-new-year'] .badgeIcon {
-  background: linear-gradient(135deg, #ffd54f 0%, #ff8f00 100%);
-}
-
 /* ==========================================================================
    响应式设计
    ========================================================================== */

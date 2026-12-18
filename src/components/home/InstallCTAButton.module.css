@@ -140,25 +140,6 @@
     0 0 0 4px rgba(0, 212, 255, 0.25);
 }
 
-/* 农历新年主题适配 */
-[data-theme='lunar-new-year'] .installCta {
-  /* 新年主题下使用红色/金色系渐变和发光 */
-  box-shadow: var(--shadow-glow);
-}
-
-[data-theme='lunar-new-year'] .installCta:hover {
-  box-shadow:
-    var(--shadow-glow),
-    0 8px 30px rgba(229, 57, 53, 0.3),
-    0 0 40px rgba(255, 193, 7, 0.2);
-}
-
-[data-theme='lunar-new-year'] .installCta:focus-visible {
-  box-shadow:
-    var(--shadow-glow),
-    0 0 0 4px rgba(255, 193, 7, 0.3);
-}
-
 /* 发光动画效果 - 可选增强 */
 @keyframes glow-pulse {
   0%,

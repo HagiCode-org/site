@@ -1,7 +1,7 @@
 /**
  * 公共 CSS 变量定义
  * 适用于所有页面（首页、Container、Desktop）
- * 包含亮色主题、暗色主题、农历新年主题变量
+ * 包含亮色主题、暗色主题变量
  */
 
 /* ==========================================================================
@@ -120,54 +120,6 @@
   --footer-border: var(--color-border);
   --footer-link-color: var(--color-text-secondary);
   --footer-link-hover: var(--color-primary);
-  --footer-section-gap: 2rem;
-  --footer-grid-template: 1fr;
-}
-
-/* ==========================================================================
-   CSS Variables - 农历新年主题
-   ========================================================================== */
-[data-theme='lunar-new-year'] {
-  /* 品牌色 - 春节红/富贵金 */
-  --color-primary: #e53935;
-  --color-primary-dark: #ffa000;
-  --color-secondary: #ffd54f;
-  --color-success: #4ade80;
-  --color-accent: #ffca28;
-
-  /* 渐变 - 红金渐变 */
-  --gradient-primary: linear-gradient(135deg, #e53935 0%, #ffa000 50%, #ffd54f 100%);
-  --gradient-glow: radial-gradient(circle at center, rgba(229, 57, 53, 0.35) 0%, rgba(255, 160, 0, 0.25) 50%, transparent 70%);
-  --gradient-tech: linear-gradient(135deg, rgba(229, 57, 53, 0.2) 0%, rgba(255, 160, 0, 0.12) 100%);
-
-  /* 背景色 - 明亮红背景 */
-  --color-background: #3d1212;
-  --color-surface: #521818;
-  --color-surface-glass: rgba(82, 24, 24, 0.9);
-  --color-surface-hover: #631f1f;
-
-  /* 文字色 - 金玉文字 (高对比度) */
-  --color-text: #fff9c4;
-  --color-text-secondary: #ffe082;
-  --color-text-muted: #ffd54f;
-
-  /* 边框 - 金色边框 */
-  --color-border: rgba(255, 193, 7, 0.4);
-  --color-border-light: rgba(255, 193, 7, 0.2);
-
-  /* 阴影 - 金色光晕 */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.4);
-  --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.5);
-  --shadow-glow: 0 0 35px rgba(229, 57, 53, 0.5), 0 0 70px rgba(255, 193, 7, 0.3);
-  --shadow-glow-cyan: 0 0 35px rgba(255, 193, 7, 0.4);
-
-  /* Footer 专用变量 */
-  --footer-bg: var(--color-surface-glass);
-  --footer-border: var(--color-border);
-  --footer-link-color: var(--color-text-secondary);
-  --footer-link-hover: var(--color-secondary);
   --footer-section-gap: 2rem;
   --footer-grid-template: 1fr;
 }

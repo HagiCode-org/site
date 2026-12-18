@@ -8,7 +8,7 @@
    字体导入 - 引入全局字体配置和 Google Fonts
    ========================================================================== */
 @import './fonts.css';
-/* 新年主题字体导入 */
+/* CJK 字体导入 */
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap');
 
 /* ==========================================================================
@@ -21,7 +21,6 @@
 @import './common/buttons.css';
 @import './common/features.css';
 @import './common/faq.css';
-@import './common/themes.css';
 @import './common/accessibility.css';
 
 .homepage .hagilight-promoto {
@@ -43,11 +42,6 @@
 [data-theme='dark'] .homepage .hagilight-promoto {
   --sl-color-accent: #075985;
   --sl-color-accent-high: #0369a1;
-}
-
-[data-theme='lunar-new-year'] .homepage .hagilight-promoto {
-  --sl-color-accent: #a32121;
-  --sl-color-accent-high: #891919;
 }
 
 .homepage .hagilight-promoto__slide,
@@ -86,11 +80,6 @@ html {
 [data-theme='dark'] body.homepage,
 [data-theme='dark'] html {
   background: #030712;
-}
-
-[data-theme='lunar-new-year'] body.homepage,
-[data-theme='lunar-new-year'] html {
-  background: #3d1212;
 }
 
 .homepage {
@@ -156,110 +145,6 @@ main.homepage section div.container,
   font-family: var(--font-display);
   font-weight: 700;
   line-height: 1.2;
-}
-
-/* ==========================================================================
-   首页特定农历新年主题样式
-   ========================================================================== */
-
-/* 新年主题下的字体设置 */
-[data-theme='lunar-new-year'] .homepage {
-  /* Theme pages still inherit the shared Chinese fallback policy. */
-  --font-display: var(--font-cn-serif);
-  --font-body: var(--font-cn-sans);
-}
-
-/* 新年主题发光边框 */
-[data-theme='lunar-new-year'] .homepage .tech-border-glow {
-  border-color: rgba(255, 193, 7, 0.5);
-  box-shadow:
-    0 0 35px rgba(229, 57, 53, 0.5),
-    0 0 70px rgba(255, 193, 7, 0.3),
-    inset 0 0 20px rgba(255, 193, 7, 0.15);
-}
-
-/* 新年主题扫描线效果 - 金色 */
-[data-theme='lunar-new-year'] .homepage .tech-scanlines::before {
-  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 193, 7, 0.05) 2px, rgba(255, 193, 7, 0.05) 4px);
-}
-
-/* 新年主题网格背景 - 金色细线 */
-[data-theme='lunar-new-year'] .homepage .tech-grid-bg {
-  background-image: linear-gradient(rgba(255, 193, 7, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 193, 7, 0.12) 1px, transparent 1px);
-}
-
-/* 新年主题装饰纹样 - 云纹（首页特定） */
-[data-theme='lunar-new-year'] .homepage .chinese-cloud-pattern {
-  position: absolute;
-  width: 120px;
-  height: 60px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'%3E%3Cpath d='M10 40 Q20 20 40 30 Q50 35 60 30 Q70 25 80 30 Q90 35 100 30 Q110 25 110 40' fill='none' stroke='rgba(255,193,7,0.2)' stroke-width='2'/%3E%3Cpath d='M15 45 Q25 30 45 35 Q55 40 65 35 Q75 30 85 35 Q95 40 105 35' fill='none' stroke='rgba(255,193,7,0.15)' stroke-width='1.5'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  pointer-events: none;
-}
-
-/* 新年主题光晕背景 */
-[data-theme='lunar-new-year'] .homepage .bgGlow {
-  background: radial-gradient(ellipse at center top, rgba(229, 57, 53, 0.25) 0%, rgba(255, 193, 7, 0.15) 30%, transparent 70%);
-}
-
-/* 新年主题浮动元素颜色 */
-[data-theme='lunar-new-year'] .homepage .techOrb {
-  background: radial-gradient(circle, rgba(255, 236, 179, 0.5) 0%, rgba(255, 193, 7, 0.3) 40%, transparent 70%);
-  box-shadow:
-    0 0 40px rgba(255, 193, 7, 0.4),
-    0 0 80px rgba(229, 57, 53, 0.25);
-}
-
-/* 新年主题 HUD 装饰 - 金色 */
-[data-theme='lunar-new-year'] .homepage .hudTopLeft,
-[data-theme='lunar-new-year'] .homepage .hudTopRight,
-[data-theme='lunar-new-year'] .homepage .hudBottomLeft,
-[data-theme='lunar-new-year'] .homepage .hudBottomRight {
-  border-color: rgba(255, 193, 7, 0.5);
-}
-
-[data-theme='lunar-new-year'] .homepage .hudTopLeft::before,
-[data-theme='lunar-new-year'] .homepage .hudTopRight::before,
-[data-theme='lunar-new-year'] .homepage .hudBottomLeft::after,
-[data-theme='lunar-new-year'] .homepage .hudBottomRight::after {
-  background: linear-gradient(135deg, #ffecb3 0%, #ffc107 100%);
-}
-
-/* 新年主题链接样式 */
-[data-theme='lunar-new-year'] .homepage a {
-  color: #ffecb3;
-  text-shadow: 0 0 10px rgba(255, 193, 7, 0.4);
-}
-
-[data-theme='lunar-new-year'] .homepage a:hover {
-  color: #fff9c4;
-  text-shadow: 0 0 20px rgba(255, 193, 7, 0.7);
-}
-
-/* 新年主题滚动条样式 */
-[data-theme='lunar-new-year'] ::-webkit-scrollbar {
-  width: 10px;
-}
-
-[data-theme='lunar-new-year'] ::-webkit-scrollbar-track {
-  background: rgba(61, 18, 18, 0.6);
-}
-
-[data-theme='lunar-new-year'] ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #ffc107 0%, #e53935 100%);
-  border-radius: 5px;
-  border: 2px solid #3d1212;
-}
-
-[data-theme='lunar-new-year'] ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #ffd54f 0%, #ef5350 100%);
-}
-
-/* 新年主题选择样式 */
-[data-theme='lunar-new-year'] ::selection {
-  background: rgba(255, 193, 7, 0.4);
-  color: #ffecb3;
 }
 
 /* ==========================================================================

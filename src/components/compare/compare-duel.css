@@ -17,8 +17,7 @@
   overflow-x: clip;
 }
 
-[data-theme='dark'] .compare-page,
-[data-theme='lunar-new-year'] .compare-page {
+[data-theme='dark'] .compare-page {
   --accent-darken: 0%;
 }
 
