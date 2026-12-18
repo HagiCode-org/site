@@ -45,7 +45,7 @@ export default function HeroInfographic({ copy }: HeroInfographicProps) {
         <svg className={styles.rail} viewBox="0 0 1200 692" aria-hidden="true" focusable="false">
           <defs>
             <marker id="hero-loop-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-              <path d="M1 1 9 5 1 9z" fill="#8B93A7" />
+              <path d="M1 1 9 5 1 9z" className={styles.loopArrow} />
             </marker>
           </defs>
           {/* stems from the stations down to their nodes */}
@@ -60,14 +60,13 @@ export default function HeroInfographic({ copy }: HeroInfographicProps) {
             className={styles.loop}
             d="M1029 349C1029 482 457 482 457 353"
             fill="none"
-            stroke="#8B93A7"
             strokeWidth="2"
             strokeDasharray="3 7"
             strokeLinecap="round"
             markerEnd="url(#hero-loop-arrow)"
           />
           <g strokeWidth="3" fill="none" strokeLinecap="round">
-            <path d="M40 332H156" stroke="#3A4157" />
+            <path d="M40 332H156" className={styles.railStart} />
             <path d="M186 332H442" stroke="#2B8CC4" className={styles.glow1} />
             <path d="M472 332H728" stroke="#8B6CF0" className={styles.glow2} />
             <path d="M985 332H1014" stroke="#12A379" className={styles.glow3} />
@@ -81,7 +80,7 @@ export default function HeroInfographic({ copy }: HeroInfographicProps) {
             <path d="M761 332C790 332 780 360 800 360H932C952 360 942 332 985 332" stroke="#8B6CF0" />
             <path d="M761 332C790 332 780 388 800 388H932C952 388 942 332 985 332" stroke="#E05590" />
           </g>
-          <g strokeWidth="3" fill="#10141F">
+          <g className={styles.nodes} strokeWidth="3">
             <circle cx="171" cy="332" r="16" stroke="#2B8CC4" className={styles.glow1} />
             <circle cx="457" cy="332" r="16" stroke="#8B6CF0" className={styles.glow2} />
             <circle cx="743" cy="332" r="19" stroke="#12A379" className={styles.glowHero} />

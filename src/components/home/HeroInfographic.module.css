@@ -1,4 +1,6 @@
-/* Hero infographic: dark-glass card, "Diagonal drive" composition.
+/* Hero infographic: "Diagonal drive" composition, drawn in two themes. Light is the site default (:root); dark
+   re-tokens the same card under [data-theme='dark']. Station colours (--c) are shared; text tints, glass, lattice,
+   node fills and glow strength are what change.
    Below 1080px the four stations stack as cards and the rail drawing is dropped (same DOM, same text).
    From 1080px up the card keeps its 1200 x 692 design grid and scales with its container:
    every length is a multiple of --u (container width / 1200). */
@@ -12,14 +14,23 @@
 
 .canvas {
   --u: calc(100cqw / 1200);
-  --bg: #0b0e17;
-  --bg-2: #10141f;
-  --glass: rgb(255 255 255 / 0.05);
-  --glass-line: 1px solid rgb(255 255 255 / 0.12);
-  --ink: #edf1fa;
-  --ink-muted: #8b93a7;
+  /* light (default) */
+  --bg: #f6f9fd;
+  --bg-2: #ffffff;
+  --glass: rgb(255 255 255 / 0.82);
+  --glass-line: 1px solid rgb(15 23 42 / 0.1);
+  --ink: #0f172a;
+  --ink-muted: #475569;
   --accent: #2b8cc4;
-  --de-emphasis: #3a4157;
+  --de-emphasis: #b3bccd;
+  --lattice: rgb(15 23 42 / 0.1);
+  --tag-bg: rgb(15 23 42 / 0.04);
+  --tag-line: rgb(15 23 42 / 0.14);
+  --aurora-o: 0.75;
+  --glow: 0.22;
+  --glow-hero: 0.3;
+  /* station colours read as text on a light card only after they are pulled toward the ink */
+  --kicker-mix: 62%;
 
   position: relative;
   display: grid;
@@ -28,10 +39,27 @@
   overflow: hidden;
   color: var(--ink);
   background: var(--bg);
-  border: 1px solid var(--hero-panel-border, rgb(255 255 255 / 0.12));
+  border: 1px solid var(--hero-panel-border, rgb(15 23 42 / 0.12));
   border-radius: 1.25rem;
   box-shadow: var(--hero-shadow, 0 22px 64px rgb(15 23 42 / 0.1));
   font-family: var(--font-body);
+}
+
+[data-theme='dark'] .canvas {
+  --bg: #0b0e17;
+  --bg-2: #10141f;
+  --glass: rgb(255 255 255 / 0.05);
+  --glass-line: 1px solid rgb(255 255 255 / 0.12);
+  --ink: #edf1fa;
+  --ink-muted: #8b93a7;
+  --de-emphasis: #3a4157;
+  --lattice: rgb(255 255 255 / 0.1);
+  --tag-bg: rgb(255 255 255 / 0.04);
+  --tag-line: rgb(255 255 255 / 0.16);
+  --aurora-o: 1;
+  --glow: 0.55;
+  --glow-hero: 0.6;
+  --kicker-mix: 100%;
 }
 
 .canvas *,
@@ -45,6 +73,7 @@
   position: absolute;
   border-radius: 50%;
   filter: blur(60px);
+  opacity: var(--aurora-o);
   pointer-events: none;
 }
 
@@ -76,7 +105,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: radial-gradient(rgb(255 255 255 / 0.1) 1px, transparent 1.4px);
+  background-image: radial-gradient(var(--lattice) 1px, transparent 1.4px);
   background-size: 28px 28px;
 }
 
@@ -112,7 +141,7 @@
   font: 500 0.78rem/1 var(--font-code);
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  color: var(--c);
+  color: color-mix(in srgb, var(--c) var(--kicker-mix), var(--ink));
 }
 
 .stationTitle {
@@ -143,8 +172,8 @@
   padding: 0.38rem 0.55rem;
   font: 500 0.78rem/1 var(--font-code);
   color: var(--ink);
-  background: rgb(255 255 255 / 0.04);
-  border: 1px solid rgb(255 255 255 / 0.16);
+  background: var(--tag-bg);
+  border: 1px solid var(--tag-line);
   border-radius: 0.5rem;
 }
 
@@ -191,12 +220,29 @@
 }
 
 /* glow filters (applied to SVG strokes) */
-.glow1 { filter: drop-shadow(0 0 8px rgb(43 140 196 / 0.55)); }
-.glow2 { filter: drop-shadow(0 0 8px rgb(139 108 240 / 0.55)); }
-.glow3 { filter: drop-shadow(0 0 8px rgb(18 163 121 / 0.55)); }
-.glow4 { filter: drop-shadow(0 0 8px rgb(191 122 32 / 0.55)); }
-.glowHero { filter: drop-shadow(0 0 12px rgb(18 163 121 / 0.6)) drop-shadow(0 0 40px rgb(18 163 121 / 0.35)); }
-.fan { filter: drop-shadow(0 0 12px rgb(18 163 121 / 0.6)) drop-shadow(0 0 40px rgb(18 163 121 / 0.35)); }
+.glow1 { filter: drop-shadow(0 0 8px rgb(43 140 196 / var(--glow))); }
+.glow2 { filter: drop-shadow(0 0 8px rgb(139 108 240 / var(--glow))); }
+.glow3 { filter: drop-shadow(0 0 8px rgb(18 163 121 / var(--glow))); }
+.glow4 { filter: drop-shadow(0 0 8px rgb(191 122 32 / var(--glow))); }
+.glowHero { filter: drop-shadow(0 0 12px rgb(18 163 121 / var(--glow-hero))) drop-shadow(0 0 40px rgb(18 163 121 / calc(var(--glow-hero) * 0.58))); }
+.fan { filter: drop-shadow(0 0 12px rgb(18 163 121 / var(--glow-hero))) drop-shadow(0 0 40px rgb(18 163 121 / calc(var(--glow-hero) * 0.58))); }
+
+/* SVG parts that must follow the theme: presentation attributes cannot carry var(), so they are classes */
+.nodes circle {
+  fill: var(--bg-2);
+}
+
+.railStart {
+  stroke: var(--de-emphasis);
+}
+
+.loop {
+  stroke: var(--ink-muted);
+}
+
+.loopArrow {
+  fill: var(--ink-muted);
+}
 
 .nodeNum text {
   font: 500 15px/1 var(--font-code);
