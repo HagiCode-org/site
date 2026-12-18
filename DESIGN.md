@@ -139,7 +139,7 @@ The palette is a directed technical spectrum: electric blue moves into cyan and 
 
 **The Signal Gradient Rule.** Blue, cyan, and green may travel together in directional gradients for action surfaces, hero accents, and selected highlights. The gradient belongs to controlled focal points only. It does not become the page background, the text system, or the default fill for every component.
 
-**The Seasonal Override Rule.** Alternative themes, such as Lunar New Year, may swap the hue family. They must preserve contrast, hierarchy, and interaction semantics. A seasonal theme is a color remap, not a new interface language.
+**The Seasonal Override Rule.** Alternative themes may swap the hue family. They must preserve contrast, hierarchy, and interaction semantics. A seasonal theme is a color remap, not a new interface language.
 
 ## 3. Typography
 
