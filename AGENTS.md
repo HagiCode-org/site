@@ -34,7 +34,7 @@ pnpm run check:registry
 pnpm run test:registry
 ```
 
-Requires Node.js 24+ (`engines` in `package.json`). `pnpm run build` also runs `sync:about-snapshot` before the Astro build, and `seo:audit` and `verify:ga` after it.
+Requires Node.js 24+ (`engines` in `package.json`). `pnpm run build` runs `sync:homepage-stats` before the Astro build, and `seo:audit` and `verify:ga` after it. The About page data (`src/data/about.snapshot.json`) is bundled and refreshed in the browser; builds never fetch it from Index.
 
 ## Key Paths
 

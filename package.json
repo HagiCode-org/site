@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "pnpm run prepare:i18n && astro dev --host 0.0.0.0 --port ${PORT_WEBSITE:-31264}",
     "start": "pnpm run prepare:i18n && astro dev --host 0.0.0.0",
-    "build": "export NODE_OPTIONS=\"${NODE_OPTIONS:-} --max-old-space-size=8192\"; export NODE_ENV=\"${NODE_ENV:-production}\"; pnpm run prepare:i18n && pnpm run sync:about-snapshot && pnpm run sync:homepage-stats && astro build && pnpm run seo:audit && pnpm run verify:ga",
+    "build": "export NODE_OPTIONS=\"${NODE_OPTIONS:-} --max-old-space-size=8192\"; export NODE_ENV=\"${NODE_ENV:-production}\"; pnpm run prepare:i18n && pnpm run sync:homepage-stats && astro build && pnpm run seo:audit && pnpm run verify:ga",
     "preview": "astro preview --port ${PORT_WEBSITE:-31264}",
     "astro": "astro",
     "i18n:audit": "hagi18n audit --config hagi18n.yaml",
@@ -19,7 +19,6 @@
     "i18n:generate": "node scripts/generate-i18n-resources.mjs",
     "prepare:i18n": "pnpm run i18n:generate",
     "i18n:check": "pnpm run i18n:audit && pnpm run i18n:doctor && pnpm run prepare:i18n && node scripts/generate-i18n-resources.mjs --check",
-    "sync:about-snapshot": "node ./scripts/fetch-about-snapshot.mjs",
     "sync:homepage-stats": "node ./scripts/fetch-homepage-stats.mjs",
     "import:r2-images": "node scripts/import-r2-images.mjs",
     "seo:audit": "node scripts/seo-audit.mjs",

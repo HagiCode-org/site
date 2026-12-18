@@ -27,8 +27,7 @@ RUN pnpm install --frozen-lockfile
 COPY . .
 # 构建命令来自 package.json 的脚本名,默认 build; 项目需要别的(如 build:nd)时用 --build-arg 或 Coolify 的构建参数覆盖。
 ARG BUILD_SCRIPT=build
-# 构建开头会从 https://index.hagicode.com 拉取快照(about.json / tips-*.json),网络抖动时会以 "fetch failed" 失败。
-# 快照步骤在构建最前面,失败很快,所以整轮重试的成本很低;真正的代码错误会重试同样次数后才失败。
+# 构建不再访问 index.hagicode.com;重试用来应对依赖安装或统计抓取的网络抖动,真正的代码错误会重试同样次数后才失败。
 ARG BUILD_ATTEMPTS=3
 RUN i=1; while [ "$i" -le "$BUILD_ATTEMPTS" ]; do \
       pnpm run "$BUILD_SCRIPT" && exit 0; \
