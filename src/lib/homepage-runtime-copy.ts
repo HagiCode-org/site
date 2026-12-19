@@ -39,6 +39,8 @@ export interface HomepageHeroCopy {
     desktopApp: string
     learnMore: string
   }
+  /** One line that says which install path fits which platform, shown under the install dock. */
+  installHint: string
   windowsStoreLabel: string
   windowsStoreAriaLabel: string
   ctaGroupLabel: string
@@ -136,6 +138,7 @@ export function getHomepageHeroCopy(locale: SiteLocale): HomepageHeroCopy {
       desktopApp: requireLocaleResourceString(resolvedLocale, 'home', 'hero.buttons.desktopApp'),
       learnMore: requireLocaleResourceString(resolvedLocale, 'home', 'hero.buttons.learnMore'),
     },
+    installHint: requireLocaleResourceString(resolvedLocale, 'home', 'hero.installHint'),
     windowsStoreLabel: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.hero.windowsStoreLabel'),
     windowsStoreAriaLabel: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.hero.windowsStoreAriaLabel'),
     ctaGroupLabel: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.hero.ctaGroupLabel'),

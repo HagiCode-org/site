@@ -9,6 +9,7 @@ import ProofStrip from '@/components/home/ProofStrip.astro';
 import UseCasesSection from '@/components/home/UseCasesSection.astro';
 import CapabilitiesSection from '@/components/home/CapabilitiesSection.astro';
 import FaqSection from '@/components/home/FaqSection.astro';
+import FinalCtaSection from '@/components/home/FinalCtaSection.astro';
 import CompareArena from '@/components/compare/CompareArena.astro';
 import PromotoBanner from '@hagicode/hagilight-core/PromotoBanner';
 import SiteFooter from '@/components/SiteFooter.astro';
@@ -35,6 +36,7 @@ import {
   buildFaqStructuredData,
   getHomepageCapabilitiesCopy,
   getHomepageFaqCopy,
+  getHomepageFinalCtaCopy,
   getHomepageProofCopy,
   getHomepageUseCasesCopy,
 } from '@/lib/homepage-extra-copy';
@@ -58,6 +60,7 @@ const proofCopy = getHomepageProofCopy(locale);
 const useCasesCopy = getHomepageUseCasesCopy(locale);
 const capabilitiesCopy = getHomepageCapabilitiesCopy(locale);
 const faqCopy = getHomepageFaqCopy(locale);
+const finalCtaCopy = getHomepageFinalCtaCopy(locale);
 const canonicalUrl = getAbsoluteSiteUrl('/', locale, siteBase);
 const SKIP_TO_CONTENT_LABELS: Record<string, string> = {
   'en-US': 'Skip to main content',
@@ -192,16 +195,16 @@ const socialImageAlt = showcaseAlt('commandWall');
           featuredVideos: pageCopy.featuredHomepageVideos,
         }}
       />
-      <ProofStrip copy={proofCopy} />
       <ShowcaseSection copy={showcaseCopy} images={showcaseImages} client:visible />
-      <UseCasesSection copy={useCasesCopy} />
-      <CompareArena locale={locale} />
       <FeaturesShowcase
         copy={featuresCopy}
         cliProfiles={cliProfiles}
         client:visible
       />
       <CapabilitiesSection copy={capabilitiesCopy} captures={capabilityCaptures} />
+      <UseCasesSection copy={useCasesCopy} />
+      <CompareArena locale={locale} />
+      <ProofStrip copy={proofCopy} />
       <WorkflowStepsSection copy={workflowStepsCopy} />
       <VideoShowcase
         eyebrow={pageCopy.supportingSection.eyebrow}
@@ -211,6 +214,7 @@ const socialImageAlt = showcaseAlt('commandWall');
         supportingVideos={pageCopy.supportingHomepageVideos}
       />
       <FaqSection copy={faqCopy} />
+      <FinalCtaSection copy={finalCtaCopy} />
     </main>
 
     <PromotoBanner locale={locale} />

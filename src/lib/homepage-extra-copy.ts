@@ -162,3 +162,21 @@ export function buildFaqStructuredData(copy: HomepageFaqCopy) {
     })),
   }
 }
+
+export interface HomepageFinalCtaCopy {
+  title: string
+  description: string
+  primary: { label: string; href: string }
+  docs: { label: string; href: string }
+}
+
+/** Closing call to action after the FAQ: the same install path as the hero, once more for visitors who read this far. */
+export function getHomepageFinalCtaCopy(localeInput: LocaleInput): HomepageFinalCtaCopy {
+  const locale = resolveSiteLocale(localeInput)
+  return {
+    title: getHomeString(locale, 'finalCta.title'),
+    description: getHomeString(locale, 'finalCta.description'),
+    primary: { label: getHomeString(locale, 'hero.buttons.desktopApp'), href: getLinkWithLocale('desktop', locale) },
+    docs: { label: getHomeString(locale, 'hero.buttons.learnMore'), href: getLinkWithLocale('productOverview', locale) },
+  }
+}

@@ -1000,3 +1000,11 @@
     transform: none;
   }
 }
+
+.installHint {
+  margin: 0.75rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--hero-muted);
+  text-wrap: balance;
+}

@@ -220,6 +220,8 @@ export default function HeroSection({
                   </a>
                 </div>
               </div>
+
+              <p className={styles.installHint}>{copy.installHint}</p>
             </div>
           </div>
 

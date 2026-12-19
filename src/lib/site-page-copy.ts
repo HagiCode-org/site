@@ -22,51 +22,51 @@ function resolveSitePageCopy<T>(locale: SiteLocale, catalog: LocalizedSitePageCo
 
 const homePageSeoCopy: LocalizedSitePageCopy<{ title: string; description: string }> = {
   'en-US': {
-    title: 'HagiCode - Proposal-Driven AI Coding Workspace',
+    title: 'HagiCode - AI Coding Workspace for Running Agents in Parallel',
     description:
-      'Turn AI coding from chat into reviewable proposals. Align on a plan, execute with Claude Code, Codex, GitHub Copilot and more, then archive what you learned as team knowledge. Get it on Microsoft Store.',
+      'Dispatch several AI coding agents at once, follow every session in Command View, answer only what needs you, then accept and commit with Super Commit. Works with Claude Code, Codex, GitHub Copilot and more. Get it on Microsoft Store.',
   },
   'zh-CN': {
-    title: 'HagiCode - 提案驱动的 AI 编码工作台',
-    description: '把 AI 编码从聊天变成可审阅、可复用的提案流程：先对齐方案，再用 Claude Code、Codex、GitHub Copilot 等 Agent 执行，完成后沉淀为团队知识。可通过 Microsoft Store 获取。',
+    title: 'HagiCode - 并行指挥多个 Agent 的 AI 编码工作台',
+    description: '同时派出多个 AI 编码 Agent，在指挥视图里一眼看全局，只回答真正需要你的问题，再用 Super Commit 验收并提交。沿用 Claude Code、Codex、GitHub Copilot 等你已有的 Agent CLI。可通过 Microsoft Store 获取。',
   },
   'zh-Hant': {
-    title: 'HagiCode - 提案驅動的 AI 編碼工作台',
-    description: '把 AI 編碼從聊天變成可審閱、可重複使用的提案流程：先對齊方案，再用 Claude Code、Codex、GitHub Copilot 等 Agent 執行，完成後沉澱為團隊知識。可透過 Microsoft Store 取得。',
+    title: 'HagiCode - 平行指揮多個 Agent 的 AI 編碼工作台',
+    description: '同時派出多個 AI 編碼 Agent，在指揮視圖裡一眼看全局，只回答真正需要你的問題，再用 Super Commit 驗收並提交。沿用 Claude Code、Codex、GitHub Copilot 等你已有的 Agent CLI。可透過 Microsoft Store 取得。',
   },
   'ja-JP': {
-    title: 'HagiCode - 提案駆動の AI コーディングワークスペース',
+    title: 'HagiCode - 複数のエージェントを並行して動かす AI コーディングワークスペース',
     description:
-      'AI コーディングをチャットから、レビューできる提案フローへ。方針をそろえ、Claude Code・Codex・GitHub Copilot などで実行し、得られた知見をチームの資産に。Microsoft Store から入手できます。',
+      '複数の AI コーディングエージェントを同時に走らせ、コマンドビューで全セッションを一望し、判断が必要なものだけに答えて、Super Commit で確認・コミット。Claude Code・Codex・GitHub Copilot などの既存 Agent CLI をそのまま使えます。Microsoft Store から入手できます。',
   },
   'ko-KR': {
-    title: 'HagiCode - 제안 중심 AI 코딩 워크스페이스',
+    title: 'HagiCode - 여러 에이전트를 병렬로 돌리는 AI 코딩 워크스페이스',
     description:
-      'AI 코딩을 채팅에서 검토 가능한 제안 흐름으로. 방향을 맞추고 Claude Code, Codex, GitHub Copilot 등으로 실행한 뒤, 얻은 경험을 팀 지식으로 남기세요. Microsoft Store에서 받을 수 있습니다.',
+      '여러 AI 코딩 에이전트를 동시에 보내고, 커맨드 뷰에서 모든 세션을 한눈에 보며, 필요한 질문에만 답한 뒤 Super Commit으로 검수하고 커밋하세요. Claude Code, Codex, GitHub Copilot 등 쓰던 Agent CLI를 그대로 사용합니다. Microsoft Store에서 받을 수 있습니다.',
   },
   'de-DE': {
-    title: 'HagiCode - Vorschlagsbasierter KI-Coding-Workspace',
+    title: 'HagiCode - KI-Coding-Workspace für parallel laufende Agents',
     description:
-      'KI-Coding vom Chat zu prüfbaren Vorschlägen: Plan abstimmen, mit Claude Code, Codex, GitHub Copilot und mehr umsetzen und das Gelernte als Teamwissen archivieren. Erhältlich im Microsoft Store.',
+      'Mehrere KI-Coding-Agents gleichzeitig losschicken, alle Sitzungen in der Befehlsansicht im Blick behalten, nur die nötigen Fragen beantworten und mit Super Commit abnehmen und committen. Funktioniert mit Claude Code, Codex, GitHub Copilot und mehr. Erhältlich im Microsoft Store.',
   },
   'fr-FR': {
-    title: 'HagiCode - Espace de codage IA piloté par propositions',
+    title: 'HagiCode - Espace de codage IA pour piloter des agents en parallèle',
     description:
-      "Du chat à des propositions vérifiables : alignez le plan, exécutez avec Claude Code, Codex, GitHub Copilot et plus, puis archivez l'expérience en connaissance d'équipe. Disponible sur le Microsoft Store.",
+      "Lancez plusieurs agents de codage IA à la fois, suivez chaque session dans la Vue Commande, ne répondez qu'aux questions qui vous concernent, puis validez et commitez avec Super Commit. Compatible avec Claude Code, Codex, GitHub Copilot et plus. Disponible sur le Microsoft Store.",
   },
   'es-ES': {
-    title: 'HagiCode - Espacio de programación con IA basado en propuestas',
+    title: 'HagiCode - Espacio de programación con IA para agentes en paralelo',
     description:
-      'Del chat a propuestas revisables: acuerda el plan, ejecútalo con Claude Code, Codex, GitHub Copilot y más, y archiva lo aprendido como conocimiento del equipo. Disponible en Microsoft Store.',
+      'Lanza varios agentes de programación con IA a la vez, sigue cada sesión en la Vista de comando, responde solo lo que te necesita y acepta y confirma con Super Commit. Funciona con Claude Code, Codex, GitHub Copilot y más. Disponible en Microsoft Store.',
   },
   'pt-BR': {
-    title: 'HagiCode - Espaço de programação com IA orientado a propostas',
+    title: 'HagiCode - Espaço de programação com IA para agentes em paralelo',
     description:
-      'Do chat para propostas revisáveis: alinhe o plano, execute com Claude Code, Codex, GitHub Copilot e mais, e arquive o aprendizado como conhecimento da equipe. Disponível na Microsoft Store.',
+      'Dispare vários agentes de programação com IA ao mesmo tempo, acompanhe cada sessão na Visualização de comando, responda só ao que precisa de você e aceite e faça o commit com o Super Commit. Funciona com Claude Code, Codex, GitHub Copilot e mais. Disponível na Microsoft Store.',
   },
   'ru-RU': {
-    title: 'HagiCode - ИИ-среда для кодинга на основе предложений',
-    description: 'От чата к проверяемым предложениям: согласуйте план, выполните его с Claude Code, Codex, GitHub Copilot и другими, а опыт сохраните как знания команды. Доступно в Microsoft Store.',
+    title: 'HagiCode - ИИ-среда для кодинга с параллельными агентами',
+    description: 'Запускайте несколько ИИ-агентов для кодинга одновременно, следите за всеми сессиями в виде «Командование», отвечайте только на нужные вопросы, а затем принимайте и коммитьте через Super Commit. Работает с Claude Code, Codex, GitHub Copilot и другими. Доступно в Microsoft Store.',
   },
 }
 
