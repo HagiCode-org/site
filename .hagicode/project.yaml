@@ -1,2 +1,3 @@
 skillKits:
 - marketing
+- hagicode-extend: { workflow: local-hub-source }
