@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["_astro/consent-gate.BHuP-fDM.js","_astro/rolldown-runtime.DoHqwKmD.js","_astro/root-transit-marker.BgXmg9-1.js"])))=>i.map(i=>d[i]);
+import{r as e}from"./analytics-events._fZd6lnn.js";import{t}from"./preload-helper.C_TS3VOc.js";e(),document.querySelector(`script[data-hagilight-analytics]`)&&t(()=>import(`./consent-gate.BHuP-fDM.js`).then(e=>e.t).then(e=>e.mountConsentGate()),__vite__mapDeps([0,1,2]));
