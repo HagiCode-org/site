@@ -1,3 +1,6 @@
 skillKits:
 - marketing
 - hagicode-extend: { workflow: local-hub-source }
+- localization
+- design-languages
+- writer
