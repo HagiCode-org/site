@@ -38,6 +38,16 @@ Do not make HagiCode look like a generic AI SaaS landing page built from soft cr
 
 Real product screenshots and the docs site (`repos/docs`) are the citable evidence. Do not fabricate customers, testimonials, benchmarks, usage metrics, pricing, or licensing claims; if proof is missing, leave it out rather than inventing it.
 
+## Terminology
+
+Use one name per concept on the homepage and let metaphors appear only as a one-off headline, never as the name of the thing.
+
+- **Command View** (zh-CN 指挥视图): the screen that shows all sessions as live tiles. Not "the wall", "the board" or "the matrix" in body copy.
+- **Session** (zh-CN 会话): one running Agent task. Not "lane" or "thread" in body copy.
+- **Agent CLI**: the tool the visitor already uses (Claude Code, Codex, GitHub Copilot, ...). **Agent** alone means the running worker.
+- **Super Commit**, **MonoSpecs**, **Vault**, **Backlog**: product names, never translated or paraphrased.
+- **Install**: the verb of every top-of-page call to action. "Get started" and "Learn more" are not used for buttons; a secondary link names its destination ("Read the product overview").
+
 ## Design Principles
 
 - Show systems, not slogans.
