@@ -4,9 +4,10 @@ hero:
   storeRecommended: "Automatische Updates"
   storeNote: Abonnieren Sie über den Microsoft Store, um immer auf dem neuesten Stand zu bleiben.
   ctaButton: Jetzt starten
+  installHint: "Windows: Microsoft Store oder Desktop. macOS und Linux: Desktop."
   buttons:
     desktopApp: Desktop-App installieren
-    learnMore: Mehr erfahren
+    learnMore: "Produktübersicht lesen"
   techStack:
     poweredBy: Ermöglicht durch
   qqGroup:
@@ -35,7 +36,7 @@ features:
     title: "Gemacht für echte Entwicklungsarbeit"
     subtitle: "Agents arbeiten parallel, die Command View zeigt alles auf einen Blick, MonoSpecs legt den Umfang fest, und Vorschläge sichern Änderungen ab, wenn es nötig ist"
   convenient:
-    title: Effizient
+    title: "Viele Agents, keiner wartet"
     subtitle: "Mehrere Agents arbeiten gleichzeitig, in der Command View beantworten Sie nur, was Sie brauchen"
     traditional: "Eins nach dem anderen, in der Schlange"
     multiThread: "Nebeneinander, keiner wartet auf den anderen"
@@ -82,7 +83,7 @@ features:
         compare: "Vollständigen Vergleich lesen"
       more: Außerdem unterstützt
   workspace:
-    title: Arbeitsbereich
+    title: "Alles rund um die Änderung in einem Projekt"
     subtitle: Repositories, Unterlagen, Skills und Commits in einem Projekt
     description: "Alles rund um die Änderung bleibt an einem Ort: MonoSpecs behandelt mehrere Repositories als ein Projekt, Vault holt Material von außerhalb herein, Skills bündelt, was Ihre Agents können, und Super Commit macht aus dem Ergebnis saubere Commits."
     items:
@@ -242,3 +243,6 @@ faq:
     data:
       q: "Welche Daten erhebt HagiCode?"
       a: "Die Datenschutzerklärung nennt die Datenkategorien für hagicode.com und seine Subdomains sowie die Aufbewahrungsdauer. Anfragen an ein Modell unterliegen den Bedingungen der von Ihnen gewählten Agent-CLI und des Anbieters."
+finalCta:
+  title: "Bereit, mehrere Agents gleichzeitig laufen zu lassen?"
+  description: "HagiCode installieren, den vorhandenen Agent CLI mitbringen und die ersten Sitzungen losschicken."

@@ -4,9 +4,10 @@ hero:
   storeRecommended: "自動更新"
   storeNote: Microsoft Store から購読して、常に最新バージョンを保てます。
   ctaButton: 使い始める
+  installHint: "Windows は Microsoft Store またはデスクトップ、macOS と Linux はデスクトップ版。"
   buttons:
     desktopApp: デスクトップアプリをインストール
-    learnMore: 詳しく見る
+    learnMore: "製品概要を読む"
   techStack:
     poweredBy: 提供元
   qqGroup:
@@ -35,7 +36,7 @@ features:
     title: "実際の開発のために"
     subtitle: "複数 Agent が並列で動き、Command View で全体を一目で把握し、MonoSpecs で範囲をそろえ、必要なときは提案で変更を確認します"
   convenient:
-    title: 効率的
+    title: "複数のエージェントが、待たずに並行"
     subtitle: "複数の Agent が同時に動き、答えるべき質問だけ Command View で答える"
     traditional: "1 つずつ順番待ち"
     multiThread: "並走して、互いに待たない"
@@ -82,7 +83,7 @@ features:
         compare: "比較記事を読む"
       more: このほかに対応
   workspace:
-    title: ワークスペース
+    title: "変更まわりのすべてを、ひとつのプロジェクトに"
     subtitle: リポジトリ、資料、スキル、コミットを 1 つのプロジェクトに
     description: 変更のまわりにあるものを同じ場所にまとめます。MonoSpecs は複数のリポジトリを 1 つのプロジェクトとして扱い、Vault はリポジトリ外の資料を取り込み、Skills は Agent が使える能力を一覧にし、Super Commit は変更をきれいなコミットに整理します。
     items:
@@ -242,3 +243,6 @@ faq:
     data:
       q: "HagiCode はどんなデータを収集しますか？"
       a: "プライバシーポリシーに、hagicode.com とそのサブドメインで扱うデータの種類と保持期間を記載しています。モデルへのリクエストは、選んだ Agent CLI と提供元の規約に従って処理されます。"
+finalCta:
+  title: "複数のエージェントを同時に動かしてみませんか？"
+  description: "HagiCode をインストールし、いつもの Agent CLI をそのまま使って、最初のセッションを走らせましょう。"

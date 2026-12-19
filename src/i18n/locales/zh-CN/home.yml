@@ -4,9 +4,10 @@ hero:
   storeRecommended: "自动更新"
   storeNote: 从 Microsoft Store 可以订阅最新版本，保持最新。
   ctaButton: 立即开始
+  installHint: "Windows 可用 Microsoft Store 或桌面端，macOS 和 Linux 用桌面端。"
   buttons:
     desktopApp: 立即安装桌面应用
-    learnMore: 了解更多
+    learnMore: "阅读产品概览"
   techStack:
     poweredBy: 技术驱动
   qqGroup:
@@ -35,15 +36,15 @@ features:
     title: "为真实开发工作而生"
     subtitle: "多 Agent 并行推进，指挥视图一眼看全局，MonoSpecs 统一多仓库范围，提案按需把关"
   convenient:
-    title: 高效
+    title: "多个 Agent，互不等待"
     subtitle: "多个 Agent 同时开工，在指挥视图里只回答该回答的"
     traditional: "一个接一个排队"
     multiThread: "并排推进，互不等待"
-    description: "Claude Code、Codex、GitHub Copilot、OpenCode、Hermes 等受支持的 Agent CLI 都能同时运行多个实例。修复、评审、文档各占一条车道，Agent 的提问汇到指挥视图，某个结果慢了，也不会拖住其余工作。"
+    description: "Claude Code、Codex、GitHub Copilot、OpenCode、Hermes 等受支持的 Agent CLI 都能同时运行多个实例。修复、评审、文档各占一个会话，Agent 的提问汇到指挥视图，某个结果慢了，也不会拖住其余工作。"
     agentMatrix:
       title: 并行执行矩阵
       badge: "示例编排"
-      status: "示意：每条车道都在推进，互不阻塞"
+      status: "示意：每个会话都在推进，互不阻塞"
       agents:
         claude:
           name: Claude Code
@@ -82,7 +83,7 @@ features:
         compare: "阅读完整对比"
       more: 另外还支持
   workspace:
-    title: 工作台
+    title: "改动周围的一切，收进一个项目"
     subtitle: 仓库、资料、技能与提交，收进同一个项目
     description: 围绕改动的东西留在同一个地方：MonoSpecs 把多个仓库当作一个项目，Vault 带入仓库之外的资料，Skills 汇集 Agent 能用的技能，Super Commit 把结果整理成清晰的提交。
     items:
@@ -199,7 +200,7 @@ useCases:
       description: "MonoSpecs 把多个仓库当作一个项目，Super Commit 把每处改动按 Conventional Commits 提交到正确的仓库。"
     away:
       title: "你不在时，工作继续"
-      description: "计划任务和 Backlog 让 Agent 通宵工作。第二天早上，一块墙告诉你哪些完成了、哪些需要你。"
+      description: "计划任务和 Backlog 让 Agent 通宵工作。第二天早上，指挥视图告诉你哪些完成了、哪些需要你。"
 capabilities:
   title: "让许多 Agent 保持可控的几样东西"
   description: "三个功能，让并行会话成为你每天都能用的工作方式。"
@@ -238,7 +239,10 @@ faq:
       a: "不必。小任务直接交给 Agent。提案只是大型或跨仓库改动时可选的把关环节。"
     chat:
       q: "它与和编码 Agent 聊天有什么不同？"
-      a: "聊天只有一条线程。HagiCode 是它之上的一层：派发多个会话，在一块墙上查看，只回答需要你的问题，再用 Super Commit 验收并提交。"
+      a: "聊天只有一条线程。HagiCode 是它之上的一层：派发多个会话，在指挥视图里查看，只回答需要你的问题，再用 Super Commit 验收并提交。"
     data:
       q: "HagiCode 会收集哪些数据？"
       a: "隐私政策列出了 hagicode.com 及其子域名涉及的数据类别和保存期限。向模型发出的请求，按你所选 Agent CLI 和服务商的条款处理。"
+finalCta:
+  title: "准备好同时跑多个 Agent 了吗？"
+  description: "安装 HagiCode，沿用你已有的 Agent CLI，派出第一批会话。"

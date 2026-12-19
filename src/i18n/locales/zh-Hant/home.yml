@@ -4,9 +4,10 @@ hero:
   storeRecommended: "自動更新"
   storeNote: 從 Microsoft Store 可以訂閱最新版本，保持最新。
   ctaButton: 立即開始
+  installHint: "Windows 可用 Microsoft Store 或桌面端，macOS 與 Linux 使用桌面端。"
   buttons:
     desktopApp: 立即安裝桌面應用
-    learnMore: 了解更多
+    learnMore: "閱讀產品概覽"
   techStack:
     poweredBy: 技術驅動
   qqGroup:
@@ -35,7 +36,7 @@ features:
     title: "為真實開發工作而生"
     subtitle: "多 Agent 並行推進，指揮檢視一眼看全局，MonoSpecs 統一多儲存庫範圍，提案按需把關"
   convenient:
-    title: 高效
+    title: "多個 Agent，互不等待"
     subtitle: "多個 Agent 同時開工，在指揮檢視裡只回答該回答的"
     traditional: "一個接一個排隊"
     multiThread: "並排推進，互不等待"
@@ -82,7 +83,7 @@ features:
         compare: "閱讀完整對比"
       more: 另外也支援
   workspace:
-    title: 工作台
+    title: "改動周圍的一切，收進一個專案"
     subtitle: 儲存庫、資料、技能與提交，收進同一個專案
     description: 圍繞改動的東西留在同一個地方：MonoSpecs 把多個儲存庫當作一個專案，Vault 帶入儲存庫之外的資料，Skills 匯集 Agent 能用的技能，Super Commit 把結果整理成清晰的提交。
     items:
@@ -242,3 +243,6 @@ faq:
     data:
       q: "HagiCode 會收集哪些資料？"
       a: "隱私權政策列出了 hagicode.com 及其子網域涉及的資料類別與保存期限。向模型發出的請求，依你所選 Agent CLI 與服務商的條款處理。"
+finalCta:
+  title: "準備好同時跑多個 Agent 了嗎？"
+  description: "安裝 HagiCode，沿用你已有的 Agent CLI，派出第一批會話。"

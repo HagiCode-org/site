@@ -4,9 +4,10 @@ hero:
   storeRecommended: "자동 업데이트"
   storeNote: Microsoft Store에서 구독하면 항상 최신 버전을 유지할 수 있습니다.
   ctaButton: 시작하기
+  installHint: "Windows는 Microsoft Store 또는 데스크톱, macOS와 Linux는 데스크톱 앱."
   buttons:
     desktopApp: 데스크톱 앱 설치
-    learnMore: 더 알아보기
+    learnMore: "제품 개요 읽기"
   techStack:
     poweredBy: 기술 기반
   qqGroup:
@@ -35,7 +36,7 @@ features:
     title: "실제 개발 작업을 위해"
     subtitle: "여러 Agent가 병렬로 일하고, Command View로 한눈에 보고, MonoSpecs로 범위를 맞추며, 필요할 때 제안으로 변경을 확인합니다"
   convenient:
-    title: 고효율
+    title: "여러 에이전트, 서로 기다리지 않게"
     subtitle: "여러 Agent가 동시에 일하고, Command View에서는 답해야 할 질문에만 답합니다"
     traditional: "하나씩 줄 서서 대기"
     multiThread: "나란히 진행, 서로 기다리지 않음"
@@ -82,7 +83,7 @@ features:
         compare: "전체 비교 읽기"
       more: 그 밖의 지원
   workspace:
-    title: 워크스페이스
+    title: "변경과 관련된 모든 것을 한 프로젝트에"
     subtitle: 저장소, 자료, 스킬, 커밋을 하나의 프로젝트에
     description: 변경을 둘러싼 것들을 한곳에 둡니다. MonoSpecs는 여러 저장소를 하나의 프로젝트로 다루고, Vault는 저장소 밖의 자료를 가져오며, Skills는 Agent가 쓸 수 있는 능력을 모으고, Super Commit은 결과를 깔끔한 커밋으로 정리합니다.
     items:
@@ -242,3 +243,6 @@ faq:
     data:
       q: "HagiCode는 어떤 데이터를 수집하나요?"
       a: "개인정보 처리방침에 hagicode.com과 하위 도메인에서 다루는 데이터 범주와 보관 기간이 나와 있습니다. 모델로 가는 요청은 선택한 Agent CLI와 제공자의 약관에 따라 처리됩니다."
+finalCta:
+  title: "여러 에이전트를 동시에 돌려볼 준비가 되셨나요?"
+  description: "HagiCode를 설치하고, 쓰던 Agent CLI를 그대로 연결해 첫 세션을 시작하세요."

@@ -4,9 +4,10 @@ hero:
   storeRecommended: "Atualização automática"
   storeNote: Assine pelo Microsoft Store para continuar sempre na versão mais recente.
   ctaButton: Começar
+  installHint: "Windows: Microsoft Store ou Desktop. macOS e Linux: Desktop."
   buttons:
     desktopApp: Instalar app Desktop
-    learnMore: Saiba mais
+    learnMore: "Ler a visão geral do produto"
   techStack:
     poweredBy: Impulsionado por
   qqGroup:
@@ -35,7 +36,7 @@ features:
     title: "Feito para o trabalho real de desenvolvimento"
     subtitle: "Agentes trabalham em paralelo, o Command View mostra tudo de relance, o MonoSpecs unifica o escopo e propostas validam mudanças quando necessário"
   convenient:
-    title: Eficiente
+    title: "Vários agentes, nenhum esperando"
     subtitle: "Vários agentes trabalham ao mesmo tempo e, no Command View, você responde só ao que precisa de você"
     traditional: "Um de cada vez, em fila"
     multiThread: "Lado a lado, sem esperar um pelo outro"
@@ -82,7 +83,7 @@ features:
         compare: "Ler a comparação completa"
       more: Também compatível
   workspace:
-    title: Espaço de trabalho
+    title: "Tudo em torno da mudança, em um projeto"
     subtitle: Repositórios, referências, skills e commits em um só projeto
     description: "Tudo em volta da mudança fica no mesmo lugar: o MonoSpecs trata vários repositórios como um projeto, o Vault traz material de fora, o Skills reúne o que seus agentes podem usar e o Super Commit transforma o resultado em commits limpos."
     items:
@@ -242,3 +243,6 @@ faq:
     data:
       q: "Que dados o HagiCode coleta?"
       a: "A política de privacidade lista as categorias de dados de hagicode.com e seus subdomínios e por quanto tempo são mantidas. As solicitações a um modelo seguem os termos do Agent CLI e do provedor que você escolher."
+finalCta:
+  title: "Pronto para executar vários agentes ao mesmo tempo?"
+  description: "Instale o HagiCode, traga o Agent CLI que você já usa e dispare suas primeiras sessões."

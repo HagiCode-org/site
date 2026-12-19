@@ -4,9 +4,10 @@ hero:
   storeRecommended: "Auto-updates"
   storeNote: Subscribe on Microsoft Store to stay on the latest version.
   ctaButton: Get Started
+  installHint: "Windows: Microsoft Store or Desktop. macOS and Linux: Desktop."
   buttons:
     desktopApp: Install Desktop App
-    learnMore: Learn More
+    learnMore: "Read the product overview"
   techStack:
     poweredBy: Powered by
   qqGroup:
@@ -35,15 +36,15 @@ features:
     title: "Built for real development work"
     subtitle: "Agents work in parallel, Command View shows it all at a glance, MonoSpecs unifies the scope, and proposals gate changes when you need them"
   convenient:
-    title: Efficient
+    title: "Many agents, none waiting"
     subtitle: "Run many agents in parallel and answer only what needs you in Command View"
     traditional: "One at a time, waiting in line"
     multiThread: "Side by side, none waiting on another"
-    description: "Claude Code, Codex, GitHub Copilot, OpenCode, Hermes and the other supported Agent CLIs can each run several instances at once. Fixes, reviews and docs get their own lane, agent questions collect in Command View, and one slow result never stalls the rest."
+    description: "Claude Code, Codex, GitHub Copilot, OpenCode, Hermes and the other supported Agent CLIs can each run several instances at once. Fixes, reviews and docs each get their own session, agent questions collect in Command View, and one slow result never stalls the rest."
     agentMatrix:
       title: Parallel execution matrix
       badge: "Example setup"
-      status: "Illustrative: every lane keeps moving, none blocked by another"
+      status: "Illustrative: every session keeps moving, none blocked by another"
       agents:
         claude:
           name: Claude Code
@@ -82,7 +83,7 @@ features:
         compare: "Read the full comparison"
       more: Also supported
   workspace:
-    title: Workspace
+    title: "Everything around the change, in one project"
     subtitle: Repositories, references, skills and commits in one project
     description: "Everything around the change stays in one place: MonoSpecs treats several repositories as one project, Vault brings in material from outside them, Skills gathers what your agents can use, and Super Commit turns the result into clean commits."
     items:
@@ -238,7 +239,10 @@ faq:
       a: "No. Small jobs go straight to an agent. A proposal is an optional gate for large or cross-repository changes."
     chat:
       q: "How is it different from chatting with a coding agent?"
-      a: "A chat is one thread. HagiCode is the layer above: dispatch many sessions, watch them on one wall, answer only the questions that need you, then accept and commit with Super Commit."
+      a: "A chat is one thread. HagiCode is the layer above: dispatch many sessions, watch them in Command View, answer only the questions that need you, then accept and commit with Super Commit."
     data:
       q: "What data does HagiCode collect?"
       a: "The Privacy Policy lists the categories for hagicode.com and its subdomains and how long they are kept. Requests to a model are handled under the terms of the Agent CLI and provider you choose."
+finalCta:
+  title: "Ready to run several agents at once?"
+  description: "Install HagiCode, bring the Agent CLI you already use, and dispatch your first sessions."

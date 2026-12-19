@@ -4,9 +4,10 @@ hero:
   storeRecommended: "Mises à jour auto"
   storeNote: Abonnez-vous via le Microsoft Store pour rester sur la version la plus récente.
   ctaButton: Commencer
+  installHint: "Windows : Microsoft Store ou Desktop. macOS et Linux : Desktop."
   buttons:
     desktopApp: Installer l'application Desktop
-    learnMore: En savoir plus
+    learnMore: "Lire la présentation du produit"
   techStack:
     poweredBy: Propulsé par
   qqGroup:
@@ -35,7 +36,7 @@ features:
     title: "Conçu pour le vrai travail de développement"
     subtitle: "Les agents avancent en parallèle, Command View montre tout d'un coup d'œil, MonoSpecs unifie le périmètre et les propositions encadrent les changements au besoin"
   convenient:
-    title: Efficace
+    title: "Plusieurs agents, aucun n'attend"
     subtitle: "Plusieurs agents travaillent en même temps ; dans Command View, vous ne répondez qu'à ce qui vous concerne"
     traditional: "Un à la fois, en file d'attente"
     multiThread: "Côte à côte, sans s'attendre"
@@ -82,7 +83,7 @@ features:
         compare: "Lire la comparaison complète"
       more: Aussi pris en charge
   workspace:
-    title: Espace de travail
+    title: "Tout ce qui entoure la modification, dans un projet"
     subtitle: Dépôts, références, skills et commits dans un seul projet
     description: "Tout ce qui entoure le changement reste au même endroit : MonoSpecs traite plusieurs dépôts comme un projet, Vault apporte les documents extérieurs, Skills rassemble ce que vos agents savent faire, et Super Commit transforme le résultat en commits propres."
     items:
@@ -242,3 +243,6 @@ faq:
     data:
       q: "Quelles données HagiCode collecte-t-il ?"
       a: "La politique de confidentialité liste les catégories de données pour hagicode.com et ses sous-domaines, ainsi que leur durée de conservation. Les requêtes vers un modèle relèvent des conditions de la CLI d'agent et du fournisseur que vous choisissez."
+finalCta:
+  title: "Prêt à lancer plusieurs agents à la fois ?"
+  description: "Installez HagiCode, gardez l'Agent CLI que vous utilisez déjà et lancez vos premières sessions."
