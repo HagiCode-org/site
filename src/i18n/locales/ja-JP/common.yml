@@ -64,7 +64,7 @@ activityMetrics:
     cta: グラフ全体を見る
 showcase:
   title: "HagiCode の動きを見る"
-  description: "コマンドビューや提案のゲートから Git、スキル、定期プラン、使用量まで、製品の 24 の領域を紹介します。画像はライト・ダークのテーマに合わせて切り替わり、英語の画面で表示されます。"
+  description: "コマンドビューや提案のゲートから Git、スキル、Cadence、使用量まで、製品の 24 の領域を紹介します。画像はライト・ダークのテーマに合わせて切り替わり、英語の画面で表示されます。"
   controls:
     previous: 前へ
     next: 次へ
@@ -123,14 +123,14 @@ showcase:
       title: "Vault"
       description: "チームのプレイブック、契約、参考資料を Vault にまとめ、アプリを離れずにファイルを参照・プレビューできます。"
       alt: "Vault 一覧、ファイルツリー、レビュー指針の Markdown プレビューを備えた HagiCode の Vault ブラウザー"
-    scheduledPlans:
-      title: "スケジュール計画"
-      description: "提案や HagiTask をスケジュールで起動します。夜間の監査、週次のドラフト、単発のリリース準備など。"
-      alt: "HagiCode の定期プラン一覧：定期実行とクォータ連動のプランが並び、各プランにスケジュール、次回実行、オン・オフのスイッチがあります"
-    plansQuota:
-      title: "クォータ連動プラン"
-      description: "クォータ枠がリセットされる直前にプランを走らせ、余った枠を無駄にしません。"
-      alt: "HagiCode の定期プランのクォータビュー：Claude の 5 時間枠のグラフと、その枠内で動くプラン"
+    cadence:
+      title: "Cadence"
+      description: "HagiTask をいつ動かすかをスケジュールやイベントで決め、ゲートで先にクォータと時間帯を確認します。夜間の監査、週次のドラフト、単発のリリース準備など。"
+      alt: "HagiCode の Cadence ボード：一方にトリガー、もう一方に HagiTask、その間にバインドが並び、各カードに直近の実行結果が表示されます"
+    cadenceQuota:
+      title: "Claude のクォータがリセットされる前に"
+      description: "最新の使用量スナップショットで Claude のクォータに余りがあるときにトリガーが動き、期限切れになる枠を無駄にしません。"
+      alt: "HagiCode のトリガーエディター：Claude の 5 時間枠に対するクォータゲート、前回実行からの間隔ゲート、手動確認ゲート"
     saga:
       title: "Saga（長いタスク）"
       description: "長い仕事は Saga にできます。複数のセッションが 1 つの目標と進捗を共有し、同じ場所から続きを進められます。"

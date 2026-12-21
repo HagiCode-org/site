@@ -99,7 +99,7 @@ export function getHomepageUseCasesCopy(localeInput: LocaleInput): HomepageUseCa
   }
 }
 
-export type HomepageCapabilityKey = 'scheduledPlans' | 'superCommit' | 'skills'
+export type HomepageCapabilityKey = 'cadence' | 'superCommit' | 'skills'
 
 export interface HomepageCapabilitiesCopy {
   title: string
@@ -116,7 +116,7 @@ export function getHomepageCapabilitiesCopy(localeInput: LocaleInput): HomepageC
     description: getHomeString(locale, 'capabilities.description'),
     also: getHomeString(locale, 'capabilities.also'),
     link: { label: getHomeString(locale, 'capabilities.link'), href: getLinkWithLocale('productOverview', locale) },
-    items: (['scheduledPlans', 'superCommit', 'skills'] as const).map((key) => ({
+    items: (['cadence', 'superCommit', 'skills'] as const).map((key) => ({
       key,
       title: getHomeString(locale, `capabilities.items.${key}.title`),
       problem: getHomeString(locale, `capabilities.items.${key}.problem`),

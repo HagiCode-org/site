@@ -24,6 +24,7 @@ auditIdenticalAllowlist:
     - activityMetrics.starHistory.value # 德语通用借词
     - showcase.screenshots.vault.title # 产品功能名
     - showcase.screenshots.hagitask.title # 产品名
+    - showcase.screenshots.cadence.title # 产品名，各语言一致
     - showcase.screenshots.openspec.title # 产品名
     - showcase.screenshots.monospecs.title # 产品名
     - showcase.screenshots.smartScope.title # 产品名

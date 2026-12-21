@@ -200,15 +200,15 @@ useCases:
       description: "MonoSpecs는 여러 저장소를 하나의 프로젝트로 다루고, Super Commit은 각 변경을 Conventional Commits로 올바른 저장소에 커밋합니다."
     away:
       title: "자리를 비워도 작업은 계속됩니다"
-      description: "계획 작업과 Backlog로 Agent가 밤새 일합니다. 아침에 벽이 끝난 것과 내가 필요한 것을 보여 줍니다."
+      description: "Cadence와 Backlog로 Agent가 밤새 일합니다. 아침에 벽이 끝난 것과 내가 필요한 것을 보여 줍니다."
 capabilities:
   title: "많은 Agent를 다루기 쉽게 하는 기능"
   description: "병렬 세션을 매일 쓸 수 있게 만드는 세 가지 기능입니다."
   items:
-    scheduledPlans:
-      title: "계획 작업과 Backlog"
+    cadence:
+      title: "Cadence와 Backlog"
       problem: "자리를 비우면 Agent도 멈춥니다."
-      description: "Backlog에 작업을 쌓고, 계획 작업이 일정에 맞춰 실행하게 하세요. 지켜볼 필요가 없습니다."
+      description: "Backlog에 작업을 쌓고, Cadence가 일정에 맞춰 또는 할당량이 비면 HagiTask를 깨우게 하세요. 지켜볼 필요가 없습니다."
     superCommit:
       title: "Super Commit"
       problem: "병렬 작업의 끝은 뒤엉킨 diff 하나입니다."

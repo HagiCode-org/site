@@ -64,7 +64,7 @@ activityMetrics:
     cta: View full chart
 showcase:
   title: "See HagiCode at work"
-  description: "Twenty-four areas of the product, from Command View and the proposal gate to Git, skills, plans and usage. Every capture follows your light or dark theme and is shown in the English interface."
+  description: "Twenty-four areas of the product, from Command View and the proposal gate to Git, skills, Cadence and usage. Every capture follows your light or dark theme and is shown in the English interface."
   controls:
     previous: Previous
     next: Next
@@ -123,14 +123,14 @@ showcase:
       title: "Vault"
       description: "Keep team playbooks, contracts and references in vaults, then browse the files and preview them without leaving the app."
       alt: "HagiCode vault browser with a vault list, a file tree and a Markdown preview of a review guideline"
-    scheduledPlans:
-      title: "Scheduled plans"
-      description: "Start proposals and HagiTasks on a schedule: nightly audits, weekly drafts and one-off release prep."
-      alt: "HagiCode scheduled plans list with recurring and quota-triggered plans, each with its schedule, next run and an on/off switch"
-    plansQuota:
-      title: "Quota-aware plans"
-      description: "Run a plan when the quota window is about to reset, so spare capacity does not go to waste."
-      alt: "HagiCode quota view of scheduled plans: a chart of the Claude five-hour window and the plans that trigger inside it"
+    cadence:
+      title: "Cadence"
+      description: "Set when a HagiTask runs, on a schedule or on an event, with gates that check quota and time first: nightly audits, weekly drafts and one-off release prep."
+      alt: "HagiCode Cadence board: triggers on one side, HagiTasks on the other and the bindings between them, with the last firing outcome on each card"
+    cadenceQuota:
+      title: "Before the Claude quota resets"
+      description: "A trigger fires when a fresh usage snapshot shows spare Claude quota, so capacity that would expire does not go to waste."
+      alt: "HagiCode trigger editor: a quota gate on the Claude five-hour window, a since-last-firing gate and a manual confirmation gate"
     saga:
       title: "Saga"
       description: "A long job becomes a Saga: several sessions share one goal, one progress bar and one place to continue."

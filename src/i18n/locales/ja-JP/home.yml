@@ -200,15 +200,15 @@ useCases:
       description: "MonoSpecs は複数のリポジトリを 1 つのプロジェクトとして扱い、Super Commit は各変更を Conventional Commits として正しいリポジトリへコミットします。"
     away:
       title: "離席中も作業は続く"
-      description: "計画タスクと Backlog で、Agent は夜通し働きます。翌朝、ウォールが完了したものと対応が必要なものを示します。"
+      description: "Cadence と Backlog で、Agent は夜通し働きます。翌朝、ウォールが完了したものと対応が必要なものを示します。"
 capabilities:
   title: "多数の Agent を扱いやすくする仕組み"
   description: "並列セッションを毎日使える形にする 3 つの機能です。"
   items:
-    scheduledPlans:
-      title: "計画タスクと Backlog"
+    cadence:
+      title: "Cadence と Backlog"
       problem: "席を外すと Agent は止まってしまいます。"
-      description: "Backlog に作業を積み、計画タスクにスケジュールどおり実行させます。見張りは不要です。"
+      description: "Backlog に作業を積み、Cadence にスケジュールどおり、またはクォータが空いたときに HagiTask を起動させます。見張りは不要です。"
     superCommit:
       title: "Super Commit"
       problem: "並列作業の結果がひとつの絡んだ diff になります。"

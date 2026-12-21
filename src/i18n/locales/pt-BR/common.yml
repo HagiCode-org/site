@@ -64,7 +64,7 @@ activityMetrics:
     cta: Ver o gráfico completo
 showcase:
   title: "HagiCode em ação"
-  description: "Vinte e quatro áreas do produto, da visão de comandos e do portão de propostas a Git, skills, planos e consumo. Cada captura segue seu tema claro ou escuro e aparece na interface em inglês."
+  description: "Vinte e quatro áreas do produto, da visão de comandos e do portão de propostas a Git, skills, Cadence e consumo. Cada captura segue seu tema claro ou escuro e aparece na interface em inglês."
   controls:
     previous: Anterior
     next: Proximo
@@ -123,14 +123,14 @@ showcase:
       title: "Vault"
       description: "Guarde playbooks da equipe, contratos e referências em vaults, navegue pelos arquivos e visualize-os sem sair do aplicativo."
       alt: "Navegador de vaults do HagiCode com lista de vaults, árvore de arquivos e pré-visualização em Markdown de uma diretriz de revisão"
-    scheduledPlans:
-      title: "Planos agendados"
-      description: "Inicie propostas e HagiTasks por agendamento: auditorias noturnas, rascunhos semanais e preparação pontual de versões."
-      alt: "Lista de planos agendados do HagiCode com planos recorrentes e por cota, cada um com horário, próxima execução e interruptor"
-    plansQuota:
-      title: "Planos por cota"
-      description: "Execute um plano pouco antes de a janela de cota reiniciar, para não desperdiçar capacidade."
-      alt: "Visão de cota dos planos do HagiCode: gráfico da janela de cinco horas do Claude e os planos disparados nela"
+    cadence:
+      title: "Cadence"
+      description: "Defina quando uma HagiTask é executada, por agenda ou por um evento, com portões (gates) que verificam antes a cota e o horário: auditorias noturnas, rascunhos semanais e preparação pontual de versões."
+      alt: "Quadro Cadence do HagiCode: gatilhos de um lado, HagiTasks do outro e os vínculos entre eles, com o resultado do último disparo em cada cartão"
+    cadenceQuota:
+      title: "Antes de a cota do Claude reiniciar"
+      description: "Um gatilho dispara quando um instantâneo de uso recente mostra cota do Claude sobrando, para não desperdiçar capacidade que expiraria."
+      alt: "Editor de gatilhos do HagiCode: um portão de cota para a janela de cinco horas do Claude, um portão de tempo desde o último disparo e um portão de confirmação manual"
     saga:
       title: "Saga para tarefas longas"
       description: "Um trabalho longo vira uma Saga: várias sessões compartilham um objetivo, uma barra de progresso e um só lugar para continuar."

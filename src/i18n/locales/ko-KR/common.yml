@@ -64,7 +64,7 @@ activityMetrics:
     cta: 전체 차트 보기
 showcase:
   title: "HagiCode가 일하는 모습"
-  description: "명령 보기와 제안 관문부터 Git, 스킬, 예약 계획, 사용량까지 제품의 24개 영역을 보여 줍니다. 이미지는 라이트·다크 테마에 맞춰 바뀌며 영어 화면으로 표시됩니다."
+  description: "명령 보기와 제안 관문부터 Git, 스킬, Cadence, 사용량까지 제품의 24개 영역을 보여 줍니다. 이미지는 라이트·다크 테마에 맞춰 바뀌며 영어 화면으로 표시됩니다."
   controls:
     previous: 이전
     next: 다음
@@ -123,14 +123,14 @@ showcase:
       title: "Vault"
       description: "팀 플레이북, 계약, 참고 자료를 Vault에 보관하고 앱을 떠나지 않고 파일을 탐색하고 미리 볼 수 있습니다."
       alt: "Vault 목록, 파일 트리, 검토 지침 Markdown 미리보기가 있는 HagiCode Vault 브라우저"
-    scheduledPlans:
-      title: "예약 계획"
-      description: "제안과 HagiTask를 일정에 따라 시작합니다. 야간 점검, 주간 초안, 일회성 릴리스 준비 등."
-      alt: "HagiCode 예약 계획 목록: 반복 계획과 할당량 기반 계획이 있고 각각 일정, 다음 실행, 켜기/끄기 스위치가 있습니다"
-    plansQuota:
-      title: "할당량 연동 계획"
-      description: "할당량 창이 곧 초기화될 때 계획을 실행해 남는 할당량을 낭비하지 않습니다."
-      alt: "HagiCode 예약 계획의 할당량 보기: Claude 5시간 창 그래프와 그 안에서 실행되는 계획"
+    cadence:
+      title: "Cadence"
+      description: "HagiTask를 언제 실행할지 일정이나 이벤트로 정하고, 게이트가 할당량과 시간대를 먼저 확인합니다. 야간 점검, 주간 초안, 일회성 릴리스 준비 등."
+      alt: "HagiCode Cadence 보드: 한쪽에 트리거, 다른 쪽에 HagiTask, 그 사이에 바인딩이 있고 각 카드에 최근 실행 결과가 표시됩니다"
+    cadenceQuota:
+      title: "Claude 할당량이 초기화되기 전에"
+      description: "최신 사용량 스냅샷에서 Claude 할당량이 남아 있을 때 트리거가 실행되어, 만료될 할당량을 낭비하지 않습니다."
+      alt: "HagiCode 트리거 편집기: Claude 5시간 창에 대한 할당량 게이트, 마지막 실행 이후 간격 게이트, 수동 확인 게이트"
     saga:
       title: "Saga(장기 작업)"
       description: "긴 작업은 Saga로 만들 수 있습니다. 여러 세션이 하나의 목표와 진행률을 공유하고 한곳에서 이어서 진행합니다."

@@ -119,7 +119,7 @@ const showcaseImages = Object.fromEntries(
 
 const showcaseAlt = (id: string) => showcaseCopy.screenshots.find((shot) => shot.id === id)?.alt ?? '';
 const capabilityCaptures = {
-  scheduledPlans: { image: showcaseImages.scheduledPlans, alt: showcaseAlt('scheduledPlans') },
+  cadence: { image: showcaseImages.cadence, alt: showcaseAlt('cadence') },
   superCommit: { image: showcaseImages.gitManagement, alt: showcaseAlt('gitManagement') },
   skills: { image: showcaseImages.skillsGallery, alt: showcaseAlt('skillsGallery') },
 };

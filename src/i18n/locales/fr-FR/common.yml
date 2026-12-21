@@ -64,7 +64,7 @@ activityMetrics:
     cta: Voir le graphique complet
 showcase:
   title: "HagiCode au travail"
-  description: "Vingt-quatre domaines du produit, de la vue de commande et de la porte de proposition à Git, aux skills, aux plans et à la consommation. Chaque capture suit votre thème clair ou sombre, en interface anglaise."
+  description: "Vingt-quatre domaines du produit, de la vue de commande et de la porte de proposition à Git, aux skills, à Cadence et à la consommation. Chaque capture suit votre thème clair ou sombre, en interface anglaise."
   controls:
     previous: Precedent
     next: Suivant
@@ -123,14 +123,14 @@ showcase:
       title: "Vault"
       description: "Gardez playbooks d'équipe, contrats et références dans des vaults, puis parcourez et prévisualisez les fichiers sans quitter l'application."
       alt: "Navigateur de vault HagiCode avec liste des vaults, arborescence et aperçu Markdown d'une consigne de revue"
-    scheduledPlans:
-      title: "Plans planifiés"
-      description: "Lancez des propositions et des HagiTasks selon un calendrier : audits de nuit, brouillons hebdomadaires et préparation ponctuelle de version."
-      alt: "Liste des plans planifiés HagiCode : plans récurrents et plans déclenchés par quota, chacun avec son horaire, sa prochaine exécution et un interrupteur"
-    plansQuota:
-      title: "Plans selon le quota"
-      description: "Lancez un plan juste avant la réinitialisation de la fenêtre de quota, pour ne rien gaspiller."
-      alt: "Vue quota des plans HagiCode : graphique de la fenêtre de cinq heures de Claude et plans qui se déclenchent dedans"
+    cadence:
+      title: "Cadence"
+      description: "Définissez quand une HagiTask s'exécute, selon un calendrier ou un événement, avec des portes (gates) qui vérifient d'abord le quota et l'heure : audits de nuit, brouillons hebdomadaires et préparation ponctuelle de version."
+      alt: "Tableau Cadence de HagiCode : les déclencheurs d'un côté, les HagiTasks de l'autre et les liens entre eux, avec le résultat du dernier déclenchement sur chaque carte"
+    cadenceQuota:
+      title: "Avant la réinitialisation du quota de Claude"
+      description: "Un déclencheur se lance quand un instantané d'usage récent montre du quota Claude restant, pour ne pas gaspiller une capacité sur le point d'expirer."
+      alt: "Éditeur de déclencheur HagiCode : une porte de quota sur la fenêtre de cinq heures de Claude, une porte depuis le dernier déclenchement et une porte de confirmation manuelle"
     saga:
       title: "Saga pour les longues tâches"
       description: "Une longue tâche devient une Saga : plusieurs sessions partagent un objectif, une barre de progression et un seul endroit pour continuer."

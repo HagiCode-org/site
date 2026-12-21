@@ -64,7 +64,7 @@ activityMetrics:
     cta: Ver el gráfico completo
 showcase:
   title: "HagiCode en acción"
-  description: "Veinticuatro áreas del producto, desde la vista de comandos y la puerta de propuestas hasta Git, skills, planes y consumo. Cada captura sigue tu tema claro u oscuro y se muestra en la interfaz en inglés."
+  description: "Veinticuatro áreas del producto, desde la vista de comandos y la puerta de propuestas hasta Git, skills, Cadence y consumo. Cada captura sigue tu tema claro u oscuro y se muestra en la interfaz en inglés."
   controls:
     previous: Anterior
     next: Siguiente
@@ -123,14 +123,14 @@ showcase:
       title: "Vault"
       description: "Guarda manuales de equipo, contratos y referencias en vaults, y explora y previsualiza los archivos sin salir de la aplicación."
       alt: "Explorador de vaults de HagiCode con lista de vaults, árbol de archivos y vista previa en Markdown de una guía de revisión"
-    scheduledPlans:
-      title: "Planes programados"
-      description: "Inicia propuestas y HagiTasks según un horario: auditorías nocturnas, borradores semanales y preparación puntual de versiones."
-      alt: "Lista de planes programados de HagiCode con planes periódicos y por cuota, cada uno con su horario, próxima ejecución e interruptor"
-    plansQuota:
-      title: "Planes según la cuota"
-      description: "Ejecuta un plan justo antes de que se reinicie la ventana de cuota, para no desperdiciar capacidad."
-      alt: "Vista de cuota de planes de HagiCode: gráfico de la ventana de cinco horas de Claude y los planes que se activan en ella"
+    cadence:
+      title: "Cadence"
+      description: "Define cuándo se ejecuta una HagiTask, por horario o por un evento, con puertas (gates) que comprueban antes la cuota y la hora: auditorías nocturnas, borradores semanales y preparación puntual de versiones."
+      alt: "Tablero Cadence de HagiCode: los disparadores a un lado, las HagiTasks al otro y los vínculos entre ellos, con el resultado de la última ejecución en cada tarjeta"
+    cadenceQuota:
+      title: "Antes de que se reinicie la cuota de Claude"
+      description: "Un disparador se activa cuando una instantánea de uso reciente muestra cuota de Claude sobrante, para no desperdiciar capacidad que caducaría."
+      alt: "Editor de disparadores de HagiCode: una puerta de cuota para la ventana de cinco horas de Claude, una puerta de tiempo desde la última ejecución y una puerta de confirmación manual"
     saga:
       title: "Saga para tareas largas"
       description: "Un trabajo largo se convierte en una Saga: varias sesiones comparten un objetivo, una barra de progreso y un solo lugar para continuar."

@@ -200,15 +200,15 @@ useCases:
       description: "MonoSpecs treats your repositories as one project, and Super Commit sends each change to the right one as clean Conventional Commits."
     away:
       title: "Work that continues while you are away"
-      description: "Scheduled plans and the Backlog keep agents busy overnight. In the morning the wall shows what finished and what needs you."
+      description: "Cadence and the Backlog keep agents busy overnight. In the morning the wall shows what finished and what needs you."
 capabilities:
   title: "What keeps many agents manageable"
   description: "Three pieces that turn parallel sessions into something you can run every day."
   items:
-    scheduledPlans:
-      title: "Scheduled plans and Backlog"
+    cadence:
+      title: "Cadence and Backlog"
       problem: "Agents sit idle the moment you leave."
-      description: "Queue work in the Backlog and let scheduled plans run it on your timetable, with nobody watching."
+      description: "Queue work in the Backlog and let Cadence wake HagiTasks on your timetable or when quota frees up, with nobody watching."
     superCommit:
       title: "Super Commit"
       problem: "Parallel work ends in one tangled diff."

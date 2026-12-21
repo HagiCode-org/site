@@ -200,15 +200,15 @@ useCases:
       description: "MonoSpecs 把多個倉庫當作一個專案，Super Commit 把每處變更依 Conventional Commits 提交到正確的倉庫。"
     away:
       title: "你不在時，工作繼續"
-      description: "計畫任務與 Backlog 讓 Agent 通宵工作。隔天早上，一面牆告訴你哪些完成了、哪些需要你。"
+      description: "節律與 Backlog 讓 Agent 通宵工作。隔天早上，一面牆告訴你哪些完成了、哪些需要你。"
 capabilities:
   title: "讓許多 Agent 保持可控的幾樣東西"
   description: "三個功能，讓並行會話成為你每天都能用的工作方式。"
   items:
-    scheduledPlans:
-      title: "計畫任務與 Backlog"
+    cadence:
+      title: "節律與 Backlog"
       problem: "你一離開，Agent 就閒下來。"
-      description: "把工作排進 Backlog，讓計畫任務依你的時間表去執行，不需要有人盯著。"
+      description: "把工作排進 Backlog，讓節律依你的時間表或在額度空出來時喚醒 HagiTask，不需要有人盯著。"
     superCommit:
       title: "Super Commit"
       problem: "並行工作最後變成一團亂的 diff。"

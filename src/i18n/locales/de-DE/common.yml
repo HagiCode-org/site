@@ -64,7 +64,7 @@ activityMetrics:
     cta: Gesamtes Diagramm ansehen
 showcase:
   title: "HagiCode bei der Arbeit"
-  description: "Vierundzwanzig Bereiche des Produkts, von Befehlsansicht und Vorschlags-Gate bis Git, Skills, Pläne und Verbrauch. Jede Aufnahme folgt deinem hellen oder dunklen Design und zeigt die englische Oberfläche."
+  description: "Vierundzwanzig Bereiche des Produkts, von Befehlsansicht und Vorschlags-Gate bis Git, Skills, Cadence und Verbrauch. Jede Aufnahme folgt deinem hellen oder dunklen Design und zeigt die englische Oberfläche."
   controls:
     previous: Zurueck
     next: Weiter
@@ -123,14 +123,14 @@ showcase:
       title: "Vault"
       description: "Halten Sie Team-Playbooks, Vertraege und Referenzen in Vaults, durchsuchen Sie die Dateien und zeigen Sie sie an, ohne die App zu verlassen."
       alt: "HagiCode-Vault-Browser mit Vault-Liste, Dateibaum und Markdown-Vorschau einer Review-Richtlinie"
-    scheduledPlans:
-      title: "Geplante Laeufe"
-      description: "Starte Vorschläge und HagiTasks nach Zeitplan: nächtliche Prüfungen, wöchentliche Entwürfe und einmalige Release-Vorbereitung."
-      alt: "HagiCode Liste geplanter Pläne mit wiederkehrenden und kontingentgesteuerten Plänen, je mit Zeitplan, nächstem Lauf und Schalter"
-    plansQuota:
-      title: "Kontingentgesteuerte Pläne"
-      description: "Starte einen Plan, kurz bevor das Kontingentfenster zurückgesetzt wird, damit nichts verfällt."
-      alt: "HagiCode Kontingentansicht der Pläne: Diagramm des Fünf-Stunden-Fensters von Claude und die darin startenden Pläne"
+    cadence:
+      title: "Cadence"
+      description: "Lege fest, wann ein HagiTask läuft, nach Zeitplan oder bei einem Ereignis, und lass Gates zuerst Kontingent und Uhrzeit prüfen: nächtliche Prüfungen, wöchentliche Entwürfe und einmalige Release-Vorbereitung."
+      alt: "HagiCode Cadence-Board: Trigger auf der einen Seite, HagiTasks auf der anderen und die Bindungen dazwischen, mit dem Ergebnis des letzten Laufs auf jeder Karte"
+    cadenceQuota:
+      title: "Vor dem Zurücksetzen des Claude-Kontingents"
+      description: "Ein Trigger feuert, wenn ein neuer Nutzungs-Snapshot freies Claude-Kontingent zeigt, damit verfallende Kapazität nicht verschwendet wird."
+      alt: "HagiCode Trigger-Editor: ein Kontingent-Gate für das Fünf-Stunden-Fenster von Claude, ein Gate seit dem letzten Lauf und ein Gate für manuelle Bestätigung"
     saga:
       title: "Saga für lange Aufgaben"
       description: "Eine lange Aufgabe wird zur Saga: mehrere Sitzungen teilen ein Ziel, einen Fortschrittsbalken und einen Ort zum Weitermachen."

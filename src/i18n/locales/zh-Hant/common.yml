@@ -64,7 +64,7 @@ activityMetrics:
     cta: 查看完整圖表
 showcase:
   title: "看看 HagiCode 如何運作"
-  description: "產品的二十四個區域，從指揮視圖、提案把關到 Git、技能、計畫任務和用量。每張截圖都跟隨你選擇的亮色或暗色主題，並以英文介面呈現。"
+  description: "產品的二十四個區域，從指揮視圖、提案把關到 Git、技能、節律和用量。每張截圖都跟隨你選擇的亮色或暗色主題，並以英文介面呈現。"
   controls:
     previous: 上一張
     next: 下一張
@@ -123,14 +123,14 @@ showcase:
       title: "Vault"
       description: "把團隊手冊、契約與參考資料放進 Vault，直接在應用程式內瀏覽檔案並預覽內容。"
       alt: "HagiCode Vault 瀏覽器，包含 Vault 清單、檔案樹與一份審閱規範的 Markdown 預覽"
-    scheduledPlans:
-      title: "排程計畫"
-      description: "依計畫啟動提案和 HagiTask：夜間稽核、每週草稿和一次性的發布準備。"
-      alt: "HagiCode 計畫任務清單：週期性計畫和依額度觸發的計畫，每項都有執行規則、下次執行時間和啟停開關"
-    plansQuota:
-      title: "依額度觸發的計畫"
-      description: "在額度視窗即將重置時執行計畫，讓用不完的額度不被浪費。"
-      alt: "HagiCode 計畫任務的額度檢視：Claude 五小時視窗的圖表，以及在視窗內觸發的計畫"
+    cadence:
+      title: "節律"
+      description: "設定 HagiTask 何時執行，依時間表或由事件喚醒，先用門控檢查額度和時間：夜間稽核、每週草稿和一次性的發布準備。"
+      alt: "HagiCode 節律看板：一側是觸發器，另一側是 HagiTask，中間是綁定關係，每張卡片顯示最近一次觸發的結果"
+    cadenceQuota:
+      title: "Claude 額度重置之前"
+      description: "當最新的用量快照顯示 Claude 還有餘量時觸發，讓快要過期的額度不被浪費。"
+      alt: "HagiCode 觸發器編輯器：針對 Claude 五小時視窗的額度門控、距上次觸發間隔門控和人工確認門控"
     saga:
       title: "Saga 多步任務"
       description: "長任務可以做成 Saga：多個會話共用一個目標、一條進度，在同一處接著做。"
