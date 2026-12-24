@@ -44,9 +44,9 @@ HagiCode was not built to be another code chat box. It brings AI into the full s
 
 ## Core Capabilities
 
-### 1. Proposal-driven AI coding with OpenSpec
+### 1. AI coding with optional OpenSpec proposals
 
-For non-trivial work, HagiCode starts with a proposal instead of jumping straight into file edits. OpenSpec turns requests into scope, tasks, impact analysis, validation steps, and an execution trail that stays easy to review.
+For large or cross-repository work, HagiCode can gate the change behind a proposal before any file is touched. OpenSpec turns requests into scope, tasks, impact analysis, validation steps, and an execution trail that stays easy to review. Small jobs can go straight to an agent.
 
 ![HagiCode proposal session view showing workflow steps, execution results, and historical context.](./src/assets/img/readme-sync/open-spec-proposal-workflow.png)
 
@@ -61,7 +61,7 @@ The workspace ties together the capabilities that usually end up scattered acros
 - `MonoSpecs` for multi-repository inventory, scope, and coordination
 - `Skills` for installable workflow extensions and trust-aware tooling
 - `Vault` for reusable knowledge capture across projects
-- `AI Compose Commit` and `code-server` integration for finishing the job inside the same flow
+- `Super Commit` and `code-server` integration for finishing the job inside the same flow
 
 <p align="center">
   <img src="./src/assets/img/readme-sync/monospecs-multi-repo.png" alt="MonoSpecs multi-repository status overview showing change status across multiple repositories." width="49%" />

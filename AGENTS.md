@@ -46,7 +46,7 @@ Requires Node.js 24+ (`engines` in `package.json`). `pnpm run build` runs `sync:
 - `src/lib/`: page models, locale routing, copy helpers, and `analytics/`; tests are colocated as `*.test.ts` (Vitest), with a few under `tests/`
 - `src/i18n/locales/`: translation sources per locale (`en-US` is the base; checked with `hagi18n` via `hagi18n.yaml`)
 - `src/i18n/generated-locales/`: Git-ignored output of `pnpm run prepare:i18n`, which `dev`, `build`, `test` and `typecheck` run first
-- `scripts/`: content sync, R2 image import, SEO audit and the GA build check
+- `scripts/`: homepage stats sync, R2 image import, SEO audit, the GA build check, the registry neutrality check (`check:registry`), and the deployment-domain warm-up that the publish workflow runs after publishing
 - `Dockerfile` / `.dockerignore`: the localcool (Coolify) static-site build (pnpm build, then nginx serves `dist`); the GitHub Pages workflow does not use them
 - `PRODUCT.md`: product and brand context
 - `DESIGN.md`: visual system and design rules
@@ -77,7 +77,7 @@ Images from the img-gen library on R2 (`https://img-gen.hagicode.com`) follow `r
 
 ## Google Analytics Events
 
-- Click events use the shared Hagilight vocabulary (`download_click` for installer downloads, `store_visit` for Microsoft Store listings, `link_click` for everything else; categories `download`, `store`, `navigation`, `community`, `promotion`). Store controls use category `store`, never `download`. Labels are stable ids, never localized text. Rules, labels, and locations live in the mono-root `docs/google-analytics-integration-reference.md`.
+- Click events use the shared Hagilight vocabulary (`download_click` for installer downloads, `store_visit` for Microsoft Store listings, `link_click` for everything else; categories `download`, `store`, `navigation`, `community`, `promotion`). Store controls use category `store`, never `download`. Labels are stable ids, never localized text. Each event's GA category and label are set in the catalog `src/lib/analytics/events.ts`; the mono-root `docs/google-analytics-integration-reference.md` is not in the repository tree.
 - **One mechanism per element.** A control reports either through the unified tracker (`trackEvent()` or `data-track-event`, which reaches 51LA and, through the GA mirror in `src/lib/analytics/provider-ga.ts`, Google Analytics) or through `data-ga-*` attributes from `gaEventAttributes()` (`@hagicode/hagilight-core/analytics-events`, Google Analytics only). Never both: one click would send two GA events. Use the tracker where the catalog in `src/lib/analytics/events.ts` already names the surface; tag everything else.
 - A new tracker event needs the required `ga: { category, label }` field in the catalog, otherwise the type check fails. Pass `url` to `trackEvent()` when the destination is in scope.
 - Test a new tracked control with `setupGaClickHarness()` from `src/lib/analytics/test-harness.ts` (jsdom): it installs the listener and the tracker over one stub `gtag`, so assert exactly one `gtag('event', …)` call per click.
@@ -103,5 +103,5 @@ Every event in `WEBSITE_TRACKING_EVENT_CATALOG` (`src/lib/analytics/events.ts`) 
 
 - The repository uses pnpm, pinned in `package.json` `packageManager`. Run `corepack enable` once, then `pnpm install`. `pnpm-lock.yaml` is the only lockfile; do not commit `package-lock.json`.
 - Settings live in `pnpm-workspace.yaml`: the `overrides` (vite, vitest, dompurify), the `catalog` and `allowBuilds`. `sharp` is approved to run its install script; `fsevents` (macOS-only, prebuilt binary) is explicitly denied. Review any new dependency that has an install script and add it there.
-- A local registry mirror belongs in `~/.npmrc` only. Never commit a `registry=` line or a mirror URL; `pnpm run check:registry` (also run in CI) fails on any non-`registry.npmjs.org` `tarball` in the lockfile and on mirror hosts in tracked files.
+- A local registry mirror belongs in `~/.npmrc` only (the Dockerfile takes one as the `NPM_REGISTRY` build argument, set in Coolify). Never commit a `registry=` line or a mirror URL; `pnpm run check:registry` (also run in CI) fails on any non-`registry.npmjs.org` `tarball` in the lockfile and on mirror hosts in tracked files.
 - Undeclared imports fail under pnpm's strict layout: declare the package (for example `vite`) instead of hoisting.
