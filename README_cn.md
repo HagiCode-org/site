@@ -44,9 +44,9 @@ HagiCode 不是另一个代码聊天框。它把 AI 带进完整的软件开发�
 
 ## 核心能力
 
-### 1. 用 OpenSpec 驱动提案式 AI 编码
+### 1. AI 编码，OpenSpec 提案可选
 
-对于非简单工作，HagiCode 会先从提案开始，而不是立刻修改文件。OpenSpec 会把请求整理为范围、任务、影响分析、验证步骤，以及一条始终易于审阅的执行轨迹。
+对于大型或跨仓库的工作，HagiCode 可以在改动任何文件之前先用提案把关。OpenSpec 会把请求整理为范围、任务、影响分析、验证步骤，以及一条始终易于审阅的执行轨迹。小任务可以直接交给 Agent。
 
 ![HagiCode 提案会话详情视图，展示工作流步骤、执行结果与历史上下文。](./src/assets/img/readme-sync/open-spec-proposal-workflow.png)
 
@@ -61,7 +61,7 @@ HagiCode 支持 Codex、Claude Code、GitHub Copilot、OpenCode、Hermes、Qoder
 - `MonoSpecs` 用于多仓库清单、范围和协同
 - `Skills` 用于可安装的工作流扩展与信任感知工具
 - `Vault` 用于跨项目复用的知识沉淀
-- `AI Compose Commit` 与 `code-server` 集成用于把收尾工作也留在同一流程中完成
+- `Super Commit` 与 `code-server` 集成用于把收尾工作也留在同一流程中完成
 
 <p align="center">
   <img src="./src/assets/img/readme-sync/monospecs-multi-repo.png" alt="MonoSpecs 多仓库状态总览，展示多个仓库的变更状态。" width="49%" />

@@ -44,9 +44,9 @@ HagiCode não foi criado para ser apenas mais uma caixa de chat para código. El
 
 ## Capacidades principais
 
-### 1. Programação com IA guiada por propostas com OpenSpec
+### 1. Programação com IA e propostas OpenSpec opcionais
 
-Para trabalhos não triviais, o HagiCode começa com uma proposta em vez de ir direto para a edição de arquivos. O OpenSpec transforma solicitações em escopo, tarefas, análise de impacto, etapas de validação e uma trilha de execução que continua fácil de revisar.
+Em trabalhos grandes ou que envolvem vários repositórios, o HagiCode pode exigir uma proposta antes de qualquer arquivo ser alterado. O OpenSpec transforma pedidos em escopo, tarefas, análise de impacto, etapas de validação e uma trilha de execução fácil de revisar. Tarefas pequenas podem ir direto para um agente.
 
 ![Visão de sessão de proposta do HagiCode mostrando etapas do fluxo, resultados de execução e contexto histórico.](./src/assets/img/readme-sync/open-spec-proposal-workflow.png)
 
@@ -61,7 +61,7 @@ O workspace reúne capacidades que normalmente ficam espalhadas entre ferramenta
 - `MonoSpecs` para inventário, escopo e coordenação entre múltiplos repositórios
 - `Skills` para extensões instaláveis de workflow e ferramentas sensíveis à confiança
 - `Vault` para capturar conhecimento reutilizável entre projetos
-- `AI Compose Commit` e a integração com `code-server` para concluir o trabalho dentro do mesmo fluxo
+- `Super Commit` e a integração com `code-server` para concluir o trabalho dentro do mesmo fluxo
 
 <p align="center">
   <img src="./src/assets/img/readme-sync/monospecs-multi-repo.png" alt="Visão geral do MonoSpecs mostrando o status de mudanças em vários repositórios." width="49%" />

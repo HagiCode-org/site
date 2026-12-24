@@ -44,9 +44,9 @@ HagiCode는 또 하나의 코드 채팅 상자로 만들어진 제품이 아닙�
 
 ## 핵심 기능
 
-### 1. OpenSpec 기반 제안 중심 AI 코딩
+### 1. AI 코딩과 선택적 OpenSpec 제안
 
-단순하지 않은 작업에서는 HagiCode가 바로 파일 편집으로 뛰어들지 않고 먼저 제안서부터 시작합니다. OpenSpec은 요청을 범위, 작업, 영향 분석, 검증 단계, 그리고 계속 검토하기 쉬운 실행 기록으로 정리합니다.
+규모가 크거나 여러 저장소에 걸친 작업에서는 HagiCode가 파일을 건드리기 전에 제안 단계를 거치도록 할 수 있습니다. OpenSpec은 요청을 범위, 작업, 영향 분석, 검증 단계, 그리고 검토하기 쉬운 실행 기록으로 정리합니다. 작은 작업은 바로 Agent에게 맡기면 됩니다.
 
 ![워크플로 단계, 실행 결과, 기록 컨텍스트를 보여주는 HagiCode 제안 세션 화면.](./src/assets/img/readme-sync/open-spec-proposal-workflow.png)
 
@@ -61,7 +61,7 @@ HagiCode는 Codex, Claude Code, GitHub Copilot, OpenCode, Hermes, QoderCLI, Kiro
 - `MonoSpecs`는 다중 리포지토리 인벤토리, 범위, 조정을 담당합니다
 - `Skills`는 설치 가능한 워크플로 확장과 신뢰 인지형 도구를 담당합니다
 - `Vault`는 프로젝트 전반에서 재사용 가능한 지식 축적을 담당합니다
-- `AI Compose Commit`과 `code-server` 통합은 마무리 작업까지 같은 흐름 안에서 끝낼 수 있게 합니다
+- `Super Commit`과 `code-server` 통합은 마무리 작업까지 같은 흐름 안에서 끝낼 수 있게 합니다
 
 <p align="center">
   <img src="./src/assets/img/readme-sync/monospecs-multi-repo.png" alt="여러 리포지토리의 변경 상태를 보여주는 MonoSpecs 다중 리포지토리 개요." width="49%" />
