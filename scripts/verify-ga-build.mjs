@@ -24,8 +24,9 @@ for (const [template, route] of Object.entries(templatePages)) {
   const html = await fs.readFile(path.join(distDir, route), 'utf8')
   const label = `${template} (${route})`
 
-  assert.equal(count(html, /googletagmanager\.com\/gtag\/js\?id=G-EN03FMT2Q4/g), 1, `${label}: one Google Analytics loader`)
-  assert.equal(count(html, /gtag\('config'/g), 1, `${label}: one initialization`)
+  // Consent gate: before a grant the page carries an inert descriptor and no loader.
+  assert.equal(count(html, /data-hagilight-analytics="googleAnalytics"/g), 1, `${label}: one Google Analytics consent descriptor`)
+  assert.equal(count(html, /googletagmanager\.com\/gtag\/js/g), 0, `${label}: no Google Analytics loader before consent`)
   assert.equal(count(html, /\/_astro\/GoogleAnalytics\.astro[^"]*\.js/g), 1, `${label}: one click listener script`)
 
   if (shellTemplates.has(template)) {

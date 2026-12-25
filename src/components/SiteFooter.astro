@@ -1,4 +1,5 @@
 ---
+import CookieConsent from '@hagicode/hagilight-core/CookieConsent';
 import Footer from '@hagicode/hagilight-core/Footer';
 import type { SiteLocale } from '@/i18n/locale-metadata';
 
@@ -13,4 +14,5 @@ const SITE_ID = 'hagicode-main';
 const { locale } = Astro.props;
 ---
 
-<Footer locale={locale} links={{ siteId: SITE_ID }} />
+<Footer consent locale={locale} links={{ siteId: SITE_ID }} />
+<CookieConsent providers={['googleAnalytics', 'fiftyOneLa', 'posthog']} locale={locale} />

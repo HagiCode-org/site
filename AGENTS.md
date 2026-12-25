@@ -81,7 +81,7 @@ Images from the img-gen library on R2 (`https://img-gen.hagicode.com`) follow `r
 - **One mechanism per element.** A control reports either through the unified tracker (`trackEvent()` or `data-track-event`, which reaches 51LA and, through the GA mirror in `src/lib/analytics/provider-ga.ts`, Google Analytics) or through `data-ga-*` attributes from `gaEventAttributes()` (`@hagicode/hagilight-core/analytics-events`, Google Analytics only). Never both: one click would send two GA events. Use the tracker where the catalog in `src/lib/analytics/events.ts` already names the surface; tag everything else.
 - A new tracker event needs the required `ga: { category, label }` field in the catalog, otherwise the type check fails. Pass `url` to `trackEvent()` when the destination is in scope.
 - Test a new tracked control with `setupGaClickHarness()` from `src/lib/analytics/test-harness.ts` (jsdom): it installs the listener and the tracker over one stub `gtag`, so assert exactly one `gtag('event', …)` call per click.
-- `src/components/GoogleAnalytics.astro` stays a thin wrapper around `@hagicode/hagilight-core/GoogleAnalytics`; do not add an inline `gtag` snippet. `pnpm run verify:ga` (part of `pnpm run build`) checks one loader and one initialization per page template.
+- `src/components/GoogleAnalytics.astro` stays a thin wrapper around `@hagicode/hagilight-core/GoogleAnalytics`; do not add an inline `gtag` snippet. Google Analytics, 51LA and PostHog load only after the visitor grants consent (popup and footer entry live in `src/components/SiteFooter.astro`); `pnpm run verify:ga` (part of `pnpm run build`) checks each template carries one inert descriptor and no loader.
 
 ## PostHog Events
 

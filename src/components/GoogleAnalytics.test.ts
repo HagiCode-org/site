@@ -24,7 +24,7 @@ describe('Website Google Analytics component', () => {
 
     expect(source).toContain("from '@hagicode/hagilight-core/GoogleAnalytics'")
     expect(source).toContain("'G-EN03FMT2Q4'")
-    expect(source).toContain('<GoogleAnalytics measurementId={measurementId} />')
+    expect(source).toContain('<GoogleAnalytics measurementId={measurementId} consent={true} />')
   })
 
   it('keeps the gtag bootstrap in one place, in the shared component', () => {

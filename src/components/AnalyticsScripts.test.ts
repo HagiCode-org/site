@@ -10,7 +10,7 @@ describe('AnalyticsScripts hagilight integration', () => {
     const source = await readFile(resolve(process.cwd(), 'src/components/AnalyticsScripts.astro'), 'utf8')
 
     expect(source).toContain("import Analytics51LA from '@hagicode/hagilight-core/Analytics51LA'")
-    expect(source).toContain('<Analytics51LA siteId={laId} />')
+    expect(source).toContain('<Analytics51LA siteId={laId} consent={true} />')
     expect(source).not.toContain('screenRecord')
     expect(existsSync(resolve(process.cwd(), 'src/components/51LAAnalytics.astro'))).toBe(false)
   })

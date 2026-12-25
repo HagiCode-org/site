@@ -35,8 +35,6 @@ export default defineConfig({
       },
     },
     define: {
-      'import.meta.env.VITE_CLARITY_PROJECT_ID': JSON.stringify(process.env.VITE_CLARITY_PROJECT_ID || ''),
-      'import.meta.env.VITE_CLARITY_DEBUG': JSON.stringify(process.env.VITE_CLARITY_DEBUG || ''),
     },
     build: {
       rollupOptions: {
@@ -46,6 +44,7 @@ export default defineConfig({
   },
   integrations: [
     hagilight({
+      analytics: { posthog: { enabled: false } },
       llms: {
         title: 'HagiCode',
         summary: getEntityDefinition('en-US'),
