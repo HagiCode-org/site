@@ -5,9 +5,12 @@ hero:
   storeNote: Подпишитесь через Microsoft Store, чтобы всегда оставаться на самой новой версии.
   ctaButton: Начать
   installHint: "Windows: Microsoft Store или Desktop. macOS и Linux: Desktop."
+  demoNote: "Без установки. Данные вымышлены, агенты не запускаются."
   buttons:
     desktopApp: Установить Desktop-приложение
     learnMore: "Читать обзор продукта"
+    webDemo: "Попробовать веб-версию"
+    desktopDemo: "Попробовать настольную версию"
   techStack:
     poweredBy: Работает на базе
   qqGroup:

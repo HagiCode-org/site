@@ -5,9 +5,12 @@ hero:
   storeNote: Microsoft Store から購読して、常に最新バージョンを保てます。
   ctaButton: 使い始める
   installHint: "Windows は Microsoft Store またはデスクトップ、macOS と Linux はデスクトップ版。"
+  demoNote: "インストール不要。データは架空で、Agent は実行されません。"
   buttons:
     desktopApp: デスクトップアプリをインストール
     learnMore: "製品概要を読む"
+    webDemo: "Web 版をオンラインで試す"
+    desktopDemo: "デスクトップ版を試す"
   techStack:
     poweredBy: 提供元
   qqGroup:

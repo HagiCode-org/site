@@ -1008,3 +1008,106 @@
   color: var(--hero-muted);
   text-wrap: balance;
 }
+
+/*
+ * Trying it in the browser is the loudest thing on the way in: one solid, full-width segment above the install dock,
+ * in the dock's own blue (light) or the wordmark accent (dark). The Desktop demo stays a quiet link under it.
+ */
+.demoRow {
+  --demo-fill: #0063d1;
+  --demo-ink: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  margin-bottom: 0.5rem;
+}
+
+[data-theme='dark'] .demoRow {
+  --demo-fill: #6bd3ff;
+  --demo-ink: #07111d;
+}
+
+.demoPrimary {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.6rem;
+  padding: 0.8rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  color: var(--demo-ink);
+  background: var(--demo-fill);
+  box-shadow: 0 14px 28px -10px color-mix(in srgb, var(--demo-fill) 75%, transparent);
+  text-decoration: none;
+  line-height: 1;
+  transition:
+    transform 180ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.demoPrimary .buttonTextStack {
+  flex: 1;
+}
+
+.demoPrimary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 34px -10px color-mix(in srgb, var(--demo-fill) 90%, transparent);
+}
+
+.demoPrimary:hover .buttonArrow {
+  transform: translateX(4px);
+}
+
+.demoPrimary:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.demoPrimary:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--hero-title-accent) 60%, transparent);
+  outline-offset: 3px;
+}
+
+.demoPrimaryLabel {
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.demoPrimaryMeta {
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+@media (max-width: 767px) {
+  .demoPrimary {
+    padding: 0.8rem 1.1rem;
+  }
+
+  .demoPrimaryLabel {
+    font-size: 1.2rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .demoPrimary {
+    border-color: ButtonText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demoPrimary {
+    transition: none;
+  }
+
+  .demoPrimary:hover,
+  .demoPrimary:active,
+  .demoPrimary:hover .buttonArrow {
+    transform: none;
+  }
+}

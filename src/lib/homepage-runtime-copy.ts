@@ -38,7 +38,11 @@ export interface HomepageHeroCopy {
   buttons: {
     desktopApp: string
     learnMore: string
+    webDemo: string
+    desktopDemo: string
   }
+  /** Says where the online demos run and that their data is made up. */
+  demoNote: string
   /** One line that says which install path fits which platform, shown under the install dock. */
   installHint: string
   windowsStoreLabel: string
@@ -137,7 +141,10 @@ export function getHomepageHeroCopy(locale: SiteLocale): HomepageHeroCopy {
     buttons: {
       desktopApp: requireLocaleResourceString(resolvedLocale, 'home', 'hero.buttons.desktopApp'),
       learnMore: requireLocaleResourceString(resolvedLocale, 'home', 'hero.buttons.learnMore'),
+      webDemo: requireLocaleResourceString(resolvedLocale, 'home', 'hero.buttons.webDemo'),
+      desktopDemo: requireLocaleResourceString(resolvedLocale, 'home', 'hero.buttons.desktopDemo'),
     },
+    demoNote: requireLocaleResourceString(resolvedLocale, 'home', 'hero.demoNote'),
     installHint: requireLocaleResourceString(resolvedLocale, 'home', 'hero.installHint'),
     windowsStoreLabel: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.hero.windowsStoreLabel'),
     windowsStoreAriaLabel: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.hero.windowsStoreAriaLabel'),

@@ -45,6 +45,15 @@ function DownloadIcon({ className = '' }: IconProps) {
   )
 }
 
+function PlayIcon({ className = '' }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="12" cy="12" r="9.25" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M10 8.5L15.5 12L10 15.5V8.5Z" fill="currentColor" />
+    </svg>
+  )
+}
+
 function ArrowIcon({ className = '' }: IconProps) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -54,6 +63,9 @@ function ArrowIcon({ className = '' }: IconProps) {
 }
 
 const HERO_GA_LOCATION = 'home_hero'
+// The browser demos of the app (repos/web) and of Desktop (repos/hagicode-desktop): made-up data, nothing to install.
+const WEB_DEMO_URL = 'https://web-demo.hagicode.com'
+const DESKTOP_DEMO_URL = 'https://desktop-demo.hagicode.com'
 
 function heroGaAttributes(category: GaCategory, label: string, url?: string) {
   return gaEventAttributes({ category, label, location: HERO_GA_LOCATION, url })
@@ -176,6 +188,22 @@ export default function HeroSection({
             </div>
 
             <div className={styles.heroActions} role="group" aria-label={ctaGroupLabel}>
+              {/* Try it in the browser first: above the dock, so it stays on the first screen under the Store badge. */}
+              <div className={styles.demoRow}>
+                <a href={WEB_DEMO_URL} target="_blank" rel="noopener noreferrer" className={styles.demoPrimary} {...heroGaAttributes('navigation', 'webDemo', WEB_DEMO_URL)}>
+                  <PlayIcon className={styles.buttonIcon} />
+                  <span className={styles.buttonTextStack}>
+                    <span className={styles.demoPrimaryLabel}>{copy.buttons.webDemo}</span>
+                    <span className={styles.demoPrimaryMeta}>{copy.demoNote}</span>
+                  </span>
+                  <ArrowIcon className={styles.buttonArrow} />
+                </a>
+                <a href={DESKTOP_DEMO_URL} target="_blank" rel="noopener noreferrer" className={styles.docsLink} {...heroGaAttributes('navigation', 'desktopDemo', DESKTOP_DEMO_URL)}>
+                  <span>{copy.buttons.desktopDemo}</span>
+                  <ArrowIcon className={styles.docsLinkArrow} />
+                </a>
+              </div>
+
               {/* One dock for every way in. Once the wordmark run is archived, a beam crosses the dock's rail
                   and arms the primary segment: the same proposal -> execution -> archive vocabulary. */}
               <div className={`${styles.launchDock} ${showWindowsStoreButton ? '' : styles.launchDockSolo}`}>

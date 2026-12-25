@@ -5,9 +5,12 @@ hero:
   storeNote: 從 Microsoft Store 可以訂閱最新版本，保持最新。
   ctaButton: 立即開始
   installHint: "Windows 可用 Microsoft Store 或桌面端，macOS 與 Linux 使用桌面端。"
+  demoNote: "不用安裝。資料為虛構，不會執行任何 Agent。"
   buttons:
     desktopApp: 立即安裝桌面應用
     learnMore: "閱讀產品概覽"
+    webDemo: "線上試用 Web 版"
+    desktopDemo: "試用桌面版"
   techStack:
     poweredBy: 技術驅動
   qqGroup:

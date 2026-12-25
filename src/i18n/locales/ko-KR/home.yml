@@ -5,9 +5,12 @@ hero:
   storeNote: Microsoft Store에서 구독하면 항상 최신 버전을 유지할 수 있습니다.
   ctaButton: 시작하기
   installHint: "Windows는 Microsoft Store 또는 데스크톱, macOS와 Linux는 데스크톱 앱."
+  demoNote: "설치 불필요. 가상 데이터이며 Agent는 실행되지 않습니다."
   buttons:
     desktopApp: 데스크톱 앱 설치
     learnMore: "제품 개요 읽기"
+    webDemo: "웹 버전 온라인 체험"
+    desktopDemo: "데스크톱 버전 체험"
   techStack:
     poweredBy: 기술 기반
   qqGroup:

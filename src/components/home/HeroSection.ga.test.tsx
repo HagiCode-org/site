@@ -56,6 +56,23 @@ describe('HeroSection Google Analytics events', () => {
     }
   })
 
+  it('reports each online demo link once with its own label', async () => {
+    const container = await renderHero()
+
+    for (const [label, url] of [['webDemo', 'https://web-demo.hagicode.com'], ['desktopDemo', 'https://desktop-demo.hagicode.com']]) {
+      const link = container.querySelector<HTMLAnchorElement>(`a[data-ga-location="home_hero"][data-ga-label="${label}"]`) as HTMLAnchorElement
+
+      expect(link?.getAttribute('href'), label).toBe(url)
+      harness.click(link)
+      expectOneEvent('link_click', {
+        event_category: 'navigation',
+        event_label: label,
+        link_location: 'home_hero',
+        link_url: url,
+      })
+    }
+  })
+
   it('reports the Microsoft Store badge once through its host element', async () => {
     const container = await renderHero()
     const badge = container.querySelector('ms-store-badge[data-windows-store-entry="site-home-hero"]')

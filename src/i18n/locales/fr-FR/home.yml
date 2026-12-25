@@ -5,9 +5,12 @@ hero:
   storeNote: Abonnez-vous via le Microsoft Store pour rester sur la version la plus récente.
   ctaButton: Commencer
   installHint: "Windows : Microsoft Store ou Desktop. macOS et Linux : Desktop."
+  demoNote: "Sans installation. Données fictives, aucun Agent exécuté."
   buttons:
     desktopApp: Installer l'application Desktop
     learnMore: "Lire la présentation du produit"
+    webDemo: "Essayer l’app web en ligne"
+    desktopDemo: "Essayer l’app de bureau"
   techStack:
     poweredBy: Propulsé par
   qqGroup:
