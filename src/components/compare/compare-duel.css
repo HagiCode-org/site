@@ -104,7 +104,7 @@
   width: clamp(2.75rem, 6vw, 3.75rem);
   aspect-ratio: 1;
   border: 1px solid color-mix(in srgb, var(--color-text) 30%, var(--color-border));
-  border-radius: var(--radius-sm);
+  border-radius: 6px;
   background: var(--color-background);
   transform: rotate(45deg);
 }
