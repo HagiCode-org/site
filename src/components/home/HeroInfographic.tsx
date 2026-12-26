@@ -17,15 +17,15 @@ interface HeroInfographicProps {
 
 /** Lane colours in chart-slot order; the five CLIs that get a lane on the rail. */
 const LANES = [
-  { key: 'claude', color: '#2B8CC4' },
-  { key: 'codex', color: '#BF7A20' },
-  { key: 'copilot', color: '#12A379' },
-  { key: 'opencode', color: '#8B6CF0' },
-  { key: 'hermes', color: '#E05590' },
+  { key: 'claude', color: 'var(--site-infographic-claude)' },
+  { key: 'codex', color: 'var(--site-infographic-codex)' },
+  { key: 'copilot', color: 'var(--site-infographic-copilot)' },
+  { key: 'opencode', color: 'var(--site-infographic-opencode)' },
+  { key: 'hermes', color: 'var(--site-infographic-hermes)' },
 ] as const
 
 /** Station accent colours, one per node. */
-const STATION_COLORS = ['#2B8CC4', '#8B6CF0', '#12A379', '#BF7A20'] as const
+const STATION_COLORS = ['var(--site-infographic-claude)', 'var(--site-infographic-opencode)', 'var(--site-infographic-copilot)', 'var(--site-infographic-codex)'] as const
 
 /** Product names that tag each station (brand names, not translated); station 1 also carries the localized "Sessions". */
 const STATION_TAGS = [['sessions', 'Vault'], ['MonoSpecs'], ['Skills'], ['Super Commit']] as const
@@ -50,10 +50,10 @@ export default function HeroInfographic({ copy }: HeroInfographicProps) {
           </defs>
           {/* stems from the stations down to their nodes */}
           <g className={styles.stems} strokeWidth="2" fill="none" strokeLinecap="round">
-            <path d="M171 226V315" stroke="#2B8CC4" className={styles.glow1} />
-            <path d="M457 234V315" stroke="#8B6CF0" className={styles.glow2} />
-            <path d="M743 242V312" stroke="#12A379" className={styles.glow3} />
-            <path d="M1029 250V315" stroke="#BF7A20" className={styles.glow4} />
+            <path d="M171 226V315" style={{ stroke: 'var(--site-infographic-claude)' }} className={styles.glow1} />
+            <path d="M457 234V315" style={{ stroke: 'var(--site-infographic-opencode)' }} className={styles.glow2} />
+            <path d="M743 242V312" style={{ stroke: 'var(--site-infographic-copilot)' }} className={styles.glow3} />
+            <path d="M1029 250V315" style={{ stroke: 'var(--site-infographic-codex)' }} className={styles.glow4} />
           </g>
           {/* loop-back: the archive feeds the next proposal */}
           <path
@@ -67,24 +67,24 @@ export default function HeroInfographic({ copy }: HeroInfographicProps) {
           />
           <g strokeWidth="3" fill="none" strokeLinecap="round">
             <path d="M40 332H156" className={styles.railStart} />
-            <path d="M186 332H442" stroke="#2B8CC4" className={styles.glow1} />
-            <path d="M472 332H728" stroke="#8B6CF0" className={styles.glow2} />
-            <path d="M985 332H1014" stroke="#12A379" className={styles.glow3} />
-            <path d="M1044 332H1160" stroke="#BF7A20" className={styles.glow4} />
+            <path d="M186 332H442" style={{ stroke: 'var(--site-infographic-claude)' }} className={styles.glow1} />
+            <path d="M472 332H728" style={{ stroke: 'var(--site-infographic-opencode)' }} className={styles.glow2} />
+            <path d="M985 332H1014" style={{ stroke: 'var(--site-infographic-copilot)' }} className={styles.glow3} />
+            <path d="M1044 332H1160" style={{ stroke: 'var(--site-infographic-codex)' }} className={styles.glow4} />
           </g>
           {/* node 3 fans out into the parallel Agent CLI lanes */}
           <g className={styles.fan} strokeWidth="4" fill="none" strokeLinecap="round">
-            <path d="M761 332C790 332 780 276 800 276H932C952 276 942 332 985 332" stroke="#2B8CC4" />
-            <path d="M761 332C790 332 780 304 800 304H932C952 304 942 332 985 332" stroke="#BF7A20" />
-            <path d="M761 332H985" stroke="#12A379" />
-            <path d="M761 332C790 332 780 360 800 360H932C952 360 942 332 985 332" stroke="#8B6CF0" />
-            <path d="M761 332C790 332 780 388 800 388H932C952 388 942 332 985 332" stroke="#E05590" />
+            <path d="M761 332C790 332 780 276 800 276H932C952 276 942 332 985 332" style={{ stroke: 'var(--site-infographic-claude)' }} />
+            <path d="M761 332C790 332 780 304 800 304H932C952 304 942 332 985 332" style={{ stroke: 'var(--site-infographic-codex)' }} />
+            <path d="M761 332H985" style={{ stroke: 'var(--site-infographic-copilot)' }} />
+            <path d="M761 332C790 332 780 360 800 360H932C952 360 942 332 985 332" style={{ stroke: 'var(--site-infographic-opencode)' }} />
+            <path d="M761 332C790 332 780 388 800 388H932C952 388 942 332 985 332" style={{ stroke: 'var(--site-infographic-hermes)' }} />
           </g>
           <g className={styles.nodes} strokeWidth="3">
-            <circle cx="171" cy="332" r="16" stroke="#2B8CC4" className={styles.glow1} />
-            <circle cx="457" cy="332" r="16" stroke="#8B6CF0" className={styles.glow2} />
-            <circle cx="743" cy="332" r="19" stroke="#12A379" className={styles.glowHero} />
-            <circle cx="1029" cy="332" r="16" stroke="#BF7A20" className={styles.glow4} />
+            <circle cx="171" cy="332" r="16" style={{ stroke: 'var(--site-infographic-claude)' }} className={styles.glow1} />
+            <circle cx="457" cy="332" r="16" style={{ stroke: 'var(--site-infographic-opencode)' }} className={styles.glow2} />
+            <circle cx="743" cy="332" r="19" style={{ stroke: 'var(--site-infographic-copilot)' }} className={styles.glowHero} />
+            <circle cx="1029" cy="332" r="16" style={{ stroke: 'var(--site-infographic-codex)' }} className={styles.glow4} />
           </g>
           <g className={styles.nodeNum}>
             <text x="171" y="332">1</text>

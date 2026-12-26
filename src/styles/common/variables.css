@@ -1096,3 +1096,55 @@
   --site-download-grey-f5f5f5: #f5f5f5;
   --site-download-white-20: rgba(255, 255, 255, 0.2);
 }
+
+/* infographic: light and dark card surfaces, brand lane colours and their RGB triples (same value in :root and .dark) */
+:root {
+  --site-infographic-claude: #2B8CC4;
+  --site-infographic-claude-rgb: 43 140 196;
+  --site-infographic-codex: #BF7A20;
+  --site-infographic-codex-rgb: 191 122 32;
+  --site-infographic-copilot: #12A379;
+  --site-infographic-copilot-rgb: 18 163 121;
+  --site-infographic-dark-bg: #0b0e17;
+  --site-infographic-dark-bg-2: #10141f;
+  --site-infographic-dark-de-emphasis: #3a4157;
+  --site-infographic-dark-ink: #edf1fa;
+  --site-infographic-dark-ink-muted: #8b93a7;
+  --site-infographic-dark-tag-line: rgb(255 255 255 / 0.16);
+  --site-infographic-hermes: #E05590;
+  --site-infographic-light-bg: #f6f9fd;
+  --site-infographic-light-de-emphasis: #b3bccd;
+  --site-infographic-light-glass: rgb(255 255 255 / 0.82);
+  --site-infographic-light-ink: #0f172a;
+  --site-infographic-light-ink-muted: #475569;
+  --site-infographic-light-line: rgb(15 23 42 / 0.1);
+  --site-infographic-light-panel-border: rgb(15 23 42 / 0.12);
+  --site-infographic-light-tag-bg: rgb(15 23 42 / 0.04);
+  --site-infographic-opencode: #8B6CF0;
+  --site-infographic-opencode-rgb: 139 108 240;
+}
+.dark {
+  --site-infographic-claude: #2B8CC4;
+  --site-infographic-claude-rgb: 43 140 196;
+  --site-infographic-codex: #BF7A20;
+  --site-infographic-codex-rgb: 191 122 32;
+  --site-infographic-copilot: #12A379;
+  --site-infographic-copilot-rgb: 18 163 121;
+  --site-infographic-dark-bg: #0b0e17;
+  --site-infographic-dark-bg-2: #10141f;
+  --site-infographic-dark-de-emphasis: #3a4157;
+  --site-infographic-dark-ink: #edf1fa;
+  --site-infographic-dark-ink-muted: #8b93a7;
+  --site-infographic-dark-tag-line: rgb(255 255 255 / 0.16);
+  --site-infographic-hermes: #E05590;
+  --site-infographic-light-bg: #f6f9fd;
+  --site-infographic-light-de-emphasis: #b3bccd;
+  --site-infographic-light-glass: rgb(255 255 255 / 0.82);
+  --site-infographic-light-ink: #0f172a;
+  --site-infographic-light-ink-muted: #475569;
+  --site-infographic-light-line: rgb(15 23 42 / 0.1);
+  --site-infographic-light-panel-border: rgb(15 23 42 / 0.12);
+  --site-infographic-light-tag-bg: rgb(15 23 42 / 0.04);
+  --site-infographic-opencode: #8B6CF0;
+  --site-infographic-opencode-rgb: 139 108 240;
+}

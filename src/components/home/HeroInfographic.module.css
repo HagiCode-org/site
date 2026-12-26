@@ -15,17 +15,17 @@
 .canvas {
   --u: calc(100cqw / 1200);
   /* light (default) */
-  --bg: #f6f9fd;
-  --bg-2: #ffffff;
-  --glass: rgb(255 255 255 / 0.82);
-  --glass-line: 1px solid rgb(15 23 42 / 0.1);
-  --ink: #0f172a;
-  --ink-muted: #475569;
-  --accent: #2b8cc4;
-  --de-emphasis: #b3bccd;
-  --lattice: rgb(15 23 42 / 0.1);
-  --tag-bg: rgb(15 23 42 / 0.04);
-  --tag-line: rgb(15 23 42 / 0.14);
+  --bg: var(--site-infographic-light-bg);
+  --bg-2: var(--fx-white);
+  --glass: var(--site-infographic-light-glass);
+  --glass-line: 1px solid var(--site-infographic-light-line);
+  --ink: var(--site-infographic-light-ink);
+  --ink-muted: var(--site-infographic-light-ink-muted);
+  --accent: var(--site-infographic-claude);
+  --de-emphasis: var(--site-infographic-light-de-emphasis);
+  --lattice: var(--site-infographic-light-line);
+  --tag-bg: var(--site-infographic-light-tag-bg);
+  --tag-line: var(--site-features-ink-14);
   --aurora-o: 0.75;
   --glow: 0.22;
   --glow-hero: 0.3;
@@ -39,23 +39,23 @@
   overflow: hidden;
   color: var(--ink);
   background: var(--bg);
-  border: 1px solid var(--hero-panel-border, rgb(15 23 42 / 0.12));
+  border: 1px solid var(--hero-panel-border, var(--site-infographic-light-panel-border));
   border-radius: 1.25rem;
-  box-shadow: var(--hero-shadow, 0 22px 64px rgb(15 23 42 / 0.1));
+  box-shadow: var(--hero-shadow, 0 22px 64px var(--site-infographic-light-line));
   font-family: var(--font-body);
 }
 
 [data-theme='dark'] .canvas {
-  --bg: #0b0e17;
-  --bg-2: #10141f;
-  --glass: rgb(255 255 255 / 0.05);
-  --glass-line: 1px solid rgb(255 255 255 / 0.12);
-  --ink: #edf1fa;
-  --ink-muted: #8b93a7;
-  --de-emphasis: #3a4157;
-  --lattice: rgb(255 255 255 / 0.1);
-  --tag-bg: rgb(255 255 255 / 0.04);
-  --tag-line: rgb(255 255 255 / 0.16);
+  --bg: var(--site-infographic-dark-bg);
+  --bg-2: var(--site-infographic-dark-bg-2);
+  --glass: var(--site-features-dark-inset-05);
+  --glass-line: 1px solid var(--fx-gloss-12);
+  --ink: var(--site-infographic-dark-ink);
+  --ink-muted: var(--site-infographic-dark-ink-muted);
+  --de-emphasis: var(--site-infographic-dark-de-emphasis);
+  --lattice: var(--site-features-zone-dark-edge);
+  --tag-bg: var(--site-compare-line-faint);
+  --tag-line: var(--site-infographic-dark-tag-line);
   --aurora-o: 1;
   --glow: 0.55;
   --glow-hero: 0.6;
@@ -82,7 +82,7 @@
   top: -30%;
   width: 60%;
   aspect-ratio: 1;
-  background: radial-gradient(circle, rgb(43 140 196 / 0.18), transparent 70%);
+  background: radial-gradient(circle, rgb(var(--site-infographic-claude-rgb) / 0.18), transparent 70%);
 }
 
 .auroraB {
@@ -90,7 +90,7 @@
   top: 0;
   width: 50%;
   aspect-ratio: 1;
-  background: radial-gradient(circle, rgb(139 108 240 / 0.15), transparent 70%);
+  background: radial-gradient(circle, rgb(var(--site-infographic-opencode-rgb) / 0.15), transparent 70%);
 }
 
 .auroraC {
@@ -98,7 +98,7 @@
   bottom: -30%;
   width: 55%;
   aspect-ratio: 1;
-  background: radial-gradient(circle, rgb(18 163 121 / 0.15), transparent 70%);
+  background: radial-gradient(circle, rgb(var(--site-infographic-copilot-rgb) / 0.15), transparent 70%);
 }
 
 .lattice {
@@ -133,7 +133,7 @@
   background: var(--glass);
   border: var(--glass-line);
   border-top: 2px solid var(--c);
-  border-radius: 1rem;
+  border-radius: var(--radius-xl);
   backdrop-filter: blur(14px);
 }
 
@@ -174,7 +174,7 @@
   color: var(--ink);
   background: var(--tag-bg);
   border: 1px solid var(--tag-line);
-  border-radius: 0.5rem;
+  border-radius: var(--radius-md);
 }
 
 .agents {
@@ -209,7 +209,7 @@
   color: var(--ink);
   background: var(--glass);
   border: var(--glass-line);
-  border-radius: 0.5rem;
+  border-radius: var(--radius-md);
 }
 
 .dot {
@@ -220,12 +220,12 @@
 }
 
 /* glow filters (applied to SVG strokes) */
-.glow1 { filter: drop-shadow(0 0 8px rgb(43 140 196 / var(--glow))); }
-.glow2 { filter: drop-shadow(0 0 8px rgb(139 108 240 / var(--glow))); }
-.glow3 { filter: drop-shadow(0 0 8px rgb(18 163 121 / var(--glow))); }
-.glow4 { filter: drop-shadow(0 0 8px rgb(191 122 32 / var(--glow))); }
-.glowHero { filter: drop-shadow(0 0 12px rgb(18 163 121 / var(--glow-hero))) drop-shadow(0 0 40px rgb(18 163 121 / calc(var(--glow-hero) * 0.58))); }
-.fan { filter: drop-shadow(0 0 12px rgb(18 163 121 / var(--glow-hero))) drop-shadow(0 0 40px rgb(18 163 121 / calc(var(--glow-hero) * 0.58))); }
+.glow1 { filter: drop-shadow(0 0 8px rgb(var(--site-infographic-claude-rgb) / var(--glow))); }
+.glow2 { filter: drop-shadow(0 0 8px rgb(var(--site-infographic-opencode-rgb) / var(--glow))); }
+.glow3 { filter: drop-shadow(0 0 8px rgb(var(--site-infographic-copilot-rgb) / var(--glow))); }
+.glow4 { filter: drop-shadow(0 0 8px rgb(var(--site-infographic-codex-rgb) / var(--glow))); }
+.glowHero { filter: drop-shadow(0 0 12px rgb(var(--site-infographic-copilot-rgb) / var(--glow-hero))) drop-shadow(0 0 40px rgb(var(--site-infographic-copilot-rgb) / calc(var(--glow-hero) * 0.58))); }
+.fan { filter: drop-shadow(0 0 12px rgb(var(--site-infographic-copilot-rgb) / var(--glow-hero))) drop-shadow(0 0 40px rgb(var(--site-infographic-copilot-rgb) / calc(var(--glow-hero) * 0.58))); }
 
 /* SVG parts that must follow the theme: presentation attributes cannot carry var(), so they are classes */
 .nodes circle {
