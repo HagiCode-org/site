@@ -1,8 +1,8 @@
 .related-comparisons {
-  --related-fg: var(--color-text-strong, #f8fafc);
-  --related-muted: var(--color-text-muted, #e2e8f0);
-  --related-surface: rgba(15, 23, 42, 0.85);
-  --related-border: rgba(0, 128, 255, 0.18);
+  --related-fg: var(--site-compare-text-strong);
+  --related-muted: var(--color-text-muted);
+  --related-surface: var(--site-compare-surface);
+  --related-border: color-mix(in srgb, var(--color-primary-blue) 18%, transparent);
 
   max-width: var(--site-content-max, 1200px);
   margin: 0 auto;
@@ -11,10 +11,10 @@
 }
 
 [data-theme='light'] .related-comparisons {
-  --related-fg: var(--color-text-strong-light, #0f172a);
-  --related-muted: var(--color-text-muted-light, #475569);
-  --related-surface: rgba(255, 255, 255, 0.85);
-  --related-border: rgba(0, 0, 0, 0.1);
+  --related-fg: var(--color-text);
+  --related-muted: var(--color-text-secondary);
+  --related-surface: var(--color-surface-glass);
+  --related-border: var(--color-border);
 }
 
 .related-comparisons__title {
@@ -60,14 +60,14 @@
 
 .related-comparisons__link:hover,
 .related-comparisons__link:focus-visible {
-  border-color: var(--color-primary-cyan, #00cccc);
-  color: var(--color-primary-cyan, #00cccc);
+  border-color: var(--color-primary-cyan);
+  color: var(--color-primary-cyan);
 }
 
 [data-theme='light'] .related-comparisons__link:hover,
 [data-theme='light'] .related-comparisons__link:focus-visible {
-  color: var(--color-primary-blue, #0080ff);
-  border-color: var(--color-primary-blue, #0080ff);
+  color: var(--color-primary-blue);
+  border-color: var(--color-primary-blue);
 }
 
 .related-comparisons__cta {
@@ -112,7 +112,7 @@
 .related-comparisons__cta-button:hover,
 .related-comparisons__cta-button:focus-visible {
   transform: translateY(-1px);
-  box-shadow: 0 0 24px rgba(0, 128, 255, 0.3);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--color-primary-blue) 30%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {

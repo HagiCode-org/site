@@ -7,7 +7,7 @@
 
 .compare-page {
   --accent-darken: 24%;
-  --accent: color-mix(in srgb, var(--agent, #3b82f6), black var(--accent-darken));
+  --accent: color-mix(in srgb, var(--agent, var(--site-compare-agent-fallback)), var(--fx-black) var(--accent-darken));
   --seam: var(--color-primary);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -685,19 +685,19 @@
 }
 
 .structured-callout.tone-success {
-  --tone: #16a34a;
+  --tone: var(--site-compare-tone-success);
 }
 
 .structured-callout.tone-warning {
-  --tone: #d97706;
+  --tone: var(--site-compare-tone-warning);
 }
 
 [data-theme='dark'] .structured-callout.tone-success {
-  --tone: #4ade80;
+  --tone: var(--status-success);
 }
 
 [data-theme='dark'] .structured-callout.tone-warning {
-  --tone: #fbbf24;
+  --tone: var(--status-warning);
 }
 
 .structured-callout__icon {

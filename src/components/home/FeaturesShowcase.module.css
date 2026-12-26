@@ -90,7 +90,7 @@
      临时移除以测试层叠问题，后续可以考虑其他方式实现玻璃态效果 */
   /* backdrop-filter: blur(16px); */
   /* -webkit-backdrop-filter: blur(16px); */
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%), var(--color-surface-glass, rgba(255, 255, 255, 0.85));
+  background: linear-gradient(180deg, var(--site-features-zone-sheen-top) 0%, var(--site-features-glass-08) 100%), var(--color-surface-glass);
   border: 1px solid var(--color-border);
   transition:
     border-color var(--duration-normal, 0.3s) var(--ease-out, cubic-bezier(0.4, 0, 0.2, 1)),
@@ -213,15 +213,15 @@
 /* 数据流动画 */
 
 [data-theme='dark'] .featureZone {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%), rgba(20, 25, 50, 0.66);
-  border-color: rgba(255, 255, 255, 0.1);
+  background: linear-gradient(180deg, var(--site-features-zone-dark-sheen-top) 0%, var(--site-features-zone-dark-sheen-bottom) 100%), var(--site-features-zone-dark-base);
+  border-color: var(--site-features-zone-dark-edge);
 }
 
 /* Theme variants with gradient accents - 科技感配色 */
 
 .featureZone.convenient {
-  background: linear-gradient(180deg, rgba(0, 255, 255, 0.05) 0%, rgba(34, 197, 94, 0.015) 100%), var(--color-surface-glass);
-  border-color: rgba(0, 255, 255, 0.14);
+  background: linear-gradient(180deg, var(--site-features-convenient-sheen-top) 0%, var(--site-features-convenient-sheen-bottom) 100%), var(--color-surface-glass);
+  border-color: var(--site-features-convenient-edge);
 }
 
 .featureZone.convenient:hover {
@@ -231,17 +231,17 @@
 }
 
 [data-theme='dark'] .featureZone.convenient {
-  background: linear-gradient(180deg, rgba(0, 255, 255, 0.11) 0%, rgba(34, 197, 94, 0.03) 100%), rgba(20, 25, 50, 0.66);
+  background: linear-gradient(180deg, var(--site-features-convenient-dark-sheen-top) 0%, var(--site-features-convenient-dark-sheen-bottom) 100%), var(--site-features-zone-dark-base);
 }
 
 [data-theme='dark'] .featureZone.convenient:hover {
   border-color: var(--color-success);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 10px 30px var(--site-features-zone-dark-hover-shadow);
 }
 
 .featureZone.workspace {
-  background: linear-gradient(180deg, rgba(139, 92, 246, 0.05) 0%, rgba(236, 72, 153, 0.015) 100%), var(--color-surface-glass);
-  border-color: rgba(139, 92, 246, 0.14);
+  background: linear-gradient(180deg, var(--site-features-workspace-sheen-top) 0%, var(--site-features-workspace-sheen-bottom) 100%), var(--color-surface-glass);
+  border-color: var(--site-features-workspace-edge);
 }
 
 .featureZone.workspace:hover {
@@ -251,12 +251,12 @@
 }
 
 [data-theme='dark'] .featureZone.workspace {
-  background: linear-gradient(180deg, rgba(139, 92, 246, 0.11) 0%, rgba(236, 72, 153, 0.03) 100%), rgba(20, 25, 50, 0.66);
+  background: linear-gradient(180deg, var(--site-features-workspace-dark-sheen-top) 0%, var(--site-features-workspace-dark-sheen-bottom) 100%), var(--site-features-zone-dark-base);
 }
 
 [data-theme='dark'] .featureZone.workspace:hover {
-  border-color: #ec4899;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+  border-color: var(--site-features-workspace-dark-accent);
+  box-shadow: 0 10px 30px var(--site-features-zone-dark-hover-shadow);
 }
 
 /* Background pattern */
@@ -315,12 +315,12 @@
 
 [data-theme='dark'] .featureZone.convenient .featureTitle {
   color: var(--color-success);
-  text-shadow: 0 0 20px rgba(34, 197, 94, 0.5);
+  text-shadow: 0 0 20px var(--site-features-convenient-dark-title-glow);
 }
 
 [data-theme='dark'] .featureZone.workspace .featureTitle {
-  color: #ec4899;
-  text-shadow: 0 0 20px rgba(236, 72, 153, 0.5);
+  color: var(--site-features-workspace-dark-accent);
+  text-shadow: 0 0 20px var(--site-features-workspace-dark-title-glow);
 }
 
 .featureSubtitle {
@@ -396,7 +396,7 @@
   overflow: hidden;
   height: 1rem;
   border-radius: 999px;
-  background: rgba(15, 23, 42, 0.08);
+  background: var(--fx-ink-08);
 }
 
 .quotaLaneFill {
@@ -406,11 +406,11 @@
 }
 
 .quotaLaneFillMuted {
-  background: linear-gradient(90deg, rgba(100, 116, 139, 0.55) 0%, rgba(71, 85, 105, 0.9) 100%);
+  background: linear-gradient(90deg, var(--site-features-lane-muted-start) 0%, var(--site-features-lane-muted-end) 100%);
 }
 
 .quotaLaneFillPrimary {
-  background: linear-gradient(90deg, rgba(0, 128, 255, 0.92) 0%, rgba(0, 204, 204, 0.9) 48%, rgba(34, 197, 94, 0.95) 100%);
+  background: linear-gradient(90deg, var(--site-features-lane-blue) 0%, var(--site-features-lane-teal) 48%, var(--site-features-lane-green) 100%);
 }
 
 .quotaPacket {
@@ -420,7 +420,7 @@
   left: 0;
   width: 24%;
   border-radius: inherit;
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.85) 55%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, var(--site-features-highlight) 55%, transparent 100%);
   opacity: 0.7;
 }
 
@@ -489,9 +489,9 @@
   justify-content: center;
   height: 100%;
   padding: 1rem;
-  border: 1px solid rgba(0, 128, 255, 0.16);
+  border: 1px solid var(--site-features-parallel-edge);
   border-radius: 1.25rem;
-  background: linear-gradient(180deg, rgba(0, 128, 255, 0.06) 0%, transparent 34%), var(--color-surface-hover);
+  background: linear-gradient(180deg, var(--site-features-parallel-sheen) 0%, transparent 34%), var(--color-surface-hover);
 }
 
 .parallelHeader {
@@ -519,8 +519,8 @@
   align-items: center;
   padding: 0.35rem 0.75rem;
   border-radius: 999px;
-  border: 1px solid rgba(37, 194, 160, 0.25);
-  background: rgba(37, 194, 160, 0.12);
+  border: 1px solid var(--site-features-badge-edge);
+  background: var(--site-features-badge-bg);
   color: var(--color-text);
   font-size: 0.72rem;
   font-weight: 700;
@@ -539,7 +539,7 @@
   padding: 1.25rem;
   border-radius: var(--radius-lg, 0.75rem);
   border: 1px solid var(--color-border);
-  background: linear-gradient(135deg, rgba(37, 194, 160, 0.1) 0%, rgba(249, 115, 22, 0.08) 100%), var(--color-surface-glass);
+  background: linear-gradient(135deg, var(--site-features-providers-start) 0%, var(--site-features-providers-end) 100%), var(--color-surface-glass);
   box-shadow: var(--shadow-sm);
 }
 
@@ -715,7 +715,7 @@
   width: 100%;
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, rgba(0, 128, 255, 0.9) 0%, rgba(0, 204, 204, 0.9) 100%);
+  background: linear-gradient(90deg, var(--site-features-cli-link-start) 0%, var(--site-features-lane-teal) 100%);
 }
 
 .cliFacts {
@@ -824,11 +824,11 @@
   width: 1.72rem;
   height: 1.72rem;
   border-radius: 999px;
-  border: 1px solid rgba(15, 23, 42, 0.06);
-  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--site-features-ink-06);
+  background: var(--site-features-provider-bg);
   color: var(--color-text-secondary);
   flex-shrink: 0;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 0 var(--site-features-highlight);
 }
 
 .supportedProviderIcon :global(svg) {
@@ -837,76 +837,76 @@
 }
 
 .supportedProviderIcon[data-provider='ClaudeCodeCli'] {
-  background: rgba(255, 237, 213, 0.96);
-  color: #c2410c;
+  background: var(--site-features-tint-orange);
+  color: var(--site-features-claude-ink);
 }
 
 .supportedProviderIcon[data-provider='CodexCli'] {
-  background: rgba(207, 250, 254, 0.96);
-  color: #0f766e;
+  background: var(--site-features-tint-cyan);
+  color: var(--site-features-teal-ink);
 }
 
 .supportedProviderIcon[data-provider='GitHubCopilot'] {
-  background: rgba(209, 250, 229, 0.96);
-  color: #047857;
+  background: var(--site-features-tint-green);
+  color: var(--site-features-green-ink);
 }
 
 .supportedProviderIcon[data-provider='CodebuddyCli'] {
-  background: rgba(252, 231, 243, 0.96);
-  color: #be185d;
+  background: var(--site-features-tint-pink);
+  color: var(--site-features-pink-ink);
 }
 
 .supportedProviderIcon[data-provider='OpenCodeCli'] {
-  background: rgba(254, 249, 195, 0.96);
-  color: #a16207;
+  background: var(--site-features-tint-yellow);
+  color: var(--site-features-yellow-ink);
 }
 
 .supportedProviderIcon[data-provider='PiCli'] {
-  background: rgba(204, 251, 241, 0.96);
-  color: #0f766e;
+  background: var(--site-features-tint-teal);
+  color: var(--site-features-teal-ink);
 }
 
 [data-theme='dark'] .supportedProvidersPanel {
-  border-color: rgba(255, 255, 255, 0.08);
-  background: linear-gradient(135deg, rgba(37, 194, 160, 0.08) 0%, rgba(249, 115, 22, 0.06) 100%), var(--color-surface-hover);
+  border-color: var(--site-features-glass-08);
+  background: linear-gradient(135deg, var(--site-features-mint-wash) 0%, var(--site-features-dark-providers-orange-wash) 100%), var(--color-surface-hover);
   box-shadow: none;
 }
 
 [data-theme='dark'] .supportedProviderIcon {
   border-color: transparent;
-  background: rgba(255, 255, 255, 0.08);
-  color: #f8fafc;
+  background: var(--site-features-glass-08);
+  color: var(--site-features-provider-dark-ink);
   box-shadow: none;
 }
 
 [data-theme='dark'] .supportedProviderIcon[data-provider='ClaudeCodeCli'] {
-  background: rgba(251, 146, 60, 0.14);
-  color: #fb923c;
+  background: var(--site-features-dark-tint-orange);
+  color: var(--site-features-dark-ink-orange);
 }
 
 [data-theme='dark'] .supportedProviderIcon[data-provider='CodexCli'] {
-  background: rgba(34, 211, 238, 0.14);
-  color: #22d3ee;
+  background: var(--site-features-dark-tint-cyan);
+  color: var(--site-features-dark-ink-cyan);
 }
 
 [data-theme='dark'] .supportedProviderIcon[data-provider='GitHubCopilot'] {
-  background: rgba(16, 185, 129, 0.14);
-  color: #34d399;
+  background: var(--site-features-dark-tint-green);
+  color: var(--site-features-dark-ink-green);
 }
 
 [data-theme='dark'] .supportedProviderIcon[data-provider='CodebuddyCli'] {
-  background: rgba(244, 114, 182, 0.14);
-  color: #f472b6;
+  background: var(--site-features-dark-tint-pink);
+  color: var(--site-features-dark-ink-pink);
 }
 
 [data-theme='dark'] .supportedProviderIcon[data-provider='OpenCodeCli'] {
-  background: rgba(250, 204, 21, 0.14);
-  color: #facc15;
+  background: var(--site-features-dark-tint-yellow);
+  color: var(--site-features-dark-ink-yellow);
 }
 
 [data-theme='dark'] .supportedProviderIcon[data-provider='PiCli'] {
-  background: rgba(45, 212, 191, 0.14);
-  color: #5eead4;
+  background: var(--site-features-dark-tint-teal);
+  color: var(--site-features-dark-ink-teal);
 }
 
 .supportedProviderFallback {
@@ -925,18 +925,18 @@
   padding: 0.8rem;
   border-radius: 0.9rem;
   border: 1px solid var(--color-border);
-  background: linear-gradient(135deg, rgba(37, 194, 160, 0.08) 0%, rgba(6, 182, 212, 0.05) 100%), var(--color-surface-hover);
+  background: linear-gradient(135deg, var(--site-features-mint-wash) 0%, var(--site-features-lane-cyan-wash) 100%), var(--color-surface-hover);
   box-shadow:
-    0 12px 28px -24px rgba(15, 23, 42, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    0 12px 28px -24px var(--site-features-ink-25),
+    inset 0 1px 0 var(--site-features-inset-highlight);
 }
 
 .agentLane[data-agent='codex'] {
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.09) 0%, rgba(34, 211, 238, 0.05) 100%), var(--color-surface-hover);
+  background: linear-gradient(135deg, var(--site-features-codex-wash-start) 0%, var(--site-features-codex-wash-end) 100%), var(--color-surface-hover);
 }
 
 .agentLane[data-agent='router'] {
-  background: linear-gradient(135deg, rgba(96, 165, 250, 0.08) 0%, rgba(168, 85, 247, 0.05) 100%), var(--color-surface-hover);
+  background: linear-gradient(135deg, var(--site-features-router-wash-start) 0%, color-mix(in srgb, var(--ai-queued) 5%, transparent) 100%), var(--color-surface-hover);
 }
 
 .agentInfo {
@@ -959,28 +959,28 @@
   align-items: center;
   justify-content: center;
   border-radius: 0.85rem;
-  border: 1px solid rgba(15, 23, 42, 0.06);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(241, 245, 249, 0.95) 100%);
-  color: #0f766e;
+  border: 1px solid var(--site-features-ink-06);
+  background: linear-gradient(180deg, var(--site-features-badge-face-start) 0%, var(--site-features-badge-face-end) 100%);
+  color: var(--site-features-teal-ink);
   flex-shrink: 0;
   box-shadow:
-    0 10px 22px -18px rgba(15, 23, 42, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    0 10px 22px -18px var(--site-features-ink-25),
+    inset 0 1px 0 var(--site-features-highlight);
 }
 
 .agentLane[data-agent='claude'] .agentIconBadge {
-  background: linear-gradient(180deg, rgba(224, 242, 254, 0.96) 0%, rgba(207, 250, 254, 0.95) 100%);
-  color: #0891b2;
+  background: linear-gradient(180deg, var(--site-features-claude-badge-start) 0%, var(--site-features-claude-badge-end) 100%);
+  color: var(--site-features-claude-badge-ink);
 }
 
 .agentLane[data-agent='codex'] .agentIconBadge {
-  background: linear-gradient(180deg, rgba(255, 237, 213, 0.96) 0%, rgba(254, 249, 195, 0.95) 100%);
-  color: #d97706;
+  background: linear-gradient(180deg, var(--site-features-tint-orange) 0%, var(--site-features-codex-badge-end) 100%);
+  color: var(--site-features-codex-badge-ink);
 }
 
 .agentLane[data-agent='router'] .agentIconBadge {
-  background: linear-gradient(180deg, rgba(237, 233, 254, 0.96) 0%, rgba(224, 231, 255, 0.95) 100%);
-  color: #7c3aed;
+  background: linear-gradient(180deg, var(--site-features-router-badge-start) 0%, var(--site-features-router-badge-end) 100%);
+  color: var(--site-features-router-badge-ink);
 }
 
 .agentLaneIcon {
@@ -1015,7 +1015,7 @@
   height: 0.35rem;
   border-radius: 999px;
   overflow: hidden;
-  background: rgba(15, 23, 42, 0.08);
+  background: var(--fx-ink-08);
 }
 
 .agentLaneMeterFill {
@@ -1023,7 +1023,7 @@
   width: 100%;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, rgba(0, 128, 255, 0.92) 0%, rgba(34, 197, 94, 0.95) 100%);
+  background: linear-gradient(90deg, var(--site-features-lane-blue) 0%, var(--site-features-lane-green) 100%);
 }
 
 .agentQueue {
@@ -1036,8 +1036,8 @@
   gap: 0.45rem;
   padding: 0.55rem 0.6rem;
   border-radius: 0.65rem;
-  border: 1px solid rgba(15, 23, 42, 0.06);
-  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid var(--site-features-ink-06);
+  background: var(--site-features-job-bg);
 }
 
 .agentJobTopline {
@@ -1061,7 +1061,7 @@
   width: 0.55rem;
   height: 0.55rem;
   border-radius: 999px;
-  background: rgba(15, 23, 42, 0.14);
+  background: var(--site-features-ink-14);
 }
 
 .agentJobIndicator[data-active='true'] {
@@ -1073,7 +1073,7 @@
   overflow: hidden;
   height: 0.55rem;
   border-radius: 999px;
-  background: rgba(15, 23, 42, 0.08);
+  background: var(--fx-ink-08);
 }
 
 .agentJobFill {
@@ -1081,7 +1081,7 @@
   width: 100%;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, rgba(0, 128, 255, 0.92) 0%, rgba(34, 197, 94, 0.95) 100%);
+  background: linear-gradient(90deg, var(--site-features-lane-blue) 0%, var(--site-features-lane-green) 100%);
 }
 
 .agentJobPulse {
@@ -1091,51 +1091,51 @@
   left: 0;
   width: 20%;
   border-radius: inherit;
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.78) 55%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, var(--site-features-pulse-highlight) 55%, transparent 100%);
 }
 
 [data-theme='dark'] .agentLane {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 1px 0 var(--site-features-dark-inset-05);
 }
 
 .agentLane[data-active='true'] {
-  border-color: rgba(37, 194, 160, 0.24);
+  border-color: var(--site-features-lane-active-edge);
   box-shadow:
-    0 18px 36px -30px rgba(37, 194, 160, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    0 18px 36px -30px var(--site-features-lane-active-glow),
+    inset 0 1px 0 var(--site-features-inset-highlight);
 }
 
 [data-theme='dark'] .agentIconBadge {
-  border-color: rgba(255, 255, 255, 0.08);
-  background: rgba(8, 15, 32, 0.58);
-  color: #6ee7f9;
+  border-color: var(--site-features-glass-08);
+  background: var(--site-features-dark-badge-bg);
+  color: var(--site-features-dark-badge-ink-claude);
   box-shadow: none;
 }
 
 [data-theme='dark'] .agentLane[data-agent='claude'] .agentIconBadge,
 [data-theme='dark'] .agentLane[data-agent='codex'] .agentIconBadge,
 [data-theme='dark'] .agentLane[data-agent='router'] .agentIconBadge {
-  background: rgba(8, 15, 32, 0.58);
+  background: var(--site-features-dark-badge-bg);
 }
 
 [data-theme='dark'] .agentLane[data-agent='codex'] .agentIconBadge {
-  color: #67e8f9;
+  color: var(--site-features-dark-badge-ink-codex);
 }
 
 [data-theme='dark'] .agentLane[data-agent='router'] .agentIconBadge {
-  color: #a78bfa;
+  color: var(--site-features-dark-badge-ink-router);
 }
 
 [data-theme='dark'] .agentJob {
-  border-color: rgba(255, 255, 255, 0.08);
-  background: rgba(8, 15, 32, 0.48);
+  border-color: var(--site-features-glass-08);
+  background: var(--site-features-dark-job-bg);
 }
 
 [data-theme='dark'] .agentLaneMeter,
 [data-theme='dark'] .agentJobTrack,
 [data-theme='dark'] .quotaLane,
 [data-theme='dark'] .workflowStepMeter {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--site-features-glass-08);
 }
 
 .agentStatus {

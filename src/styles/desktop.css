@@ -46,8 +46,8 @@ main.homepage section > .bgGlow {
   align-items: center;
   padding: 0.5rem 1rem;
   margin-bottom: 1.5rem;
-  background: linear-gradient(135deg, rgba(0, 128, 255, 0.15) 0%, rgba(0, 255, 255, 0.1) 100%);
-  border: 1px solid rgba(0, 128, 255, 0.3);
+  background: linear-gradient(135deg, var(--site-desktop-hero-badge-stops));
+  border: 1px solid var(--site-desktop-hero-badge-border);
   border-radius: 2rem;
   font-size: 0.875rem;
   font-weight: 600;
@@ -57,9 +57,9 @@ main.homepage section > .bgGlow {
 }
 
 [data-theme='dark'] .hero-badge {
-  background: linear-gradient(135deg, rgba(0, 128, 255, 0.2) 0%, rgba(0, 255, 255, 0.15) 100%);
-  border-color: rgba(0, 255, 255, 0.4);
-  box-shadow: 0 0 20px rgba(0, 255, 255, 0.15);
+  background: linear-gradient(135deg, var(--site-desktop-hero-badge-stops));
+  border-color: var(--site-desktop-hero-badge-border);
+  box-shadow: 0 0 20px var(--site-desktop-hero-badge-glow);
 }
 
 .hero-runtime-note {
@@ -75,10 +75,10 @@ main.homepage section > .bgGlow {
   font-size: 0.925rem;
   line-height: 1.65;
   text-align: left;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(248, 250, 252, 0.78)), var(--gradient-tech);
-  border: 1px solid rgba(0, 128, 255, 0.18);
+  background: linear-gradient(135deg, var(--site-desktop-hero-runtime-surface-stops)), var(--gradient-tech);
+  border: 1px solid var(--site-desktop-hero-runtime-border);
   border-radius: 1rem;
-  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+  box-shadow: var(--site-desktop-hero-runtime-shadow);
   backdrop-filter: blur(16px);
   animation: fadeInUp 0.8s ease-out 0.7s backwards;
 }
@@ -102,8 +102,8 @@ main.homepage section > .bgGlow {
   line-height: 1.2;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  background: rgba(0, 128, 255, 0.1);
-  border: 1px solid rgba(0, 128, 255, 0.18);
+  background: var(--site-desktop-hero-runtime-label-bg);
+  border: 1px solid var(--site-desktop-hero-runtime-border);
   border-radius: var(--radius-full);
 }
 
@@ -132,26 +132,24 @@ main.homepage section > .bgGlow {
 
 [data-theme='dark'] .hero-runtime-note {
   color: var(--color-text-secondary);
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.86), rgba(3, 7, 18, 0.74)), radial-gradient(circle at 10% 0%, rgba(0, 212, 255, 0.16), transparent 45%);
-  border-color: rgba(0, 212, 255, 0.28);
-  box-shadow:
-    0 18px 55px rgba(0, 0, 0, 0.28),
-    0 0 30px rgba(0, 212, 255, 0.09);
+  background: linear-gradient(135deg, var(--site-desktop-hero-runtime-surface-stops)), radial-gradient(circle at 10% 0%, var(--site-desktop-hero-runtime-glow-stops));
+  border-color: var(--site-desktop-hero-runtime-border);
+  box-shadow: var(--site-desktop-hero-runtime-shadow);
 }
 
 [data-theme='dark'] .hero-runtime-note__label {
-  color: #7ddfff;
-  background: rgba(0, 212, 255, 0.12);
-  border-color: rgba(0, 212, 255, 0.28);
-  box-shadow: 0 0 14px rgba(0, 212, 255, 0.12);
+  color: var(--site-desktop-hero-runtime-cyan-text);
+  background: var(--site-desktop-hero-runtime-label-bg);
+  border-color: var(--site-desktop-hero-runtime-border);
+  box-shadow: 0 0 14px var(--site-desktop-hero-runtime-label-glow);
 }
 
 [data-theme='dark'] .hero-runtime-note a {
-  color: #7ddfff;
+  color: var(--site-desktop-hero-runtime-cyan-text);
 }
 
 [data-theme='dark'] .hero-runtime-note a:hover {
-  color: #a7f3ff;
+  color: var(--site-desktop-hero-runtime-cyan-hover);
 }
 
 .hero-value-prop {
@@ -207,11 +205,11 @@ main.homepage section > .bgGlow {
   }
 
   .features-grid .feature-card:nth-child(odd) {
-    background: linear-gradient(180deg, rgba(0, 128, 255, 0.05) 0%, transparent 100%), var(--color-surface-glass);
+    background: linear-gradient(180deg, var(--site-desktop-feature-odd-stops)), var(--color-surface-glass);
   }
 
   .features-grid .feature-card:nth-child(even) {
-    background: linear-gradient(180deg, rgba(34, 197, 94, 0.04) 0%, transparent 100%), var(--color-surface-glass);
+    background: linear-gradient(180deg, var(--site-desktop-feature-even-stops)), var(--color-surface-glass);
   }
 }
 
@@ -237,18 +235,18 @@ main.homepage section > .bgGlow {
 }
 
 [data-theme='dark'] .value-point svg {
-  color: #4ade80;
-  filter: drop-shadow(0 0 4px rgba(74, 222, 128, 0.5));
+  color: var(--color-success);
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--color-success) 50%, transparent));
 }
 
 .value-point:hover {
   border-color: var(--color-success);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.15);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--color-success) 15%, transparent);
 }
 
 [data-theme='dark'] .value-point:hover {
-  box-shadow: 0 4px 15px rgba(74, 222, 128, 0.25);
+  box-shadow: 0 4px 15px color-mix(in srgb, var(--color-success) 25%, transparent);
 }
 
 @media (max-width: 640px) {
@@ -342,7 +340,7 @@ main.homepage section > .bgGlow {
   border: 2px solid var(--color-primary);
   box-shadow:
     var(--shadow-glow),
-    0 0 30px rgba(0, 128, 255, 0.3);
+    0 0 30px var(--site-desktop-recommended-glow);
   transform: scale(1);
 }
 
@@ -561,7 +559,7 @@ main.homepage section > .bgGlow {
 
 [data-theme='dark'] .requirements-content code,
 [data-theme='dark'] .guide-content code {
-  color: #4ade80;
+  color: var(--color-success);
 }
 
 .guide-content ol {
@@ -812,15 +810,15 @@ main.homepage section > .bgGlow {
 
 .channel-tab--active {
   border-color: var(--color-primary);
-  background: linear-gradient(135deg, rgba(0, 128, 255, 0.1) 0%, rgba(0, 255, 255, 0.05) 100%);
+  background: linear-gradient(135deg, var(--site-desktop-channel-active-stops));
   color: var(--primary-text);
   font-weight: 600;
-  box-shadow: 0 0 20px rgba(0, 128, 255, 0.2);
+  box-shadow: 0 0 20px var(--site-desktop-channel-active-glow);
 }
 
 [data-theme='dark'] .channel-tab--active {
-  background: linear-gradient(135deg, rgba(0, 128, 255, 0.2) 0%, rgba(0, 255, 255, 0.1) 100%);
-  box-shadow: 0 0 25px rgba(0, 255, 255, 0.3);
+  background: linear-gradient(135deg, var(--site-desktop-channel-active-stops));
+  box-shadow: 0 0 25px var(--site-desktop-channel-active-glow);
 }
 
 .channel-icon {
@@ -840,28 +838,28 @@ main.homepage section > .bgGlow {
   padding: 1rem 1.5rem;
   margin: 1.5rem auto;
   max-width: 600px;
-  background: linear-gradient(135deg, rgba(255, 193, 7, 0.1) 0%, rgba(255, 152, 0, 0.05) 100%);
-  border: 1px solid rgba(255, 193, 7, 0.3);
-  border-left: 4px solid #ffc107;
+  background: linear-gradient(135deg, var(--site-desktop-beta-bg-stops));
+  border: 1px solid var(--site-desktop-beta-border);
+  border-left: 4px solid var(--site-desktop-beta-accent);
   border-radius: 0.75rem;
 }
 
 [data-theme='dark'] .beta-warning {
-  background: linear-gradient(135deg, rgba(255, 193, 7, 0.15) 0%, rgba(255, 152, 0, 0.1) 100%);
-  border-color: rgba(255, 193, 7, 0.4);
-  box-shadow: 0 0 20px rgba(255, 193, 7, 0.15);
+  background: linear-gradient(135deg, var(--site-desktop-beta-bg-stops));
+  border-color: var(--site-desktop-beta-border);
+  box-shadow: 0 0 20px var(--site-desktop-beta-glow);
 }
 
 .beta-warning .warning-icon {
   width: 24px;
   height: 24px;
   flex-shrink: 0;
-  color: #ffc107;
+  color: var(--site-desktop-beta-accent);
   margin-top: 0.125rem;
 }
 
 [data-theme='dark'] .beta-warning .warning-icon {
-  filter: drop-shadow(0 0 4px rgba(255, 193, 7, 0.6));
+  filter: drop-shadow(0 0 4px var(--site-desktop-beta-icon-glow));
 }
 
 .beta-warning .warning-content {
@@ -871,12 +869,12 @@ main.homepage section > .bgGlow {
 .beta-warning strong {
   display: block;
   margin-bottom: 0.25rem;
-  color: #ffc107;
+  color: var(--site-desktop-beta-text);
   font-size: 0.95rem;
 }
 
 [data-theme='dark'] .beta-warning strong {
-  color: #ffd54f;
+  color: var(--site-desktop-beta-text);
 }
 
 .beta-warning p {
@@ -891,18 +889,18 @@ main.homepage section > .bgGlow {
   display: inline-block;
   padding: 0.125rem 0.5rem;
   margin-left: 0.5rem;
-  background: rgba(255, 193, 7, 0.15);
-  border: 1px solid rgba(255, 193, 7, 0.3);
+  background: var(--site-desktop-beta-tag-bg);
+  border: 1px solid var(--site-desktop-beta-border);
   border-radius: 0.25rem;
   font-size: 0.75rem;
   font-weight: 600;
-  color: #ffc107;
+  color: var(--site-desktop-beta-text);
 }
 
 [data-theme='dark'] .beta-tag {
-  background: rgba(255, 193, 7, 0.2);
-  border-color: rgba(255, 193, 7, 0.4);
-  color: #ffd54f;
+  background: var(--site-desktop-beta-tag-bg);
+  border-color: var(--site-desktop-beta-border);
+  color: var(--site-desktop-beta-text);
 }
 
 /* ==========================================================================
@@ -948,7 +946,7 @@ main.homepage section > .bgGlow {
   font-weight: 700;
   text-align: center;
   margin-bottom: 3rem;
-  color: var(--color-text, #ffffff);
+  color: var(--color-text);
 }
 
 /* 步骤网格布局 */
@@ -961,13 +959,13 @@ main.homepage section > .bgGlow {
 
 /* 步骤卡片 */
 .step-card {
-  background: rgba(255, 255, 255, 0.08);
+  background: color-mix(in srgb, var(--primary-foreground) 8%, transparent);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid color-mix(in srgb, var(--primary-foreground) 15%, transparent);
   border-radius: 0.75rem;
   padding: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 8px var(--site-desktop-step-card-shadow-color);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   min-height: 200px;
   display: flex;
@@ -978,9 +976,9 @@ main.homepage section > .bgGlow {
 
 /* 悬停状态 */
 .step-card:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(0, 128, 255, 0.4);
-  box-shadow: 0 4px 16px rgba(0, 128, 255, 0.15);
+  background: color-mix(in srgb, var(--primary-foreground) 12%, transparent);
+  border-color: var(--site-desktop-step-card-hover-border);
+  box-shadow: 0 4px 16px var(--site-desktop-step-card-hover-glow);
   transform: translateY(-4px);
 }
 
@@ -988,8 +986,8 @@ main.homepage section > .bgGlow {
 .step-card:focus-within {
   outline: none;
   box-shadow:
-    0 0 0 3px var(--color-primary, #0080ff),
-    0 0 0 6px rgba(0, 128, 255, 0.2);
+    0 0 0 3px var(--color-primary),
+    0 0 0 6px var(--site-desktop-step-focus-ring);
 }
 
 /* 步骤编号 */
@@ -999,13 +997,13 @@ main.homepage section > .bgGlow {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #0080ff 0%, #00cccc 50%, #22c55e 100%);
-  color: #ffffff;
+  background: linear-gradient(135deg, var(--site-desktop-step-stops));
+  color: var(--primary-foreground);
   font-size: 1.5rem;
   font-weight: 700;
   border-radius: 50%;
   margin-bottom: 1rem;
-  box-shadow: 0 4px 12px rgba(0, 128, 255, 0.3);
+  box-shadow: var(--site-desktop-step-number-shadow);
   flex-shrink: 0;
 }
 
@@ -1013,37 +1011,37 @@ main.homepage section > .bgGlow {
 .step-card h3 {
   font-size: 1.125rem;
   font-weight: 600;
-  color: var(--color-text, #ffffff);
+  color: var(--color-text);
   margin: 0 0 0.75rem 0;
 }
 
 /* 步骤描述 */
 .step-card p {
   font-size: 0.9375rem;
-  color: var(--color-text-secondary, rgba(255, 255, 255, 0.7));
+  color: var(--color-text-secondary);
   line-height: 1.5;
   margin: 0;
 }
 
 /* Dark 主题样式 */
 [data-theme='dark'] .step-card {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.1);
+  background: color-mix(in srgb, var(--primary-foreground) 5%, transparent);
+  border-color: color-mix(in srgb, var(--primary-foreground) 10%, transparent);
 }
 
 [data-theme='dark'] .step-card:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(0, 200, 255, 0.5);
-  box-shadow: 0 4px 16px rgba(0, 200, 255, 0.2);
+  background: color-mix(in srgb, var(--primary-foreground) 8%, transparent);
+  border-color: var(--site-desktop-step-card-hover-border);
+  box-shadow: 0 4px 16px var(--site-desktop-step-card-hover-glow);
 }
 
 [data-theme='dark'] .step-number {
-  background: linear-gradient(135deg, #0080ff 0%, #00cccc 50%, #22c55e 100%);
-  box-shadow: 0 4px 12px rgba(0, 200, 255, 0.4);
+  background: linear-gradient(135deg, var(--site-desktop-step-stops));
+  box-shadow: var(--site-desktop-step-number-shadow);
 }
 
 [data-theme='dark'] .step-card p {
-  color: rgba(255, 255, 255, 0.6);
+  color: color-mix(in srgb, var(--primary-foreground) 60%, transparent);
 }
 
 /* 响应式设计 - 平板端 */
@@ -1136,11 +1134,11 @@ main.homepage section > .bgGlow {
 /* 降级方案 - 不支持 backdrop-filter 的浏览器 */
 @supports not (backdrop-filter: blur(16px)) {
   .step-card {
-    background: rgba(255, 255, 255, 0.95);
+    background: color-mix(in srgb, var(--primary-foreground) 95%, transparent);
   }
 
   [data-theme='dark'] .step-card {
-    background: rgba(30, 30, 30, 0.95);
+    background: var(--site-desktop-step-card-fallback-dark);
   }
 
 }

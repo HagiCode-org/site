@@ -54,7 +54,7 @@
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--primary-foreground) 40%, transparent), transparent);
   transition: left 0.6s ease;
 }
 
@@ -65,18 +65,12 @@
 .btn-primary:hover {
   transform: translateY(-3px) scale(1.02);
   background-position: 100% 50%;
-  box-shadow:
-    0 8px 25px rgba(0, 128, 255, 0.5),
-    0 0 50px rgba(0, 255, 255, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  box-shadow: var(--site-btn-hover-shadow);
 }
 
 [data-theme='dark'] .btn-primary:hover {
-  background: linear-gradient(135deg, #0077dd 0%, #00ddff 50%, #22cc77 100%);
-  box-shadow:
-    0 8px 30px rgba(0, 128, 255, 0.6),
-    0 0 60px rgba(0, 255, 255, 0.5),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  background: linear-gradient(135deg, var(--site-btn-hover-gradient-stops-dark));
+  box-shadow: var(--site-btn-hover-shadow);
 }
 
 .btn-primary:active {
@@ -86,9 +80,7 @@
 .btn-primary:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
-  box-shadow:
-    0 0 0 4px rgba(0, 128, 255, 0.2),
-    0 4px 15px rgba(0, 128, 255, 0.4);
+  box-shadow: var(--site-btn-focus-shadow);
 }
 
 /* 大号主按钮 - 超级发光效果 */
@@ -96,24 +88,15 @@
   min-height: 64px;
   font-size: 1.25rem;
   padding: 1.25rem 3rem;
-  box-shadow:
-    0 6px 20px rgba(0, 128, 255, 0.5),
-    0 0 40px rgba(0, 255, 255, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  box-shadow: var(--site-btn-large-shadow);
 }
 
 [data-theme='dark'] .btn-primary.btn-large {
-  box-shadow:
-    0 6px 30px rgba(0, 128, 255, 0.6),
-    0 0 60px rgba(0, 255, 255, 0.5),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  box-shadow: var(--site-btn-large-shadow);
 }
 
 .btn-primary.btn-large:hover {
-  box-shadow:
-    0 10px 35px rgba(0, 128, 255, 0.6),
-    0 0 70px rgba(0, 255, 255, 0.5),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow: var(--site-btn-large-hover-shadow);
 }
 
 /* 推荐按钮样式 - 最强视觉冲击 */
@@ -124,51 +107,36 @@
   font-size: 1.15rem;
   border: 2px solid transparent;
   background:
-    linear-gradient(#0080ff, #0080ff) padding-box,
-    linear-gradient(135deg, #00ffff, #0080ff, #22c55e) border-box;
-  box-shadow:
-    0 6px 25px rgba(0, 128, 255, 0.5),
-    0 0 50px rgba(0, 255, 255, 0.4),
-    inset 0 0 20px rgba(0, 255, 255, 0.1);
+    linear-gradient(var(--site-btn-recommended-fill), var(--site-btn-recommended-fill)) padding-box,
+    linear-gradient(135deg, var(--site-btn-recommended-ring)) border-box;
+  box-shadow: var(--site-btn-recommended-glow);
   animation: glow-pulse 2s ease-in-out infinite;
 }
 
 @keyframes glow-pulse {
   0%,
   100% {
-    box-shadow:
-      0 6px 25px rgba(0, 128, 255, 0.5),
-      0 0 50px rgba(0, 255, 255, 0.4),
-      inset 0 0 20px rgba(0, 255, 255, 0.1);
+    box-shadow: var(--site-btn-recommended-glow);
   }
   50% {
-    box-shadow:
-      0 6px 30px rgba(0, 128, 255, 0.6),
-      0 0 70px rgba(0, 255, 255, 0.6),
-      inset 0 0 30px rgba(0, 255, 255, 0.2);
+    box-shadow: var(--site-btn-recommended-glow-peak);
   }
 }
 
 [data-theme='dark'] .btn-primary.btn-recommended {
   background:
-    linear-gradient(#0066cc, #0066cc) padding-box,
-    linear-gradient(135deg, #00ddff, #0088ff, #22cc66) border-box;
+    linear-gradient(var(--site-btn-recommended-fill), var(--site-btn-recommended-fill)) padding-box,
+    linear-gradient(135deg, var(--site-btn-recommended-ring)) border-box;
   animation: glow-pulse-dark 2s ease-in-out infinite;
 }
 
 @keyframes glow-pulse-dark {
   0%,
   100% {
-    box-shadow:
-      0 6px 30px rgba(0, 128, 255, 0.6),
-      0 0 60px rgba(0, 255, 255, 0.5),
-      inset 0 0 20px rgba(0, 255, 255, 0.15);
+    box-shadow: var(--site-btn-recommended-glow-dark);
   }
   50% {
-    box-shadow:
-      0 6px 40px rgba(0, 128, 255, 0.8),
-      0 0 100px rgba(0, 255, 255, 0.7),
-      inset 0 0 40px rgba(0, 255, 255, 0.25);
+    box-shadow: var(--site-btn-recommended-glow-dark-peak);
   }
 }
 
@@ -191,43 +159,33 @@
   font-weight: 600;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
-  box-shadow:
-    0 2px 8px rgba(0, 128, 255, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  box-shadow: var(--site-btn-secondary-shadow);
 }
 
 [data-theme='dark'] .btn-secondary {
-  background: rgba(20, 30, 50, 0.7);
-  border-color: rgba(0, 255, 255, 0.4);
+  background: var(--site-btn-secondary-surface-dark);
+  border-color: color-mix(in srgb, var(--color-secondary) 40%, transparent);
   color: var(--color-secondary);
-  box-shadow:
-    0 2px 12px rgba(0, 128, 255, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  box-shadow: var(--site-btn-secondary-shadow);
 }
 
 .btn-secondary:hover {
   background: var(--color-primary);
-  color: white;
+  color: var(--primary-foreground);
   transform: translateY(-2px);
-  box-shadow:
-    0 4px 15px rgba(0, 128, 255, 0.3),
-    0 0 25px rgba(0, 128, 255, 0.2);
+  box-shadow: var(--site-btn-secondary-hover-shadow);
 }
 
 [data-theme='dark'] .btn-secondary:hover {
-  background: rgba(0, 255, 255, 0.2);
+  background: color-mix(in srgb, var(--color-secondary) 20%, transparent);
   border-color: var(--color-secondary);
-  box-shadow:
-    0 4px 20px rgba(0, 128, 255, 0.4),
-    0 0 30px rgba(0, 255, 255, 0.3);
+  box-shadow: var(--site-btn-secondary-hover-shadow);
 }
 
 .btn-secondary:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
-  box-shadow:
-    0 0 0 4px rgba(0, 128, 255, 0.15),
-    0 2px 8px rgba(0, 128, 255, 0.2);
+  box-shadow: var(--site-btn-secondary-focus-shadow);
 }
 
 /* 图标容器 */
@@ -264,7 +222,7 @@
 
 [data-theme='dark'] .btn-link {
   color: var(--color-secondary);
-  text-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--color-secondary) 30%, transparent);
 }
 
 .btn-link:hover {
@@ -272,8 +230,8 @@
 }
 
 [data-theme='dark'] .btn-link:hover {
-  color: #00ddff;
-  text-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
+  color: var(--site-btn-link-hover-dark);
+  text-shadow: 0 0 20px color-mix(in srgb, var(--color-secondary) 60%, transparent);
 }
 
 .btn-link:focus-visible {
@@ -287,24 +245,20 @@
   align-items: center;
   padding: 0.35rem 0.65rem;
   margin-right: 0.5rem;
-  background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
-  color: white;
+  background: linear-gradient(135deg, var(--site-btn-badge-stops));
+  color: var(--primary-foreground);
   font-size: 0.75rem;
   font-weight: 700;
   border-radius: 0.25rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  box-shadow:
-    0 2px 10px rgba(255, 107, 107, 0.5),
-    0 0 15px rgba(255, 107, 107, 0.3);
+  box-shadow: var(--site-btn-badge-shadow);
   animation: pulse-badge 1.5s ease-in-out infinite;
 }
 
 [data-theme='dark'] .recommended-badge {
-  background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
-  box-shadow:
-    0 2px 15px rgba(255, 107, 107, 0.6),
-    0 0 25px rgba(255, 107, 107, 0.4);
+  background: linear-gradient(135deg, var(--site-btn-badge-stops));
+  box-shadow: var(--site-btn-badge-shadow);
 }
 
 /* 减少动画模式 */

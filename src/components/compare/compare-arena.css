@@ -88,7 +88,7 @@
 }
 
 .arena__tab {
-  --accent: color-mix(in srgb, var(--agent), black var(--accent-darken));
+  --accent: color-mix(in srgb, var(--agent), var(--fx-black) var(--accent-darken));
 
   display: flex;
   align-items: center;
@@ -161,12 +161,12 @@
   border: 1px solid var(--color-border);
   border-radius: 1rem;
   background: var(--color-surface);
-  box-shadow: 0 18px 44px rgba(2, 6, 23, 0.12);
+  box-shadow: 0 18px 44px color-mix(in srgb, var(--fx-night) 12%, transparent);
   overflow: hidden;
 }
 
 .arena__panel {
-  --accent: color-mix(in srgb, var(--agent), black var(--accent-darken));
+  --accent: color-mix(in srgb, var(--agent), var(--fx-black) var(--accent-darken));
 
   position: relative;
   grid-area: 1 / 1;

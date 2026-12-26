@@ -32,10 +32,10 @@
   box-sizing: border-box;
   padding: 1.1rem 1.2rem;
   border-radius: 1.1rem;
-  border: 1px solid rgba(102, 192, 244, 0.28);
+  border: 1px solid var(--site-hero-steam-edge);
   background:
-    radial-gradient(circle at top left, rgba(102, 192, 244, 0.2), transparent 48%), linear-gradient(135deg, rgba(23, 26, 33, 0.96) 0%, rgba(27, 40, 56, 0.96) 58%, rgba(42, 71, 94, 0.96) 100%);
-  box-shadow: 0 16px 34px rgba(12, 18, 28, 0.28);
+    radial-gradient(circle at top left, var(--site-hero-steam-glow), transparent 48%), linear-gradient(135deg, var(--site-hero-steam-bg-start) 0%, var(--site-hero-steam-bg-mid) 58%, var(--site-hero-steam-bg-end) 100%);
+  box-shadow: 0 16px 34px var(--site-hero-steam-shadow);
   text-decoration: none;
   overflow: hidden;
   transition:
@@ -68,19 +68,19 @@
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(102, 192, 244, 0.92);
+  color: var(--site-hero-steam-eyebrow);
 }
 
 .steamRowDescription {
   margin: 0;
-  color: rgba(248, 251, 255, 0.82);
+  color: var(--site-hero-steam-text);
   font-size: 0.95rem;
   line-height: 1.5;
 }
 
 .windowsStoreFollowupNote {
   margin: 0;
-  color: rgba(240, 249, 255, 0.92);
+  color: var(--site-hero-windows-note-text);
   font-size: 0.875rem;
   line-height: 1.45;
 }
@@ -88,15 +88,15 @@
 .steamRow:hover,
 .steamRow:focus-visible {
   transform: translateY(-2px) scale(1.01);
-  border-color: rgba(102, 192, 244, 0.56);
-  box-shadow: 0 18px 32px rgba(12, 18, 28, 0.32);
+  border-color: var(--site-hero-steam-edge-hover);
+  box-shadow: 0 18px 32px var(--site-hero-steam-shadow-hover);
 }
 
 .windowsStoreRow {
   justify-content: space-between;
-  border-color: rgba(84, 186, 255, 0.28);
+  border-color: var(--site-hero-windows-edge);
   background:
-    radial-gradient(circle at top left, rgba(0, 120, 215, 0.2), transparent 48%), linear-gradient(135deg, rgba(4, 28, 55, 0.96) 0%, rgba(0, 90, 158, 0.96) 58%, rgba(13, 148, 241, 0.94) 100%);
+    radial-gradient(circle at top left, var(--site-hero-windows-glow), transparent 48%), linear-gradient(135deg, var(--site-hero-windows-bg-start) 0%, var(--site-hero-windows-bg-mid) 58%, var(--site-hero-windows-bg-end) 100%);
 }
 
 .windowsStoreRowBadge {
@@ -112,12 +112,12 @@
 }
 
 .windowsStoreRowEyebrow {
-  color: rgba(144, 214, 255, 0.96);
+  color: var(--site-hero-windows-eyebrow);
 }
 
 .windowsStoreRow:hover,
 .windowsStoreRow:focus-visible {
-  border-color: rgba(84, 186, 255, 0.56);
+  border-color: var(--site-hero-windows-edge-hover);
 }
 
 /* ==========================================================================
@@ -149,7 +149,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--platform-table-header, rgba(255, 255, 255, 0.72));
+  color: var(--platform-table-header, color-mix(in srgb, var(--primary-foreground) 72%, transparent));
 }
 
 .platformTable thead th:nth-child(n + 2) {
@@ -203,19 +203,19 @@
   overflow: hidden;
   background-image:
     linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 22%, transparent) 0%, color-mix(in srgb, var(--color-secondary) 18%, transparent) 48%, color-mix(in srgb, var(--color-success) 20%, transparent) 100%),
-    radial-gradient(circle at top left, var(--recommended-row-highlight, rgba(255, 255, 255, 0.18)) 0%, transparent 58%);
-  border-color: rgba(120, 214, 255, 0.42);
+    radial-gradient(circle at top left, var(--recommended-row-highlight) 0%, transparent 58%);
+  border-color: var(--site-hero-primary-edge);
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, var(--primary-foreground) 18%, transparent),
-    inset 0 0 0 1px var(--recommended-row-outline, rgba(255, 255, 255, 0.16)),
-    0 12px 34px var(--recommended-row-shadow, rgba(0, 128, 255, 0.18));
+    inset 0 0 0 1px var(--recommended-row-outline),
+    0 12px 34px var(--recommended-row-shadow);
 }
 
 .platformButtonPrimary td::after {
   content: none;
   position: absolute;
   inset: 0;
-  background: linear-gradient(115deg, transparent 18%, transparent 38%, var(--recommended-row-overlay, rgba(255, 255, 255, 0.22)) 50%, transparent 64%, transparent 82%);
+  background: linear-gradient(115deg, transparent 18%, transparent 38%, var(--recommended-row-overlay) 50%, transparent 64%, transparent 82%);
   transform: translateX(145%);
   opacity: 0.9;
   pointer-events: none;
@@ -242,7 +242,7 @@
   gap: 0.5rem;
   position: relative;
   z-index: 1;
-  color: var(--platform-identity-text, #ffffff);
+  color: var(--platform-identity-text);
 }
 
 .platformIconWrap {
@@ -261,7 +261,7 @@
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, var(--primary-foreground) 20%, transparent),
     0 0 0 1px color-mix(in srgb, var(--primary-foreground) 8%, transparent),
-    0 8px 18px var(--recommended-icon-glow, rgba(0, 128, 255, 0.18));
+    0 8px 18px var(--recommended-icon-glow);
 }
 
 .platformIconWrap svg {
@@ -359,29 +359,29 @@
 }
 
 .sourceActionButton--accelerated {
-  background: linear-gradient(135deg, #0080ff 0%, #00cccc 50%, #22c55e 100%);
+  background: linear-gradient(135deg, var(--site-hero-accel-start) 0%, var(--site-hero-accel-mid) 50%, var(--site-hero-accel-end) 100%);
   color: var(--primary-foreground);
   border: 1px solid color-mix(in srgb, var(--primary-foreground) 25%, transparent);
-  box-shadow: 0 8px 20px rgba(0, 128, 255, 0.18);
+  box-shadow: 0 8px 20px var(--site-hero-accel-shadow);
 }
 
 .sourceActionButton--github {
-  background: rgba(15, 23, 42, 0.92);
+  background: var(--site-hero-github-bg);
   color: var(--primary-foreground);
-  border: 1px solid rgba(148, 163, 184, 0.32);
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+  border: 1px solid var(--site-hero-github-edge);
+  box-shadow: 0 8px 20px var(--site-hero-github-shadow);
 }
 
 .sourceActionButtonDisabled {
-  background: rgba(148, 163, 184, 0.18);
+  background: var(--site-hero-disabled-bg);
   color: color-mix(in srgb, var(--color-surface) 78%, transparent);
-  border-color: rgba(148, 163, 184, 0.26);
+  border-color: var(--site-hero-disabled-edge);
   box-shadow: none;
   cursor: not-allowed;
 }
 
 .sourceActionButtonGithubDisabled {
-  background: rgba(15, 23, 42, 0.4);
+  background: var(--site-hero-github-disabled-bg);
 }
 
 .btnDropdownToggle {
@@ -399,7 +399,7 @@
   border-radius: 0 0.8rem 0.8rem 0;
   border: none;
   border-left: 1px solid color-mix(in srgb, var(--primary-foreground) 25%, transparent);
-  background: linear-gradient(135deg, #0080ff 0%, #00cccc 50%, #22c55e 100%);
+  background: linear-gradient(135deg, var(--site-hero-accel-start) 0%, var(--site-hero-accel-mid) 50%, var(--site-hero-accel-end) 100%);
   color: var(--primary-foreground);
   cursor: pointer;
   font: inherit;
@@ -458,7 +458,7 @@
 }
 
 .platformButtonPrimary .platformName {
-  text-shadow: 0 0 18px var(--recommended-label-glow, rgba(0, 128, 255, 0.18));
+  text-shadow: 0 0 18px var(--recommended-label-glow);
 }
 
 /* 推荐徽章 - 优化视觉层次 */
@@ -466,12 +466,12 @@
   position: relative;
   overflow: hidden;
   padding: 0.1875rem 0.5rem;
-  background: linear-gradient(135deg, #22c55e, #16a34a);
+  background: linear-gradient(135deg, var(--site-hero-badge-start), var(--site-hero-badge-end));
   color: var(--primary-foreground);
   font-size: 0.625rem;
   font-weight: 700;
   border-radius: var(--radius-xl);
-  box-shadow: 0 2px 8px rgba(34, 197, 94, 0.4);
+  box-shadow: 0 2px 8px var(--site-hero-badge-shadow);
   z-index: 1;
 }
 
@@ -479,7 +479,7 @@
   content: none;
   position: absolute;
   inset: 0;
-  background: linear-gradient(115deg, transparent 18%, transparent 38%, var(--recommended-badge-sheen, rgba(255, 255, 255, 0.7)) 50%, transparent 64%, transparent 82%);
+  background: linear-gradient(115deg, transparent 18%, transparent 38%, var(--recommended-badge-sheen) 50%, transparent 64%, transparent 82%);
   transform: translateX(-150%);
 }
 
@@ -507,23 +507,23 @@
   --hero-dropdown-surface: var(--color-surface);
   --hero-dropdown-border: color-mix(in srgb, var(--status-info) 22%, transparent);
   --hero-dropdown-shadow: none;
-  --hero-dropdown-header-surface: #f8fafc;
-  --hero-dropdown-header-text: #0284c7;
+  --hero-dropdown-header-surface: var(--site-hero-dropdown-header-surface);
+  --hero-dropdown-header-text: var(--site-hero-dropdown-header-text);
   --hero-dropdown-card-surface: var(--color-surface);
   --hero-dropdown-card-border: color-mix(in srgb, var(--status-info) 22%, transparent);
   --hero-dropdown-card-shadow: none;
-  --hero-dropdown-card-hover-surface: #f8fbff;
+  --hero-dropdown-card-hover-surface: var(--site-hero-dropdown-card-hover-surface);
   --hero-dropdown-card-hover-border: color-mix(in srgb, var(--status-info) 32%, transparent);
   --hero-dropdown-card-hover-shadow: none;
-  --hero-dropdown-text: #334155;
-  --hero-dropdown-chip-surface: #f8fbff;
+  --hero-dropdown-text: var(--site-hero-dropdown-text);
+  --hero-dropdown-chip-surface: var(--site-hero-dropdown-chip-surface);
   --hero-dropdown-chip-border: color-mix(in srgb, var(--status-info) 22%, transparent);
-  --hero-dropdown-chip-text: #334155;
-  --hero-dropdown-chip-hover-surface: #eff6ff;
-  --hero-dropdown-chip-hover-border: rgba(37, 99, 235, 0.34);
-  --hero-dropdown-chip-default-surface: #f8fbff;
+  --hero-dropdown-chip-text: var(--site-hero-dropdown-text);
+  --hero-dropdown-chip-hover-surface: var(--site-hero-dropdown-chip-hover-surface);
+  --hero-dropdown-chip-hover-border: var(--site-hero-dropdown-chip-hover-edge);
+  --hero-dropdown-chip-default-surface: var(--site-hero-dropdown-chip-surface);
   --hero-dropdown-chip-default-border: color-mix(in srgb, var(--status-info) 22%, transparent);
-  --hero-dropdown-chip-default-text: #334155;
+  --hero-dropdown-chip-default-text: var(--site-hero-dropdown-text);
   --hero-dropdown-badge-surface: color-mix(in srgb, var(--color-surface) 82%, transparent);
   z-index: 100;
   min-width: 260px;
@@ -588,17 +588,17 @@
 
 /* Windows - 蓝色 */
 .platform--windows::before {
-  background: #2563eb;
+  background: var(--site-hero-platform-windows);
 }
 
 /* macOS - 紫色 */
 .platform--macos::before {
-  background: #9333ea;
+  background: var(--site-hero-platform-macos);
 }
 
 /* Linux - 橙色 */
 .platform--linux::before {
-  background: #ea580c;
+  background: var(--site-hero-platform-linux);
 }
 
 /* 下拉列表 */
@@ -645,7 +645,7 @@
 .dropdownItem:focus-visible {
   outline: none;
   box-shadow:
-    0 0 0 2px #0080ff,
+    0 0 0 2px var(--site-hero-focus-ring),
     inset 0 0 0 2px var(--primary-foreground);
 }
 
@@ -747,13 +747,13 @@
 }
 
 .dropdownSourceAction--accelerated {
-  background: rgba(14, 165, 233, 0.12);
-  border-color: rgba(14, 165, 233, 0.28);
+  background: var(--site-hero-dropdown-accel-bg);
+  border-color: var(--site-hero-dropdown-accel-edge);
 }
 
 .dropdownSourceAction--github {
-  background: rgba(15, 23, 42, 0.06);
-  border-color: rgba(100, 116, 139, 0.26);
+  background: var(--site-hero-dropdown-github-bg);
+  border-color: var(--site-hero-dropdown-github-edge);
 }
 
 .dropdownSourceActionSecondary {
@@ -771,8 +771,8 @@
   min-height: 44px;
   padding: 0.625rem 0.875rem;
   margin-top: 0.5rem;
-  background: #f8fbff;
-  border: 1px solid rgba(0, 128, 255, 0.2);
+  background: var(--site-hero-history-bg);
+  border: 1px solid var(--site-hero-history-edge);
   border-radius: 0.625rem;
   color: var(--color-primary);
   font-size: 1rem;
@@ -782,15 +782,15 @@
 }
 
 .dropdownHistoryBtn:hover {
-  background: #eff6ff;
+  background: var(--site-hero-history-hover-bg);
   border-color: color-mix(in srgb, var(--color-primary) 35%, transparent);
-  color: #0066cc;
+  color: var(--site-hero-history-hover-text);
   box-shadow: none;
 }
 
 .dropdownHistoryBtn:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px #0080ff;
+  box-shadow: 0 0 0 2px var(--site-hero-focus-ring);
 }
 
 .dropdownHistoryBtn svg {
@@ -811,7 +811,7 @@
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--site-hero-modal-scrim);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   animation: modalFadeIn 0.2s ease-out;
@@ -834,7 +834,7 @@
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 1.25rem;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 24px 64px var(--site-hero-modal-shadow);
   animation: modalSlideIn 0.3s ease-out;
 }
 
@@ -888,13 +888,13 @@
 }
 
 .modalIconGradient {
-  background: linear-gradient(135deg, #0080ff, #00cccc);
-  box-shadow: 0 8px 24px rgba(0, 128, 255, 0.3);
+  background: linear-gradient(135deg, var(--site-hero-accel-start), var(--site-hero-accel-mid));
+  box-shadow: 0 8px 24px var(--site-hero-accent-glow);
 }
 
 .modalIconSuccess {
-  background: linear-gradient(135deg, #22c55e, #16a34a);
-  box-shadow: 0 8px 24px rgba(34, 197, 94, 0.3);
+  background: linear-gradient(135deg, var(--site-hero-badge-start), var(--site-hero-badge-end));
+  box-shadow: 0 8px 24px var(--site-hero-success-glow);
 }
 
 .modalTitle {
@@ -951,7 +951,7 @@
 
 .input:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(0, 128, 255, 0.15);
+  box-shadow: 0 0 0 3px var(--site-hero-input-focus-ring);
 }
 
 .input:disabled {
@@ -966,7 +966,7 @@
   gap: 0.5rem;
   width: 100%;
   padding: 0.875rem 1.5rem;
-  background: linear-gradient(135deg, #0080ff, #00cccc);
+  background: linear-gradient(135deg, var(--site-hero-accel-start), var(--site-hero-accel-mid));
   border: none;
   border-radius: var(--radius-lg);
   color: var(--primary-foreground);
@@ -974,12 +974,12 @@
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease-out;
-  box-shadow: 0 4px 16px rgba(0, 128, 255, 0.3);
+  box-shadow: 0 4px 16px var(--site-hero-accent-glow);
 }
 
 .submitButton:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 128, 255, 0.4);
+  box-shadow: 0 8px 24px var(--site-hero-accent-glow-strong);
 }
 
 .submitButton:active:not(:disabled) {
@@ -1070,24 +1070,24 @@
 
 /* 主要按钮 - 暗色主题 */
 [data-theme='dark'] .platformButtonPrimary .btnDownloadMain {
-  background: linear-gradient(135deg, #0080ff 0%, var(--color-primary-cyan-text) 50%, #22c55e 100%);
+  background: linear-gradient(135deg, var(--site-hero-accel-start) 0%, var(--color-primary-cyan-text) 50%, var(--site-hero-accel-end) 100%);
   box-shadow:
-    0 4px 16px rgba(0, 128, 255, 0.3),
+    0 4px 16px var(--site-hero-accent-glow),
     0 0 0 1px color-mix(in srgb, var(--primary-foreground) 10%, transparent) inset;
 }
 
 [data-theme='dark'] .platformButtonPrimary .btnDownloadMain:hover {
   background-position: 100% 50%;
   box-shadow:
-    0 8px 24px rgba(0, 128, 255, 0.4),
+    0 8px 24px var(--site-hero-accent-glow-strong),
     0 0 0 1px color-mix(in srgb, var(--primary-foreground) 15%, transparent) inset,
     0 0 32px color-mix(in srgb, var(--color-primary-cyan-text) 30%, transparent);
 }
 
 [data-theme='dark'] .platformButtonPrimary .btnDropdownToggle {
-  background: linear-gradient(135deg, #0080ff 0%, var(--color-primary-cyan-text) 50%, #22c55e 100%);
+  background: linear-gradient(135deg, var(--site-hero-accel-start) 0%, var(--color-primary-cyan-text) 50%, var(--site-hero-accel-end) 100%);
   box-shadow:
-    0 4px 16px rgba(0, 128, 255, 0.3),
+    0 4px 16px var(--site-hero-accent-glow),
     0 0 0 1px color-mix(in srgb, var(--primary-foreground) 10%, transparent) inset;
 }
 
@@ -1101,52 +1101,52 @@
   border-color: color-mix(in srgb, var(--primary-foreground) 15%, transparent);
   color: var(--primary-foreground);
   box-shadow:
-    0 2px 8px rgba(0, 0, 0, 0.2),
+    0 2px 8px var(--site-hero-dark-button-shadow),
     0 0 0 1px color-mix(in srgb, var(--primary-foreground) 5%, transparent) inset;
 }
 
 [data-theme='dark'] .platformButtonSecondary .btnDownloadMain:hover {
   background: var(--color-border);
-  border-color: rgba(0, 128, 255, 0.5);
+  border-color: var(--site-hero-dark-accent-edge-strong);
   box-shadow:
-    0 4px 16px rgba(0, 0, 0, 0.3),
-    0 0 0 1px rgba(0, 128, 255, 0.15) inset;
+    0 4px 16px var(--site-hero-dark-button-shadow-hover),
+    0 0 0 1px var(--site-hero-dark-accent-inset) inset;
 }
 
 [data-theme='dark'] .platformButtonSecondary .btnDropdownToggle {
   background: color-mix(in srgb, var(--primary-foreground) 8%, transparent);
   border-left-color: color-mix(in srgb, var(--primary-foreground) 15%, transparent);
   box-shadow:
-    0 2px 8px rgba(0, 0, 0, 0.2),
+    0 2px 8px var(--site-hero-dark-button-shadow),
     0 0 0 1px color-mix(in srgb, var(--primary-foreground) 5%, transparent) inset;
 }
 
 [data-theme='dark'] .platformButtonSecondary .btnDropdownToggle:hover {
   background: var(--color-border);
-  border-left-color: rgba(0, 128, 255, 0.5);
+  border-left-color: var(--site-hero-dark-accent-edge-strong);
 }
 
 /* 下拉菜单 - 暗色主题 - 优化背景和对比度 */
 [data-theme='dark'] .dropdownMenu {
-  --hero-dropdown-surface: #0f172a;
+  --hero-dropdown-surface: var(--site-hero-dropdown-surface-dark);
   --hero-dropdown-border: color-mix(in srgb, var(--status-info) 28%, transparent);
   --hero-dropdown-shadow: none;
-  --hero-dropdown-header-surface: #162033;
-  --hero-dropdown-header-text: #67e8f9;
-  --hero-dropdown-card-surface: #0f172a;
+  --hero-dropdown-header-surface: var(--site-hero-dropdown-header-surface-dark);
+  --hero-dropdown-header-text: var(--site-hero-dropdown-header-text-dark);
+  --hero-dropdown-card-surface: var(--site-hero-dropdown-surface-dark);
   --hero-dropdown-card-border: color-mix(in srgb, var(--status-info) 22%, transparent);
   --hero-dropdown-card-shadow: none;
-  --hero-dropdown-card-hover-surface: #132033;
+  --hero-dropdown-card-hover-surface: var(--site-hero-dropdown-raised-dark);
   --hero-dropdown-card-hover-border: color-mix(in srgb, var(--status-info) 38%, transparent);
   --hero-dropdown-card-hover-shadow: none;
   --hero-dropdown-text: var(--color-text-secondary);
-  --hero-dropdown-chip-surface: #132033;
-  --hero-dropdown-chip-border: rgba(34, 211, 238, 0.26);
+  --hero-dropdown-chip-surface: var(--site-hero-dropdown-raised-dark);
+  --hero-dropdown-chip-border: var(--site-hero-dropdown-chip-edge-dark);
   --hero-dropdown-chip-text: var(--color-text-secondary);
-  --hero-dropdown-chip-hover-surface: #163047;
-  --hero-dropdown-chip-hover-border: rgba(34, 211, 238, 0.34);
-  --hero-dropdown-chip-default-surface: #132033;
-  --hero-dropdown-chip-default-border: rgba(34, 211, 238, 0.26);
+  --hero-dropdown-chip-hover-surface: var(--site-hero-dropdown-chip-hover-surface-dark);
+  --hero-dropdown-chip-hover-border: var(--site-hero-dropdown-chip-hover-edge-dark);
+  --hero-dropdown-chip-default-surface: var(--site-hero-dropdown-raised-dark);
+  --hero-dropdown-chip-default-border: var(--site-hero-dropdown-chip-edge-dark);
   --hero-dropdown-chip-default-text: var(--color-text-secondary);
   --hero-dropdown-badge-surface: color-mix(in srgb, var(--primary-foreground) 8%, transparent);
 }
@@ -1164,14 +1164,14 @@
 }
 
 [data-theme='dark'] .dropdownHistoryBtn {
-  background: #132033;
-  border-color: rgba(0, 128, 255, 0.3);
+  background: var(--site-hero-dropdown-raised-dark);
+  border-color: var(--site-hero-dark-accent-edge);
   color: var(--color-primary-cyan-text);
 }
 
 [data-theme='dark'] .dropdownHistoryBtn:hover {
-  background: #163047;
-  border-color: rgba(0, 128, 255, 0.5);
+  background: var(--site-hero-dropdown-chip-hover-surface-dark);
+  border-color: var(--site-hero-dark-accent-edge-strong);
   color: var(--color-primary-cyan-text);
   box-shadow: none;
 }
@@ -1185,16 +1185,16 @@
 }
 
 [data-theme='dark'] {
-  --recommended-row-sheen: rgba(103, 232, 249, 0.18);
-  --recommended-row-highlight: rgba(103, 232, 249, 0.18);
-  --recommended-row-overlay: rgba(125, 211, 252, 0.26);
-  --recommended-row-outline: rgba(103, 232, 249, 0.18);
-  --recommended-row-outline-strong: rgba(103, 232, 249, 0.28);
-  --recommended-row-shadow: rgba(8, 145, 178, 0.24);
-  --recommended-row-shadow-strong: rgba(16, 185, 129, 0.22);
-  --recommended-icon-glow: rgba(34, 211, 238, 0.26);
-  --recommended-label-glow: rgba(103, 232, 249, 0.3);
-  --recommended-badge-sheen: rgba(224, 242, 254, 0.56);
+  --recommended-row-sheen: var(--site-hero-dark-row-highlight);
+  --recommended-row-highlight: var(--site-hero-dark-row-highlight);
+  --recommended-row-overlay: var(--site-hero-dark-row-overlay);
+  --recommended-row-outline: var(--site-hero-dark-row-outline);
+  --recommended-row-outline-strong: var(--site-hero-dark-row-outline-strong);
+  --recommended-row-shadow: var(--site-hero-dark-row-shadow);
+  --recommended-row-shadow-strong: var(--site-hero-dark-row-shadow-strong);
+  --recommended-icon-glow: var(--site-hero-dark-icon-glow);
+  --recommended-label-glow: var(--site-hero-dark-label-glow);
+  --recommended-badge-sheen: var(--site-hero-dark-badge-sheen);
 }
 
 [data-theme='dark'] .platformButtonLabel,
@@ -1205,25 +1205,25 @@
 
 [data-theme='dark'] .platformButtonPrimary td {
   background-image:
-    linear-gradient(135deg, rgba(14, 116, 144, 0.3) 0%, rgba(8, 145, 178, 0.24) 48%, rgba(6, 95, 70, 0.24) 100%),
+    linear-gradient(135deg, var(--site-hero-dark-primary-start) 0%, var(--site-hero-dark-primary-mid) 48%, var(--site-hero-dark-primary-end) 100%),
     radial-gradient(circle at top left, var(--recommended-row-highlight) 0%, transparent 58%);
-  border-color: rgba(103, 232, 249, 0.32);
+  border-color: var(--site-hero-dark-primary-edge);
 }
 
 [data-theme='dark'] .platformButtonSecondary td {
-  background: rgba(15, 23, 42, 0.88);
-  border-color: rgba(71, 85, 105, 0.5);
+  background: var(--site-hero-dark-secondary-surface);
+  border-color: var(--site-hero-dark-secondary-edge);
 }
 
 [data-theme='dark'] .sourceActionButtonDisabled {
-  background: rgba(30, 41, 59, 0.9);
+  background: var(--site-hero-dark-disabled-bg);
   color: color-mix(in srgb, var(--color-text-muted) 90%, transparent);
-  border-color: rgba(71, 85, 105, 0.6);
+  border-color: var(--site-hero-dark-disabled-edge);
 }
 
 /* 平台色栏 - 暗色主题（更柔和的渐变） */
 [data-theme='dark'] .platform--windows::before {
-  background: #3b82f6;
+  background: var(--site-hero-platform-windows-dark);
 }
 
 [data-theme='dark'] .platform--macos::before {
@@ -1231,7 +1231,7 @@
 }
 
 [data-theme='dark'] .platform--linux::before {
-  background: #f97316;
+  background: var(--site-hero-platform-linux-dark);
 }
 
 /* ==========================================================================
@@ -1292,7 +1292,7 @@
 .btnDropdownToggle:focus-visible {
   box-shadow:
     0 0 0 3px var(--color-primary),
-    0 0 0 6px rgba(0, 128, 255, 0.2);
+    0 0 0 6px var(--site-hero-focus-halo);
 }
 
 .dropdownItem:focus-visible,
@@ -1410,7 +1410,7 @@
 /* 亮色模式下的次要按钮主下载按钮 - 仅在无 data-theme 或 data-theme="light" 时生效 */
 html:not([data-theme]),
 html[data-theme='light'] {
-  --platform-card-primary-bg: linear-gradient(135deg, rgba(37, 99, 235, 0.12) 0%, rgba(6, 182, 212, 0.1) 48%, color-mix(in srgb, var(--color-success) 12%, transparent) 100%);
+  --platform-card-primary-bg: linear-gradient(135deg, var(--site-hero-light-primary-start) 0%, var(--site-hero-light-primary-mid) 48%, color-mix(in srgb, var(--color-success) 12%, transparent) 100%);
   --platform-card-primary-border: color-mix(in srgb, var(--status-info) 22%, transparent);
   --platform-card-secondary-bg: color-mix(in srgb, var(--color-surface) 92%, transparent);
   --platform-card-secondary-border: var(--fx-ink-08);
@@ -1419,13 +1419,13 @@ html[data-theme='light'] {
   --platform-table-header: color-mix(in srgb, var(--color-text) 58%, transparent);
   --platform-card-subtle: color-mix(in srgb, var(--color-text) 65%, transparent);
   --btn-secondary-bg: var(--fx-ink-08);
-  --btn-secondary-border: rgba(0, 0, 0, 0.15);
+  --btn-secondary-border: var(--site-hero-light-btn-secondary-edge);
   --btn-secondary-color: var(--color-text);
   --btn-secondary-hover-bg: color-mix(in srgb, var(--color-primary) 10%, transparent);
   --btn-secondary-hover-border: color-mix(in srgb, var(--color-primary) 30%, transparent);
   --btn-secondary-hover-color: var(--color-primary-dark);
   --btn-dropdown-bg: color-mix(in srgb, var(--color-text) 6%, transparent);
-  --btn-dropdown-border: rgba(0, 0, 0, 0.12);
+  --btn-dropdown-border: var(--site-hero-light-btn-dropdown-edge);
   --btn-dropdown-hover-bg: color-mix(in srgb, var(--color-primary) 8%, transparent);
   --btn-dropdown-hover-border: color-mix(in srgb, var(--color-primary) 30%, transparent);
   --recommended-row-sheen: color-mix(in srgb, var(--color-surface) 34%, transparent);
@@ -1433,17 +1433,17 @@ html[data-theme='light'] {
   --recommended-row-overlay: color-mix(in srgb, var(--color-surface) 36%, transparent);
   --recommended-row-outline: color-mix(in srgb, var(--color-surface) 22%, transparent);
   --recommended-row-outline-strong: color-mix(in srgb, var(--color-surface) 32%, transparent);
-  --recommended-row-shadow: rgba(14, 165, 233, 0.14);
+  --recommended-row-shadow: var(--site-hero-light-row-shadow);
   --recommended-row-shadow-strong: color-mix(in srgb, var(--color-success) 18%, transparent);
-  --recommended-icon-glow: rgba(14, 165, 233, 0.18);
-  --recommended-label-glow: rgba(14, 165, 233, 0.2);
+  --recommended-icon-glow: var(--site-hero-light-icon-glow);
+  --recommended-label-glow: var(--site-hero-light-label-glow);
   --recommended-badge-sheen: color-mix(in srgb, var(--color-surface) 80%, transparent);
 }
 
 html:not([data-theme]) .platformButtonPrimary td,
 html[data-theme='light'] .platformButtonPrimary td {
   background-image:
-    linear-gradient(135deg, rgba(37, 99, 235, 0.18) 0%, rgba(6, 182, 212, 0.16) 48%, color-mix(in srgb, var(--color-success) 18%, transparent) 100%),
+    linear-gradient(135deg, var(--site-hero-light-primary-td-start) 0%, var(--site-hero-light-primary-td-mid) 48%, color-mix(in srgb, var(--color-success) 18%, transparent) 100%),
     radial-gradient(circle at top left, var(--recommended-row-highlight) 0%, transparent 58%), linear-gradient(120deg, transparent 10%, var(--recommended-row-sheen) 48%, transparent 74%);
   border-color: var(--platform-card-primary-border);
   color: var(--platform-card-text);
@@ -1493,7 +1493,7 @@ html[data-theme='light'] .sourceActionButton--github {
 
 html:not([data-theme]) .sourceActionButtonDisabled,
 html[data-theme='light'] .sourceActionButtonDisabled {
-  background: rgba(148, 163, 184, 0.18);
-  border-color: rgba(148, 163, 184, 0.26);
+  background: var(--site-hero-disabled-bg);
+  border-color: var(--site-hero-disabled-edge);
   color: color-mix(in srgb, var(--color-text) 52%, transparent);
 }

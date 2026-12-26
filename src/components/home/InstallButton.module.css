@@ -11,12 +11,12 @@
   --install-button-width-scale: 1.2;
   --install-segment-gap: 0.375rem;
   --install-segment-radius: 0.95rem;
-  --install-segment-shell-bg: rgba(255, 255, 255, 0.16);
-  --install-segment-shell-border: rgba(148, 163, 184, 0.2);
-  --install-segment-shell-shadow: 0 14px 30px rgba(15, 23, 42, 0.18);
-  --install-segment-surface-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
-  --install-segment-surface-shadow-hover: 0 12px 24px rgba(15, 23, 42, 0.24);
-  --install-segment-focus-ring: rgba(125, 211, 252, 0.6);
+  --install-segment-shell-bg: var(--site-install-shell-bg);
+  --install-segment-shell-border: var(--site-install-shell-border);
+  --install-segment-shell-shadow: var(--site-install-shell-shadow);
+  --install-segment-surface-shadow: var(--site-install-surface-shadow);
+  --install-segment-surface-shadow-hover: var(--site-install-surface-shadow-hover);
+  --install-segment-focus-ring: var(--site-install-focus-ring);
 }
 
 .installButtonWrapper--full {
@@ -126,7 +126,7 @@
 
 .splitButtonContainerSegmented .btnDownloadMain {
   border-radius: var(--install-segment-radius);
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  border: 1px solid color-mix(in srgb, var(--primary-foreground) 24%, transparent);
   box-shadow: var(--install-segment-surface-shadow);
 }
 
@@ -135,30 +135,30 @@
 }
 
 .sourceActionButton--github {
-  background: rgba(15, 23, 42, 0.92);
-  color: #ffffff;
-  border: 1px solid rgba(148, 163, 184, 0.32);
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+  background: var(--site-install-github-bg);
+  color: var(--primary-foreground);
+  border: 1px solid var(--site-install-github-border);
+  box-shadow: var(--site-install-github-shadow);
 }
 
 .sourceActionButton--github:hover {
-  background: rgba(15, 23, 42, 1);
-  border-color: rgba(148, 163, 184, 0.5);
-  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.22);
+  background: var(--site-install-github-bg-hover);
+  border-color: var(--site-install-github-border-hover);
+  box-shadow: var(--site-install-github-shadow-hover);
 }
 
 .sourceActionButton--accelerated {
-  background: linear-gradient(135deg, #0080ff 0%, #00cccc 50%, #22c55e 100%);
+  background: var(--site-install-accel-gradient);
   background-size: 200% 200%;
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 8px 20px rgba(0, 128, 255, 0.18);
+  color: var(--primary-foreground);
+  border: 1px solid color-mix(in srgb, var(--primary-foreground) 25%, transparent);
+  box-shadow: var(--site-install-accel-shadow);
   animation: install-button-gradient-wave 3s ease-in-out infinite;
 }
 
 .sourceActionButton--accelerated:hover {
   background-position: 100% 50%;
-  box-shadow: 0 12px 24px rgba(0, 128, 255, 0.28);
+  box-shadow: var(--site-install-accel-shadow-hover);
 }
 
 .storeShortcut {
@@ -171,14 +171,14 @@
   min-width: calc(6.5rem * var(--install-button-width-scale));
   max-width: 100%;
   padding: 0 calc(0.95rem * var(--install-button-width-scale));
-  border: 1px solid rgba(96, 165, 250, 0.32);
-  color: #eff6ff;
+  border: 1px solid var(--site-install-store-border);
+  color: var(--site-install-store-text);
   text-decoration: none;
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.01em;
-  background: radial-gradient(circle at top left, rgba(96, 165, 250, 0.22), transparent 58%), linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #2563eb 100%);
-  box-shadow: 0 8px 20px rgba(29, 78, 216, 0.2);
+  background: var(--site-install-store-bg);
+  box-shadow: var(--site-install-store-shadow);
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease,
@@ -195,8 +195,8 @@
 
 .storeShortcut:hover {
   transform: translateY(-1px);
-  border-color: rgba(147, 197, 253, 0.5);
-  box-shadow: 0 12px 24px rgba(29, 78, 216, 0.28);
+  border-color: var(--site-install-store-border-hover);
+  box-shadow: var(--site-install-store-shadow-hover);
 }
 
 .splitButtonContainerSegmented .storeShortcut {
@@ -250,9 +250,9 @@
   max-width: 100%;
   padding: 0 1.25rem;
   /* 高饱和度渐变填充背景 */
-  background: linear-gradient(135deg, #0080ff 0%, #00cccc 50%, #22c55e 100%);
+  background: var(--site-install-accel-gradient);
   background-size: 200% 200%;
-  color: #ffffff !important;
+  color: var(--primary-foreground) !important;
   text-decoration: none;
   font-weight: 600;
   cursor: pointer;
@@ -281,7 +281,7 @@
 .btnDownloadMain:hover {
   background-position: 100% 50%;
   transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(74, 144, 217, 0.2);
+  box-shadow: var(--site-install-download-hover-shadow);
 }
 
 /* 按钮波动渐变动画 */
@@ -328,11 +328,11 @@
   box-sizing: border-box;
   flex: 0 0 auto;
   /* 高饱和度渐变填充背景 */
-  background: linear-gradient(135deg, #0080ff 0%, #00cccc 50%, #22c55e 100%);
+  background: var(--site-install-accel-gradient);
   background-size: 200% 200%;
   border: none;
-  border-left: 1px solid rgba(255, 255, 255, 0.25);
-  color: #ffffff !important;
+  border-left: 1px solid var(--site-install-toggle-divider);
+  color: var(--primary-foreground) !important;
   cursor: pointer;
   transition: all 0.2s ease-out;
   padding: 0;
@@ -354,7 +354,7 @@
 
 .splitButtonContainerSegmented .btnDropdownToggle {
   align-self: stretch;
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  border: 1px solid color-mix(in srgb, var(--primary-foreground) 24%, transparent);
   border-radius: var(--install-segment-radius);
   box-shadow: var(--install-segment-surface-shadow);
 }
@@ -386,40 +386,40 @@
      这样可以确保下拉菜单始终显示在最顶层，不受任何父元素影响 */
   position: fixed;
   /* top 和 left 将通过内联样式动态设置 */
-  --dropdown-surface: #ffffff;
-  --dropdown-surface-strong: #f8fafc;
-  --dropdown-border: rgba(148, 163, 184, 0.34);
-  --dropdown-header-divider: rgba(148, 163, 184, 0.2);
-  --dropdown-header-badge-surface: rgba(248, 250, 252, 0.94);
-  --dropdown-header-badge-border: rgba(148, 163, 184, 0.28);
-  --dropdown-header-badge-text: #0f172a;
+  --dropdown-surface: var(--site-install-dropdown-surface);
+  --dropdown-surface-strong: var(--site-install-dropdown-surface-strong);
+  --dropdown-border: var(--site-install-dropdown-border);
+  --dropdown-header-divider: var(--site-install-dropdown-header-divider);
+  --dropdown-header-badge-surface: var(--site-install-dropdown-header-badge-surface);
+  --dropdown-header-badge-border: var(--site-install-dropdown-header-badge-border);
+  --dropdown-header-badge-text: var(--site-install-dropdown-ink);
   --dropdown-shadow: none;
-  --dropdown-header-surface: #f8fafc;
-  --dropdown-header-text: #475569;
-  --dropdown-card-surface: #ffffff;
-  --dropdown-card-border: rgba(148, 163, 184, 0.28);
+  --dropdown-header-surface: var(--site-install-dropdown-surface-strong);
+  --dropdown-header-text: var(--site-install-dropdown-header-text);
+  --dropdown-card-surface: var(--site-install-dropdown-surface);
+  --dropdown-card-border: var(--site-install-dropdown-card-border);
   --dropdown-card-shadow: none;
-  --dropdown-card-hover-surface: #f8fbff;
-  --dropdown-card-hover-border: rgba(59, 130, 246, 0.32);
+  --dropdown-card-hover-surface: var(--site-install-dropdown-tint);
+  --dropdown-card-hover-border: var(--site-install-dropdown-card-hover-border);
   --dropdown-card-hover-shadow: none;
-  --dropdown-text: #0f172a;
-  --dropdown-muted: #64748b;
-  --dropdown-chip-surface: #f8fbff;
-  --dropdown-chip-border: rgba(59, 130, 246, 0.22);
-  --dropdown-chip-text: #0f172a;
-  --dropdown-chip-hover-surface: #eff6ff;
-  --dropdown-chip-hover-border: rgba(37, 99, 235, 0.34);
-  --dropdown-chip-default-surface: #f8fbff;
-  --dropdown-chip-default-border: rgba(59, 130, 246, 0.22);
-  --dropdown-chip-default-text: #0f172a;
-  --dropdown-badge-surface: rgba(255, 255, 255, 0.96);
+  --dropdown-text: var(--site-install-dropdown-ink);
+  --dropdown-muted: var(--site-install-dropdown-muted);
+  --dropdown-chip-surface: var(--site-install-dropdown-tint);
+  --dropdown-chip-border: var(--site-install-dropdown-chip-border);
+  --dropdown-chip-text: var(--site-install-dropdown-ink);
+  --dropdown-chip-hover-surface: var(--site-install-dropdown-chip-hover-surface);
+  --dropdown-chip-hover-border: var(--site-install-dropdown-chip-hover-border);
+  --dropdown-chip-default-surface: var(--site-install-dropdown-tint);
+  --dropdown-chip-default-border: var(--site-install-dropdown-chip-border);
+  --dropdown-chip-default-text: var(--site-install-dropdown-ink);
+  --dropdown-badge-surface: var(--site-install-dropdown-badge-surface);
   --dropdown-badge-text: currentColor;
-  --dropdown-disabled-surface: rgba(148, 163, 184, 0.1);
-  --dropdown-disabled-border: rgba(148, 163, 184, 0.35);
-  --dropdown-disabled-text: #94a3b8;
-  --dropdown-disabled-accent: #92400e;
-  --dropdown-utility-surface: rgba(239, 246, 255, 0.72);
-  --dropdown-utility-border: rgba(59, 130, 246, 0.18);
+  --dropdown-disabled-surface: var(--site-install-dropdown-disabled-surface);
+  --dropdown-disabled-border: var(--site-install-dropdown-disabled-border);
+  --dropdown-disabled-text: var(--site-install-dropdown-disabled-text);
+  --dropdown-disabled-accent: var(--site-install-dropdown-disabled-accent);
+  --dropdown-utility-surface: var(--site-install-dropdown-utility-surface);
+  --dropdown-utility-border: var(--site-install-dropdown-utility-border);
   width: 25rem;
   max-width: calc(100vw - 32px);
   max-height: min(35rem, calc(100dvh - 32px));
@@ -502,7 +502,7 @@
 .dropdownPlatformButton[aria-pressed='true'] {
   background: var(--dropdown-surface);
   color: var(--dropdown-text);
-  box-shadow: 0 1px 3px rgb(15 23 42 / 12%);
+  box-shadow: var(--site-install-platform-shadow);
 }
 
 .dropdownBody {
@@ -655,14 +655,14 @@
 }
 
 .dropdownItem:first-child .dropdownSourceActionDefault {
-  border-color: #1d4ed8;
-  background: #1d4ed8;
-  color: #ffffff;
+  border-color: var(--site-install-primary-chip);
+  background: var(--site-install-primary-chip);
+  color: var(--primary-foreground);
 }
 
 .dropdownItem:first-child .dropdownSourceActionDefault:hover {
-  background: #1e40af;
-  color: #ffffff;
+  background: var(--site-install-primary-chip-hover);
+  color: var(--primary-foreground);
   text-decoration: none;
 }
 
@@ -723,66 +723,66 @@
    暗色主题
    ========================================================================== */
 [data-theme='dark'] .installButtonWrapper {
-  --install-segment-shell-bg: rgba(7, 12, 24, 0.74);
-  --install-segment-shell-border: rgba(96, 165, 250, 0.2);
-  --install-segment-shell-shadow: 0 16px 34px rgba(2, 6, 23, 0.4);
-  --install-segment-surface-shadow: 0 10px 22px rgba(2, 6, 23, 0.32);
-  --install-segment-surface-shadow-hover: 0 14px 28px rgba(2, 6, 23, 0.38);
-  --install-segment-focus-ring: rgba(147, 197, 253, 0.72);
+  --install-segment-shell-bg: var(--site-install-shell-bg);
+  --install-segment-shell-border: var(--site-install-shell-border);
+  --install-segment-shell-shadow: var(--site-install-shell-shadow);
+  --install-segment-surface-shadow: var(--site-install-surface-shadow);
+  --install-segment-surface-shadow-hover: var(--site-install-surface-shadow-hover);
+  --install-segment-focus-ring: var(--site-install-focus-ring);
 }
 
 [data-theme='dark'] .btnDownloadMain {
-  background: linear-gradient(135deg, #0080ff 0%, #00cccc 50%, #22c55e 100%);
+  background: var(--site-install-accel-gradient);
   background-size: 200% 200%;
   animation: install-button-gradient-wave 3s ease-in-out infinite;
 }
 
 [data-theme='dark'] .btnDropdownToggle {
-  background: linear-gradient(135deg, #0080ff 0%, #00cccc 50%, #22c55e 100%);
+  background: var(--site-install-accel-gradient);
   background-size: 200% 200%;
-  border-left-color: rgba(255, 255, 255, 0.15);
+  border-left-color: var(--site-install-toggle-divider);
   animation: install-button-gradient-wave 3s ease-in-out infinite;
 }
 
 [data-theme='dark'] .btnDownloadMain:hover,
 [data-theme='dark'] .btnDropdownToggle:hover {
-  background: linear-gradient(135deg, #1a90ff 0%, #10dddd 50%, #32d55e 100%);
+  background: var(--site-install-accel-gradient-hover);
 }
 
 [data-theme='dark'] .dropdownMenu {
-  --dropdown-surface: #0f172a;
-  --dropdown-surface-strong: #162033;
-  --dropdown-border: rgba(96, 165, 250, 0.28);
-  --dropdown-header-divider: rgba(71, 85, 105, 0.6);
-  --dropdown-header-badge-surface: rgba(19, 32, 51, 0.94);
-  --dropdown-header-badge-border: rgba(96, 165, 250, 0.24);
-  --dropdown-header-badge-text: #e2e8f0;
+  --dropdown-surface: var(--site-install-dropdown-surface);
+  --dropdown-surface-strong: var(--site-install-dropdown-surface-strong);
+  --dropdown-border: var(--site-install-dropdown-border);
+  --dropdown-header-divider: var(--site-install-dropdown-header-divider);
+  --dropdown-header-badge-surface: var(--site-install-dropdown-header-badge-surface);
+  --dropdown-header-badge-border: var(--site-install-dropdown-header-badge-border);
+  --dropdown-header-badge-text: var(--site-install-dropdown-ink);
   --dropdown-shadow: none;
-  --dropdown-header-surface: #162033;
-  --dropdown-header-text: #bfdbfe;
-  --dropdown-card-surface: #0f172a;
-  --dropdown-card-border: rgba(96, 165, 250, 0.22);
+  --dropdown-header-surface: var(--site-install-dropdown-surface-strong);
+  --dropdown-header-text: var(--site-install-dropdown-header-text);
+  --dropdown-card-surface: var(--site-install-dropdown-surface);
+  --dropdown-card-border: var(--site-install-dropdown-card-border);
   --dropdown-card-shadow: none;
-  --dropdown-card-hover-surface: #132033;
-  --dropdown-card-hover-border: rgba(96, 165, 250, 0.38);
+  --dropdown-card-hover-surface: var(--site-install-dropdown-tint);
+  --dropdown-card-hover-border: var(--site-install-dropdown-card-hover-border);
   --dropdown-card-hover-shadow: none;
-  --dropdown-text: #e2e8f0;
-  --dropdown-muted: #94a3b8;
-  --dropdown-chip-surface: #132033;
-  --dropdown-chip-border: rgba(34, 211, 238, 0.26);
-  --dropdown-chip-text: #e2e8f0;
-  --dropdown-chip-hover-surface: #163047;
-  --dropdown-chip-hover-border: rgba(34, 211, 238, 0.34);
-  --dropdown-chip-default-surface: #132033;
-  --dropdown-chip-default-border: rgba(34, 211, 238, 0.26);
-  --dropdown-chip-default-text: #e2e8f0;
-  --dropdown-badge-surface: rgba(255, 255, 255, 0.08);
-  --dropdown-disabled-surface: rgba(51, 65, 85, 0.5);
-  --dropdown-disabled-border: rgba(148, 163, 184, 0.3);
-  --dropdown-disabled-text: #94a3b8;
-  --dropdown-disabled-accent: #fbbf24;
-  --dropdown-utility-surface: rgba(19, 48, 71, 0.48);
-  --dropdown-utility-border: rgba(34, 211, 238, 0.18);
+  --dropdown-text: var(--site-install-dropdown-ink);
+  --dropdown-muted: var(--site-install-dropdown-muted);
+  --dropdown-chip-surface: var(--site-install-dropdown-tint);
+  --dropdown-chip-border: var(--site-install-dropdown-chip-border);
+  --dropdown-chip-text: var(--site-install-dropdown-ink);
+  --dropdown-chip-hover-surface: var(--site-install-dropdown-chip-hover-surface);
+  --dropdown-chip-hover-border: var(--site-install-dropdown-chip-hover-border);
+  --dropdown-chip-default-surface: var(--site-install-dropdown-tint);
+  --dropdown-chip-default-border: var(--site-install-dropdown-chip-border);
+  --dropdown-chip-default-text: var(--site-install-dropdown-ink);
+  --dropdown-badge-surface: var(--site-install-dropdown-badge-surface);
+  --dropdown-disabled-surface: var(--site-install-dropdown-disabled-surface);
+  --dropdown-disabled-border: var(--site-install-dropdown-disabled-border);
+  --dropdown-disabled-text: var(--site-install-dropdown-disabled-text);
+  --dropdown-disabled-accent: var(--site-install-dropdown-disabled-accent);
+  --dropdown-utility-surface: var(--site-install-dropdown-utility-surface);
+  --dropdown-utility-border: var(--site-install-dropdown-utility-border);
 }
 
 [data-theme='dark'] .dropdownItemDisabled {
