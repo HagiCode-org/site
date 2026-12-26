@@ -39,11 +39,11 @@
  * is the only navigation. Captures are all dark UI, so each frame stays dark in both themes.
  */
 .showcaseSection {
-  --cx-bar: #0a0f1e;
-  --cx-stage: #05080f;
-  --cx-line: rgba(148, 163, 184, 0.16);
-  --cx-text: #f8fafc;
-  --cx-muted: #cbd5e1;
+  --cx-bar: var(--site-showcase-bar);
+  --cx-stage: var(--site-showcase-stage);
+  --cx-line: var(--site-showcase-line);
+  --cx-text: var(--site-compare-text-strong);
+  --cx-muted: var(--site-showcase-muted);
   --showcase-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --reel-gap: clamp(3.5rem, 7vw, 6rem);
 }
@@ -104,8 +104,8 @@
   font: inherit;
   cursor: zoom-in;
   box-shadow:
-    0 32px 56px -28px rgba(2, 6, 23, 0.5),
-    0 12px 20px -14px rgba(2, 6, 23, 0.32);
+    0 32px 56px -28px var(--site-showcase-shadow-deep),
+    0 12px 20px -14px var(--site-showcase-shadow-soft);
 }
 
 /* Each capture ships in both site themes; the one that does not match the page theme is not displayed, so a lazy image is never fetched. */
@@ -154,8 +154,8 @@
   min-width: 2.75rem;
   padding: 0 0.85rem;
   justify-content: center;
-  border-radius: 10px;
-  background: rgba(10, 15, 30, 0.82);
+  border-radius: var(--radius);
+  background: var(--site-showcase-badge-bg);
   box-shadow: inset 0 0 0 1px var(--cx-line);
   color: var(--cx-text);
   font-size: 0.86rem;
@@ -239,7 +239,7 @@
   min-width: 2.75rem;
   padding: 0 0.75rem;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius);
   background: transparent;
   color: var(--cx-muted);
   font: inherit;
@@ -252,12 +252,12 @@
 }
 
 .lbButton:hover {
-  background: rgba(248, 250, 252, 0.09);
+  background: var(--site-showcase-hover-wash);
   color: var(--cx-text);
 }
 
 .lbButton[aria-pressed='true'] {
-  background: rgba(0, 128, 255, 0.22);
+  background: var(--site-showcase-active-wash);
   color: var(--cx-text);
 }
 
@@ -285,7 +285,7 @@
   height: 2.75rem;
   padding: 0;
   border: 1px solid var(--cx-line);
-  border-radius: 10px;
+  border-radius: var(--radius);
   background: transparent;
   color: var(--cx-text);
   cursor: pointer;
@@ -296,8 +296,8 @@
 }
 
 .iconButton:hover:not(:disabled) {
-  background: rgba(248, 250, 252, 0.1);
-  border-color: rgba(248, 250, 252, 0.32);
+  background: var(--site-showcase-hover-wash-strong);
+  border-color: var(--site-showcase-hover-edge);
 }
 
 .iconButton:disabled {
@@ -307,7 +307,7 @@
 
 .lbButton:focus-visible,
 .iconButton:focus-visible {
-  outline: 2px solid #7dd3fc;
+  outline: 2px solid var(--site-showcase-focus);
   outline-offset: 2px;
 }
 
@@ -325,7 +325,7 @@
   border: 0;
   overflow: hidden;
   background: transparent;
-  color: #f8fafc;
+  color: var(--site-compare-text-strong);
 }
 
 .lightbox::backdrop {
@@ -335,7 +335,7 @@
 .lbScrim {
   position: absolute;
   inset: 0;
-  background: #020617;
+  background: var(--fx-night);
 }
 
 .lbViewport {
@@ -359,8 +359,8 @@
   aspect-ratio: var(--shot-ar);
   width: min(100%, calc((100dvh - 11.5rem) * 1.6));
   overflow: hidden;
-  border-radius: 10px;
-  background: #05080f;
+  border-radius: var(--radius);
+  background: var(--site-showcase-stage);
   cursor: zoom-in;
 }
 
@@ -418,7 +418,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0.5rem 0.75rem 1.5rem 1.25rem;
-  background: linear-gradient(rgba(2, 6, 23, 0.85), transparent);
+  background: linear-gradient(var(--site-showcase-scrim-top), transparent);
 }
 
 .lbCounter {
@@ -427,7 +427,7 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   font-variant-numeric: tabular-nums;
-  color: #cbd5e1;
+  color: var(--site-showcase-muted);
 }
 
 .lbActions {
@@ -436,7 +436,7 @@
 }
 
 .lbButton {
-  color: #e2e8f0;
+  color: var(--site-showcase-control-ink);
 }
 
 .lbBottom {
@@ -446,7 +446,7 @@
   align-items: end;
   gap: 1rem 2rem;
   padding: 3.5rem 1.25rem 1.25rem;
-  background: linear-gradient(transparent, rgba(2, 6, 23, 0.94) 60%);
+  background: linear-gradient(transparent, var(--site-showcase-scrim-bottom) 60%);
 }
 
 .lbCaption {
@@ -460,7 +460,7 @@
   font-size: clamp(1.1rem, 2vw, 1.4rem);
   line-height: 1.25;
   font-family: var(--font-display);
-  color: #f8fafc;
+  color: var(--site-compare-text-strong);
 }
 
 .lbDescription {
@@ -472,7 +472,7 @@
   -webkit-box-orient: vertical;
   font-size: 0.95rem;
   line-height: 1.6;
-  color: #cbd5e1;
+  color: var(--site-showcase-muted);
 }
 
 @media (max-width: 767px) {
@@ -485,7 +485,7 @@
   }
 
   .shot {
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
   }
 
   .enlargeText,

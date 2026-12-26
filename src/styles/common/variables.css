@@ -966,3 +966,39 @@
   --site-social-testimonial-glow: rgba(34, 197, 94, 0.15);
   --site-social-testimonial-glow-soft: rgba(34, 197, 94, 0.1);
 }
+
+/* showcase section site aliases (dark capture UI) */
+:root {
+  --site-showcase-active-wash: rgba(0, 128, 255, 0.22);
+  --site-showcase-badge-bg: rgba(10, 15, 30, 0.82);
+  --site-showcase-bar: #0a0f1e;
+  --site-showcase-control-ink: #e2e8f0;
+  --site-showcase-focus: #7dd3fc;
+  --site-showcase-hover-edge: rgba(248, 250, 252, 0.32);
+  --site-showcase-hover-wash: rgba(248, 250, 252, 0.09);
+  --site-showcase-hover-wash-strong: rgba(248, 250, 252, 0.1);
+  --site-showcase-line: rgba(148, 163, 184, 0.16);
+  --site-showcase-muted: #cbd5e1;
+  --site-showcase-scrim-bottom: rgba(2, 6, 23, 0.94);
+  --site-showcase-scrim-top: rgba(2, 6, 23, 0.85);
+  --site-showcase-shadow-deep: rgba(2, 6, 23, 0.5);
+  --site-showcase-shadow-soft: rgba(2, 6, 23, 0.32);
+  --site-showcase-stage: #05080f;
+}
+.dark {
+  --site-showcase-active-wash: rgba(0, 128, 255, 0.22);
+  --site-showcase-badge-bg: rgba(10, 15, 30, 0.82);
+  --site-showcase-bar: #0a0f1e;
+  --site-showcase-control-ink: #e2e8f0;
+  --site-showcase-focus: #7dd3fc;
+  --site-showcase-hover-edge: rgba(248, 250, 252, 0.32);
+  --site-showcase-hover-wash: rgba(248, 250, 252, 0.09);
+  --site-showcase-hover-wash-strong: rgba(248, 250, 252, 0.1);
+  --site-showcase-line: rgba(148, 163, 184, 0.16);
+  --site-showcase-muted: #cbd5e1;
+  --site-showcase-scrim-bottom: rgba(2, 6, 23, 0.94);
+  --site-showcase-scrim-top: rgba(2, 6, 23, 0.85);
+  --site-showcase-shadow-deep: rgba(2, 6, 23, 0.5);
+  --site-showcase-shadow-soft: rgba(2, 6, 23, 0.32);
+  --site-showcase-stage: #05080f;
+}
