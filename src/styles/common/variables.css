@@ -1060,3 +1060,39 @@
   --site-navbar-scrolled-bg: rgba(3, 7, 18, 0.95);
   --site-navbar-text-glow: rgba(0, 255, 255, 0.5);
 }
+
+/* download-option: neutral grey ramp for secondary buttons and dark dropdown, plus white divider */
+:root {
+  --site-download-grey-1a1a1a: #1a1a1a;
+  --site-download-grey-2a2a2a: #2a2a2a;
+  --site-download-grey-333333: #333333;
+  --site-download-grey-3a3a3a: #3a3a3a;
+  --site-download-grey-444: #444;
+  --site-download-grey-4a4a4a: #4a4a4a;
+  --site-download-grey-555: #555;
+  --site-download-grey-b0b0b0: #b0b0b0;
+  --site-download-grey-c0c0c0: #c0c0c0;
+  --site-download-grey-d0d0d0: #d0d0d0;
+  --site-download-grey-d5d5d5: #d5d5d5;
+  --site-download-grey-e0e0e0: #e0e0e0;
+  --site-download-grey-e8e8e8: #e8e8e8;
+  --site-download-grey-f5f5f5: #f5f5f5;
+  --site-download-white-20: rgba(255, 255, 255, 0.2);
+}
+.dark {
+  --site-download-grey-1a1a1a: #1a1a1a;
+  --site-download-grey-2a2a2a: #2a2a2a;
+  --site-download-grey-333333: #333333;
+  --site-download-grey-3a3a3a: #3a3a3a;
+  --site-download-grey-444: #444;
+  --site-download-grey-4a4a4a: #4a4a4a;
+  --site-download-grey-555: #555;
+  --site-download-grey-b0b0b0: #b0b0b0;
+  --site-download-grey-c0c0c0: #c0c0c0;
+  --site-download-grey-d0d0d0: #d0d0d0;
+  --site-download-grey-d5d5d5: #d5d5d5;
+  --site-download-grey-e0e0e0: #e0e0e0;
+  --site-download-grey-e8e8e8: #e8e8e8;
+  --site-download-grey-f5f5f5: #f5f5f5;
+  --site-download-white-20: rgba(255, 255, 255, 0.2);
+}

@@ -121,15 +121,15 @@ const currentLabel = options[defaultOption].label;
     padding: 1rem 1.5rem;
     background: var(--gradient-primary);
     /* 所有主题下文字都是白色 */
-    color: #ffffff !important;
+    color: var(--fx-white) !important;
     text-decoration: none;
-    border-radius: 0.75rem 0 0 0.75rem;
+    border-radius: var(--radius-lg) 0 0 var(--radius-lg);
     font-weight: 700;
     transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
     box-shadow: var(--shadow-glow);
     cursor: pointer;
     /* 增强文字阴影确保可读性 */
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+    text-shadow: 0 2px 4px var(--site-hero-dark-button-shadow-hover), 0 1px 2px var(--site-hero-dark-button-shadow);
   }
 
   .btn-download-main:hover {
@@ -147,14 +147,14 @@ const currentLabel = options[defaultOption].label;
     font-size: 1.125rem;
     font-weight: 700;
     /* 确保标签也是白色 */
-    color: #ffffff !important;
+    color: var(--fx-white) !important;
   }
 
   .btn-sublabel {
     font-size: 0.875rem;
     opacity: 0.95;
     /* 确保子标签也是白色 */
-    color: #ffffff !important;
+    color: var(--fx-white) !important;
     font-weight: 500;
   }
 
@@ -167,9 +167,9 @@ const currentLabel = options[defaultOption].label;
     min-width: 56px;
     background: var(--gradient-primary);
     border: none;
-    border-left: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 0 0.75rem 0.75rem 0;
-    color: #ffffff !important;
+    border-left: 1px solid var(--site-download-white-20);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    color: var(--fx-white) !important;
     cursor: pointer;
     transition: all 0.2s ease-out;
   }
@@ -195,7 +195,7 @@ const currentLabel = options[defaultOption].label;
     right: 0;
     background: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-radius: 0.5rem;
+    border-radius: var(--radius-md);
     box-shadow: var(--shadow-lg);
     list-style: none;
     margin: 0;
@@ -222,7 +222,7 @@ const currentLabel = options[defaultOption].label;
     padding: 0.75rem 1rem;
     color: var(--color-text-secondary);
     text-decoration: none;
-    border-radius: 0.375rem;
+    border-radius: var(--radius-sm);
     transition: all 0.15s ease-out;
     font-size: 0.875rem;
   }
@@ -249,57 +249,57 @@ const currentLabel = options[defaultOption].label;
 
   /* 非推荐按钮的次要样式 - 灰白色背景 */
   .download-option-wrapper:not(.download-option-wrapper--recommended) .btn-download-main {
-    background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
-    border: 1px solid #d0d0d0;
+    background: linear-gradient(135deg, var(--site-download-grey-f5f5f5) 0%, var(--site-download-grey-e0e0e0) 100%);
+    border: 1px solid var(--site-download-grey-d0d0d0);
     border-right: none;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    color: #333333 !important;
+    box-shadow: 0 2px 8px var(--fx-shadow-08);
+    color: var(--site-download-grey-333333) !important;
     text-shadow: none;
   }
 
   .download-option-wrapper:not(.download-option-wrapper--recommended) .btn-download-main:hover {
-    background: linear-gradient(135deg, #e8e8e8 0%, #d5d5d5 100%);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    background: linear-gradient(135deg, var(--site-download-grey-e8e8e8) 0%, var(--site-download-grey-d5d5d5) 100%);
+    box-shadow: 0 4px 12px var(--site-hero-light-btn-dropdown-edge);
   }
 
   .download-option-wrapper:not(.download-option-wrapper--recommended) .btn-label,
   .download-option-wrapper:not(.download-option-wrapper--recommended) .btn-sublabel {
-    color: #333333 !important;
+    color: var(--site-download-grey-333333) !important;
   }
 
   .download-option-wrapper:not(.download-option-wrapper--recommended) .btn-dropdown-toggle {
-    background: linear-gradient(135deg, #e0e0e0 0%, #d0d0d0 100%);
-    border: 1px solid #d0d0d0;
-    border-left: 1px solid #b0b0b0;
-    color: #333333 !important;
+    background: linear-gradient(135deg, var(--site-download-grey-e0e0e0) 0%, var(--site-download-grey-d0d0d0) 100%);
+    border: 1px solid var(--site-download-grey-d0d0d0);
+    border-left: 1px solid var(--site-download-grey-b0b0b0);
+    color: var(--site-download-grey-333333) !important;
   }
 
   .download-option-wrapper:not(.download-option-wrapper--recommended) .btn-dropdown-toggle:hover {
-    background: linear-gradient(135deg, #d5d5d5 0%, #c0c0c0 100%);
+    background: linear-gradient(135deg, var(--site-download-grey-d5d5d5) 0%, var(--site-download-grey-c0c0c0) 100%);
   }
 
   /* 暗色主题下的非推荐按钮 */
   [data-theme='dark'] .download-option-wrapper:not(.download-option-wrapper--recommended) .btn-download-main {
-    background: linear-gradient(135deg, #3a3a3a 0%, #2a2a2a 100%);
-    border: 1px solid #444;
+    background: linear-gradient(135deg, var(--site-download-grey-3a3a3a) 0%, var(--site-download-grey-2a2a2a) 100%);
+    border: 1px solid var(--site-download-grey-444);
     border-right: none;
-    color: #e0e0e0 !important;
+    color: var(--site-download-grey-e0e0e0) !important;
   }
 
   [data-theme='dark'] .download-option-wrapper:not(.download-option-wrapper--recommended) .btn-download-main:hover {
-    background: linear-gradient(135deg, #4a4a4a 0%, #3a3a3a 100%);
+    background: linear-gradient(135deg, var(--site-download-grey-4a4a4a) 0%, var(--site-download-grey-3a3a3a) 100%);
   }
 
   [data-theme='dark'] .download-option-wrapper:not(.download-option-wrapper--recommended) .btn-label,
   [data-theme='dark'] .download-option-wrapper:not(.download-option-wrapper--recommended) .btn-sublabel {
-    color: #e0e0e0 !important;
+    color: var(--site-download-grey-e0e0e0) !important;
   }
 
   [data-theme='dark'] .download-option-wrapper:not(.download-option-wrapper--recommended) .btn-dropdown-toggle {
-    background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
-    border: 1px solid #444;
-    border-left: 1px solid #555;
-    color: #e0e0e0 !important;
+    background: linear-gradient(135deg, var(--site-download-grey-2a2a2a) 0%, var(--site-download-grey-1a1a1a) 100%);
+    border: 1px solid var(--site-download-grey-444);
+    border-left: 1px solid var(--site-download-grey-555);
+    color: var(--site-download-grey-e0e0e0) !important;
   }
 
   /* 推荐版本的特殊样式 */
@@ -307,25 +307,25 @@ const currentLabel = options[defaultOption].label;
     border: 2px solid var(--color-primary);
     box-shadow:
       var(--shadow-glow),
-      0 0 30px rgba(0, 128, 255, 0.3);
+      0 0 30px var(--site-hero-accent-glow);
     /* 确保推荐按钮文字也是白色加粗 */
-    color: #ffffff !important;
+    color: var(--fx-white) !important;
   }
 
   .download-option-wrapper--recommended .btn-label,
   .download-option-wrapper--recommended .btn-sublabel {
-    color: #ffffff !important;
+    color: var(--fx-white) !important;
     font-weight: 700;
   }
 
   /* 暗色主题 - 推荐按钮 */
   [data-theme='dark'] .download-option-wrapper--recommended .btn-download-main {
-    color: #ffffff !important;
+    color: var(--fx-white) !important;
   }
 
   [data-theme='dark'] .download-option-wrapper--recommended .btn-label,
   [data-theme='dark'] .download-option-wrapper--recommended .btn-sublabel {
-    color: #ffffff !important;
+    color: var(--fx-white) !important;
   }
 
   /* 移动端样式 */
