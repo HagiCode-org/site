@@ -24,7 +24,7 @@
 
 [data-theme='dark'] .bgGrid {
   opacity: 0.1;
-  background-image: linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+  background-image: linear-gradient(var(--site-install-options-grid-dark) 1px, transparent 1px), linear-gradient(90deg, var(--site-install-options-grid-dark) 1px, transparent 1px);
 }
 
 /* 光晕背景 */
@@ -99,31 +99,31 @@
 }
 
 [data-theme='dark'] .optionCard {
-  background: rgba(20, 25, 50, 0.6);
-  border-color: rgba(255, 255, 255, 0.1);
+  background: var(--site-install-options-card-dark);
+  border-color: var(--site-features-zone-dark-edge);
 }
 
 .optionCardPopular {
   border-color: var(--color-primary);
-  box-shadow: 0 0 40px rgba(0, 128, 255, 0.15);
+  box-shadow: 0 0 40px var(--site-hero-input-focus-ring);
 }
 
 [data-theme='dark'] .optionCardPopular {
   border-color: var(--color-secondary);
-  box-shadow: 0 0 40px rgba(0, 255, 255, 0.12);
+  box-shadow: 0 0 40px var(--site-install-options-popular-glow-dark);
 }
 
 .optionCard:hover {
   transform: translateY(-4px);
   box-shadow:
     var(--shadow-xl),
-    0 0 30px rgba(0, 128, 255, 0.2);
+    0 0 30px var(--site-hero-focus-halo);
 }
 
 [data-theme='dark'] .optionCard:hover {
   box-shadow:
-    0 20px 60px rgba(0, 0, 0, 0.8),
-    0 0 30px rgba(0, 255, 255, 0.15);
+    0 20px 60px var(--site-install-options-hover-shadow-dark),
+    0 0 30px var(--site-desktop-hero-badge-glow);
 }
 
 /* Badge */
@@ -132,16 +132,16 @@
   top: -12px;
   right: 24px;
   background: var(--gradient-primary);
-  color: #ffffff;
+  color: var(--fx-white);
   padding: 0.35rem 1rem;
   border-radius: var(--radius-full);
   font-size: 0.8rem;
   font-weight: 700;
-  box-shadow: 0 4px 12px rgba(0, 128, 255, 0.3);
+  box-shadow: 0 4px 12px var(--site-hero-accent-glow);
 }
 
 [data-theme='dark'] .badge {
-  box-shadow: 0 4px 12px rgba(0, 255, 255, 0.3);
+  box-shadow: 0 4px 12px var(--site-install-options-badge-glow-dark);
 }
 
 /* Option Icon */
@@ -164,7 +164,7 @@
 }
 
 .optionCard:hover .optionIcon svg {
-  color: #ffffff;
+  color: var(--fx-white);
 }
 
 .optionIcon svg {
@@ -268,22 +268,22 @@
 /* Primary Button */
 .ctaButtonPrimary {
   background: var(--gradient-primary);
-  color: #ffffff;
+  color: var(--fx-white);
   border: 2px solid transparent;
-  box-shadow: 0 4px 16px rgba(0, 128, 255, 0.3);
+  box-shadow: 0 4px 16px var(--site-hero-accent-glow);
 }
 
 .ctaButtonPrimary:hover {
-  box-shadow: 0 6px 24px rgba(0, 128, 255, 0.4);
+  box-shadow: 0 6px 24px var(--site-hero-accent-glow-strong);
   transform: translateY(-2px);
 }
 
 [data-theme='dark'] .ctaButtonPrimary {
-  box-shadow: 0 4px 16px rgba(0, 255, 255, 0.25);
+  box-shadow: 0 4px 16px var(--site-install-options-cta-glow-dark);
 }
 
 [data-theme='dark'] .ctaButtonPrimary:hover {
-  box-shadow: 0 6px 24px rgba(0, 255, 255, 0.35);
+  box-shadow: 0 6px 24px var(--site-install-options-cta-glow-dark-hover);
 }
 
 /* 响应式设计 */

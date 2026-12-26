@@ -1002,3 +1002,25 @@
   --site-showcase-shadow-soft: rgba(2, 6, 23, 0.32);
   --site-showcase-stage: #05080f;
 }
+
+/* install options and install CTA site aliases (dark glows) */
+:root {
+  --site-install-cta-dark-glow: rgba(0, 212, 255, 0.25);
+  --site-install-options-badge-glow-dark: rgba(0, 255, 255, 0.3);
+  --site-install-options-card-dark: rgba(20, 25, 50, 0.6);
+  --site-install-options-cta-glow-dark: rgba(0, 255, 255, 0.25);
+  --site-install-options-cta-glow-dark-hover: rgba(0, 255, 255, 0.35);
+  --site-install-options-grid-dark: rgba(0, 212, 255, 0.03);
+  --site-install-options-hover-shadow-dark: rgba(0, 0, 0, 0.8);
+  --site-install-options-popular-glow-dark: rgba(0, 255, 255, 0.12);
+}
+.dark {
+  --site-install-cta-dark-glow: rgba(0, 212, 255, 0.25);
+  --site-install-options-badge-glow-dark: rgba(0, 255, 255, 0.3);
+  --site-install-options-card-dark: rgba(20, 25, 50, 0.6);
+  --site-install-options-cta-glow-dark: rgba(0, 255, 255, 0.25);
+  --site-install-options-cta-glow-dark-hover: rgba(0, 255, 255, 0.35);
+  --site-install-options-grid-dark: rgba(0, 212, 255, 0.03);
+  --site-install-options-hover-shadow-dark: rgba(0, 0, 0, 0.8);
+  --site-install-options-popular-glow-dark: rgba(0, 255, 255, 0.12);
+}

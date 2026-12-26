@@ -13,7 +13,7 @@
   font-size: 0.9375rem;
   font-weight: 500;
   font-family: var(--font-display);
-  color: #ffffff;
+  color: var(--fx-white);
   text-decoration: none;
   border: none;
   border-radius: var(--radius-md);
@@ -31,7 +31,7 @@
 .installCta:hover {
   box-shadow:
     var(--shadow-glow),
-    0 8px 25px rgba(0, 0, 0, 0.15);
+    0 8px 25px var(--site-hero-light-btn-secondary-edge);
 }
 
 /* 焦点状态 - 可访问性 */
@@ -40,7 +40,7 @@
   outline-offset: 2px;
   box-shadow:
     var(--shadow-glow),
-    0 0 0 4px rgba(0, 128, 255, 0.2);
+    0 0 0 4px var(--site-hero-focus-halo);
 }
 
 /* 按下状态 */
@@ -48,7 +48,7 @@
   transform: translateY(0);
   box-shadow:
     var(--shadow-glow),
-    0 2px 10px rgba(0, 0, 0, 0.1);
+    0 2px 10px var(--site-desktop-step-card-shadow-color);
 }
 
 /* 按钮内容容器 */
@@ -131,13 +131,13 @@
 [data-theme='dark'] .installCta:hover {
   box-shadow:
     var(--shadow-glow),
-    0 8px 30px rgba(0, 212, 255, 0.25);
+    0 8px 30px var(--site-install-cta-dark-glow);
 }
 
 [data-theme='dark'] .installCta:focus-visible {
   box-shadow:
     var(--shadow-glow),
-    0 0 0 4px rgba(0, 212, 255, 0.25);
+    0 0 0 4px var(--site-install-cta-dark-glow);
 }
 
 /* 发光动画效果 - 可选增强 */
