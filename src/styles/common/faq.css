@@ -151,7 +151,7 @@
 }
 
 [data-theme='dark'] .faq-content code {
-  color: #4ade80;
+  color: var(--site-faq-code-ink-dark);
 }
 
 .faq-content a {

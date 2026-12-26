@@ -821,3 +821,10 @@
   --site-btn-badge-shadow: 0 2px 15px rgba(255, 107, 107, 0.6), 0 0 25px rgba(255, 107, 107, 0.4);
 }
 
+/* faq: FAQ inline code site alias */
+:root {
+  --site-faq-code-ink-dark: #4ade80;
+}
+.dark {
+  --site-faq-code-ink-dark: #4ade80;
+}
