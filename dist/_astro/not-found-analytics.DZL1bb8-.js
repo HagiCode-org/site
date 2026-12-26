@@ -1,0 +1,1 @@
+import{a as e,n as t}from"./posthog-events.oG7e-JSm.js";function n(){try{t(`not_found_viewed`,{path:window.location.pathname,referrer_domain:e(document.referrer)})}catch{}}export{n as captureNotFoundViewed};
