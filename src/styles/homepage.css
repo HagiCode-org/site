@@ -175,6 +175,17 @@ body.homepage {
   outline-offset: 2px;
 }
 
+/* Dark: the link fill is --color-primary-dark (#00a3ff). White text on it is 2.73:1;
+   the dark page background on it is 7.37:1. The outline follows the fill so it stays
+   visible against the dark page. */
+[data-theme='dark'] .skip-link {
+  color: var(--background);
+}
+
+[data-theme='dark'] .skip-link:focus-visible {
+  outline-color: var(--color-primary-dark);
+}
+
 main.homepage {
   --homepage-content-max-width: var(--site-content-max, 1200px);
   --homepage-inline-padding: 1.5rem;
