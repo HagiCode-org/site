@@ -467,7 +467,7 @@
   overflow: hidden;
   padding: 0.1875rem 0.5rem;
   background: linear-gradient(135deg, var(--site-hero-badge-start), var(--site-hero-badge-end));
-  color: var(--primary-foreground);
+  color: #0f172a;
   font-size: 0.625rem;
   font-weight: 700;
   border-radius: var(--radius-xl);
