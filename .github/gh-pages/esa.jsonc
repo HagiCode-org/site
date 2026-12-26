@@ -4,6 +4,6 @@
   "buildCommand": "echo nice",
   "assets": {
     "directory": "./dist",
-    "notFoundStrategy": "singlePageApplication"
+    "notFoundStrategy": "404Page"
   }
 }
