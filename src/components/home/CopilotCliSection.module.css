@@ -2,7 +2,7 @@
   position: relative;
   padding: 5rem 0;
   background:
-    radial-gradient(circle at 85% 20%, rgba(37, 194, 160, 0.18) 0%, transparent 45%), radial-gradient(circle at 15% 80%, rgba(6, 182, 212, 0.16) 0%, transparent 45%), var(--color-background);
+    radial-gradient(circle at 85% 20%, var(--site-copilot-glow) 0%, transparent 45%), radial-gradient(circle at 15% 80%, var(--site-hero-light-primary-td-mid) 0%, transparent 45%), var(--color-background);
 }
 
 .container {
@@ -22,7 +22,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   color: var(--primary-text);
-  border: 1px solid rgba(37, 194, 160, 0.35);
+  border: 1px solid var(--site-copilot-edge-soft);
   border-radius: 999px;
   padding: 0.375rem 0.75rem;
   margin-bottom: 0.75rem;
@@ -70,7 +70,7 @@
 
 .card:hover {
   transform: translateY(-4px);
-  border-color: rgba(37, 194, 160, 0.45);
+  border-color: var(--site-copilot-edge);
 }
 
 .card h3 {
@@ -108,31 +108,31 @@
 }
 
 .primaryButton {
-  color: #061116;
-  background: linear-gradient(135deg, #22c55e 0%, #25c2a0 55%, #06b6d4 100%);
-  box-shadow: 0 10px 24px rgba(37, 194, 160, 0.28);
+  color: var(--site-copilot-ink);
+  background: linear-gradient(135deg, var(--site-hero-accel-end) 0%, var(--site-copilot-mint) 55%, var(--site-copilot-cyan) 100%);
+  box-shadow: 0 10px 24px var(--site-features-lane-active-glow);
 }
 
 .primaryButton:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px rgba(37, 194, 160, 0.36);
+  box-shadow: 0 14px 30px var(--site-copilot-shadow-hover);
 }
 
 .secondaryButton {
   color: var(--color-text);
-  border: 1px solid rgba(37, 194, 160, 0.45);
-  background: rgba(37, 194, 160, 0.1);
+  border: 1px solid var(--site-copilot-edge);
+  background: var(--site-features-providers-start);
 }
 
 .secondaryButton:hover {
   transform: translateY(-2px);
-  background: rgba(37, 194, 160, 0.18);
+  background: var(--site-copilot-glow);
 }
 
 .disabledButton {
   color: var(--color-text-secondary);
   border: 1px dashed var(--color-border);
-  background: color-mix(in srgb, var(--color-surface) 88%, #888 12%);
+  background: color-mix(in srgb, var(--color-surface) 88%, var(--site-copilot-disabled-mix) 12%);
   cursor: not-allowed;
   opacity: 0.68;
 }

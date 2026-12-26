@@ -888,3 +888,25 @@
   --site-btn-primary-dark-shadow-far: rgba(0, 255, 255, 0.3);
   --site-btn-primary-inset-highlight: rgba(255, 255, 255, 0.2);
 }
+
+/* copilot CLI section site aliases */
+:root {
+  --site-copilot-cyan: #06b6d4;
+  --site-copilot-disabled-mix: #888;
+  --site-copilot-edge: rgba(37, 194, 160, 0.45);
+  --site-copilot-edge-soft: rgba(37, 194, 160, 0.35);
+  --site-copilot-glow: rgba(37, 194, 160, 0.18);
+  --site-copilot-ink: #061116;
+  --site-copilot-mint: #25c2a0;
+  --site-copilot-shadow-hover: rgba(37, 194, 160, 0.36);
+}
+.dark {
+  --site-copilot-cyan: #06b6d4;
+  --site-copilot-disabled-mix: #888;
+  --site-copilot-edge: rgba(37, 194, 160, 0.45);
+  --site-copilot-edge-soft: rgba(37, 194, 160, 0.35);
+  --site-copilot-glow: rgba(37, 194, 160, 0.18);
+  --site-copilot-ink: #061116;
+  --site-copilot-mint: #25c2a0;
+  --site-copilot-shadow-hover: rgba(37, 194, 160, 0.36);
+}
