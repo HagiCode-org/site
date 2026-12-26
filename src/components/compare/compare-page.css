@@ -716,7 +716,7 @@
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--color-primary-cyan, #00cccc);
+  color: var(--color-primary-cyan-text);
 }
 
 .structured-meta-row__updated {
@@ -800,7 +800,7 @@
 }
 
 [data-theme='light'] .structured-capability-card__title {
-  color: var(--color-primary-blue, #0080ff);
+  color: var(--primary-text);
 }
 
 [data-theme='light'] .structured-comparison-card__title,

@@ -149,7 +149,7 @@
   width: 64px;
   height: 64px;
   margin-bottom: 1.5rem;
-  color: var(--color-primary);
+  color: var(--primary-text);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -255,7 +255,7 @@
 /* Secondary Button */
 .ctaButtonSecondary {
   background: transparent;
-  color: var(--color-primary);
+  color: var(--primary-text);
   border: 2px solid var(--color-primary);
 }
 

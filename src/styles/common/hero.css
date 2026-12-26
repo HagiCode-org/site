@@ -61,7 +61,7 @@
   border: 1px solid var(--color-border);
   border-radius: 2rem;
   font-size: 0.875rem;
-  color: var(--color-primary);
+  color: var(--primary-text);
   gap: 0.25rem;
 }
 

@@ -129,11 +129,11 @@
 
 .about-index a:hover {
   padding-inline: 0.75rem 0.25rem;
-  color: var(--color-primary);
+  color: var(--primary-text);
 }
 
 .about-index a:hover .about-index__arrow {
-  color: var(--color-primary);
+  color: var(--primary-text);
   transform: translate(2px, -2px);
 }
 

@@ -201,7 +201,7 @@
   padding: 0 0.55rem;
   border-radius: 999px;
   background: color-mix(in srgb, var(--color-primary) 16%, transparent);
-  color: var(--color-primary);
+  color: var(--primary-text);
   font-size: 0.75rem;
   font-weight: 700;
 }

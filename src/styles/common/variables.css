@@ -69,7 +69,10 @@
   /* 文字色 */
   --color-text: var(--foreground);
   --color-text-secondary: var(--muted-foreground);
-  --color-text-muted: #94a3b8;
+  --color-text-muted: #5b6577;
+  /* 浅色背景上的青色文字与页脚弱化文字：都需要 4.5:1 以上 (WCAG AA) */
+  --color-primary-cyan-text: #00706e;
+  --hagilight-footer-muted: var(--color-text-secondary);
 
   /* 边框 */
   --color-border: var(--border);
@@ -136,6 +139,9 @@
   --color-text: var(--foreground);
   --color-text-secondary: var(--muted-foreground);
   --color-text-muted: #94a3b8;
+  --color-primary-cyan-text: #00cccc;
+  /* 与 hagilight 未设置覆盖时的默认值一致 */
+  --hagilight-footer-muted: color-mix(in srgb, currentColor 72%, transparent);
 
   /* 边框 - 增加可见度 */
   --color-border: var(--border);

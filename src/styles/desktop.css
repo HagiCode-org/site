@@ -51,7 +51,7 @@ main.homepage section > .bgGlow {
   border-radius: 2rem;
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--color-primary);
+  color: var(--primary-text);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -96,7 +96,7 @@ main.homepage section > .bgGlow {
   flex: 0 0 auto;
   margin-top: 0.125rem;
   padding: 0.2rem 0.55rem;
-  color: var(--color-primary);
+  color: var(--primary-text);
   font-size: 0.75rem;
   font-weight: 800;
   line-height: 1.2;
@@ -112,7 +112,7 @@ main.homepage section > .bgGlow {
 }
 
 .hero-runtime-note a {
-  color: var(--color-primary);
+  color: var(--primary-text);
   font-weight: 700;
   overflow-wrap: anywhere;
   text-decoration: none;
@@ -423,7 +423,7 @@ main.homepage section > .bgGlow {
 }
 
 .tab [role='tab'][aria-selected='true'] {
-  color: var(--color-primary) !important;
+  color: var(--primary-text) !important;
   font-weight: 600;
   border-bottom-color: var(--color-primary);
 }
@@ -556,7 +556,7 @@ main.homepage section > .bgGlow {
   padding: 0.125rem 0.375rem;
   border-radius: 0.25rem;
   font-size: 0.875em;
-  color: var(--color-primary);
+  color: var(--primary-text);
 }
 
 [data-theme='dark'] .requirements-content code,
@@ -636,7 +636,7 @@ main.homepage section > .bgGlow {
 .version-item summary {
   cursor: pointer;
   padding: 1rem 0;
-  color: var(--color-primary);
+  color: var(--primary-text);
   font-weight: 500;
   transition: color 0.2s ease-out;
 }
@@ -685,7 +685,7 @@ main.homepage section > .bgGlow {
 }
 
 .version-downloads a {
-  color: var(--color-primary);
+  color: var(--primary-text);
   text-decoration: none;
   font-weight: 500;
   transition: color 0.2s ease-out;
@@ -702,7 +702,7 @@ main.homepage section > .bgGlow {
 }
 
 .all-versions-link a {
-  color: var(--color-primary);
+  color: var(--primary-text);
   text-decoration: none;
   font-weight: 500;
   cursor: pointer;
@@ -813,7 +813,7 @@ main.homepage section > .bgGlow {
 .channel-tab--active {
   border-color: var(--color-primary);
   background: linear-gradient(135deg, rgba(0, 128, 255, 0.1) 0%, rgba(0, 255, 255, 0.05) 100%);
-  color: var(--color-primary);
+  color: var(--primary-text);
   font-weight: 600;
   box-shadow: 0 0 20px rgba(0, 128, 255, 0.2);
 }

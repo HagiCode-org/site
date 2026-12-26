@@ -132,7 +132,7 @@
   font-size: 1.25rem;
   font-weight: 700;
   font-family: var(--font-display);
-  color: var(--color-primary);
+  color: var(--primary-text);
 }
 
 [data-theme='dark'] .logoText {
@@ -211,7 +211,7 @@
 }
 
 .navLinkGithub:hover {
-  color: var(--color-primary);
+  color: var(--primary-text);
   border-color: color-mix(in srgb, var(--color-primary) 72%, transparent);
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, var(--color-primary) 24%, transparent),
@@ -240,7 +240,7 @@
 }
 
 .navLink:hover {
-  color: var(--color-primary);
+  color: var(--primary-text);
 }
 
 [data-theme='dark'] .navLink:hover {
@@ -506,7 +506,7 @@
   width: 1.5rem;
   height: 1.5rem;
   flex-shrink: 0;
-  color: var(--color-primary);
+  color: var(--primary-text);
 }
 
 .mobileNavIcon svg {
@@ -521,7 +521,7 @@
 
 .mobileNavLink:hover {
   background: var(--color-surface-hover);
-  color: var(--color-primary);
+  color: var(--primary-text);
   transform: translateX(-4px);
 }
 
