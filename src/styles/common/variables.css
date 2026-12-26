@@ -836,3 +836,17 @@
 .dark {
   --site-command-wall-ask-accent: #6c5ce7;
 }
+
+/* homepage: promo slider and skip link site aliases */
+:root {
+  --site-home-accent-deep: #0060cc;
+  --site-home-accent-deep-dark: #075985;
+  --site-home-accent-deep-high: #004999;
+  --site-home-accent-deep-high-dark: #0369a1;
+}
+.dark {
+  --site-home-accent-deep: #0060cc;
+  --site-home-accent-deep-dark: #075985;
+  --site-home-accent-deep-high: #004999;
+  --site-home-accent-deep-high-dark: #0369a1;
+}

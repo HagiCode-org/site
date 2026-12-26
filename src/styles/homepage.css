@@ -32,16 +32,16 @@
   --sl-color-gray-1: var(--color-text);
   --sl-color-gray-2: var(--color-text-secondary);
   --sl-color-gray-5: var(--color-border);
-  --sl-color-accent: #0060cc;
-  --sl-color-accent-high: #004999;
+  --sl-color-accent: var(--site-home-accent-deep);
+  --sl-color-accent-high: var(--site-home-accent-deep-high);
   --sl-text-sm: 0.95rem;
   --sl-text-xs: 0.85rem;
   font-family: var(--font-body);
 }
 
 [data-theme='dark'] .homepage .hagilight-promoto {
-  --sl-color-accent: #075985;
-  --sl-color-accent-high: #0369a1;
+  --sl-color-accent: var(--site-home-accent-deep-dark);
+  --sl-color-accent-high: var(--site-home-accent-deep-high-dark);
 }
 
 .homepage .hagilight-promoto__slide,
@@ -79,7 +79,7 @@ html {
 
 [data-theme='dark'] body.homepage,
 [data-theme='dark'] html {
-  background: #030712;
+  background: var(--site-compare-page-bg);
 }
 
 .homepage {
@@ -161,9 +161,9 @@ body.homepage {
   left: 0.75rem;
   z-index: 1000;
   padding: 0.6rem 1rem;
-  border-radius: 0.5rem;
-  background: var(--color-primary-dark, #0060cc);
-  color: #fff;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-dark, var(--site-home-accent-deep));
+  color: var(--fx-white);
   font-weight: 600;
   text-decoration: none;
   transform: translateY(-200%);
