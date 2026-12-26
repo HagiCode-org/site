@@ -638,7 +638,7 @@
 }
 
 .structured-cta-button.variant-primary {
-  background: linear-gradient(135deg, #0060cc 0%, #0066cc 100%);
+  background: linear-gradient(135deg, var(--site-home-accent-deep) 0%, #0066cc 100%);
   color: var(--primary-foreground);
 }
 
