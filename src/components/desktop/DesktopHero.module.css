@@ -359,7 +359,7 @@
 }
 
 .sourceActionButton--accelerated {
-  background: linear-gradient(135deg, var(--site-hero-accel-start) 0%, var(--site-hero-accel-mid) 50%, var(--site-hero-accel-end) 100%);
+  background: var(--site-install-accel-gradient);
   color: var(--primary-foreground);
   border: 1px solid color-mix(in srgb, var(--primary-foreground) 25%, transparent);
   box-shadow: 0 8px 20px var(--site-hero-accel-shadow);
@@ -399,7 +399,7 @@
   border-radius: 0 0.8rem 0.8rem 0;
   border: none;
   border-left: 1px solid color-mix(in srgb, var(--primary-foreground) 25%, transparent);
-  background: linear-gradient(135deg, var(--site-hero-accel-start) 0%, var(--site-hero-accel-mid) 50%, var(--site-hero-accel-end) 100%);
+  background: var(--site-install-accel-gradient);
   color: var(--primary-foreground);
   cursor: pointer;
   font: inherit;
@@ -1070,7 +1070,7 @@
 
 /* 主要按钮 - 暗色主题 */
 [data-theme='dark'] .platformButtonPrimary .btnDownloadMain {
-  background: linear-gradient(135deg, var(--site-hero-accel-start) 0%, var(--color-primary-cyan-text) 50%, var(--site-hero-accel-end) 100%);
+  background: var(--site-install-accel-gradient);
   box-shadow:
     0 4px 16px var(--site-hero-accent-glow),
     0 0 0 1px color-mix(in srgb, var(--primary-foreground) 10%, transparent) inset;
@@ -1085,7 +1085,7 @@
 }
 
 [data-theme='dark'] .platformButtonPrimary .btnDropdownToggle {
-  background: linear-gradient(135deg, var(--site-hero-accel-start) 0%, var(--color-primary-cyan-text) 50%, var(--site-hero-accel-end) 100%);
+  background: var(--site-install-accel-gradient);
   box-shadow:
     0 4px 16px var(--site-hero-accent-glow),
     0 0 0 1px color-mix(in srgb, var(--primary-foreground) 10%, transparent) inset;

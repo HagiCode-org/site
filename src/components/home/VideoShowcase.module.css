@@ -222,7 +222,7 @@
   min-height: 2.75rem;
   padding: 0.8rem 1.05rem;
   border-radius: 999px;
-  background: var(--gradient-primary);
+  background: var(--site-video-action-gradient);
   box-shadow: 0 18px 40px var(--site-hero-light-icon-glow);
   color: var(--fx-white);
   font-weight: 700;
