@@ -1416,7 +1416,7 @@ html[data-theme='light'] {
   --platform-card-secondary-border: var(--fx-ink-08);
   --platform-card-text: var(--color-text);
   --platform-identity-text: var(--color-text);
-  --platform-table-header: color-mix(in srgb, var(--color-text) 58%, transparent);
+  --platform-table-header: var(--color-text-secondary);
   --platform-card-subtle: color-mix(in srgb, var(--color-text) 65%, transparent);
   --btn-secondary-bg: var(--fx-ink-08);
   --btn-secondary-border: var(--site-hero-light-btn-secondary-edge);
