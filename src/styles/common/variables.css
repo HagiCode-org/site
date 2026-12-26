@@ -828,3 +828,11 @@
 .dark {
   --site-faq-code-ink-dark: #4ade80;
 }
+
+/* command wall: CommandWall site alias */
+:root {
+  --site-command-wall-ask-accent: #6c5ce7;
+}
+.dark {
+  --site-command-wall-ask-accent: #6c5ce7;
+}

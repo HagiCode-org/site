@@ -12,10 +12,10 @@
   --ink: var(--hero-text, var(--color-text));
   --ink-muted: var(--hero-muted, var(--color-text-secondary));
   --line: var(--hero-line, var(--color-border));
-  --wall-run: var(--color-primary, #0080ff);
-  --wall-run-b: #00cccc;
-  --ask: color-mix(in srgb, #6c5ce7 78%, var(--ink));
-  --tile-bg: color-mix(in srgb, var(--hero-panel-strong, #fff) 88%, transparent);
+  --wall-run: var(--color-primary, var(--color-primary-blue));
+  --wall-run-b: var(--color-primary-cyan);
+  --ask: color-mix(in srgb, var(--site-command-wall-ask-accent) 78%, var(--ink));
+  --tile-bg: color-mix(in srgb, var(--hero-panel-strong, var(--fx-white)) 88%, transparent);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   position: relative;
@@ -57,7 +57,7 @@
   align-items: baseline;
   gap: 0.45rem;
   padding: 0.35rem 0.75rem;
-  border-radius: 9999px;
+  border-radius: var(--radius-full);
   border: 1px solid var(--line);
   background: var(--hero-pill, transparent);
   font-size: 0.82rem;
