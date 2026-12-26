@@ -876,3 +876,15 @@
   --site-legacy-redirect-cta-ink: #03111f;
   --site-legacy-redirect-glow: rgba(37, 194, 160, 0.18);
 }
+
+/* buttons: .btn-primary inset highlight and dark glow aliases */
+:root {
+  --site-btn-primary-dark-inset-highlight: rgba(255, 255, 255, 0.15);
+  --site-btn-primary-dark-shadow-far: rgba(0, 255, 255, 0.3);
+  --site-btn-primary-inset-highlight: rgba(255, 255, 255, 0.2);
+}
+.dark {
+  --site-btn-primary-dark-inset-highlight: rgba(255, 255, 255, 0.15);
+  --site-btn-primary-dark-shadow-far: rgba(0, 255, 255, 0.3);
+  --site-btn-primary-inset-highlight: rgba(255, 255, 255, 0.2);
+}
