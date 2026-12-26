@@ -1,6 +1,7 @@
 /* About page: a channel overview board.
    Store is one decisive panel, community is a set of contact cards, content is a quiet directory
-   that lights up under the cursor. Every colour comes from the shared theme tokens. */
+   that lights up under the cursor. Surfaces and text come from the shared theme tokens; the platform
+   brand colours (icons and channel tones) stay literal so each mark keeps its own colour. */
 
 .about-page {
   --page-border: color-mix(in srgb, var(--color-border) 100%, transparent);

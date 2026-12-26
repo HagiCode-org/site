@@ -98,8 +98,8 @@
   align-items: center;
   padding: 12px 24px;
   border-radius: var(--rounded-lg, 12px);
-  background: linear-gradient(135deg, #0060cc 0%, #0066cc 100%);
-  color: #ffffff;
+  background: linear-gradient(135deg, var(--site-home-accent-deep) 0%, var(--site-btn-gradient-end) 100%);
+  color: var(--primary-foreground);
   font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.3;

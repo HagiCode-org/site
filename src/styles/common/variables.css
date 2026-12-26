@@ -752,7 +752,7 @@
   --site-desktop-step-card-hover-border: rgba(0, 128, 255, 0.4);
   --site-desktop-step-card-fallback-dark: rgba(30, 30, 30, 0.95);
   --site-btn-hover-shadow: 0 8px 25px rgba(0, 128, 255, 0.5), 0 0 50px rgba(0, 255, 255, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  --site-btn-hover-gradient-stops-dark: #0060cc 0%, #0066cc 100%;
+  --site-btn-hover-gradient-stops-dark: var(--site-home-accent-deep) 0%, var(--site-btn-gradient-end) 100%;
   --site-btn-focus-shadow: 0 0 0 4px rgba(0, 128, 255, 0.2), 0 4px 15px rgba(0, 128, 255, 0.4);
   --site-btn-large-shadow: 0 6px 20px rgba(0, 128, 255, 0.5), 0 0 40px rgba(0, 255, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25);
   --site-btn-large-hover-shadow: 0 10px 35px rgba(0, 128, 255, 0.6), 0 0 70px rgba(0, 255, 255, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
@@ -802,7 +802,7 @@
   --site-desktop-step-card-hover-border: rgba(0, 200, 255, 0.5);
   --site-desktop-step-card-fallback-dark: rgba(30, 30, 30, 0.95);
   --site-btn-hover-shadow: 0 8px 30px rgba(0, 128, 255, 0.6), 0 0 60px rgba(0, 255, 255, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  --site-btn-hover-gradient-stops-dark: #0060cc 0%, #0066cc 100%;
+  --site-btn-hover-gradient-stops-dark: var(--site-home-accent-deep) 0%, var(--site-btn-gradient-end) 100%;
   --site-btn-focus-shadow: 0 0 0 4px rgba(0, 128, 255, 0.2), 0 4px 15px rgba(0, 128, 255, 0.4);
   --site-btn-large-shadow: 0 6px 30px rgba(0, 128, 255, 0.6), 0 0 60px rgba(0, 255, 255, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
   --site-btn-large-hover-shadow: 0 10px 35px rgba(0, 128, 255, 0.6), 0 0 70px rgba(0, 255, 255, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
@@ -840,12 +840,14 @@
 /* homepage: promo slider and skip link site aliases */
 :root {
   --site-home-accent-deep: #0060cc;
+  --site-btn-gradient-end: #0066cc;
   --site-home-accent-deep-dark: #075985;
   --site-home-accent-deep-high: #004999;
   --site-home-accent-deep-high-dark: #0369a1;
 }
 .dark {
   --site-home-accent-deep: #0060cc;
+  --site-btn-gradient-end: #0066cc;
   --site-home-accent-deep-dark: #075985;
   --site-home-accent-deep-high: #004999;
   --site-home-accent-deep-high-dark: #0369a1;
