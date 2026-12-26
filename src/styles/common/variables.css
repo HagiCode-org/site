@@ -756,7 +756,7 @@
   --site-btn-focus-shadow: 0 0 0 4px rgba(0, 128, 255, 0.2), 0 4px 15px rgba(0, 128, 255, 0.4);
   --site-btn-large-shadow: 0 6px 20px rgba(0, 128, 255, 0.5), 0 0 40px rgba(0, 255, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25);
   --site-btn-large-hover-shadow: 0 10px 35px rgba(0, 128, 255, 0.6), 0 0 70px rgba(0, 255, 255, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  --site-btn-recommended-fill: #0080ff;
+  --site-btn-recommended-fill: var(--primary);
   --site-btn-recommended-ring: #00ffff, #0080ff, #22c55e;
   --site-btn-recommended-glow: 0 6px 25px rgba(0, 128, 255, 0.5), 0 0 50px rgba(0, 255, 255, 0.4), inset 0 0 20px rgba(0, 255, 255, 0.1);
   --site-btn-recommended-glow-peak: 0 6px 30px rgba(0, 128, 255, 0.6), 0 0 70px rgba(0, 255, 255, 0.6), inset 0 0 30px rgba(0, 255, 255, 0.2);
@@ -806,7 +806,7 @@
   --site-btn-focus-shadow: 0 0 0 4px rgba(0, 128, 255, 0.2), 0 4px 15px rgba(0, 128, 255, 0.4);
   --site-btn-large-shadow: 0 6px 30px rgba(0, 128, 255, 0.6), 0 0 60px rgba(0, 255, 255, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
   --site-btn-large-hover-shadow: 0 10px 35px rgba(0, 128, 255, 0.6), 0 0 70px rgba(0, 255, 255, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  --site-btn-recommended-fill: #0066cc;
+  --site-btn-recommended-fill: var(--site-btn-gradient-end);
   --site-btn-recommended-ring: #00ddff, #0088ff, #22cc66;
   --site-btn-recommended-glow: 0 6px 25px rgba(0, 128, 255, 0.5), 0 0 50px rgba(0, 255, 255, 0.4), inset 0 0 20px rgba(0, 255, 255, 0.1);
   --site-btn-recommended-glow-peak: 0 6px 30px rgba(0, 128, 255, 0.6), 0 0 70px rgba(0, 255, 255, 0.6), inset 0 0 30px rgba(0, 255, 255, 0.2);
