@@ -4,6 +4,40 @@
  * 包含亮色主题、暗色主题变量
  */
 
+/* @hagicode/ui token values: light on :root, dark on .dark. The site sets the `dark` class and
+   data-theme on <html> together (see the theme scripts), so both selectors agree. */
+@import '@hagicode/ui/theme.css';
+
+/* ==========================================================================
+   Token overrides - brand colours (@hagicode/ui README, "Brand colors") and
+   the site's current palette, set in both :root and .dark.
+   ========================================================================== */
+:root {
+  --primary: #0080ff;
+  --primary-foreground: #ffffff;
+  --primary-text: #0060cc;
+  --ring: #0080ff;
+  --status-success: #22c55e;
+  --background: #f5f5f7;
+  --card: #ffffff;
+  --foreground: #0f172a;
+  --muted-foreground: #475569;
+  --border: rgba(0, 0, 0, 0.1);
+}
+
+.dark {
+  --primary: #00d4ff;
+  --primary-foreground: #ffffff;
+  --primary-text: #00d4ff;
+  --ring: #00d4ff;
+  --status-success: #4ade80;
+  --background: #030712;
+  --card: #0a0f1e;
+  --foreground: #f8fafc;
+  --muted-foreground: #e2e8f0;
+  --border: rgba(255, 255, 255, 0.12);
+}
+
 /* ==========================================================================
    CSS Variables - 亮色主题 (默认)
    ========================================================================== */
@@ -15,10 +49,10 @@
   --site-frame-max: calc(var(--site-content-max) + 200px);
 
   /* 品牌色 - 霓虹青/全息蓝/成功绿 */
-  --color-primary: #0080ff;
+  --color-primary: var(--primary);
   --color-primary-dark: #0060cc;
   --color-secondary: #00cccc;
-  --color-success: #22c55e;
+  --color-success: var(--status-success);
   --color-accent: #6c5ce7;
 
   /* 渐变 */
@@ -27,18 +61,18 @@
   --gradient-tech: linear-gradient(135deg, rgba(0, 128, 255, 0.1) 0%, rgba(0, 255, 255, 0.05) 100%);
 
   /* 背景色 */
-  --color-background: #f5f5f7;
-  --color-surface: #ffffff;
+  --color-background: var(--background);
+  --color-surface: var(--card);
   --color-surface-glass: rgba(255, 255, 255, 0.85);
   --color-surface-hover: #f8f9fa;
 
   /* 文字色 */
-  --color-text: #0f172a;
-  --color-text-secondary: #475569;
+  --color-text: var(--foreground);
+  --color-text-secondary: var(--muted-foreground);
   --color-text-muted: #94a3b8;
 
   /* 边框 */
-  --color-border: rgba(0, 0, 0, 0.1);
+  --color-border: var(--border);
   --color-border-light: rgba(0, 0, 0, 0.05);
 
   /* 圆角 */
@@ -81,10 +115,10 @@
    ========================================================================== */
 [data-theme='dark'] {
   /* 品牌色 - 霓虹青/全息蓝/成功绿 (暗色模式下更亮) */
-  --color-primary: #00d4ff;
+  --color-primary: var(--primary);
   --color-primary-dark: #00a3ff;
   --color-secondary: #00ffff;
-  --color-success: #4ade80;
+  --color-success: var(--status-success);
   --color-accent: #a78bfa;
 
   /* 渐变 - 增强可见性 */
@@ -93,18 +127,18 @@
   --gradient-tech: linear-gradient(135deg, rgba(0, 212, 255, 0.15) 0%, rgba(0, 255, 255, 0.08) 100%);
 
   /* 背景色 - 深空黑 (OLED 优化) */
-  --color-background: #030712;
-  --color-surface: #0a0f1e;
+  --color-background: var(--background);
+  --color-surface: var(--card);
   --color-surface-glass: rgba(15, 23, 42, 0.85);
   --color-surface-hover: #151e32;
 
   /* 文字色 - 提高对比度 (WCAG AAA) */
-  --color-text: #f8fafc;
-  --color-text-secondary: #e2e8f0;
+  --color-text: var(--foreground);
+  --color-text-secondary: var(--muted-foreground);
   --color-text-muted: #94a3b8;
 
   /* 边框 - 增加可见度 */
-  --color-border: rgba(255, 255, 255, 0.12);
+  --color-border: var(--border);
   --color-border-light: rgba(255, 255, 255, 0.06);
 
   /* 阴影 - 暗色模式下使用柔和发光效果 */

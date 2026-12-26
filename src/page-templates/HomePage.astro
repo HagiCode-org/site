@@ -171,6 +171,7 @@ const socialImageAlt = showcaseAlt('commandWall');
         const system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         const theme = stored === 'light' || stored === 'dark' ? stored : system;
         document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.classList.toggle('dark', theme === 'dark');
       })();
     </script>
   </head>

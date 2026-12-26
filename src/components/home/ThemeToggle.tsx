@@ -15,6 +15,12 @@ interface ThemeToggleProps {
 
 type Theme = 'light' | 'dark' | undefined
 
+// The tokens in theme.css key off the `dark` class; the site's own CSS keys off data-theme. Set both.
+function applyTheme(theme: 'light' | 'dark') {
+  document.documentElement.setAttribute('data-theme', theme)
+  document.documentElement.classList.toggle('dark', theme === 'dark')
+}
+
 export default function ThemeToggle({ className = '', locale: _locale, copy }: ThemeToggleProps) {
   const [theme, setTheme] = useState<Theme>(undefined)
 
@@ -34,14 +40,14 @@ export default function ThemeToggle({ className = '', locale: _locale, copy }: T
     }
 
     setTheme(initialTheme)
-    document.documentElement.setAttribute('data-theme', initialTheme)
+    applyTheme(initialTheme)
 
     // 监听 Starlight 主题变化（从其他页面切换回来时）
     const handleStorageChange = (e: StorageEvent) => {
       if (e.key === 'starlight-theme' && (e.newValue === 'light' || e.newValue === 'dark')) {
         const newTheme: Exclude<Theme, undefined> = e.newValue
         setTheme(newTheme)
-        document.documentElement.setAttribute('data-theme', newTheme)
+        applyTheme(newTheme)
       }
     }
 
@@ -54,7 +60,7 @@ export default function ThemeToggle({ className = '', locale: _locale, copy }: T
     const newTheme: Exclude<Theme, undefined> = theme === 'dark' ? 'light' : 'dark'
     setTheme(newTheme)
     localStorage.setItem('starlight-theme', newTheme)
-    document.documentElement.setAttribute('data-theme', newTheme)
+    applyTheme(newTheme)
   }
 
   return (
