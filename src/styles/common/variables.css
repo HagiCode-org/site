@@ -910,3 +910,21 @@
   --site-copilot-mint: #25c2a0;
   --site-copilot-shadow-hover: rgba(37, 194, 160, 0.36);
 }
+
+/* video showcase and product overview site aliases */
+:root {
+  --site-video-glow-cyan: rgba(34, 211, 238, 0.12);
+  --site-video-glow-sky-strong: rgba(14, 165, 233, 0.24);
+  --site-video-inset-light: rgba(255, 255, 255, 0.3);
+  --site-video-shadow-ink: rgba(15, 23, 42, 0.18);
+  --site-video-shadow-night: rgba(2, 6, 23, 0.54);
+  --site-video-shadow-night-strong: rgba(2, 6, 23, 0.62);
+}
+.dark {
+  --site-video-glow-cyan: rgba(34, 211, 238, 0.12);
+  --site-video-glow-sky-strong: rgba(14, 165, 233, 0.24);
+  --site-video-inset-light: rgba(255, 255, 255, 0.3);
+  --site-video-shadow-ink: rgba(15, 23, 42, 0.18);
+  --site-video-shadow-night: rgba(2, 6, 23, 0.54);
+  --site-video-shadow-night-strong: rgba(2, 6, 23, 0.62);
+}
