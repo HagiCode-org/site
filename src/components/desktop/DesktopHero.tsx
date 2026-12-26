@@ -216,6 +216,12 @@ interface DesktopHeroProps {
   desktopVersionError?: any
   desktopChannels?: any
   locale?: string
+  /**
+   * Labels the server renders before hydration. The site's translation store is filled
+   * only in the browser, so without these the server would print raw keys and React
+   * would report a text mismatch (#418). The pages pass them from their server translator.
+   */
+  serverLabels?: { loading: string; openVersionHistory: string }
 }
 
 export interface DesktopHeroFallbackState {
@@ -457,7 +463,8 @@ export default function DesktopHero(props: DesktopHeroProps) {
   }, [])
 
   const currentVersion = resolveDesktopHeroCurrentVersion(versionData)
-  const fallbackCtaLabel = t('desktopHero.download.openVersionHistory')
+  const fallbackCtaLabel = props.serverLabels?.openVersionHistory ?? t('desktopHero.download.openVersionHistory')
+  const loadingLabel = props.serverLabels?.loading ?? t('desktopHero.loading')
   const runtimeError = error || versionData?.error || null
   const fallbackState = resolveDesktopHeroFallbackState(locale, versionData, runtimeError, Boolean(currentVersion))
   const fallbackError = fallbackState?.message || runtimeError || t('desktopHero.download.unknown')
@@ -488,7 +495,7 @@ export default function DesktopHero(props: DesktopHeroProps) {
     return (
       <div className={styles.loadingState}>
         <div className={styles.loadingSpinner} />
-        <p>{t('desktopHero.loading')}</p>
+        <p>{loadingLabel}</p>
         <div className="flex flex-wrap justify-center gap-3">
           <a href={DESKTOP_HISTORY_FALLBACK_URL} className="btn btn-primary">
             {fallbackCtaLabel}

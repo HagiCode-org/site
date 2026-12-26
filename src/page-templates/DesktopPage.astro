@@ -91,7 +91,14 @@ const entityStructuredData = buildEntityStructuredData({ locale, siteBase });
           <h1>{heroTitle}</h1>
           <p class="hero-tagline">{heroTagline}</p>
           <p class="hero-definition">{getEntityDefinition(locale)}</p>
-          <DesktopHero client:load locale={locale} />
+          <DesktopHero
+            client:load
+            locale={locale}
+            serverLabels={{
+              loading: t('desktopHero.loading'),
+              openVersionHistory: t('desktopHero.download.openVersionHistory'),
+            }}
+          />
           <aside class="hero-runtime-note" aria-label={pageCopy.runtimeNoteAriaLabel}>
             <span class="hero-runtime-note__label">{pageCopy.runtimeNoteLabel}</span>
             <span class="hero-runtime-note__copy">

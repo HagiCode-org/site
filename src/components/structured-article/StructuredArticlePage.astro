@@ -224,7 +224,14 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</gu, '\\u003
           <div class="hero-content">
             <div class="hero-badge">{heroBadge}</div>
             <p class="hero-tagline">{heroTagline}</p>
-            <DesktopHero client:load locale={locale} />
+            <DesktopHero
+              client:load
+              locale={locale}
+              serverLabels={{
+                loading: t('desktopHero.loading'),
+                openVersionHistory: t('desktopHero.download.openVersionHistory'),
+              }}
+            />
           </div>
         </section>
       </div>
