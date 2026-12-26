@@ -229,7 +229,7 @@
   --site-hero-platform-macos: #9333ea;
   --site-hero-platform-linux: #ea580c;
   --site-hero-dropdown-header-surface: #f8fafc;
-  --site-hero-dropdown-header-text: #0284c7;
+  --site-hero-dropdown-header-text: #0369a1;
   --site-hero-dropdown-card-hover-surface: #f8fbff;
   --site-hero-dropdown-text: #334155;
   --site-hero-dropdown-chip-surface: #f8fbff;
@@ -500,6 +500,7 @@
 /* compare: compare-page site aliases */
 :root {
   --color-primary-blue: #0080ff;
+  --color-primary-blue-text: #0060cc;
   --color-primary-cyan: #00cccc;
   --site-compare-page-bg: #030712;
   --site-compare-text-strong: #f8fafc;
@@ -518,6 +519,7 @@
 }
 .dark {
   --color-primary-blue: #0080ff;
+  --color-primary-blue-text: #0080ff;
   --color-primary-cyan: #00cccc;
   --site-compare-page-bg: #030712;
   --site-compare-text-strong: #f8fafc;
@@ -737,8 +739,8 @@
   --site-desktop-channel-active-glow: rgba(0, 128, 255, 0.2);
   --site-desktop-beta-bg-stops: rgba(255, 193, 7, 0.1) 0%, rgba(255, 152, 0, 0.05) 100%;
   --site-desktop-beta-border: rgba(255, 193, 7, 0.3);
-  --site-desktop-beta-accent: #ffc107;
-  --site-desktop-beta-text: #ffc107;
+  --site-desktop-beta-accent: #b45309;
+  --site-desktop-beta-text: #92400e;
   --site-desktop-beta-icon-glow: rgba(255, 193, 7, 0.6);
   --site-desktop-beta-glow: rgba(255, 193, 7, 0.15);
   --site-desktop-beta-tag-bg: rgba(255, 193, 7, 0.15);

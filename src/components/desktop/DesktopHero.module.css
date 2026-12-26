@@ -774,7 +774,7 @@
   background: var(--site-hero-history-bg);
   border: 1px solid var(--site-hero-history-edge);
   border-radius: 0.625rem;
-  color: var(--color-primary);
+  color: var(--primary-text);
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
@@ -999,7 +999,7 @@
 }
 
 .modalTerms a {
-  color: var(--color-primary);
+  color: var(--primary-text);
   text-decoration: none;
 }
 
@@ -1013,7 +1013,7 @@
 }
 
 .modalSuccess .modalDescription strong {
-  color: var(--color-primary);
+  color: var(--primary-text);
 }
 
 .loadingSpinner {

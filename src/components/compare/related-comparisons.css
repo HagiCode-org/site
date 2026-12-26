@@ -61,12 +61,12 @@
 .related-comparisons__link:hover,
 .related-comparisons__link:focus-visible {
   border-color: var(--color-primary-cyan);
-  color: var(--color-primary-cyan);
+  color: var(--color-primary-cyan-text);
 }
 
 [data-theme='light'] .related-comparisons__link:hover,
 [data-theme='light'] .related-comparisons__link:focus-visible {
-  color: var(--color-primary-blue);
+  color: var(--color-primary-blue-text);
   border-color: var(--color-primary-blue);
 }
 
