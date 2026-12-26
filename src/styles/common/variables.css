@@ -1024,3 +1024,39 @@
   --site-install-options-hover-shadow-dark: rgba(0, 0, 0, 0.8);
   --site-install-options-popular-glow-dark: rgba(0, 255, 255, 0.12);
 }
+
+/* navbar: dark header, GitHub link and mobile menu glows */
+:root {
+  --site-navbar-bg: rgba(3, 7, 18, 0.85);
+  --site-navbar-cyan-08: rgba(0, 255, 255, 0.08);
+  --site-navbar-cyan-10: rgba(0, 255, 255, 0.1);
+  --site-navbar-cyan-12: rgba(0, 255, 255, 0.12);
+  --site-navbar-cyan-16: rgba(0, 255, 255, 0.16);
+  --site-navbar-cyan-18: rgba(0, 255, 255, 0.18);
+  --site-navbar-cyan-20: rgba(0, 255, 255, 0.2);
+  --site-navbar-cyan-22: rgba(0, 255, 255, 0.22);
+  --site-navbar-cyan-30: rgba(0, 255, 255, 0.3);
+  --site-navbar-cyan-34: rgba(0, 255, 255, 0.34);
+  --site-navbar-cyan-42: rgba(0, 255, 255, 0.42);
+  --site-navbar-cyan-52: rgba(0, 255, 255, 0.52);
+  --site-navbar-mobile-shadow: rgba(15, 23, 42, 0.16);
+  --site-navbar-scrolled-bg: rgba(3, 7, 18, 0.95);
+  --site-navbar-text-glow: rgba(0, 255, 255, 0.5);
+}
+.dark {
+  --site-navbar-bg: rgba(3, 7, 18, 0.85);
+  --site-navbar-cyan-08: rgba(0, 255, 255, 0.08);
+  --site-navbar-cyan-10: rgba(0, 255, 255, 0.1);
+  --site-navbar-cyan-12: rgba(0, 255, 255, 0.12);
+  --site-navbar-cyan-16: rgba(0, 255, 255, 0.16);
+  --site-navbar-cyan-18: rgba(0, 255, 255, 0.18);
+  --site-navbar-cyan-20: rgba(0, 255, 255, 0.2);
+  --site-navbar-cyan-22: rgba(0, 255, 255, 0.22);
+  --site-navbar-cyan-30: rgba(0, 255, 255, 0.3);
+  --site-navbar-cyan-34: rgba(0, 255, 255, 0.34);
+  --site-navbar-cyan-42: rgba(0, 255, 255, 0.42);
+  --site-navbar-cyan-52: rgba(0, 255, 255, 0.52);
+  --site-navbar-mobile-shadow: rgba(15, 23, 42, 0.16);
+  --site-navbar-scrolled-bg: rgba(3, 7, 18, 0.95);
+  --site-navbar-text-glow: rgba(0, 255, 255, 0.5);
+}

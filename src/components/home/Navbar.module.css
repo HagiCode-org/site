@@ -24,8 +24,8 @@
 }
 
 [data-theme='dark'] .navbar {
-  background: rgba(3, 7, 18, 0.85);
-  border-bottom-color: rgba(0, 255, 255, 0.1);
+  background: var(--site-navbar-bg);
+  border-bottom-color: var(--site-navbar-cyan-10);
 }
 
 /* HUD 装饰线 */
@@ -55,9 +55,9 @@
 }
 
 [data-theme='dark'] .navbar.scrolled {
-  background: rgba(3, 7, 18, 0.95);
-  border-bottom-color: rgba(0, 255, 255, 0.15);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  background: var(--site-navbar-scrolled-bg);
+  border-bottom-color: var(--site-desktop-hero-badge-glow);
+  box-shadow: 0 4px 20px var(--site-hero-modal-scrim);
 }
 
 .container {
@@ -120,8 +120,8 @@
 }
 
 [data-theme='dark'] .logoIcon {
-  background: rgba(0, 255, 255, 0.05);
-  border-color: rgba(0, 255, 255, 0.2);
+  background: var(--site-features-convenient-sheen-top);
+  border-color: var(--site-navbar-cyan-20);
 }
 
 [data-theme='dark'] .logoIcon img {
@@ -191,7 +191,7 @@
   font-weight: 700;
   letter-spacing: 0.01em;
   box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, white 16%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--fx-white) 16%, transparent),
     0 0 0 1px color-mix(in srgb, var(--color-primary) 12%, transparent);
 }
 
@@ -245,37 +245,37 @@
 
 [data-theme='dark'] .navLink:hover {
   color: var(--color-secondary);
-  text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+  text-shadow: 0 0 10px var(--site-navbar-text-glow);
 }
 
 [data-theme='dark'] .navLinkSupport {
-  border-color: rgba(0, 255, 255, 0.22);
+  border-color: var(--site-navbar-cyan-22);
 }
 
 [data-theme='dark'] .navLinkSupport:hover {
-  border-color: rgba(0, 255, 255, 0.42);
-  box-shadow: 0 0 18px rgba(0, 255, 255, 0.12);
+  border-color: var(--site-navbar-cyan-42);
+  box-shadow: 0 0 18px var(--site-navbar-cyan-12);
 }
 
 [data-theme='dark'] .navLinkGithub {
-  color: #f8fafc;
-  border-color: rgba(0, 255, 255, 0.3);
+  color: var(--site-compare-text-strong);
+  border-color: var(--site-navbar-cyan-30);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.05),
-    0 0 0 1px rgba(0, 255, 255, 0.08),
-    0 0 20px rgba(0, 255, 255, 0.08);
+    inset 0 0 0 1px var(--site-features-dark-inset-05),
+    0 0 0 1px var(--site-navbar-cyan-08),
+    0 0 20px var(--site-navbar-cyan-08);
 }
 
 [data-theme='dark'] .navLinkGithub::before {
-  box-shadow: 0 0 28px rgba(0, 255, 255, 0.18);
+  box-shadow: 0 0 28px var(--site-navbar-cyan-18);
 }
 
 [data-theme='dark'] .navLinkGithub:hover {
   color: var(--color-secondary);
-  border-color: rgba(0, 255, 255, 0.52);
+  border-color: var(--site-navbar-cyan-52);
   box-shadow:
-    inset 0 0 0 1px rgba(0, 255, 255, 0.22),
-    0 0 32px rgba(0, 255, 255, 0.16);
+    inset 0 0 0 1px var(--site-navbar-cyan-22),
+    0 0 32px var(--site-navbar-cyan-16);
 }
 
 /* 底部指示器动画 */
@@ -338,7 +338,7 @@
 
 [data-theme='dark'] .mobileMenuBtn:hover {
   border-color: var(--color-secondary);
-  box-shadow: 0 0 12px rgba(0, 255, 255, 0.15);
+  box-shadow: 0 0 12px var(--site-desktop-hero-badge-glow);
 }
 
 .mobileMenuBtn:focus-visible {
@@ -392,7 +392,7 @@
 }
 
 [data-theme='dark'] .mobileMenuBtn {
-  border-color: rgba(0, 255, 255, 0.2);
+  border-color: var(--site-navbar-cyan-20);
   color: var(--color-secondary);
 }
 
@@ -447,7 +447,7 @@
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-left: 1px solid var(--color-border);
-  box-shadow: -18px 0 48px rgba(15, 23, 42, 0.16);
+  box-shadow: -18px 0 48px var(--site-navbar-mobile-shadow);
   transform: translateX(100%);
   transition: transform var(--duration-normal, 0.3s) var(--ease-out);
 }
@@ -463,8 +463,8 @@
 }
 
 [data-theme='dark'] .mobileNav {
-  background: rgba(3, 7, 18, 0.95);
-  border-left-color: rgba(0, 255, 255, 0.15);
+  background: var(--site-navbar-scrolled-bg);
+  border-left-color: var(--site-desktop-hero-badge-glow);
 }
 
 .mobileNavLink {
@@ -478,7 +478,7 @@
   color: var(--color-text);
   text-decoration: none;
   padding: 0.95rem 1rem;
-  border-radius: 1rem;
+  border-radius: var(--radius-xl);
   transition: all var(--duration-fast, 0.15s) ease;
   cursor: pointer;
 }
@@ -495,7 +495,7 @@
 .mobileNavLinkGithub {
   border-color: color-mix(in srgb, var(--color-primary) 45%, transparent);
   box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, white 14%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--fx-white) 14%, transparent),
     0 0 20px color-mix(in srgb, var(--color-primary) 12%, transparent);
 }
 
@@ -526,20 +526,20 @@
 }
 
 [data-theme='dark'] .mobileNavLink:hover {
-  background: rgba(0, 255, 255, 0.1);
+  background: var(--site-navbar-cyan-10);
   color: var(--color-secondary);
   box-shadow: var(--shadow-glow-cyan);
 }
 
 [data-theme='dark'] .mobileNavLinkSupport {
-  border-color: rgba(0, 255, 255, 0.2);
+  border-color: var(--site-navbar-cyan-20);
 }
 
 [data-theme='dark'] .mobileNavLinkGithub {
-  border-color: rgba(0, 255, 255, 0.34);
+  border-color: var(--site-navbar-cyan-34);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 0 24px rgba(0, 255, 255, 0.12);
+    inset 0 0 0 1px var(--site-compare-line-faint),
+    0 0 24px var(--site-navbar-cyan-12);
 }
 
 .mobileNavText {
