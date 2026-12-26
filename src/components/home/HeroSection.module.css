@@ -5,65 +5,65 @@
   padding: clamp(5.6rem, 8vw, 6.4rem) 0 clamp(3.8rem, 6vw, 5rem);
   color: var(--hero-text, var(--color-text));
   background:
-    radial-gradient(circle at 50% 0%, var(--hero-glow-top, rgba(0, 128, 255, 0.12)), transparent 34%),
-    linear-gradient(180deg, var(--hero-bg-start, #f3f7fb) 0%, var(--hero-bg-mid, #e9f0f7) 48%, var(--hero-bg-end, #dde7f2) 100%);
+    radial-gradient(circle at 50% 0%, var(--hero-glow-top, var(--site-hero-glow-12)), transparent 34%),
+    linear-gradient(180deg, var(--hero-bg-start, var(--site-hero-bg-fallback-start)) 0%, var(--hero-bg-mid, var(--site-hero-bg-fallback-mid)) 48%, var(--hero-bg-end, var(--site-hero-bg-fallback-end)) 100%);
 }
 
 .heroSection,
 [data-theme='light'] .heroSection {
-  --hero-text: #07111d;
-  --hero-muted: rgba(15, 23, 42, 0.76);
-  --hero-soft: rgba(15, 23, 42, 0.56);
-  --hero-bg-start: #f4f7fb;
-  --hero-bg-mid: #e8eef6;
-  --hero-bg-end: #dce8f2;
-  --hero-glow-top: rgba(0, 128, 255, 0.13);
-  --hero-aurora-a: rgba(0, 128, 255, 0.16);
-  --hero-aurora-b: rgba(0, 204, 204, 0.1);
-  --hero-aurora-c: rgba(34, 197, 94, 0.08);
-  --hero-grid: rgba(15, 23, 42, 0.08);
-  --hero-line: rgba(15, 23, 42, 0.1);
-  --hero-panel: rgba(255, 255, 255, 0.72);
-  --hero-panel-strong: rgba(255, 255, 255, 0.86);
-  --hero-panel-border: rgba(15, 23, 42, 0.1);
-  --hero-pill: rgba(255, 255, 255, 0.74);
-  --hero-pill-border: rgba(15, 23, 42, 0.1);
-  --hero-shadow: 0 22px 64px rgba(15, 23, 42, 0.1);
-  --hero-poster-shadow: 0 28px 88px rgba(15, 23, 42, 0.14);
-  --hero-title-main: #091526;
-  --hero-title-accent: #0080ff;
+  --hero-text: var(--site-hero-text-light);
+  --hero-muted: var(--site-hero-muted-light);
+  --hero-soft: var(--site-hero-soft-light);
+  --hero-bg-start: var(--site-hero-bg-start-light);
+  --hero-bg-mid: var(--site-hero-bg-mid-light);
+  --hero-bg-end: var(--site-hero-bg-end-light);
+  --hero-glow-top: var(--site-hero-glow-top-light);
+  --hero-aurora-a: var(--site-features-parallel-edge);
+  --hero-aurora-b: var(--site-hero-aurora-b-light);
+  --hero-aurora-c: var(--site-hero-aurora-c-light);
+  --hero-grid: var(--fx-ink-08);
+  --hero-line: var(--site-hero-ink-10);
+  --hero-panel: var(--site-hero-panel-light);
+  --hero-panel-strong: var(--site-hero-white-86);
+  --hero-panel-border: var(--site-hero-ink-10);
+  --hero-pill: var(--site-hero-pill-light);
+  --hero-pill-border: var(--site-hero-ink-10);
+  --hero-shadow: 0 22px 64px var(--site-hero-ink-10);
+  --hero-poster-shadow: 0 28px 88px var(--site-features-ink-14);
+  --hero-title-main: var(--site-hero-title-main-light);
+  --hero-title-accent: var(--color-primary-blue);
   --hero-title-shadow: none;
-  --hero-beam-a: #0080ff;
-  --hero-beam-b: #00b8c4;
-  --hero-beam-c: #1fae55;
+  --hero-beam-a: var(--color-primary-blue);
+  --hero-beam-b: var(--site-hero-beam-b-light);
+  --hero-beam-c: var(--site-hero-beam-c-light);
 }
 
 [data-theme='dark'] .heroSection {
-  --hero-text: #f2f7fb;
-  --hero-muted: rgba(226, 232, 240, 0.8);
-  --hero-soft: rgba(226, 232, 240, 0.6);
-  --hero-bg-start: #04111f;
-  --hero-bg-mid: #081321;
-  --hero-bg-end: #0b1020;
-  --hero-glow-top: rgba(0, 128, 255, 0.12);
-  --hero-aurora-a: rgba(0, 128, 255, 0.18);
-  --hero-aurora-b: rgba(34, 211, 238, 0.12);
-  --hero-aurora-c: rgba(34, 197, 94, 0.1);
-  --hero-grid: rgba(148, 163, 184, 0.1);
-  --hero-line: rgba(148, 163, 184, 0.14);
-  --hero-panel: rgba(7, 17, 31, 0.8);
-  --hero-panel-strong: rgba(7, 17, 34, 0.9);
-  --hero-panel-border: rgba(148, 163, 184, 0.18);
-  --hero-pill: rgba(9, 19, 37, 0.76);
-  --hero-pill-border: rgba(148, 163, 184, 0.18);
-  --hero-shadow: 0 30px 90px rgba(2, 6, 23, 0.34);
-  --hero-poster-shadow: 0 40px 120px rgba(2, 6, 23, 0.42);
-  --hero-title-main: #f7fbff;
-  --hero-title-accent: #6bd3ff;
+  --hero-text: var(--site-hero-text-dark);
+  --hero-muted: var(--site-hero-muted-dark);
+  --hero-soft: var(--site-hero-soft-dark);
+  --hero-bg-start: var(--site-hero-bg-start-dark);
+  --hero-bg-mid: var(--site-hero-bg-mid-dark);
+  --hero-bg-end: var(--site-hero-bg-end-dark);
+  --hero-glow-top: var(--site-hero-glow-12);
+  --hero-aurora-a: var(--site-hero-accel-shadow);
+  --hero-aurora-b: var(--site-hero-aurora-b-dark);
+  --hero-aurora-c: var(--site-social-testimonial-glow-soft);
+  --hero-grid: var(--site-hero-grid-dark);
+  --hero-line: var(--site-hero-line-dark);
+  --hero-panel: var(--site-hero-panel-dark);
+  --hero-panel-strong: var(--site-hero-panel-strong-dark);
+  --hero-panel-border: var(--site-hero-disabled-bg);
+  --hero-pill: var(--site-hero-pill-dark);
+  --hero-pill-border: var(--site-hero-disabled-bg);
+  --hero-shadow: 0 30px 90px var(--site-hero-shadow-dark);
+  --hero-poster-shadow: 0 40px 120px var(--site-hero-poster-shadow-dark);
+  --hero-title-main: var(--site-hero-title-main-dark);
+  --hero-title-accent: var(--site-hero-title-accent-dark);
   --hero-title-shadow: none;
-  --hero-beam-a: #3aa0ff;
-  --hero-beam-b: #22d3ee;
-  --hero-beam-c: #4ade80;
+  --hero-beam-a: var(--site-hero-beam-a-dark);
+  --hero-beam-b: var(--site-features-dark-ink-cyan);
+  --hero-beam-c: var(--site-social-stat-end);
 }
 
 .bgAurora,
@@ -85,8 +85,8 @@
 .bgGrid {
   background-image: linear-gradient(var(--hero-grid) 1px, transparent 1px), linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px);
   background-size: 46px 46px;
-  mask-image: radial-gradient(circle at center, black 42%, transparent 92%);
-  -webkit-mask-image: radial-gradient(circle at center, black 42%, transparent 92%);
+  mask-image: radial-gradient(circle at center, var(--fx-black) 42%, transparent 92%);
+  -webkit-mask-image: radial-gradient(circle at center, var(--fx-black) 42%, transparent 92%);
   opacity: 0.38;
 }
 
@@ -309,8 +309,8 @@
   inset: 0 100% 0 auto;
   width: 0.7em;
   background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--hero-beam-b) 24%, transparent));
-  mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent);
-  -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(180deg, transparent, var(--fx-black) 22%, var(--fx-black) 78%, transparent);
+  -webkit-mask-image: linear-gradient(180deg, transparent, var(--fx-black) 22%, var(--fx-black) 78%, transparent);
 }
 
 .titleRail {
@@ -450,9 +450,9 @@
  * shadow belongs to the primary segment, the one thing the dock exists to get clicked.
  */
 .launchDock {
-  --dock-fill-a: #0063d1;
-  --dock-fill-b: #00788f;
-  --dock-fill-c: #15803d;
+  --dock-fill-a: var(--site-hero-blue-deep);
+  --dock-fill-b: var(--site-hero-teal-deep);
+  --dock-fill-c: var(--site-hero-green-deep);
   --dock-pad: 0.25rem;
   position: relative;
   display: grid;
@@ -460,7 +460,7 @@
   gap: var(--dock-pad);
   box-sizing: border-box;
   padding: var(--dock-pad);
-  border-radius: 1rem;
+  border-radius: var(--radius-xl);
   border: 1px solid color-mix(in srgb, var(--hero-title-accent) 34%, var(--hero-panel-border));
   background: var(--hero-panel);
 }
@@ -489,7 +489,7 @@
   position: absolute;
   inset: 0 auto 0 0;
   width: 30%;
-  background: linear-gradient(90deg, transparent, #fff 55%, transparent);
+  background: linear-gradient(90deg, transparent, var(--fx-white) 55%, transparent);
   transform: translateX(-100%);
   opacity: 0;
 }
@@ -538,7 +538,7 @@
   justify-items: center;
   min-width: 0;
   padding: 0.9rem 0.9rem 0.8rem;
-  border-radius: 0.75rem;
+  border-radius: var(--radius-lg);
   background: color-mix(in srgb, var(--hero-panel-strong) 70%, transparent);
 }
 
@@ -590,7 +590,7 @@
 .windowsStoreBadgeButton:focus-within {
   outline: 3px solid color-mix(in srgb, var(--hero-title-accent) 50%, transparent);
   outline-offset: 4px;
-  border-radius: 0.75rem;
+  border-radius: var(--radius-lg);
 }
 
 .windowsStoreBadgeElement {
@@ -648,10 +648,10 @@
   min-height: 5.4rem;
   padding: 1rem 1.5rem;
   border: 1px solid transparent;
-  border-radius: 0.75rem;
+  border-radius: var(--radius-lg);
   text-decoration: none;
   line-height: 1;
-  color: #fff;
+  color: var(--fx-white);
   background: linear-gradient(104deg, var(--dock-fill-a) 0%, var(--dock-fill-b) 62%, var(--dock-fill-c) 100%);
   background-size: 130% 100%;
   background-position: 0 0;
@@ -715,7 +715,7 @@
   line-height: 1;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.86);
+  color: var(--site-hero-white-86);
 }
 
 .docsLink {
@@ -725,7 +725,7 @@
   gap: 0.45rem;
   min-height: 2.75rem;
   padding: 0 0.6rem;
-  border-radius: 0.75rem;
+  border-radius: var(--radius-lg);
   font-size: 0.94rem;
   font-weight: 700;
   color: var(--hero-text);
@@ -1005,8 +1005,8 @@
   --hagilight-qq-align: center;
   --hagilight-qq-surface: var(--color-surface);
   --hagilight-qq-text: var(--color-text);
-  --hagilight-qq-accent: #0063d1;
-  --hagilight-qq-on-accent: #fff;
+  --hagilight-qq-accent: var(--site-hero-blue-deep);
+  --hagilight-qq-on-accent: var(--fx-white);
   margin-top: 0.75rem;
 }
 
@@ -1023,8 +1023,8 @@
  * in the dock's own blue (light) or the wordmark accent (dark). The Desktop demo stays a quiet link under it.
  */
 .demoRow {
-  --demo-fill: #0063d1;
-  --demo-ink: #fff;
+  --demo-fill: var(--site-hero-blue-deep);
+  --demo-ink: var(--fx-white);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1033,8 +1033,8 @@
 }
 
 [data-theme='dark'] .demoRow {
-  --demo-fill: #6bd3ff;
-  --demo-ink: #07111d;
+  --demo-fill: var(--site-hero-title-accent-dark);
+  --demo-ink: var(--site-hero-text-light);
 }
 
 .demoPrimary {
@@ -1047,7 +1047,7 @@
   min-height: 4.6rem;
   padding: 0.8rem 1.5rem;
   border: 1px solid transparent;
-  border-radius: 0.75rem;
+  border-radius: var(--radius-lg);
   color: var(--demo-ink);
   background: var(--demo-fill);
   box-shadow: 0 14px 28px -10px color-mix(in srgb, var(--demo-fill) 75%, transparent);
