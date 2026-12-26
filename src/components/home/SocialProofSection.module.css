@@ -11,14 +11,14 @@
   position: relative;
   padding: 5rem 0;
   overflow: hidden;
-  background: linear-gradient(180deg, transparent 0%, rgba(0, 128, 255, 0.03) 50%, transparent 100%);
+  background: linear-gradient(180deg, transparent 0%, var(--site-social-blue-wash) 50%, transparent 100%);
 }
 
 /* 背景装饰 */
 .socialProofSection .bgGrid {
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(rgba(0, 128, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 128, 255, 0.05) 1px, transparent 1px);
+  background-image: linear-gradient(var(--site-social-grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--site-social-grid-line) 1px, transparent 1px);
   background-size: 50px 50px;
   opacity: 0.5;
   pointer-events: none;
@@ -31,7 +31,7 @@
   transform: translate(-50%, -50%);
   width: 80%;
   height: 80%;
-  background: radial-gradient(ellipse at center, rgba(0, 128, 255, 0.08) 0%, transparent 70%);
+  background: radial-gradient(ellipse at center, var(--site-social-glow) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -60,7 +60,7 @@
   background: var(--color-surface-glass);
   backdrop-filter: blur(20px);
   border: 1px solid var(--color-border);
-  border-radius: 1rem;
+  border-radius: var(--radius-xl);
   text-align: center;
   overflow: hidden;
   transition: all 0.3s ease-out;
@@ -74,7 +74,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(0, 128, 255, 0.1) 0%, transparent 50%, rgba(0, 255, 255, 0.05) 100%);
+  background: linear-gradient(135deg, var(--site-social-card-sheen) 0%, transparent 50%, var(--site-features-convenient-sheen-top) 100%);
   opacity: 0;
   transition: opacity 0.3s ease-out;
 }
@@ -83,8 +83,8 @@
   transform: translateY(-8px);
   border-color: var(--color-primary);
   box-shadow:
-    0 20px 40px rgba(0, 128, 255, 0.15),
-    0 0 60px rgba(0, 128, 255, 0.1);
+    0 20px 40px var(--site-hero-input-focus-ring),
+    0 0 60px var(--site-social-card-sheen);
 }
 
 .highlightCard:hover::before {
@@ -94,11 +94,11 @@
 .highlightIcon {
   font-size: 2.5rem;
   line-height: 1;
-  filter: drop-shadow(0 4px 8px rgba(0, 128, 255, 0.3));
+  filter: drop-shadow(0 4px 8px var(--site-hero-accent-glow));
 }
 
 [data-theme='dark'] .highlightIcon {
-  filter: drop-shadow(0 4px 12px rgba(0, 128, 255, 0.5));
+  filter: drop-shadow(0 4px 12px var(--site-hero-dark-accent-edge-strong));
 }
 
 .highlightContent {
@@ -138,14 +138,14 @@
   padding: 1rem 1.5rem;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 0.75rem;
+  border-radius: var(--radius-lg);
   cursor: pointer;
   transition: all 0.2s ease-out;
 }
 
 .trustBadge:hover {
   border-color: var(--color-primary);
-  box-shadow: 0 8px 20px rgba(0, 128, 255, 0.15);
+  box-shadow: 0 8px 20px var(--site-hero-input-focus-ring);
 }
 
 .badgeIcon {
@@ -155,9 +155,9 @@
   align-items: center;
   justify-content: center;
   background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
-  color: white;
+  color: var(--fx-white);
   font-weight: 700;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-md);
   font-size: 1.25rem;
 }
 
@@ -183,24 +183,24 @@
 /* 深色主题 - 更激进的发光效果 */
 [data-theme='dark'] .statCard:hover {
   box-shadow:
-    0 20px 40px rgba(0, 128, 255, 0.25),
-    0 0 80px rgba(0, 128, 255, 0.15),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    0 20px 40px var(--site-social-dark-glow-strong),
+    0 0 80px var(--site-hero-input-focus-ring),
+    inset 0 1px 0 var(--site-features-zone-dark-edge);
 }
 
 [data-theme='dark'] .testimonialCard:hover {
   box-shadow:
-    0 20px 40px rgba(34, 197, 94, 0.15),
-    0 0 60px rgba(34, 197, 94, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    0 20px 40px var(--site-social-testimonial-glow),
+    0 0 60px var(--site-social-testimonial-glow-soft),
+    inset 0 1px 0 var(--site-features-zone-dark-edge);
 }
 
 [data-theme='dark'] .statValue {
-  background: linear-gradient(135deg, #00d4ff 0%, #0080ff 50%, #4ade80 100%);
+  background: linear-gradient(135deg, var(--site-social-stat-start) 0%, var(--color-primary-blue) 50%, var(--site-social-stat-end) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.5));
+  filter: drop-shadow(0 0 20px var(--site-social-stat-glow));
 }
 
 /* ==========================================================================

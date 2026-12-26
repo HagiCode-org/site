@@ -940,3 +940,29 @@
   --site-video-muted-fallback: #475569;
   --site-video-shadow-night-soft: rgba(2, 6, 23, 0.48);
 }
+
+/* social proof section site aliases */
+:root {
+  --site-social-blue-wash: rgba(0, 128, 255, 0.03);
+  --site-social-card-sheen: rgba(0, 128, 255, 0.1);
+  --site-social-dark-glow-strong: rgba(0, 128, 255, 0.25);
+  --site-social-glow: rgba(0, 128, 255, 0.08);
+  --site-social-grid-line: rgba(0, 128, 255, 0.05);
+  --site-social-stat-end: #4ade80;
+  --site-social-stat-glow: rgba(0, 212, 255, 0.5);
+  --site-social-stat-start: #00d4ff;
+  --site-social-testimonial-glow: rgba(34, 197, 94, 0.15);
+  --site-social-testimonial-glow-soft: rgba(34, 197, 94, 0.1);
+}
+.dark {
+  --site-social-blue-wash: rgba(0, 128, 255, 0.03);
+  --site-social-card-sheen: rgba(0, 128, 255, 0.1);
+  --site-social-dark-glow-strong: rgba(0, 128, 255, 0.25);
+  --site-social-glow: rgba(0, 128, 255, 0.08);
+  --site-social-grid-line: rgba(0, 128, 255, 0.05);
+  --site-social-stat-end: #4ade80;
+  --site-social-stat-glow: rgba(0, 212, 255, 0.5);
+  --site-social-stat-start: #00d4ff;
+  --site-social-testimonial-glow: rgba(34, 197, 94, 0.15);
+  --site-social-testimonial-glow-soft: rgba(34, 197, 94, 0.1);
+}
