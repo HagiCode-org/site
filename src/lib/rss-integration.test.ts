@@ -1,5 +1,4 @@
 import { mkdtemp, mkdir, readFile, rm, symlink, writeFile } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { afterEach, beforeEach, describe, expect, it } from 'vite-plus/test'
@@ -37,7 +36,12 @@ export default defineConfig({ site: ${site}, base: ${base}, integrations: [hagil
 
 describe('Hagilight RSS configuration diagnostics', () => {
   beforeEach(async () => {
-    fixtureRoot = await mkdtemp(resolve(tmpdir(), 'hagilight-rss-fixture-'))
+    // Keep the fixture under the site's node_modules, as a real consumer is laid out. A fixture
+    // under the OS temp directory resolves the symlinked hagilight modules to a path Vite
+    // mis-joins against the fixture root, so the build fails before the RSS code runs.
+    const cacheDir = resolve(projectRoot, 'node_modules/.cache')
+    await mkdir(cacheDir, { recursive: true })
+    fixtureRoot = await mkdtemp(resolve(cacheDir, 'hagilight-rss-fixture-'))
   })
 
   afterEach(async () => {
