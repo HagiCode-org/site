@@ -98,7 +98,7 @@
   align-items: center;
   padding: 12px 24px;
   border-radius: var(--rounded-lg, 12px);
-  background: linear-gradient(135deg, #0080ff 0%, #00cccc 100%);
+  background: linear-gradient(135deg, #0060cc 0%, #0066cc 100%);
   color: #ffffff;
   font-size: 0.9375rem;
   font-weight: 600;

@@ -19,7 +19,7 @@
   min-height: 44px;
   min-width: 44px;
   padding: 0.75rem 1.5rem;
-  background: linear-gradient(135deg, #0080ff 0%, #00ffff 100%);
+  background: linear-gradient(135deg, #0060cc 0%, #0066cc 100%);
   background-size: 200% 200%;
   color: var(--fx-white);
   text-decoration: none;
@@ -39,7 +39,7 @@
 
 /* 深色主题下更强烈的渐变 */
 [data-theme='dark'] .btn-primary {
-  background: linear-gradient(135deg, #0066cc 0%, #00ccff 50%, #22aa66 100%);
+  background: linear-gradient(135deg, #0060cc 0%, #0066cc 100%);
   box-shadow:
     0 4px 20px var(--site-hero-dark-accent-edge-strong),
     0 0 40px var(--site-btn-primary-dark-shadow-far),
