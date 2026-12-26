@@ -588,7 +588,7 @@
   min-width: 0;
   padding: 0.6rem 0.35rem 0.5rem;
   border: 1px solid var(--color-border);
-  border-radius: 0.75rem;
+  border-radius: var(--radius-lg);
   background: var(--color-surface);
   color: var(--color-text);
   font: inherit;
@@ -640,7 +640,7 @@
   display: grid;
   gap: 1rem;
   padding: 1rem;
-  border-radius: 0.75rem;
+  border-radius: var(--radius-lg);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
 }
@@ -670,7 +670,7 @@
   justify-content: center;
   width: 3.25rem;
   height: 3.25rem;
-  border-radius: 1rem;
+  border-radius: var(--radius-xl);
 }
 
 .cliNodeBadge {
@@ -1174,7 +1174,7 @@
   min-width: 0;
   padding: 0.95rem 1rem;
   border: 1px solid var(--color-border);
-  border-radius: 0.75rem;
+  border-radius: var(--radius-lg);
   background: var(--color-surface);
 }
 
@@ -1367,7 +1367,7 @@
   }
 
   .featureZone.convenient .quotaComparison {
-    border-radius: 1rem;
+    border-radius: var(--radius-xl);
   }
 
   .featuresShowcase .showcaseTitle {

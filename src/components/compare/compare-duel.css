@@ -104,7 +104,7 @@
   width: clamp(2.75rem, 6vw, 3.75rem);
   aspect-ratio: 1;
   border: 1px solid color-mix(in srgb, var(--color-text) 30%, var(--color-border));
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--color-background);
   transform: rotate(45deg);
 }
@@ -300,7 +300,7 @@
   position: relative;
   margin: 0 0 var(--spacing-md, 24px);
   border: 1px solid var(--color-border);
-  border-radius: 1rem;
+  border-radius: var(--radius-xl);
   background: var(--color-surface);
 }
 
@@ -322,7 +322,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   border-bottom: 1px solid var(--color-border);
-  border-radius: 1rem 1rem 0 0;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
   background: color-mix(in srgb, var(--color-surface) 96%, var(--color-background));
 }
 
@@ -547,7 +547,7 @@
   position: relative;
   padding: 1.5rem 1.5rem 1.35rem;
   border: 1px solid var(--color-border);
-  border-radius: 1rem;
+  border-radius: var(--radius-xl);
   background: var(--color-surface);
   overflow: hidden;
 }
@@ -632,7 +632,7 @@
   position: relative;
   padding: 1.5rem;
   border: 1px solid var(--color-border);
-  border-radius: 1rem;
+  border-radius: var(--radius-xl);
   background: radial-gradient(18rem circle at var(--sx) var(--sy), color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%), var(--color-surface);
   transition: border-color 240ms var(--ease-out-expo);
 }
@@ -676,7 +676,7 @@
   padding: 1.1rem 1.35rem 1.2rem;
   border: 1px solid color-mix(in srgb, var(--tone) 38%, var(--color-border));
   border-left-width: 1px;
-  border-radius: 1rem;
+  border-radius: var(--radius-xl);
   background: color-mix(in srgb, var(--tone) 7%, var(--color-surface));
 }
 
@@ -723,7 +723,7 @@
 
 .structured-faq__item {
   border-color: var(--color-border);
-  border-radius: 1rem;
+  border-radius: var(--radius-xl);
   background: var(--color-surface);
 }
 
@@ -737,7 +737,7 @@
 
 .structured-table-wrap {
   border-color: var(--color-border);
-  border-radius: 1rem;
+  border-radius: var(--radius-xl);
   background: var(--color-surface);
 }
 

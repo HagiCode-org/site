@@ -773,7 +773,7 @@
   margin-top: 0.5rem;
   background: var(--site-hero-history-bg);
   border: 1px solid var(--site-hero-history-edge);
-  border-radius: 0.625rem;
+  border-radius: var(--radius);
   color: var(--primary-text);
   font-size: 1rem;
   font-weight: 600;

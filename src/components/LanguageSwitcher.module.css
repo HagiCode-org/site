@@ -136,7 +136,7 @@
   min-height: 0;
   overflow: auto;
   border: 1px solid color-mix(in srgb, var(--color-border) 78%, transparent);
-  border-radius: 1rem;
+  border-radius: var(--radius-xl);
   background: color-mix(in srgb, var(--color-surface-hover) 55%, transparent);
   padding: 1rem 1.1rem;
 }
@@ -158,7 +158,7 @@
   width: 100%;
   padding: 0.8rem 0.7rem;
   border: 1px solid color-mix(in srgb, var(--color-border) 72%, transparent);
-  border-radius: 1rem;
+  border-radius: var(--radius-xl);
   background: color-mix(in srgb, var(--color-surface) 92%, transparent);
   color: var(--color-text);
   cursor: pointer;

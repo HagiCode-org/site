@@ -1,7 +1,7 @@
 /**
  * 公共 Feature Card 样式
  * 适用于所有页面
- * 统一卡片尺寸标准：padding: 2rem，border-radius: 0.75rem
+ * 统一卡片尺寸标准：padding: 2rem，border-radius: var(--radius-lg)
  */
 
 /* ==========================================================================
@@ -38,7 +38,7 @@
   background: var(--color-surface-glass);
   backdrop-filter: blur(10px);
   border: 1px solid var(--color-border);
-  border-radius: 0.75rem;
+  border-radius: var(--radius-lg);
   transition:
     transform 0.2s ease-out,
     box-shadow 0.2s ease-out,

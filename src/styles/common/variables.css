@@ -19,7 +19,7 @@
   --ring: #0080ff;
   --status-success: #22c55e;
   --background: #f5f5f7;
-  --card: #ffffff;
+  --card: var(--fx-white);
   --foreground: #0f172a;
   --muted-foreground: #475569;
   --border: rgba(0, 0, 0, 0.1);
@@ -50,7 +50,7 @@
 
   /* 品牌色 - 霓虹青/全息蓝/成功绿 */
   --color-primary: var(--primary);
-  --color-primary-dark: #0060cc;
+  --color-primary-dark: var(--site-home-accent-deep);
   --color-secondary: #00cccc;
   --color-success: var(--status-success);
   --color-accent: #6c5ce7;
@@ -500,7 +500,7 @@
 /* compare: compare-page site aliases */
 :root {
   --color-primary-blue: #0080ff;
-  --color-primary-blue-text: #0060cc;
+  --color-primary-blue-text: var(--site-home-accent-deep);
   --color-primary-cyan: #00cccc;
   --site-compare-page-bg: #030712;
   --site-compare-text-strong: #f8fafc;
