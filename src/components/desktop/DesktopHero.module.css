@@ -48,7 +48,7 @@
   content: none;
   position: absolute;
   inset: 0;
-  background: linear-gradient(115deg, transparent 18%, transparent 40%, rgba(255, 255, 255, 0.12) 50%, transparent 62%, transparent 84%);
+  background: linear-gradient(115deg, transparent 18%, transparent 40%, var(--fx-gloss-12) 50%, transparent 62%, transparent 84%);
   transform: translateX(-140%);
   pointer-events: none;
 }
@@ -178,14 +178,14 @@
 
 .platformButton td:first-child {
   border-left: 1px solid transparent;
-  border-top-left-radius: 1rem;
-  border-bottom-left-radius: 1rem;
+  border-top-left-radius: var(--radius-xl);
+  border-bottom-left-radius: var(--radius-xl);
 }
 
 .platformButton td:last-child {
   border-right: 1px solid transparent;
-  border-top-right-radius: 1rem;
-  border-bottom-right-radius: 1rem;
+  border-top-right-radius: var(--radius-xl);
+  border-bottom-right-radius: var(--radius-xl);
 }
 
 .splitButtonContainer {
@@ -195,18 +195,18 @@
   gap: 1rem;
   min-height: 100%;
   padding: 1rem;
-  border-radius: 1rem;
+  border-radius: var(--radius-xl);
 }
 
 .platformButtonPrimary td {
   position: relative;
   overflow: hidden;
   background-image:
-    linear-gradient(135deg, rgba(0, 128, 255, 0.22) 0%, rgba(0, 204, 204, 0.18) 48%, rgba(34, 197, 94, 0.2) 100%),
+    linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 22%, transparent) 0%, color-mix(in srgb, var(--color-secondary) 18%, transparent) 48%, color-mix(in srgb, var(--color-success) 20%, transparent) 100%),
     radial-gradient(circle at top left, var(--recommended-row-highlight, rgba(255, 255, 255, 0.18)) 0%, transparent 58%);
   border-color: rgba(120, 214, 255, 0.42);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 1px 0 color-mix(in srgb, var(--primary-foreground) 18%, transparent),
     inset 0 0 0 1px var(--recommended-row-outline, rgba(255, 255, 255, 0.16)),
     0 12px 34px var(--recommended-row-shadow, rgba(0, 128, 255, 0.18));
 }
@@ -222,8 +222,8 @@
 }
 
 .platformButtonSecondary td {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.2);
+  background: var(--fx-gloss-12);
+  border-color: color-mix(in srgb, var(--color-surface) 20%, transparent);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
@@ -251,16 +251,16 @@
   justify-content: center;
   width: 2.125rem;
   height: 2.125rem;
-  border-radius: 0.75rem;
-  background: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--primary-foreground) 14%, transparent);
+  color: var(--primary-foreground);
+  box-shadow: inset 0 0 0 1px var(--fx-gloss-12);
 }
 
 .platformButtonPrimary .platformIconWrap {
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.2),
-    0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px color-mix(in srgb, var(--primary-foreground) 20%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--primary-foreground) 8%, transparent),
     0 8px 18px var(--recommended-icon-glow, rgba(0, 128, 255, 0.18));
 }
 
@@ -272,7 +272,7 @@
 .platformVersion {
   font-size: 0.875rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.78);
+  color: color-mix(in srgb, var(--primary-foreground) 78%, transparent);
 }
 
 .platformIdentityCell {
@@ -360,21 +360,21 @@
 
 .sourceActionButton--accelerated {
   background: linear-gradient(135deg, #0080ff 0%, #00cccc 50%, #22c55e 100%);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--primary-foreground);
+  border: 1px solid color-mix(in srgb, var(--primary-foreground) 25%, transparent);
   box-shadow: 0 8px 20px rgba(0, 128, 255, 0.18);
 }
 
 .sourceActionButton--github {
   background: rgba(15, 23, 42, 0.92);
-  color: #ffffff;
+  color: var(--primary-foreground);
   border: 1px solid rgba(148, 163, 184, 0.32);
   box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
 }
 
 .sourceActionButtonDisabled {
   background: rgba(148, 163, 184, 0.18);
-  color: rgba(255, 255, 255, 0.78);
+  color: color-mix(in srgb, var(--color-surface) 78%, transparent);
   border-color: rgba(148, 163, 184, 0.26);
   box-shadow: none;
   cursor: not-allowed;
@@ -398,9 +398,9 @@
   max-width: 100%;
   border-radius: 0 0.8rem 0.8rem 0;
   border: none;
-  border-left: 1px solid rgba(255, 255, 255, 0.25);
+  border-left: 1px solid color-mix(in srgb, var(--primary-foreground) 25%, transparent);
   background: linear-gradient(135deg, #0080ff 0%, #00cccc 50%, #22c55e 100%);
-  color: #ffffff;
+  color: var(--primary-foreground);
   cursor: pointer;
   font: inherit;
   font-weight: 600;
@@ -467,10 +467,10 @@
   overflow: hidden;
   padding: 0.1875rem 0.5rem;
   background: linear-gradient(135deg, #22c55e, #16a34a);
-  color: #ffffff;
+  color: var(--primary-foreground);
   font-size: 0.625rem;
   font-weight: 700;
-  border-radius: 1rem;
+  border-radius: var(--radius-xl);
   box-shadow: 0 2px 8px rgba(34, 197, 94, 0.4);
   z-index: 1;
 }
@@ -504,33 +504,33 @@
   top: 0;
   left: 0;
   right: auto;
-  --hero-dropdown-surface: #ffffff;
-  --hero-dropdown-border: rgba(59, 130, 246, 0.22);
+  --hero-dropdown-surface: var(--color-surface);
+  --hero-dropdown-border: color-mix(in srgb, var(--status-info) 22%, transparent);
   --hero-dropdown-shadow: none;
   --hero-dropdown-header-surface: #f8fafc;
   --hero-dropdown-header-text: #0284c7;
-  --hero-dropdown-card-surface: #ffffff;
-  --hero-dropdown-card-border: rgba(59, 130, 246, 0.22);
+  --hero-dropdown-card-surface: var(--color-surface);
+  --hero-dropdown-card-border: color-mix(in srgb, var(--status-info) 22%, transparent);
   --hero-dropdown-card-shadow: none;
   --hero-dropdown-card-hover-surface: #f8fbff;
-  --hero-dropdown-card-hover-border: rgba(59, 130, 246, 0.32);
+  --hero-dropdown-card-hover-border: color-mix(in srgb, var(--status-info) 32%, transparent);
   --hero-dropdown-card-hover-shadow: none;
   --hero-dropdown-text: #334155;
   --hero-dropdown-chip-surface: #f8fbff;
-  --hero-dropdown-chip-border: rgba(59, 130, 246, 0.22);
+  --hero-dropdown-chip-border: color-mix(in srgb, var(--status-info) 22%, transparent);
   --hero-dropdown-chip-text: #334155;
   --hero-dropdown-chip-hover-surface: #eff6ff;
   --hero-dropdown-chip-hover-border: rgba(37, 99, 235, 0.34);
   --hero-dropdown-chip-default-surface: #f8fbff;
-  --hero-dropdown-chip-default-border: rgba(59, 130, 246, 0.22);
+  --hero-dropdown-chip-default-border: color-mix(in srgb, var(--status-info) 22%, transparent);
   --hero-dropdown-chip-default-text: #334155;
-  --hero-dropdown-badge-surface: rgba(255, 255, 255, 0.82);
+  --hero-dropdown-badge-surface: color-mix(in srgb, var(--color-surface) 82%, transparent);
   z-index: 100;
   min-width: 260px;
   max-width: calc(100vw - 32px);
   background: var(--hero-dropdown-surface);
   border: 1px solid var(--hero-dropdown-border);
-  border-radius: 1rem;
+  border-radius: var(--radius-xl);
   box-shadow: var(--hero-dropdown-shadow);
   padding: 0.875rem;
   font-size: 1rem;
@@ -646,7 +646,7 @@
   outline: none;
   box-shadow:
     0 0 0 2px #0080ff,
-    inset 0 0 0 2px #ffffff;
+    inset 0 0 0 2px var(--primary-foreground);
 }
 
 .dropdownItemLabel {
@@ -774,7 +774,7 @@
   background: #f8fbff;
   border: 1px solid rgba(0, 128, 255, 0.2);
   border-radius: 0.625rem;
-  color: #0080ff;
+  color: var(--color-primary);
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
@@ -783,7 +783,7 @@
 
 .dropdownHistoryBtn:hover {
   background: #eff6ff;
-  border-color: rgba(0, 128, 255, 0.35);
+  border-color: color-mix(in srgb, var(--color-primary) 35%, transparent);
   color: #0066cc;
   box-shadow: none;
 }
@@ -794,7 +794,7 @@
 }
 
 .dropdownHistoryBtn svg {
-  color: #0080ff;
+  color: var(--color-primary);
   width: 1rem;
   height: 1rem;
 }
@@ -831,8 +831,8 @@
   width: 100%;
   max-width: 440px;
   padding: 2rem;
-  background: var(--color-surface, #1a1a2e);
-  border: 1px solid var(--color-border, rgba(0, 128, 255, 0.2));
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 1.25rem;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
   animation: modalSlideIn 0.3s ease-out;
@@ -860,15 +860,15 @@
   justify-content: center;
   background: transparent;
   border: none;
-  border-radius: 0.5rem;
-  color: var(--color-text-secondary, rgba(255, 255, 255, 0.5));
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
   cursor: pointer;
   transition: all 0.2s ease-out;
 }
 
 .modalClose:hover {
-  background: var(--color-surface-hover, rgba(255, 255, 255, 0.1));
-  color: var(--color-text, #ffffff);
+  background: var(--color-surface-hover);
+  color: var(--color-text);
 }
 
 .modalHeader {
@@ -883,8 +883,8 @@
   align-items: center;
   justify-content: center;
   margin: 0 auto 1.25rem;
-  border-radius: 1rem;
-  color: #ffffff;
+  border-radius: var(--radius-xl);
+  color: var(--primary-foreground);
 }
 
 .modalIconGradient {
@@ -900,13 +900,13 @@
 .modalTitle {
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--color-text, #ffffff);
+  color: var(--color-text);
   margin: 0 0 0.75rem 0;
 }
 
 .modalDescription {
   font-size: 0.9375rem;
-  color: var(--color-text-secondary, rgba(255, 255, 255, 0.6));
+  color: var(--color-text-secondary);
   margin: 0;
   line-height: 1.5;
 }
@@ -926,31 +926,31 @@
 .inputLabel {
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--color-text, #ffffff);
+  color: var(--color-text);
 }
 
 .input {
   width: 100%;
   padding: 0.875rem 1rem;
-  background: var(--color-surface-glass, rgba(255, 255, 255, 0.04));
-  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.15));
-  border-radius: 0.75rem;
-  color: var(--color-text, #ffffff);
+  background: var(--color-surface-glass);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  color: var(--color-text);
   font-size: 0.9375rem;
   transition: all 0.2s ease-out;
   outline: none;
 }
 
 .input::placeholder {
-  color: var(--color-text-secondary, rgba(255, 255, 255, 0.3));
+  color: var(--color-text-secondary);
 }
 
 .input:hover {
-  border-color: var(--color-primary, rgba(0, 128, 255, 0.4));
+  border-color: var(--color-primary);
 }
 
 .input:focus {
-  border-color: var(--color-primary, #0080ff);
+  border-color: var(--color-primary);
   box-shadow: 0 0 0 3px rgba(0, 128, 255, 0.15);
 }
 
@@ -968,8 +968,8 @@
   padding: 0.875rem 1.5rem;
   background: linear-gradient(135deg, #0080ff, #00cccc);
   border: none;
-  border-radius: 0.75rem;
-  color: #ffffff;
+  border-radius: var(--radius-lg);
+  color: var(--primary-foreground);
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
@@ -993,13 +993,13 @@
 
 .modalTerms {
   font-size: 0.75rem;
-  color: var(--color-text-secondary, rgba(255, 255, 255, 0.4));
+  color: var(--color-text-secondary);
   text-align: center;
   margin: 0;
 }
 
 .modalTerms a {
-  color: var(--color-primary, #0080ff);
+  color: var(--color-primary);
   text-decoration: none;
 }
 
@@ -1013,14 +1013,14 @@
 }
 
 .modalSuccess .modalDescription strong {
-  color: var(--color-primary, #0080ff);
+  color: var(--color-primary);
 }
 
 .loadingSpinner {
   width: 20px;
   height: 20px;
-  border: 2px solid rgba(255, 255, 255, 0.2);
-  border-top-color: #ffffff;
+  border: 2px solid color-mix(in srgb, var(--primary-foreground) 20%, transparent);
+  border-top-color: var(--primary-foreground);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -1044,7 +1044,7 @@
   gap: 1rem;
   padding: 3rem;
   text-align: center;
-  color: var(--color-text, #ffffff);
+  color: var(--color-text);
 }
 
 .errorIcon {
@@ -1059,7 +1059,7 @@
 
 .errorState p {
   font-size: 0.9375rem;
-  color: var(--color-text-secondary, rgba(255, 255, 255, 0.6));
+  color: var(--color-text-secondary);
   margin: 0.5rem 0 1rem;
   max-width: 400px;
 }
@@ -1070,25 +1070,25 @@
 
 /* 主要按钮 - 暗色主题 */
 [data-theme='dark'] .platformButtonPrimary .btnDownloadMain {
-  background: linear-gradient(135deg, #0080ff 0%, #00cccc 50%, #22c55e 100%);
+  background: linear-gradient(135deg, #0080ff 0%, var(--color-primary-cyan-text) 50%, #22c55e 100%);
   box-shadow:
     0 4px 16px rgba(0, 128, 255, 0.3),
-    0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+    0 0 0 1px color-mix(in srgb, var(--primary-foreground) 10%, transparent) inset;
 }
 
 [data-theme='dark'] .platformButtonPrimary .btnDownloadMain:hover {
   background-position: 100% 50%;
   box-shadow:
     0 8px 24px rgba(0, 128, 255, 0.4),
-    0 0 0 1px rgba(255, 255, 255, 0.15) inset,
-    0 0 32px rgba(0, 204, 204, 0.3);
+    0 0 0 1px color-mix(in srgb, var(--primary-foreground) 15%, transparent) inset,
+    0 0 32px color-mix(in srgb, var(--color-primary-cyan-text) 30%, transparent);
 }
 
 [data-theme='dark'] .platformButtonPrimary .btnDropdownToggle {
-  background: linear-gradient(135deg, #0080ff 0%, #00cccc 50%, #22c55e 100%);
+  background: linear-gradient(135deg, #0080ff 0%, var(--color-primary-cyan-text) 50%, #22c55e 100%);
   box-shadow:
     0 4px 16px rgba(0, 128, 255, 0.3),
-    0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+    0 0 0 1px color-mix(in srgb, var(--primary-foreground) 10%, transparent) inset;
 }
 
 [data-theme='dark'] .platformButtonPrimary .btnDropdownToggle:hover {
@@ -1097,16 +1097,16 @@
 
 /* 次要按钮 - 暗色主题 - 提高可见性 */
 [data-theme='dark'] .platformButtonSecondary .btnDownloadMain {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.15);
-  color: #ffffff;
+  background: color-mix(in srgb, var(--primary-foreground) 8%, transparent);
+  border-color: color-mix(in srgb, var(--primary-foreground) 15%, transparent);
+  color: var(--primary-foreground);
   box-shadow:
     0 2px 8px rgba(0, 0, 0, 0.2),
-    0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+    0 0 0 1px color-mix(in srgb, var(--primary-foreground) 5%, transparent) inset;
 }
 
 [data-theme='dark'] .platformButtonSecondary .btnDownloadMain:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--color-border);
   border-color: rgba(0, 128, 255, 0.5);
   box-shadow:
     0 4px 16px rgba(0, 0, 0, 0.3),
@@ -1114,41 +1114,41 @@
 }
 
 [data-theme='dark'] .platformButtonSecondary .btnDropdownToggle {
-  background: rgba(255, 255, 255, 0.08);
-  border-left-color: rgba(255, 255, 255, 0.15);
+  background: color-mix(in srgb, var(--primary-foreground) 8%, transparent);
+  border-left-color: color-mix(in srgb, var(--primary-foreground) 15%, transparent);
   box-shadow:
     0 2px 8px rgba(0, 0, 0, 0.2),
-    0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+    0 0 0 1px color-mix(in srgb, var(--primary-foreground) 5%, transparent) inset;
 }
 
 [data-theme='dark'] .platformButtonSecondary .btnDropdownToggle:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--color-border);
   border-left-color: rgba(0, 128, 255, 0.5);
 }
 
 /* 下拉菜单 - 暗色主题 - 优化背景和对比度 */
 [data-theme='dark'] .dropdownMenu {
   --hero-dropdown-surface: #0f172a;
-  --hero-dropdown-border: rgba(96, 165, 250, 0.28);
+  --hero-dropdown-border: color-mix(in srgb, var(--status-info) 28%, transparent);
   --hero-dropdown-shadow: none;
   --hero-dropdown-header-surface: #162033;
   --hero-dropdown-header-text: #67e8f9;
   --hero-dropdown-card-surface: #0f172a;
-  --hero-dropdown-card-border: rgba(96, 165, 250, 0.22);
+  --hero-dropdown-card-border: color-mix(in srgb, var(--status-info) 22%, transparent);
   --hero-dropdown-card-shadow: none;
   --hero-dropdown-card-hover-surface: #132033;
-  --hero-dropdown-card-hover-border: rgba(96, 165, 250, 0.38);
+  --hero-dropdown-card-hover-border: color-mix(in srgb, var(--status-info) 38%, transparent);
   --hero-dropdown-card-hover-shadow: none;
-  --hero-dropdown-text: #e2e8f0;
+  --hero-dropdown-text: var(--color-text-secondary);
   --hero-dropdown-chip-surface: #132033;
   --hero-dropdown-chip-border: rgba(34, 211, 238, 0.26);
-  --hero-dropdown-chip-text: #e2e8f0;
+  --hero-dropdown-chip-text: var(--color-text-secondary);
   --hero-dropdown-chip-hover-surface: #163047;
   --hero-dropdown-chip-hover-border: rgba(34, 211, 238, 0.34);
   --hero-dropdown-chip-default-surface: #132033;
   --hero-dropdown-chip-default-border: rgba(34, 211, 238, 0.26);
-  --hero-dropdown-chip-default-text: #e2e8f0;
-  --hero-dropdown-badge-surface: rgba(255, 255, 255, 0.08);
+  --hero-dropdown-chip-default-text: var(--color-text-secondary);
+  --hero-dropdown-badge-surface: color-mix(in srgb, var(--primary-foreground) 8%, transparent);
 }
 
 [data-theme='dark'] .dropdownGroupLabel {
@@ -1166,22 +1166,22 @@
 [data-theme='dark'] .dropdownHistoryBtn {
   background: #132033;
   border-color: rgba(0, 128, 255, 0.3);
-  color: #00cccc;
+  color: var(--color-primary-cyan-text);
 }
 
 [data-theme='dark'] .dropdownHistoryBtn:hover {
   background: #163047;
   border-color: rgba(0, 128, 255, 0.5);
-  color: #00cccc;
+  color: var(--color-primary-cyan-text);
   box-shadow: none;
 }
 
 [data-theme='dark'] .dropdownHistoryBtn svg {
-  color: #00cccc;
+  color: var(--color-primary-cyan-text);
 }
 
 [data-theme='dark'] .platformTable thead th {
-  color: rgba(226, 232, 240, 0.76);
+  color: color-mix(in srgb, var(--color-text-secondary) 76%, transparent);
 }
 
 [data-theme='dark'] {
@@ -1200,7 +1200,7 @@
 [data-theme='dark'] .platformButtonLabel,
 [data-theme='dark'] .platformName,
 [data-theme='dark'] .platformIdentityCell {
-  --platform-identity-text: #e2e8f0;
+  --platform-identity-text: var(--color-text-secondary);
 }
 
 [data-theme='dark'] .platformButtonPrimary td {
@@ -1217,7 +1217,7 @@
 
 [data-theme='dark'] .sourceActionButtonDisabled {
   background: rgba(30, 41, 59, 0.9);
-  color: rgba(148, 163, 184, 0.9);
+  color: color-mix(in srgb, var(--color-text-muted) 90%, transparent);
   border-color: rgba(71, 85, 105, 0.6);
 }
 
@@ -1227,7 +1227,7 @@
 }
 
 [data-theme='dark'] .platform--macos::before {
-  background: #a855f7;
+  background: var(--ai-queued);
 }
 
 [data-theme='dark'] .platform--linux::before {
@@ -1291,19 +1291,19 @@
 .sourceActionButton:focus-visible,
 .btnDropdownToggle:focus-visible {
   box-shadow:
-    0 0 0 3px var(--color-primary, #0080ff),
+    0 0 0 3px var(--color-primary),
     0 0 0 6px rgba(0, 128, 255, 0.2);
 }
 
 .dropdownItem:focus-visible,
 .dropdownHistoryBtn:focus-visible {
-  box-shadow: 0 0 0 2px var(--color-primary, #0080ff);
+  box-shadow: 0 0 0 2px var(--color-primary);
 }
 
 .modalClose:focus-visible,
 .submitButton:focus-visible,
 .input:focus-visible {
-  box-shadow: 0 0 0 2px var(--color-primary, #0080ff);
+  box-shadow: 0 0 0 2px var(--color-primary);
 }
 
 /* ==========================================================================
@@ -1410,40 +1410,40 @@
 /* 亮色模式下的次要按钮主下载按钮 - 仅在无 data-theme 或 data-theme="light" 时生效 */
 html:not([data-theme]),
 html[data-theme='light'] {
-  --platform-card-primary-bg: linear-gradient(135deg, rgba(37, 99, 235, 0.12) 0%, rgba(6, 182, 212, 0.1) 48%, rgba(34, 197, 94, 0.12) 100%);
-  --platform-card-primary-border: rgba(59, 130, 246, 0.22);
-  --platform-card-secondary-bg: rgba(255, 255, 255, 0.92);
-  --platform-card-secondary-border: rgba(15, 23, 42, 0.08);
-  --platform-card-text: #0f172a;
-  --platform-identity-text: #0f172a;
-  --platform-table-header: rgba(15, 23, 42, 0.58);
-  --platform-card-subtle: rgba(15, 23, 42, 0.65);
-  --btn-secondary-bg: rgba(15, 23, 42, 0.08);
+  --platform-card-primary-bg: linear-gradient(135deg, rgba(37, 99, 235, 0.12) 0%, rgba(6, 182, 212, 0.1) 48%, color-mix(in srgb, var(--color-success) 12%, transparent) 100%);
+  --platform-card-primary-border: color-mix(in srgb, var(--status-info) 22%, transparent);
+  --platform-card-secondary-bg: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  --platform-card-secondary-border: var(--fx-ink-08);
+  --platform-card-text: var(--color-text);
+  --platform-identity-text: var(--color-text);
+  --platform-table-header: color-mix(in srgb, var(--color-text) 58%, transparent);
+  --platform-card-subtle: color-mix(in srgb, var(--color-text) 65%, transparent);
+  --btn-secondary-bg: var(--fx-ink-08);
   --btn-secondary-border: rgba(0, 0, 0, 0.15);
-  --btn-secondary-color: #0f172a;
-  --btn-secondary-hover-bg: rgba(0, 128, 255, 0.1);
-  --btn-secondary-hover-border: rgba(0, 128, 255, 0.3);
-  --btn-secondary-hover-color: #0060cc;
-  --btn-dropdown-bg: rgba(15, 23, 42, 0.06);
+  --btn-secondary-color: var(--color-text);
+  --btn-secondary-hover-bg: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  --btn-secondary-hover-border: color-mix(in srgb, var(--color-primary) 30%, transparent);
+  --btn-secondary-hover-color: var(--color-primary-dark);
+  --btn-dropdown-bg: color-mix(in srgb, var(--color-text) 6%, transparent);
   --btn-dropdown-border: rgba(0, 0, 0, 0.12);
-  --btn-dropdown-hover-bg: rgba(0, 128, 255, 0.08);
-  --btn-dropdown-hover-border: rgba(0, 128, 255, 0.3);
-  --recommended-row-sheen: rgba(255, 255, 255, 0.34);
-  --recommended-row-highlight: rgba(255, 255, 255, 0.3);
-  --recommended-row-overlay: rgba(255, 255, 255, 0.36);
-  --recommended-row-outline: rgba(255, 255, 255, 0.22);
-  --recommended-row-outline-strong: rgba(255, 255, 255, 0.32);
+  --btn-dropdown-hover-bg: color-mix(in srgb, var(--color-primary) 8%, transparent);
+  --btn-dropdown-hover-border: color-mix(in srgb, var(--color-primary) 30%, transparent);
+  --recommended-row-sheen: color-mix(in srgb, var(--color-surface) 34%, transparent);
+  --recommended-row-highlight: color-mix(in srgb, var(--color-surface) 30%, transparent);
+  --recommended-row-overlay: color-mix(in srgb, var(--color-surface) 36%, transparent);
+  --recommended-row-outline: color-mix(in srgb, var(--color-surface) 22%, transparent);
+  --recommended-row-outline-strong: color-mix(in srgb, var(--color-surface) 32%, transparent);
   --recommended-row-shadow: rgba(14, 165, 233, 0.14);
-  --recommended-row-shadow-strong: rgba(34, 197, 94, 0.18);
+  --recommended-row-shadow-strong: color-mix(in srgb, var(--color-success) 18%, transparent);
   --recommended-icon-glow: rgba(14, 165, 233, 0.18);
   --recommended-label-glow: rgba(14, 165, 233, 0.2);
-  --recommended-badge-sheen: rgba(255, 255, 255, 0.8);
+  --recommended-badge-sheen: color-mix(in srgb, var(--color-surface) 80%, transparent);
 }
 
 html:not([data-theme]) .platformButtonPrimary td,
 html[data-theme='light'] .platformButtonPrimary td {
   background-image:
-    linear-gradient(135deg, rgba(37, 99, 235, 0.18) 0%, rgba(6, 182, 212, 0.16) 48%, rgba(34, 197, 94, 0.18) 100%),
+    linear-gradient(135deg, rgba(37, 99, 235, 0.18) 0%, rgba(6, 182, 212, 0.16) 48%, color-mix(in srgb, var(--color-success) 18%, transparent) 100%),
     radial-gradient(circle at top left, var(--recommended-row-highlight) 0%, transparent 58%), linear-gradient(120deg, transparent 10%, var(--recommended-row-sheen) 48%, transparent 74%);
   border-color: var(--platform-card-primary-border);
   color: var(--platform-card-text);
@@ -1481,19 +1481,19 @@ html[data-theme='light'] .platformButtonSecondary .btnDropdownToggle:hover {
 
 html:not([data-theme]) .sourceActionButton--accelerated,
 html[data-theme='light'] .sourceActionButton--accelerated {
-  box-shadow: 0 10px 20px rgba(59, 130, 246, 0.12);
+  box-shadow: 0 10px 20px color-mix(in srgb, var(--status-info) 12%, transparent);
 }
 
 html:not([data-theme]) .sourceActionButton--github,
 html[data-theme='light'] .sourceActionButton--github {
-  background: rgba(15, 23, 42, 0.06);
-  border-color: rgba(15, 23, 42, 0.12);
-  color: #0f172a;
+  background: color-mix(in srgb, var(--color-text) 6%, transparent);
+  border-color: color-mix(in srgb, var(--color-text) 12%, transparent);
+  color: var(--color-text);
 }
 
 html:not([data-theme]) .sourceActionButtonDisabled,
 html[data-theme='light'] .sourceActionButtonDisabled {
   background: rgba(148, 163, 184, 0.18);
   border-color: rgba(148, 163, 184, 0.26);
-  color: rgba(15, 23, 42, 0.52);
+  color: color-mix(in srgb, var(--color-text) 52%, transparent);
 }
