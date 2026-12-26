@@ -20,8 +20,8 @@
   background-size: 56px 56px;
   opacity: 0.2;
   pointer-events: none;
-  mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, var(--fx-black) 18%, var(--fx-black) 82%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, var(--fx-black) 18%, var(--fx-black) 82%, transparent);
 }
 
 [data-theme='dark'] .videoShowcase::before {
@@ -56,7 +56,7 @@
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--color-primary) 30%, transparent);
   background: color-mix(in srgb, var(--color-surface-glass) 86%, var(--color-background) 14%);
-  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 18px 40px var(--fx-ink-08);
   color: var(--color-text-secondary);
   font-size: 0.84rem;
   font-weight: 700;
@@ -77,7 +77,7 @@
 
 .description {
   font-size: 1.05rem;
-  color: var(--color-text-secondary, #475569);
+  color: var(--color-text-secondary, var(--site-video-muted-fallback));
   max-width: 60ch;
   margin: 0;
   line-height: 1.65;
@@ -100,12 +100,12 @@
   padding: 1rem;
   border-radius: 28px;
   border: 1px solid color-mix(in srgb, var(--color-border) 80%, transparent);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--color-surface-glass) 92%, white 8%), color-mix(in srgb, var(--color-surface) 92%, transparent 8%));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-surface-glass) 92%, var(--fx-white) 8%), color-mix(in srgb, var(--color-surface) 92%, transparent 8%));
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow:
-    0 24px 64px rgba(15, 23, 42, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    0 24px 64px var(--site-features-ink-14),
+    inset 0 1px 0 var(--site-video-inset-light-soft);
   transition:
     transform 220ms ease,
     border-color 220ms ease,
@@ -114,25 +114,25 @@
 }
 
 [data-theme='dark'] .videoCard {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--color-surface-glass) 92%, #020617 8%), color-mix(in srgb, var(--color-surface) 96%, #020617 4%));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-surface-glass) 92%, var(--fx-night) 8%), color-mix(in srgb, var(--color-surface) 96%, var(--fx-night) 4%));
   box-shadow:
-    0 28px 70px rgba(2, 6, 23, 0.48),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 28px 70px var(--site-video-shadow-night-soft),
+    inset 0 1px 0 var(--site-features-glass-08);
 }
 
 .videoCard:hover {
   transform: translateY(-6px);
   border-color: color-mix(in srgb, var(--color-primary) 46%, transparent);
   box-shadow:
-    0 30px 80px rgba(15, 23, 42, 0.18),
+    0 30px 80px var(--site-video-shadow-ink),
     0 0 0 1px color-mix(in srgb, var(--color-primary) 10%, transparent);
 }
 
 [data-theme='dark'] .videoCard:hover {
   border-color: color-mix(in srgb, var(--color-secondary) 44%, transparent);
   box-shadow:
-    0 32px 88px rgba(2, 6, 23, 0.62),
-    0 0 36px rgba(34, 211, 238, 0.12);
+    0 32px 88px var(--site-video-shadow-night-strong),
+    0 0 36px var(--site-video-glow-cyan);
 }
 
 .supportingCard {
@@ -223,8 +223,8 @@
   padding: 0.8rem 1.05rem;
   border-radius: 999px;
   background: var(--gradient-primary);
-  box-shadow: 0 18px 40px rgba(14, 165, 233, 0.18);
-  color: #ffffff;
+  box-shadow: 0 18px 40px var(--site-hero-light-icon-glow);
+  color: var(--fx-white);
   font-weight: 700;
   line-height: 1;
   text-decoration: none;
@@ -237,7 +237,7 @@
 
 .cardAction:hover {
   transform: translateY(-2px);
-  box-shadow: 0 24px 44px rgba(14, 165, 233, 0.24);
+  box-shadow: 0 24px 44px var(--site-video-glow-sky-strong);
 }
 
 .cardAction:focus-visible {

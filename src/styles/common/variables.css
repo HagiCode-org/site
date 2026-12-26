@@ -928,3 +928,15 @@
   --site-video-shadow-night: rgba(2, 6, 23, 0.54);
   --site-video-shadow-night-strong: rgba(2, 6, 23, 0.62);
 }
+
+/* video showcase: remaining aliases */
+:root {
+  --site-video-inset-light-soft: rgba(255, 255, 255, 0.28);
+  --site-video-muted-fallback: #475569;
+  --site-video-shadow-night-soft: rgba(2, 6, 23, 0.48);
+}
+.dark {
+  --site-video-inset-light-soft: rgba(255, 255, 255, 0.28);
+  --site-video-muted-fallback: #475569;
+  --site-video-shadow-night-soft: rgba(2, 6, 23, 0.48);
+}
