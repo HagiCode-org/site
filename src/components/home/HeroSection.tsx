@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { gaEventAttributes, type GaCategory } from '@hagicode/hagilight-core/analytics-events'
+import { installQqGroup, renderQqGroup } from '@hagicode/hagilight-core/qq-group'
+import '@hagicode/hagilight-core/qq-group.css'
 import styles from './HeroSection.module.css'
 import { getLinkWithLocale } from '@/lib/shared/links'
 import { getBundledWindowsStoreLink, loadWindowsStoreLink } from '@/lib/shared/windows-store-link'
@@ -85,6 +87,7 @@ export default function HeroSection({
   const [windowsStoreBadgeSize, setWindowsStoreBadgeSize] = useState<'small' | 'large'>('large')
   const titleRunRef = useRef<HTMLSpanElement>(null)
 
+  useEffect(() => installQqGroup(), [])
   const desktopUrl = getLinkWithLocale('desktop', locale)
   const docsUrl = getLinkWithLocale('productOverview', locale)
   const primaryButtonHint = 'Windows · macOS · Linux'
@@ -250,6 +253,7 @@ export default function HeroSection({
               </div>
 
               <p className={styles.installHint}>{copy.installHint}</p>
+              <div className={styles.community} dangerouslySetInnerHTML={{ __html: renderQqGroup({ locale }) }} />
             </div>
           </div>
 

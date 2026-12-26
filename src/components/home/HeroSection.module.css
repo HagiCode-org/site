@@ -1001,6 +1001,15 @@
   }
 }
 
+.community {
+  --hagilight-qq-align: center;
+  --hagilight-qq-surface: var(--color-surface);
+  --hagilight-qq-text: var(--color-text);
+  --hagilight-qq-accent: #0063d1;
+  --hagilight-qq-on-accent: #fff;
+  margin-top: 0.75rem;
+}
+
 .installHint {
   margin: 0.75rem 0 0;
   font-size: 0.86rem;
