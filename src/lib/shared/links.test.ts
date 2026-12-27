@@ -24,7 +24,7 @@ describe('first-party link policy', () => {
   })
 
   it('treats Discord, Steam, Microsoft Store and other hosts as third-party', () => {
-    expect(getRelForHref('https://discord.gg/qY662sJK')).toBe('noopener noreferrer')
+    expect(getRelForHref('https://discord.gg/b5kDHUcUZY')).toBe('noopener noreferrer')
     expect(getRelForHref('https://store.steampowered.com/app/4625540/Hagicode/')).toBe('noopener noreferrer')
     expect(getRelForHref('https://apps.microsoft.com/detail/9N3PM0N3SVDW')).toBe('noopener noreferrer')
     expect(getRelForHref('https://www.bilibili.com/video/BV1z4oWB3EpY')).toBe('noopener noreferrer')
@@ -58,7 +58,7 @@ describe('getRelForHref', () => {
   })
 
   it('returns noopener noreferrer for third-party destinations', () => {
-    expect(getRelForHref('https://discord.gg/qY662sJK')).toBe('noopener noreferrer')
+    expect(getRelForHref('https://discord.gg/b5kDHUcUZY')).toBe('noopener noreferrer')
     expect(getRelForHref('https://hagicode.com.evil.example/')).toBe('noopener noreferrer')
     expect(getRelForHref('https://github.com/HagiCode-org-fake/site')).toBe('noopener noreferrer')
   })
