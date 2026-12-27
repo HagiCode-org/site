@@ -103,15 +103,6 @@ videoShowcase:
   description: Después de la presentación principal, estas demos enfocadas muestran cómo se comporta HagiCode en escenarios más lúdicos y específicos por modelo, sin repetir la introducción principal del producto.
   supportingLabel: Demo enfocada
 homepageVideos:
-  overview:
-    youtube:
-      title: Resumen del producto HagiCode en YouTube
-      description: La principal introducción en inglés al flujo de trabajo de HagiCode, su estilo de ejecución multiagente y por qué el producto va más allá de un chat genérico de programación con IA.
-      ctaLabel: Abrir en YouTube
-    bilibili:
-      title: Resumen del producto HagiCode en Bilibili
-      description: Una versión en Bilibili de la introducción principal del producto, pensada para visitantes cuyo navegador indica preferencia por el chino o que prefieren una ruta de reproducción nacional.
-      ctaLabel: Abrir en Bilibili
   supporting:
     first:
       title: IA jugando mientras programa

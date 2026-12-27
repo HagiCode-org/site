@@ -103,15 +103,6 @@ videoShowcase:
   description: 看完主介紹後，這些聚焦示範會在不重複主要產品介紹的前提下，展示 HagiCode 在更有趣、也更貼近特定模型場景中的實際表現。
   supportingLabel: 聚焦示範
 homepageVideos:
-  overview:
-    youtube:
-      title: YouTube 上的 HagiCode 產品總覽
-      description: 以英文介紹 HagiCode 的工作流程、多 Agent 執行方式，以及它為何不只是一般 AI 程式設計聊天框的主介紹影片。
-      ctaLabel: 在 YouTube 開啟
-    bilibili:
-      title: Bilibili 上的 HagiCode 產品總覽
-      description: 給瀏覽器偏好中文，或偏好中國境內播放路徑的訪客觀看的核心產品介紹 Bilibili 版本。
-      ctaLabel: 在 Bilibili 開啟
   supporting:
     first:
       title: AI 一邊寫程式一邊打遊戲

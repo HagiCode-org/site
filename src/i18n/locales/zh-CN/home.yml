@@ -103,15 +103,6 @@ videoShowcase:
   description: 主介绍之外，这些补充视频能帮助你继续观察 HagiCode 在真实编码中的表现。
   supportingLabel: 补充演示
 homepageVideos:
-  overview:
-    youtube:
-      title: HagiCode YouTube
-      description: HagiCode 工作流、多 Agent 执行方式与整体能力的主介绍视频。
-      ctaLabel: 打开 YouTube
-    bilibili:
-      title: HagiCode Bilibili
-      description: HagiCode 工作流、多 Agent 执行方式与整体能力的主介绍视频（Bilibili）。
-      ctaLabel: 打开 Bilibili
   supporting:
     first:
       title: AI 居然 写代码时 玩游戏

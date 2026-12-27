@@ -103,15 +103,6 @@ videoShowcase:
   description: 메인 소개를 본 뒤, 이 집중 데모들은 주요 제품 소개를 반복하지 않으면서도 더 장난기 있고 모델별 특성이 드러나는 상황에서 HagiCode가 어떻게 동작하는지 보여줍니다.
   supportingLabel: 집중 데모
 homepageVideos:
-  overview:
-    youtube:
-      title: YouTube의 HagiCode 제품 개요
-      description: HagiCode의 워크플로, 멀티 에이전트 실행 방식, 그리고 왜 이 제품이 일반적인 AI 코딩 채팅창보다 더 넓은 경험을 제공하는지 설명하는 주요 영어 소개 영상입니다.
-      ctaLabel: YouTube에서 열기
-    bilibili:
-      title: Bilibili의 HagiCode 제품 개요
-      description: 브라우저가 중국어 선호를 표시하거나 중국 내 재생 경로를 선호하는 방문자를 위한 핵심 제품 소개의 Bilibili 버전입니다.
-      ctaLabel: Bilibili에서 열기
   supporting:
     first:
       title: 코딩하면서 게임하는 AI

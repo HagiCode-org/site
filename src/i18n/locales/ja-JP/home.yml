@@ -103,15 +103,6 @@ videoShowcase:
   description: メイン紹介のあとに、遊び心のあるケースやモデル別シナリオでの挙動を確認できる補足デモです。
   supportingLabel: 補足デモ
 homepageVideos:
-  overview:
-    youtube:
-      title: YouTube で見る HagiCode 製品紹介
-      description: HagiCode のワークフロー、マルチエージェント実行、一般的な AI コーディングチャットを超える体験を紹介するメイン動画です。
-      ctaLabel: YouTube で開く
-    bilibili:
-      title: Bilibili で見る HagiCode 製品紹介
-      description: 中国語圏ブラウザ環境や国内向け再生経路を好むユーザー向けの Bilibili 版コア紹介動画です。
-      ctaLabel: Bilibili で開く
   supporting:
     first:
       title: AI がゲームをしながらコードを書く？

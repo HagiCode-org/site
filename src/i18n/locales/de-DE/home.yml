@@ -103,15 +103,6 @@ videoShowcase:
   description: Nach der Hauptübersicht zeigen diese fokussierten Demos, wie sich HagiCode in spielerischen und modellspezifischen Szenarien verhält, ohne die primäre Produkteinführung zu wiederholen.
   supportingLabel: Fokussierte Demo
 homepageVideos:
-  overview:
-    youtube:
-      title: HagiCode-Produktüberblick auf YouTube
-      description: Die wichtigste englischsprachige Einführung in HagiCodes Workflow, den Multi-Agent-Ausführungsstil und warum sich das Produkt größer anfühlt als ein generischer KI-Coding-Chat.
-      ctaLabel: Auf YouTube öffnen
-    bilibili:
-      title: HagiCode-Produktüberblick auf Bilibili
-      description: Eine auf Bilibili gehostete Version der zentralen Produkteinführung für Besucher, deren Browser eine chinesische Sprachpräferenz signalisiert oder die den chinesischen Wiedergabepfad bevorzugen.
-      ctaLabel: Auf Bilibili öffnen
   supporting:
     first:
       title: KI spielt Spiele beim Coden
