@@ -15,8 +15,6 @@ describe('site page copy', () => {
       expect(homeCopy.supportingSection.title).toBeTruthy()
       expect(homeCopy.supportingSection.description).toBeTruthy()
       expect(homeCopy.supportingSection.supportingLabel).toBeTruthy()
-      expect(homeCopy.featuredHomepageVideos.youtube.title).toBeTruthy()
-      expect(homeCopy.featuredHomepageVideos.bilibili.title).toBeTruthy()
       expect(homeCopy.supportingHomepageVideos).toHaveLength(2)
       expect(homeCopy.supportingHomepageVideos[0]?.title).toBeTruthy()
       expect(homeCopy.supportingHomepageVideos[1]?.title).toBeTruthy()

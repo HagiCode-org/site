@@ -6,9 +6,9 @@
 import { ExternalLink } from 'lucide-react'
 import BilibiliVideo from './BilibiliVideo'
 import styles from './VideoShowcase.module.css'
-import { getVideoProviderLabel, type FeaturedVideosByProvider, type HomepageVideoLocale, type VideoProvider, type VideoShowcaseItem } from './video-showcase-model'
+import { getVideoProviderLabel, type HomepageVideoLocale, type VideoProvider, type VideoShowcaseItem } from './video-showcase-model'
 
-export type { FeaturedVideosByProvider, HomepageVideoLocale, VideoProvider, VideoShowcaseItem } from './video-showcase-model'
+export type { HomepageVideoLocale, VideoProvider, VideoShowcaseItem } from './video-showcase-model'
 
 interface VideoShowcaseProps {
   locale: HomepageVideoLocale

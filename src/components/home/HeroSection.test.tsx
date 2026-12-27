@@ -5,26 +5,6 @@ import { describe, expect, it } from 'vite-plus/test'
 import { getHomepageInteractiveCopy } from '@/lib/homepage-runtime-copy'
 import { SUPPORTED_AGENT_CLIS } from '@/lib/supported-agent-clis'
 import HeroSection from './HeroSection'
-import type { FeaturedVideosByProvider } from './video-showcase-model'
-
-const featuredVideos: FeaturedVideosByProvider = {
-  youtube: {
-    provider: 'youtube',
-    embedId: 'AQ8oSTW6wNQ',
-    title: 'Hagicode YouTube',
-    description: 'YouTube video.',
-    watchUrl: 'https://www.youtube.com/watch?v=AQ8oSTW6wNQ',
-    ctaLabel: 'Open on YouTube',
-  },
-  bilibili: {
-    provider: 'bilibili',
-    embedId: 'BV1z4oWB3EpY',
-    title: 'Hagicode Bilibili',
-    description: 'Bilibili video.',
-    watchUrl: 'https://www.bilibili.com/video/BV1z4oWB3EpY/',
-    ctaLabel: 'Open on Bilibili',
-  },
-}
 
 describe('HeroSection', () => {
   it('has no Steam button and leads with the Microsoft Store badge', () => {
@@ -110,14 +90,13 @@ describe('HeroSection', () => {
         wallCopy={copy.commandWall}
         productOverviewVideo={{
           copy: { title: 'Hagicode video' },
-          featuredVideos,
         }}
       />,
     )
 
     expect(markup.indexOf('data-command-wall')).toBeLessThan(markup.indexOf('data-video-placement="hero"'))
     expect(markup).not.toContain('-vs-hagicode/')
-    expect(markup).toContain('YouTube player: Hagicode YouTube')
+    expect(markup).toContain('.en.d3b82a57.h264.mp4')
     expect(markup).not.toContain('Open on YouTube')
     expect(markup).not.toContain('Open on Bilibili')
   })

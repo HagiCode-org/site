@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vite-plus/test'
 
 import VideoShowcase from './VideoShowcase'
-import { getHomepageFallbackProvider, getVideoEmbedUrl, type VideoShowcaseItem } from './video-showcase-model'
+import { getVideoEmbedUrl, type VideoShowcaseItem } from './video-showcase-model'
 
 const supportingVideos: VideoShowcaseItem[] = [
   {
@@ -25,11 +25,6 @@ const supportingVideos: VideoShowcaseItem[] = [
 ]
 
 describe('homepage video provider resolution', () => {
-  it('selects video provider from the current site language only', () => {
-    expect(getHomepageFallbackProvider('en')).toBe('youtube')
-    expect(getHomepageFallbackProvider('zh-CN')).toBe('bilibili')
-  })
-
   it('builds a muted autoplay YouTube embed url', () => {
     const embedUrl = getVideoEmbedUrl({ provider: 'youtube', embedId: 'AQ8oSTW6wNQ' })
 

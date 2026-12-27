@@ -22,7 +22,7 @@ describe('localized homepage video section order', () => {
     const heroUsage = source.slice(source.indexOf('<HeroSection'), source.indexOf('/>', source.indexOf('<HeroSection')))
 
     expect(heroUsage).toContain('productOverviewVideo')
-    expect(heroUsage).toContain('featuredVideos: pageCopy.featuredHomepageVideos')
+    expect(heroUsage).toContain('copy: pageCopy.productOverviewVideoCopy')
     expect(source).not.toContain('<ProductOverviewVideoSection')
     expect(source.indexOf('<HeroSection')).toBeLessThan(source.indexOf('<FeaturesShowcase'))
     expect(source.indexOf('<ShowcaseSection')).toBeLessThan(source.indexOf('<VideoShowcase'))
@@ -35,7 +35,7 @@ describe('localized homepage video section order', () => {
     const heroUsage = source.slice(source.indexOf('<HeroSection'), source.indexOf('/>', source.indexOf('<HeroSection')))
 
     expect(heroUsage).toContain('productOverviewVideo')
-    expect(heroUsage).toContain('featuredVideos: pageCopy.featuredHomepageVideos')
+    expect(heroUsage).toContain('copy: pageCopy.productOverviewVideoCopy')
     expect(source).not.toContain('<ProductOverviewVideoSection')
     expect(source.indexOf('<HeroSection')).toBeLessThan(source.indexOf('<FeaturesShowcase'))
     expect(source.indexOf('<ShowcaseSection')).toBeLessThan(source.indexOf('<VideoShowcase'))

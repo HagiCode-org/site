@@ -1,6 +1,6 @@
 import { requireLocaleResourceString } from '@/i18n/resource-lookup'
 import { DEFAULT_LOCALE, getSiteLocaleFallbackChain, resolveSiteLocale, type SiteLocale } from '@/i18n/locale-metadata'
-import type { FeaturedVideosByProvider, VideoShowcaseItem } from '@/components/home/VideoShowcase'
+import type { VideoShowcaseItem } from '@/components/home/VideoShowcase'
 
 type LocalizedSitePageCopy<T> = Partial<Record<SiteLocale, T>>
 
@@ -134,24 +134,6 @@ export function getHomePageCopy(locale: SiteLocale) {
   return {
     title: pageCopy.title,
     description: pageCopy.description,
-    featuredHomepageVideos: {
-      youtube: {
-        provider: 'youtube',
-        embedId: 'AQ8oSTW6wNQ',
-        title: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.overview.youtube.title'),
-        description: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.overview.youtube.description'),
-        watchUrl: 'https://www.youtube.com/watch?v=AQ8oSTW6wNQ',
-        ctaLabel: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.overview.youtube.ctaLabel'),
-      },
-      bilibili: {
-        provider: 'bilibili',
-        embedId: 'BV1z4oWB3EpY',
-        title: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.overview.bilibili.title'),
-        description: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.overview.bilibili.description'),
-        watchUrl: 'https://www.bilibili.com/video/BV1z4oWB3EpY/',
-        ctaLabel: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.overview.bilibili.ctaLabel'),
-      },
-    } satisfies FeaturedVideosByProvider,
     supportingHomepageVideos: [
       {
         provider: 'bilibili',

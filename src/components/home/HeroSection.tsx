@@ -9,7 +9,6 @@ import MicrosoftStoreBadge from '@/components/common/MicrosoftStoreBadge'
 import HeroInfographic from './HeroInfographic'
 import CommandWall from './CommandWall'
 import ProductOverviewVideoSection from './ProductOverviewVideoSection'
-import type { FeaturedVideosByProvider } from './video-showcase-model'
 import type { HomepageHeroCopy, HomepageCommandWallCopy } from '@/lib/homepage-runtime-copy'
 
 interface HeroSectionProps {
@@ -25,7 +24,6 @@ interface HeroSectionProps {
     copy: {
       title: string
     }
-    featuredVideos: FeaturedVideosByProvider
   }
 }
 
@@ -263,7 +261,7 @@ export default function HeroSection({
 
               {productOverviewVideo && (
                 <div className={styles.videoSlot}>
-                  <ProductOverviewVideoSection locale={locale} copy={productOverviewVideo.copy} featuredVideos={productOverviewVideo.featuredVideos} placement="hero" />
+                  <ProductOverviewVideoSection locale={locale} copy={productOverviewVideo.copy} placement="hero" />
                 </div>
               )}
             </div>

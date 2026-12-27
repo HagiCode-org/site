@@ -1,11 +1,12 @@
 /**
  * ProductOverviewVideoSection 组件
- * 首页主产品介绍视频区块,按用户当前选择的站点语言决定视频平台。
+ * 首页主产品介绍视频区块。简体中文嵌入 Bilibili;其他语言播放自托管的视频(繁体中文用中文版,
+ * 其余用英文版),点击播放前只加载封面图。
  */
-import { ExternalLink } from 'lucide-react'
 import VideoPlayer from './VideoPlayer'
 import styles from './ProductOverviewVideoSection.module.css'
-import { getHomepageFallbackProvider, type FeaturedVideosByProvider, type HomepageVideoLocale } from './video-showcase-model'
+import { AV1_TYPE, BILIBILI_OVERVIEW_ID, H264_TYPE, getProductOverviewVideo } from '@/data/product-videos'
+import type { HomepageVideoLocale } from './video-showcase-model'
 
 interface ProductOverviewVideoCopy {
   title: string
@@ -14,36 +15,32 @@ interface ProductOverviewVideoCopy {
 interface ProductOverviewVideoSectionProps {
   locale: HomepageVideoLocale
   copy: ProductOverviewVideoCopy
-  featuredVideos: FeaturedVideosByProvider
   placement?: 'standalone' | 'hero'
 }
 
-export default function ProductOverviewVideoSection({ locale, copy, featuredVideos, placement = 'standalone' }: ProductOverviewVideoSectionProps) {
-  const selectedProvider = getHomepageFallbackProvider(locale)
-  const selectedVideo = featuredVideos[selectedProvider]
+export default function ProductOverviewVideoSection({ locale, copy, placement = 'standalone' }: ProductOverviewVideoSectionProps) {
+  const video = getProductOverviewVideo(locale)
 
   return (
     <section
       className={`${styles.productOverviewVideo} ${placement === 'hero' ? styles.heroPlacement : ''}`}
       aria-labelledby="product-overview-video-title"
-      data-overview-provider={selectedVideo.provider}
       data-video-placement={placement}
     >
       <div className={styles.container}>
-        <div className={styles.videoShell} data-video-provider={selectedVideo.provider}>
-          <VideoPlayer video={selectedVideo} />
-        </div>
-
-        <div className={styles.contentPanel}>
-          <h2 id="product-overview-video-title" className={styles.srOnly}>
-            {copy.title}
-          </h2>
-          {placement !== 'hero' ? (
-            <a className={styles.watchAction} href={selectedVideo.watchUrl} target="_blank" rel="noreferrer" aria-label={`${selectedVideo.ctaLabel}: ${selectedVideo.title}`}>
-              <span>{selectedVideo.ctaLabel}</span>
-              <ExternalLink size={18} aria-hidden="true" />
-            </a>
-          ) : null}
+        <h2 id="product-overview-video-title" className={styles.srOnly}>
+          {copy.title}
+        </h2>
+        <div className={styles.videoShell}>
+          {video ? (
+            /* key: a <video> does not reload when only its <source> children change */
+            <video key={video.h264} className={styles.video} controls playsInline preload="none" poster={video.poster} width={1920} height={1080} aria-labelledby="product-overview-video-title">
+              <source src={video.av1} type={AV1_TYPE} />
+              <source src={video.h264} type={H264_TYPE} />
+            </video>
+          ) : (
+            <VideoPlayer video={{ provider: 'bilibili', embedId: BILIBILI_OVERVIEW_ID, title: copy.title }} />
+          )}
         </div>
       </div>
     </section>

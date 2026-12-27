@@ -9,16 +9,7 @@ export interface VideoShowcaseItem {
   ctaLabel: string
 }
 
-export interface FeaturedVideosByProvider {
-  bilibili: VideoShowcaseItem
-  youtube: VideoShowcaseItem
-}
-
 export type HomepageVideoLocale = string
-
-export function getHomepageFallbackProvider(locale: HomepageVideoLocale): VideoProvider {
-  return locale.toLowerCase().startsWith('zh') ? 'bilibili' : 'youtube'
-}
 
 export function getVideoProviderLabel(provider: VideoProvider): string {
   return provider === 'youtube' ? 'YouTube' : 'Bilibili'
