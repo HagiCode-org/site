@@ -1,7 +1,7 @@
 /**
  * ProductOverviewVideoSection 组件
  * 首页主产品介绍视频区块。简体中文嵌入 Bilibili;其他语言播放自托管的视频(繁体中文用中文版,
- * 其余用英文版),点击播放前只加载封面图。
+ * 其余用英文版),打开页面即静音自动播放。
  */
 import VideoPlayer from './VideoPlayer'
 import styles from './ProductOverviewVideoSection.module.css'
@@ -34,7 +34,7 @@ export default function ProductOverviewVideoSection({ locale, copy, placement = 
         <div className={styles.videoShell}>
           {video ? (
             /* key: a <video> does not reload when only its <source> children change */
-            <video key={video.h264} className={styles.video} controls playsInline preload="none" poster={video.poster} width={1920} height={1080} aria-labelledby="product-overview-video-title">
+            <video key={video.h264} className={styles.video} controls autoPlay muted playsInline preload="none" poster={video.poster} width={1920} height={1080} aria-labelledby="product-overview-video-title">
               <source src={video.av1} type={AV1_TYPE} />
               <source src={video.h264} type={H264_TYPE} />
             </video>
