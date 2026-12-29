@@ -96,7 +96,7 @@ describe('HeroSection', () => {
 
     expect(markup.indexOf('data-command-wall')).toBeLessThan(markup.indexOf('data-video-placement="hero"'))
     expect(markup).not.toContain('-vs-hagicode/')
-    expect(markup).toContain('.en.d3b82a57.h264.mp4')
+    expect(markup).toContain('.en.1cf61ae7.h264.mp4')
     expect(markup).not.toContain('Open on YouTube')
     expect(markup).not.toContain('Open on Bilibili')
   })

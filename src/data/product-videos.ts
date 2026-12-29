@@ -19,13 +19,13 @@ const OVERVIEW_BASE = 'https://video.hagicode.com/films/overview-intro/overview-
 
 const productOverviewVideos: Record<'zh' | 'en', ProductVideo> = {
   zh: {
-    av1: `${OVERVIEW_BASE}.zh.f87dbdb2.av1.mp4`,
-    h264: `${OVERVIEW_BASE}.zh.81dd71fe.h264.mp4`,
+    av1: `${OVERVIEW_BASE}.zh.30e18708.av1.mp4`,
+    h264: `${OVERVIEW_BASE}.zh.09b9a661.h264.mp4`,
     poster: `${OVERVIEW_BASE}.zh.f456b58b.poster.avif`,
   },
   en: {
-    av1: `${OVERVIEW_BASE}.en.3be1eb3c.av1.mp4`,
-    h264: `${OVERVIEW_BASE}.en.d3b82a57.h264.mp4`,
+    av1: `${OVERVIEW_BASE}.en.7c2fb1d3.av1.mp4`,
+    h264: `${OVERVIEW_BASE}.en.1cf61ae7.h264.mp4`,
     poster: `${OVERVIEW_BASE}.en.6bf88bf7.poster.avif`,
   },
 }
