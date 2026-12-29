@@ -44,6 +44,7 @@ Requires Node.js 24+ (`engines` in `package.json`). `pnpm run build` runs `sync:
 - `src/styles/`: shared styles; `common/variables.css` imports the `@hagicode/ui` tokens (`@hagicode/ui/theme.css`) and sets the site's overrides in `:root` and `.dark`, so theme scripts set the `dark` class on `<html>` together with `data-theme`
 - `src/config/`: site configuration
 - `src/data/`: bundled data; `product-videos.ts` lists the homepage overview video files on `video.hagicode.com` (exported by `repos/video-go`; `zh-CN` pages embed Bilibili instead)
+- `src/scripts/`: browser-side scripts (R2 random image and rotating frame, site entry routing)
 - `src/lib/`: page models, locale routing, copy helpers, and `analytics/`; tests are colocated as `*.test.ts` (Vitest), with a few under `tests/`
 - `src/i18n/locales/`: translation sources per locale (`en-US` is the base; checked with `hagi18n` via `hagi18n.yaml`)
 - `src/i18n/generated-locales/`: Git-ignored output of `pnpm run prepare:i18n`, which `dev`, `build`, `test` and `typecheck` run first
