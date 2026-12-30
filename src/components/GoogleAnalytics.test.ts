@@ -23,7 +23,7 @@ describe('Website Google Analytics component', () => {
     const source = readSource(wrapperPath)
 
     expect(source).toContain("from '@hagicode/hagilight-core/GoogleAnalytics'")
-    expect(source).toContain("'G-EN03FMT2Q4'")
+    expect(source).toContain('DEFAULT_GOOGLE_ANALYTICS_ID')
     expect(source).toContain('<GoogleAnalytics measurementId={measurementId} consent={true} />')
   })
 

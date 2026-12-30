@@ -1,8 +1,9 @@
 ---
+import { DEFAULT_GOOGLE_ANALYTICS_ID } from '@hagicode/hagilight-core/analytics-setup';
 import GoogleAnalytics from '@hagicode/hagilight-core/GoogleAnalytics';
 import PostHog from '@hagicode/hagilight-core/PostHog';
 
-const measurementId = 'G-EN03FMT2Q4';
+const measurementId = DEFAULT_GOOGLE_ANALYTICS_ID;
 ---
 
 <PostHog framework="astro" consent={true} />
