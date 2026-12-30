@@ -1,3 +1,4 @@
+import { DISCORD_INVITE_URL, QQ_GROUPS } from '@hagicode/hagilight-core/qq-group';
 import { DEFAULT_LOCALE, getLocalizedPathWithBase, resolveLocaleFromPathname, type SiteLocale } from '@/lib/locale-routing'
 import { getSiteLocaleFallbackChain, resolveSiteLocale } from '@/i18n/locale-metadata'
 import { classifyLink, getLinkRel as getRelForClass } from '@hagicode/hagilight-core/links'
@@ -121,13 +122,13 @@ export const SITE_LINKS = {
     external: true,
   } as LinkConfig,
   qqGroup: {
-    dev: 'https://qm.qq.com/q/Fwb0o094kw',
-    prod: 'https://qm.qq.com/q/Fwb0o094kw',
+    dev: QQ_GROUPS.main.joinUrl,
+    prod: QQ_GROUPS.main.joinUrl,
     external: true,
   } as LinkConfig,
   discord: {
-    dev: 'https://discord.gg/b5kDHUcUZY',
-    prod: 'https://discord.gg/b5kDHUcUZY',
+    dev: DISCORD_INVITE_URL,
+    prod: DISCORD_INVITE_URL,
     external: true,
   } as LinkConfig,
   blog: {
