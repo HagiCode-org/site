@@ -151,10 +151,6 @@ showcase:
       title: "MonoSpecs"
       description: "한 프로젝트가 여러 저장소에 걸칠 수 있습니다. MonoSpecs가 한 파일에 나열하므로 모든 에이전트와 도구가 같은 목록을 봅니다."
       alt: "HagiCode MonoSpecs 탭: 설정 개요와 네 개 하위 저장소의 상태 및 편집 영역"
-    smartScope:
-      title: "스마트 범위"
-      description: "요청을 적으면 스마트 범위가 수정할 저장소와 읽기만 할 저장소를 골라 줍니다."
-      alt: "HagiCode 제안 서랍: 스마트 범위가 수정할 저장소 하나와 읽기용 저장소 하나를 골라 각각의 이유를 보여 줍니다"
     promptLibrary:
       title: "프롬프트 라이브러리"
       description: "프로젝트 프롬프트를 저장소 안의 파일로 보관하고 컬렉션으로 묶어 어느 세션에서나 다시 씁니다."

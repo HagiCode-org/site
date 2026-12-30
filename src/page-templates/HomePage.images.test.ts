@@ -12,8 +12,8 @@ const homePageSource = readFileSync(new URL('./HomePage.astro', import.meta.url)
 const siteAssetUrlsSource = readFileSync(new URL('../assets/siteAssetUrls.ts', import.meta.url), 'utf8')
 
 describe('homepage showcase image delivery', () => {
-  it('shows twenty-four product areas', () => {
-    expect(SHOWCASE_SCREENSHOT_KEYS).toHaveLength(24)
+  it('shows twenty-three product areas', () => {
+    expect(SHOWCASE_SCREENSHOT_KEYS).toHaveLength(23)
     expect(new Set(SHOWCASE_SCREENSHOT_KEYS).size).toBe(SHOWCASE_SCREENSHOT_KEYS.length)
   })
 

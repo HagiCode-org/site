@@ -27,7 +27,6 @@ auditIdenticalAllowlist:
     - showcase.screenshots.cadence.title # 产品名，各语言一致
     - showcase.screenshots.openspec.title # 产品名
     - showcase.screenshots.monospecs.title # 产品名
-    - showcase.screenshots.smartScope.title # 产品名
     - showcase.screenshots.backlog.title # 德法西葡通用借词
     - desktopHero.title # 品牌名
     - desktopHero.windowsStore.eyebrow # 品牌名

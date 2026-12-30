@@ -16,7 +16,7 @@ describe('homepage showcase copy', () => {
     expect(chineseCopy.screenshots[2]?.alt).toContain('HagiCode 会话看板')
   })
 
-  it('lists twenty-four feature areas with real copy in every locale', () => {
+  it('lists twenty-three feature areas with real copy in every locale', () => {
     for (const locale of SUPPORTED_SITE_LOCALES) {
       const { screenshots } = getHomepageShowcaseCopy(locale)
 
@@ -24,7 +24,7 @@ describe('homepage showcase copy', () => {
         screenshots.map((screenshot) => screenshot.id),
         locale,
       ).toEqual([...SHOWCASE_SCREENSHOT_KEYS])
-      expect(screenshots, locale).toHaveLength(24)
+      expect(screenshots, locale).toHaveLength(23)
       for (const screenshot of screenshots) {
         for (const field of ['title', 'description', 'alt'] as const) {
           expect(screenshot[field], `${locale}:${screenshot.id}.${field}`).toBeTruthy()

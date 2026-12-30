@@ -151,10 +151,6 @@ showcase:
       title: "MonoSpecs 多倉庫"
       description: "一個專案可以跨多個倉庫。MonoSpecs 用一個檔案列出它們，讓每個 Agent 和每個工具看到同一組倉庫。"
       alt: "HagiCode MonoSpecs 分頁：設定概覽，以及四個子倉庫的狀態和編輯區"
-    smartScope:
-      title: "智慧範圍"
-      description: "描述需求，智慧範圍會選出要修改的倉庫，以及只需閱讀的倉庫。"
-      alt: "HagiCode 提案抽屜：智慧範圍選出一個可編輯的倉庫和一個唯讀的倉庫，並給出各自的理由"
     promptLibrary:
       title: "提示詞庫"
       description: "把專案提示詞存成倉庫裡的檔案，依集合分組，在任何會話裡重複使用。"

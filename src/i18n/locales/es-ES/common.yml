@@ -151,10 +151,6 @@ showcase:
       title: "MonoSpecs"
       description: "Un proyecto puede abarcar muchos repositorios. MonoSpecs los lista en un archivo, así cada agente y cada herramienta ve el mismo conjunto."
       alt: "Pestaña MonoSpecs de HagiCode con el resumen de configuración y el estado y editor de cuatro repositorios hijos"
-    smartScope:
-      title: "Smart Scope"
-      description: "Describe la solicitud y Smart Scope elige los repositorios que se editan y los que solo se leen."
-      alt: "Panel de propuestas de HagiCode: Smart Scope eligió un repositorio para editar y otro para leer, con el motivo de cada uno"
     promptLibrary:
       title: "Biblioteca de prompts"
       description: "Guarda los prompts del proyecto como archivos en el repositorio, agrúpalos en colecciones y reutilízalos en cualquier sesión."

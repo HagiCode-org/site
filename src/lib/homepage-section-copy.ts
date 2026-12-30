@@ -29,7 +29,6 @@ export const SHOWCASE_SCREENSHOT_KEYS = [
   'hagitask',
   'openspec',
   'monospecs',
-  'smartScope',
   'promptLibrary',
   'tokenUsage',
   'battleReport',
