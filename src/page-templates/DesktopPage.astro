@@ -8,6 +8,7 @@ import RelatedComparisons from '@/components/compare/RelatedComparisons.astro';
 import SiteFooter from '@/components/SiteFooter.astro';
 import PromotoBanner from '@hagicode/hagilight-core/PromotoBanner';
 import DesktopHero from '@/components/desktop/DesktopHero';
+import MacFullPackageNotice from '@/components/desktop/MacFullPackageNotice';
 import FeatureIcon from '@/components/desktop/FeatureIcon.astro';
 import SeoAlternateLinks from '@/components/SeoAlternateLinks.astro';
 import {
@@ -99,6 +100,7 @@ const entityStructuredData = buildEntityStructuredData({ locale, siteBase });
               openVersionHistory: t('desktopHero.download.openVersionHistory'),
             }}
           />
+          <MacFullPackageNotice client:idle locale={locale} />
           <aside class="hero-runtime-note" aria-label={pageCopy.runtimeNoteAriaLabel}>
             <span class="hero-runtime-note__label">{pageCopy.runtimeNoteLabel}</span>
             <span class="hero-runtime-note__copy">

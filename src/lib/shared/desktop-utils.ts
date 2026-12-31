@@ -497,7 +497,7 @@ function isValidChannelInfo(channel: unknown): channel is ChannelInfo {
   return hasValidLatest && Array.isArray(maybeChannel.versions) && maybeChannel.versions.every((version): version is string => typeof version === 'string')
 }
 
-function normalizeDesktopIndexPayload(payload: unknown): DesktopIndexResponse {
+export function normalizeDesktopIndexPayload(payload: unknown): DesktopIndexResponse {
   if (!payload || typeof payload !== 'object') {
     throw new Error('Invalid desktop index payload: expected object')
   }

@@ -1,0 +1,38 @@
+.root {
+  text-align: left;
+}
+
+.summary {
+  margin: 0;
+}
+
+.list {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.9rem;
+}
+
+.arch {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.format {
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--color-text-secondary);
+}
+
+.note {
+  margin: 0.6rem 0 0;
+  font-size: 0.85rem;
+}

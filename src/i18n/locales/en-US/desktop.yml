@@ -50,6 +50,10 @@ desktop:
       signed: Signed packages
       autoUpdate: Automatic update detection
       multiLanguage: Multi-language interface
+  fullPackage:
+    label: "macOS full package"
+    summary: "HagiCode Desktop {version} with the Server and Turbo Engine already included."
+    unsignedNote: "This package is not signed or notarized by Apple, so macOS blocks the first launch. Open System Settings > Privacy & Security and allow HagiCode Desktop to run."
   installation:
     title: Quick Installation
     step1:

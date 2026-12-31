@@ -50,6 +50,10 @@ desktop:
       signed: 서명된 패키지
       autoUpdate: 자동 업데이트 감지
       multiLanguage: 다국어 인터페이스
+  fullPackage:
+    label: "macOS 풀 패키지"
+    summary: "Server와 Turbo Engine이 포함된 HagiCode Desktop {version}"
+    unsignedNote: "이 패키지는 Apple 서명 및 공증을 받지 않아 macOS가 처음 실행을 차단합니다. «시스템 설정 > 개인정보 보호 및 보안»에서 HagiCode Desktop 실행을 허용하세요."
   installation:
     title: 빠른 설치
     step1:

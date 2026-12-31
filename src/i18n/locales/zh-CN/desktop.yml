@@ -50,6 +50,10 @@ desktop:
       signed: 已签名安装包
       autoUpdate: 自动检测更新
       multiLanguage: 多语言界面
+  fullPackage:
+    label: "macOS 完整包"
+    summary: "HagiCode Desktop {version}，已内置 Server 与 Turbo Engine。"
+    unsignedNote: "此安装包未经 Apple 签名或公证，macOS 会阻止首次启动。请前往“系统设置 > 隐私与安全性”，允许 HagiCode Desktop 运行。"
   installation:
     title: 快速安装
     step1:

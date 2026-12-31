@@ -50,6 +50,10 @@ desktop:
       signed: Paquetes firmados
       autoUpdate: Detección automática de actualizaciones
       multiLanguage: Interfaz multilingüe
+  fullPackage:
+    label: "Paquete completo para macOS"
+    summary: "HagiCode Desktop {version}, con el Server y el Turbo Engine ya incluidos."
+    unsignedNote: "Este paquete no está firmado ni notarizado por Apple, así que macOS bloquea el primer inicio. Abre Ajustes del Sistema > Privacidad y seguridad y permite que HagiCode Desktop se ejecute."
   installation:
     title: Instalación rápida
     step1:
