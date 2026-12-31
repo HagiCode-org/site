@@ -1,4 +1,4 @@
-import { GA_CATEGORY_ACTIONS, type GaEventParams } from '@hagicode/hagilight-core/analytics-events'
+import { sendGaEvent } from '@hagicode/hagilight-core/analytics-events'
 import { WEBSITE_TRACKING_EVENT_CATALOG, type WebsiteTrackingEventName, type WebsiteTrackingGaMapping } from './events'
 import type { TrackingEventContext } from './provider-51la'
 
@@ -30,19 +30,19 @@ export function createGoogleAnalyticsMirror(getTarget: () => GoogleAnalyticsWind
     mirror(eventName, context) {
       try {
         const mapping = GA_MAPPINGS.get(eventName)
-        const gtag = getTarget()?.gtag
-        if (!mapping || typeof gtag !== 'function') {
+        if (!mapping) {
           return
         }
 
-        const params: GaEventParams = {
-          event_category: mapping.category,
-          event_label: mapping.label,
-          link_location: normalizeLocation(context?.source),
-          ...(context?.url ? { link_url: context.url } : {}),
-          transport_type: 'beacon',
-        }
-        gtag('event', GA_CATEGORY_ACTIONS[mapping.category], params)
+        sendGaEvent(
+          {
+            category: mapping.category,
+            label: mapping.label,
+            location: normalizeLocation(context?.source),
+            ...(context?.url ? { url: context.url } : {}),
+          },
+          () => getTarget()?.gtag,
+        )
       } catch {
         // Analytics must never interfere with the click.
       }
