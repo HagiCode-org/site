@@ -43,8 +43,8 @@ Requires Node.js 24+ (`engines` in `package.json`). `pnpm run build` runs `sync:
 - `src/components/`: Astro and React components
 - `src/styles/`: shared styles; `common/variables.css` imports the `@hagicode/ui` tokens (`@hagicode/ui/theme.css`) and sets the site's overrides in `:root` and `.dark`, so theme scripts set the `dark` class on `<html>` together with `data-theme`
 - `src/config/`: site configuration
-- `src/data/`: bundled data; `product-videos.ts` lists the homepage overview video files on `video.hagicode.com` (exported by `repos/video-go`; `zh-CN` pages embed Bilibili instead)
-- `src/scripts/`: browser-side scripts (R2 random image and rotating frame, site entry routing)
+- `src/data/`: bundled data. `series.snapshot.json` is the brand film and the 《HagiCode 实战录》 episodes, generated from `repos/gallery/src/data/series.json` by `pnpm run sync:series` (`-- --check` reports drift; never edit it by hand, builds read only the snapshot). `series.ts` resolves a video and its gallery watch page per locale, `series-media.ts` holds what browser code may import without the data, and `series-selection.ts` picks the homepage episodes and groups them by theme
+- `src/scripts/`: browser-side scripts (homepage video playback in `site-video.ts`: one video at a time, click to play in place; R2 random image and rotating frame; site entry routing)
 - `src/lib/`: page models, locale routing, copy helpers, and `analytics/`; tests are colocated as `*.test.ts` (Vitest), with a few under `tests/`
 - `src/i18n/locales/`: translation sources per locale (`en-US` is the base; checked with `hagi18n` via `hagi18n.yaml`)
 - `src/i18n/generated-locales/`: Git-ignored output of `pnpm run prepare:i18n`, which `dev`, `build`, `test` and `typecheck` run first
@@ -84,6 +84,8 @@ Images from the img-gen library on R2 (`https://img-gen.hagicode.com`) follow `r
 - A new tracker event needs the required `ga: { category, label }` field in the catalog, otherwise the type check fails. Pass `url` to `trackEvent()` when the destination is in scope.
 - Test a new tracked control with `setupGaClickHarness()` from `src/lib/analytics/test-harness.ts` (jsdom): it installs the listener and the tracker over one stub `gtag`, so assert exactly one `gtag('event', …)` call per click.
 - `src/components/GoogleAnalytics.astro` stays a thin wrapper around `@hagicode/hagilight-core/GoogleAnalytics`; do not add an inline `gtag` snippet. Google Analytics, 51LA and PostHog load only after the visitor grants consent (popup and footer entry live in `src/components/SiteFooter.astro`); `pnpm run verify:ga` (part of `pnpm run build`) checks each template carries one inert descriptor and no loader.
+
+- Homepage videos report clicks with `data-ga-*` (`navigation`): `brandFilmPlay`, `brandFilmSound`, `brandFilmReplay` (`home_hero`), `episodePlay_<id>` (`home_capabilities`, `home_field_notes`), `episodeGallery_<id>` and `galleryAllEpisodes` (`home_field_notes`), `brandFilmRewatch` (`home_final_cta`). Muted autoplay is not counted.
 
 ## PostHog Events
 
