@@ -50,3 +50,13 @@ src/i18n/generated-locales/
 # Local deja session-rule export (auto-extracted from agent sessions; not committed)
 .deja/
 .vitest/
+
+# macOS
+._*
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+.fseventsd
+.TemporaryItems
+__MACOSX/
