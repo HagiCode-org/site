@@ -20,6 +20,7 @@
     "prepare:i18n": "pnpm run i18n:generate",
     "i18n:check": "pnpm run i18n:audit && pnpm run i18n:doctor && pnpm run prepare:i18n && node scripts/generate-i18n-resources.mjs --check",
     "sync:homepage-stats": "node ./scripts/fetch-homepage-stats.mjs",
+    "sync:series": "node ./scripts/sync-series.mjs",
     "import:r2-images": "node scripts/import-r2-images.mjs",
     "seo:audit": "node scripts/seo-audit.mjs",
     "verify:ga": "node scripts/verify-ga-build.mjs",

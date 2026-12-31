@@ -1,0 +1,2347 @@
+[
+  {
+    "id": "brand-film",
+    "zh": {
+      "title": "HagiCode 品牌片：一个人，带一队 Agent",
+      "description": "一个人指挥一队 Agent：并行开工，只回答需要你的问题。45 秒看完指挥视图、MonoSpecs、Skill Kit、OpenSpec 提案、Saga、Loop 和节律。",
+      "duration": 45,
+      "landscape": {
+        "av1": "https://video.hagicode.com/brand-film/brand-film.zh.31c77aaf.av1.mp4",
+        "h264": "https://video.hagicode.com/brand-film/brand-film.zh.8f062bc2.h264.mp4",
+        "poster": "https://video.hagicode.com/brand-film/brand-film.zh.7b25e94e.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/brand-film/portrait/brand-film.zh.0dba63a6.av1.mp4",
+        "h264": "https://video.hagicode.com/brand-film/portrait/brand-film.zh.9e52a268.h264.mp4",
+        "poster": "https://video.hagicode.com/brand-film/portrait/brand-film.zh.c559a44e.poster.avif"
+      }
+    },
+    "en": {
+      "title": "HagiCode: one person, a team of Agents",
+      "description": "Run a team of agents and answer only when one needs you. In 45 seconds: Command View, MonoSpecs, Skill Kit, OpenSpec proposals, Saga, Loop and Cadence.",
+      "duration": 45,
+      "landscape": {
+        "av1": "https://video.hagicode.com/brand-film/brand-film.en.b0163adc.av1.mp4",
+        "h264": "https://video.hagicode.com/brand-film/brand-film.en.e50d0a11.h264.mp4",
+        "poster": "https://video.hagicode.com/brand-film/brand-film.en.e5270d46.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/brand-film/portrait/brand-film.en.7c1d65cf.av1.mp4",
+        "h264": "https://video.hagicode.com/brand-film/portrait/brand-film.en.b53e6c1e.h264.mp4",
+        "poster": "https://video.hagicode.com/brand-film/portrait/brand-film.en.3e9ded01.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep05-a-session-decides",
+    "episode": 5,
+    "zh": {
+      "title": "要不要跑，让会话来判断",
+      "description": "有些定时任务该不该做，写不成固定条件。给触发器配一个决策会话，它读完任务清单和上次结果，决定今晚发起哪几个，或者一个都不发起，理由记在会话里。",
+      "duration": 202,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep05-a-session-decides/ep05-a-session-decides.zh.1ce4c1c8.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep05-a-session-decides/ep05-a-session-decides.zh.65cb86fe.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep05-a-session-decides/ep05-a-session-decides.zh.cdb16483.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep05-a-session-decides/portrait/ep05-a-session-decides.zh.8c6aacd2.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep05-a-session-decides/portrait/ep05-a-session-decides.zh.f5d904ce.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep05-a-session-decides/portrait/ep05-a-session-decides.zh.aa958cd1.poster.avif"
+      }
+    },
+    "en": {
+      "title": "A session decides",
+      "description": "Some timed work cannot be decided by a fixed rule. A decider session reads the task list and past results and picks which tasks to start tonight, or none, and leaves its reasons in the session.",
+      "duration": 181,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep05-a-session-decides/ep05-a-session-decides.en.5f664ed0.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep05-a-session-decides/ep05-a-session-decides.en.4b3a70bf.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep05-a-session-decides/ep05-a-session-decides.en.efd2e92b.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep05-a-session-decides/portrait/ep05-a-session-decides.en.af91a500.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep05-a-session-decides/portrait/ep05-a-session-decides.en.cb7f93c0.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep05-a-session-decides/portrait/ep05-a-session-decides.en.314f2c1b.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep06-spend-the-leftover",
+    "episode": 6,
+    "zh": {
+      "title": "额度快重置了，剩下的拿去翻译",
+      "description": "Claude 额度窗口末尾常常剩一截。快重置又剩得够时自动开工，四个文档站排队翻译，一次一种语言，译一篇记一笔，下一个窗口接着做。",
+      "duration": 206,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep06-spend-the-leftover/ep06-spend-the-leftover.zh.1dbf3b4c.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep06-spend-the-leftover/ep06-spend-the-leftover.zh.9be3d542.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep06-spend-the-leftover/ep06-spend-the-leftover.zh.e6c47e35.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep06-spend-the-leftover/portrait/ep06-spend-the-leftover.zh.e96b9132.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep06-spend-the-leftover/portrait/ep06-spend-the-leftover.zh.013268c7.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep06-spend-the-leftover/portrait/ep06-spend-the-leftover.zh.4783e860.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Spend the leftover quota on translation",
+      "description": "A Claude quota window often ends with something left over. When the reset is near and enough remains, translation starts by itself: four documentation sites wait in line, one language per run, each document booked so the next window carries on.",
+      "duration": 193,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep06-spend-the-leftover/ep06-spend-the-leftover.en.85a2b6fe.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep06-spend-the-leftover/ep06-spend-the-leftover.en.76ba8195.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep06-spend-the-leftover/ep06-spend-the-leftover.en.27ebf972.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep06-spend-the-leftover/portrait/ep06-spend-the-leftover.en.8b3d1223.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep06-spend-the-leftover/portrait/ep06-spend-the-leftover.en.2a6de714.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep06-spend-the-leftover/portrait/ep06-spend-the-leftover.en.adcdab9c.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep07-my-session-first",
+    "episode": 7,
+    "zh": {
+      "title": "长任务在后台跑，自己的会话别饿着",
+      "description": "后台挂着几个长任务，轮到自己提问时额度可能见底。给长任务设一条靠前的预警线，偏低时建议它们挂起，你自己的会话照常跑，额度恢复后系统再把它们叫起来。",
+      "duration": 186,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep07-my-session-first/ep07-my-session-first.zh.d6677c2c.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep07-my-session-first/ep07-my-session-first.zh.04042db0.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep07-my-session-first/ep07-my-session-first.zh.c54cbd62.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep07-my-session-first/portrait/ep07-my-session-first.zh.b6a5211e.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep07-my-session-first/portrait/ep07-my-session-first.zh.4fedf4e2.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep07-my-session-first/portrait/ep07-my-session-first.zh.e8170dea.poster.avif"
+      }
+    },
+    "en": {
+      "title": "My own session first",
+      "description": "Long background tasks can drain the quota before your own question. Give them an earlier warning line so they are advised to suspend first, keep working in your session, and let the system resume them after the reset.",
+      "duration": 177,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep07-my-session-first/ep07-my-session-first.en.c5663627.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep07-my-session-first/ep07-my-session-first.en.801e036a.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep07-my-session-first/ep07-my-session-first.en.b0fb1d51.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep07-my-session-first/portrait/ep07-my-session-first.en.5851c8fc.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep07-my-session-first/portrait/ep07-my-session-first.en.2cf558c4.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep07-my-session-first/portrait/ep07-my-session-first.en.cd50c65b.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep08-demo-follows-product",
+    "episode": 8,
+    "zh": {
+      "title": "产品改了按钮，在线演示跟上了",
+      "description": "产品里的视图切换按钮换了位置，在线演示的导览还在说旧说明。一个 Loop 核对这次改动，把十种语言的导览文字一起改到新位置上。",
+      "duration": 237,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep08-demo-follows-product/ep08-demo-follows-product.zh.2abd2f50.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep08-demo-follows-product/ep08-demo-follows-product.zh.ced8ff64.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep08-demo-follows-product/ep08-demo-follows-product.zh.54e6fc60.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep08-demo-follows-product/portrait/ep08-demo-follows-product.zh.97f2f930.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep08-demo-follows-product/portrait/ep08-demo-follows-product.zh.776ae46a.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep08-demo-follows-product/portrait/ep08-demo-follows-product.zh.56e6de3d.poster.avif"
+      }
+    },
+    "en": {
+      "title": "The button moved, the demo followed",
+      "description": "The view switcher moved in the product while the online demo tour still described the old place. A Loop checked the change and reworded the tour in ten languages.",
+      "duration": 211,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep08-demo-follows-product/ep08-demo-follows-product.en.1ba9dbc9.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep08-demo-follows-product/ep08-demo-follows-product.en.3d789d03.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep08-demo-follows-product/ep08-demo-follows-product.en.f5df6e41.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep08-demo-follows-product/portrait/ep08-demo-follows-product.en.74810742.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep08-demo-follows-product/portrait/ep08-demo-follows-product.en.1df4af7f.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep08-demo-follows-product/portrait/ep08-demo-follows-product.en.e2e651c9.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep09-try-without-install",
+    "episode": 9,
+    "zh": {
+      "title": "不装软件，功能先看一遍",
+      "description": "访客不装软件也能点着看功能。Loop 先列一份覆盖清单，从最常用的功能开始给网页演示补数据，中英文都在浏览器里看过才改状态。",
+      "duration": 225,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep09-try-without-install/ep09-try-without-install.zh.5a846778.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep09-try-without-install/ep09-try-without-install.zh.7cfae889.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep09-try-without-install/ep09-try-without-install.zh.773c74c5.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep09-try-without-install/portrait/ep09-try-without-install.zh.1f3e8ac9.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep09-try-without-install/portrait/ep09-try-without-install.zh.cf829867.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep09-try-without-install/portrait/ep09-try-without-install.zh.16a774ee.poster.avif"
+      }
+    },
+    "en": {
+      "title": "See it before you install",
+      "description": "Visitors can explore features without installing anything. A Loop wrote a coverage checklist, filled the web demo with data starting from the most used features, and changed a status only after checking both languages in a browser.",
+      "duration": 210,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep09-try-without-install/ep09-try-without-install.en.f88a95e6.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep09-try-without-install/ep09-try-without-install.en.3dac47e4.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep09-try-without-install/ep09-try-without-install.en.d363bf77.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep09-try-without-install/portrait/ep09-try-without-install.en.7e1ad63d.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep09-try-without-install/portrait/ep09-try-without-install.en.5fbd8c61.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep09-try-without-install/portrait/ep09-try-without-install.en.77a8291d.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep10-a-tour-per-page",
+    "episode": 10,
+    "zh": {
+      "title": "每个常用场景，配一条导览",
+      "description": "功能越多，第一次来的访客越不知道从哪里点起。先列出 69 个场景，让 Loop 逐个处理：能在演示里走通的写成导览，走不通的写明原因。做完的 46 条导览高亮下一步，中英文都从链接走到最后一步才算完成。",
+      "duration": 188,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep10-a-tour-per-page/ep10-a-tour-per-page.zh.b36185f9.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep10-a-tour-per-page/ep10-a-tour-per-page.zh.a871ca81.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep10-a-tour-per-page/ep10-a-tour-per-page.zh.ff58cce6.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep10-a-tour-per-page/portrait/ep10-a-tour-per-page.zh.eca9a55e.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep10-a-tour-per-page/portrait/ep10-a-tour-per-page.zh.7a9b3d4e.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep10-a-tour-per-page/portrait/ep10-a-tour-per-page.zh.1d2be733.poster.avif"
+      }
+    },
+    "en": {
+      "title": "A tour for every scenario",
+      "description": "New visitors do not know where to start when features pile up. A Loop worked through a list of 69 scenarios, wrote tours for the 46 that could be walked through in the demo, and noted why the rest did not apply. Each tour highlights the next step and counted as done only after a walkthrough in Chinese and English.",
+      "duration": 181,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep10-a-tour-per-page/ep10-a-tour-per-page.en.4ba9a4f1.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep10-a-tour-per-page/ep10-a-tour-per-page.en.d1687249.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep10-a-tour-per-page/ep10-a-tour-per-page.en.ce7394fb.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep10-a-tour-per-page/portrait/ep10-a-tour-per-page.en.66da5adf.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep10-a-tour-per-page/portrait/ep10-a-tour-per-page.en.82391968.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep10-a-tour-per-page/portrait/ep10-a-tour-per-page.en.204336fc.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep11-one-big-five-small",
+    "episode": 11,
+    "zh": {
+      "title": "一个大功能，拆成五个提案",
+      "description": "一个大功能塞进一个会话，很难看清做到哪。先按依赖拆成五个提案，全部规划、审过再逐个实现和验收，漏掉的接线补成第六个提案。",
+      "duration": 181,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep11-one-big-five-small/ep11-one-big-five-small.zh.dbcd490e.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep11-one-big-five-small/ep11-one-big-five-small.zh.ebd563d4.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep11-one-big-five-small/ep11-one-big-five-small.zh.82a9ebe8.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep11-one-big-five-small/portrait/ep11-one-big-five-small.zh.33f5cd30.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep11-one-big-five-small/portrait/ep11-one-big-five-small.zh.3d752104.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep11-one-big-five-small/portrait/ep11-one-big-five-small.zh.72c6ed45.poster.avif"
+      }
+    },
+    "en": {
+      "title": "One big feature, five proposals",
+      "description": "A big feature in a single session is hard to track. It was split into five proposals by dependency, all planned and reviewed first, then built and accepted one by one, with a sixth for the wiring that was missed.",
+      "duration": 181,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep11-one-big-five-small/ep11-one-big-five-small.en.26f33e87.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep11-one-big-five-small/ep11-one-big-five-small.en.7295e775.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep11-one-big-five-small/ep11-one-big-five-small.en.3bfe1451.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep11-one-big-five-small/portrait/ep11-one-big-five-small.en.06d82ca5.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep11-one-big-five-small/portrait/ep11-one-big-five-small.en.b6da78f5.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep11-one-big-five-small/portrait/ep11-one-big-five-small.en.f9715597.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep12-read-the-plan-here",
+    "episode": 12,
+    "zh": {
+      "title": "看提案，不用翻目录找文件",
+      "description": "审方案不用再在编辑器里翻目录。项目页的 OpenSpec 页签里可以读进行中和归档的提案、设计、任务清单和规格改动，流程图能放大看。",
+      "duration": 217,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep12-read-the-plan-here/ep12-read-the-plan-here.zh.e545e259.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep12-read-the-plan-here/ep12-read-the-plan-here.zh.36f6b00a.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep12-read-the-plan-here/ep12-read-the-plan-here.zh.0b06423e.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep12-read-the-plan-here/portrait/ep12-read-the-plan-here.zh.c0877b28.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep12-read-the-plan-here/portrait/ep12-read-the-plan-here.zh.c1429e0e.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep12-read-the-plan-here/portrait/ep12-read-the-plan-here.zh.3c476389.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Read the plan right here",
+      "description": "Review a plan without digging through folders. The OpenSpec tab on the project page shows active and archived proposals, their design, task list and spec changes, and diagrams can be enlarged.",
+      "duration": 202,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep12-read-the-plan-here/ep12-read-the-plan-here.en.6c1da535.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep12-read-the-plan-here/ep12-read-the-plan-here.en.ca0220e6.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep12-read-the-plan-here/ep12-read-the-plan-here.en.19939bcd.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep12-read-the-plan-here/portrait/ep12-read-the-plan-here.en.505994ae.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep12-read-the-plan-here/portrait/ep12-read-the-plan-here.en.605361ce.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep12-read-the-plan-here/portrait/ep12-read-the-plan-here.en.5ef7092f.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep13-review-by-talking",
+    "episode": 13,
+    "zh": {
+      "title": "方案哪里不对，直接说给它听",
+      "description": "方案哪里不对，直接说给它听。Agent 只改方案不动代码，回复里列出改了哪几个文件、改了什么，差异可以逐个打开看。",
+      "duration": 157,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep13-review-by-talking/ep13-review-by-talking.zh.13340620.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep13-review-by-talking/ep13-review-by-talking.zh.b1e6d8ef.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep13-review-by-talking/ep13-review-by-talking.zh.7db32845.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep13-review-by-talking/portrait/ep13-review-by-talking.zh.80a00c9b.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep13-review-by-talking/portrait/ep13-review-by-talking.zh.5a0e522a.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep13-review-by-talking/portrait/ep13-review-by-talking.zh.daabb39a.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Review a plan by talking",
+      "description": "Say what is wrong with a plan. The agent edits the plan and leaves the code alone, lists which files changed and how, and you can open each diff.",
+      "duration": 140,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep13-review-by-talking/ep13-review-by-talking.en.04e0fe9b.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep13-review-by-talking/ep13-review-by-talking.en.0fead942.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep13-review-by-talking/ep13-review-by-talking.en.463302a6.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep13-review-by-talking/portrait/ep13-review-by-talking.en.69ed2a12.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep13-review-by-talking/portrait/ep13-review-by-talking.en.7b424ee6.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep13-review-by-talking/portrait/ep13-review-by-talking.en.8c9645a6.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep14-removing-is-harder",
+    "episode": 14,
+    "zh": {
+      "title": "删一个功能，比加一个麻烦",
+      "description": "删一个功能，接口、文案、测试和文档都要跟着清。每次单开一个提案，先列出牵连的地方和可改的仓库，再逐个清掉，没做完的项写明原因。",
+      "duration": 199,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep14-removing-is-harder/ep14-removing-is-harder.zh.9f658aaa.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep14-removing-is-harder/ep14-removing-is-harder.zh.ba82bae7.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep14-removing-is-harder/ep14-removing-is-harder.zh.49b738dd.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep14-removing-is-harder/portrait/ep14-removing-is-harder.zh.9d3a6251.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep14-removing-is-harder/portrait/ep14-removing-is-harder.zh.c070a007.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep14-removing-is-harder/portrait/ep14-removing-is-harder.zh.5af3396a.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Removing a feature is harder than adding one",
+      "description": "Removing a feature means clearing its endpoints, strings, tests and docs too. Each removal gets a proposal that lists what is tied to it and which repositories may change, and anything left unchecked has a reason written down.",
+      "duration": 195,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep14-removing-is-harder/ep14-removing-is-harder.en.a6308f68.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep14-removing-is-harder/ep14-removing-is-harder.en.749b2cb3.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep14-removing-is-harder/ep14-removing-is-harder.en.977d8993.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep14-removing-is-harder/portrait/ep14-removing-is-harder.en.da7bcbe8.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep14-removing-is-harder/portrait/ep14-removing-is-harder.en.75fb85c0.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep14-removing-is-harder/portrait/ep14-removing-is-harder.en.fe86afc2.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep15-plug-in-new-cli",
+    "episode": 15,
+    "zh": {
+      "title": "新出的 Agent 命令行，接进来用",
+      "description": "新出的 Agent 命令行怎么接进来。先对着真实命令行逐项测试对话、图片、续接、提问、技能和插话，测过的功能才写进支持清单。",
+      "duration": 201,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep15-plug-in-new-cli/ep15-plug-in-new-cli.zh.ed0c8fdb.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep15-plug-in-new-cli/ep15-plug-in-new-cli.zh.f1cae1a4.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep15-plug-in-new-cli/ep15-plug-in-new-cli.zh.174b9c86.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep15-plug-in-new-cli/portrait/ep15-plug-in-new-cli.zh.293eb3e5.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep15-plug-in-new-cli/portrait/ep15-plug-in-new-cli.zh.a19ca9f5.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep15-plug-in-new-cli/portrait/ep15-plug-in-new-cli.zh.f1f7330e.poster.avif"
+      }
+    },
+    "en": {
+      "title": "A new agent CLI, plugged in",
+      "description": "How a new agent CLI gets plugged in. Chat, images, resume, questions, skills and steering are each probed against the real command line, and only what passed is declared as supported.",
+      "duration": 187,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep15-plug-in-new-cli/ep15-plug-in-new-cli.en.46f9baeb.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep15-plug-in-new-cli/ep15-plug-in-new-cli.en.04dc6860.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep15-plug-in-new-cli/ep15-plug-in-new-cli.en.4f124569.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep15-plug-in-new-cli/portrait/ep15-plug-in-new-cli.en.dc82780a.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep15-plug-in-new-cli/portrait/ep15-plug-in-new-cli.en.83f9bd13.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep15-plug-in-new-cli/portrait/ep15-plug-in-new-cli.en.d6df2d1f.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep16-upstream-went-major",
+    "episode": 16,
+    "zh": {
+      "title": "依赖的工具大版本变了",
+      "description": "依赖的 OpenSpec 命令行升了大版本。先核对新版本实际输出什么，再开提案适配后端和页面，新提案按新版本走，旧提案照样打开。",
+      "duration": 254,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep16-upstream-went-major/ep16-upstream-went-major.zh.211f911a.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep16-upstream-went-major/ep16-upstream-went-major.zh.ec1921c5.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep16-upstream-went-major/ep16-upstream-went-major.zh.45d3f265.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep16-upstream-went-major/portrait/ep16-upstream-went-major.zh.dd9daeb0.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep16-upstream-went-major/portrait/ep16-upstream-went-major.zh.faa017d0.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep16-upstream-went-major/portrait/ep16-upstream-went-major.zh.0d48326e.poster.avif"
+      }
+    },
+    "en": {
+      "title": "A tool we use went major",
+      "description": "The OpenSpec command line we rely on went to a new major version. We checked what it really outputs, adapted backend and web through a proposal, and old proposals still open while new ones follow the new version.",
+      "duration": 245,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep16-upstream-went-major/ep16-upstream-went-major.en.94bcdc93.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep16-upstream-went-major/ep16-upstream-went-major.en.9d0a54db.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep16-upstream-went-major/ep16-upstream-went-major.en.35f7a560.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep16-upstream-went-major/portrait/ep16-upstream-went-major.en.0483a241.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep16-upstream-went-major/portrait/ep16-upstream-went-major.en.36548be3.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep16-upstream-went-major/portrait/ep16-upstream-went-major.en.f28a38b1.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep17-scanner-from-zero",
+    "episode": 17,
+    "zh": {
+      "title": "模组安不安全，先扫一遍",
+      "description": "游戏模组是别人写的代码，启用前看不出它会做什么。做一个离线扫描器，列出模组调用了什么、在代码哪里。过程中单元测试全过，拿本机模组一试却认不出来。",
+      "duration": 183,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep17-scanner-from-zero/ep17-scanner-from-zero.zh.0d28b7c7.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep17-scanner-from-zero/ep17-scanner-from-zero.zh.56263562.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep17-scanner-from-zero/ep17-scanner-from-zero.zh.604be5cc.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep17-scanner-from-zero/portrait/ep17-scanner-from-zero.zh.6cca98f6.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep17-scanner-from-zero/portrait/ep17-scanner-from-zero.zh.96e58838.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep17-scanner-from-zero/portrait/ep17-scanner-from-zero.zh.7b968d62.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Is that mod safe? Scan it first",
+      "description": "A game mod is someone else's code, and you cannot see what it does before enabling it. This offline scanner lists what a mod calls and where. Along the way, every unit test passed while real installed mods were not recognized.",
+      "duration": 171,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep17-scanner-from-zero/ep17-scanner-from-zero.en.725f6f73.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep17-scanner-from-zero/ep17-scanner-from-zero.en.c518f863.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep17-scanner-from-zero/ep17-scanner-from-zero.en.2b4fb36f.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep17-scanner-from-zero/portrait/ep17-scanner-from-zero.en.cb95f74b.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep17-scanner-from-zero/portrait/ep17-scanner-from-zero.en.9a0862b5.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep17-scanner-from-zero/portrait/ep17-scanner-from-zero.en.101e4263.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep18-steer-with-a-picture",
+    "episode": 18,
+    "zh": {
+      "title": "任务跑着，想补张图",
+      "description": "任务跑着时想补一张截图，插话按钮却是灰的。查明是输入框、后端和执行器库只传文字，实测九个执行器后三层一起改，现在插话可以带图片。",
+      "duration": 115,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep18-steer-with-a-picture/ep18-steer-with-a-picture.zh.4bb04c30.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep18-steer-with-a-picture/ep18-steer-with-a-picture.zh.6bf30ec1.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep18-steer-with-a-picture/ep18-steer-with-a-picture.zh.c541536c.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep18-steer-with-a-picture/portrait/ep18-steer-with-a-picture.zh.62a17291.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep18-steer-with-a-picture/portrait/ep18-steer-with-a-picture.zh.3ef29a3d.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep18-steer-with-a-picture/portrait/ep18-steer-with-a-picture.zh.9fdee490.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Add a picture while it works",
+      "description": "You want to add a screenshot while the task runs, and the steer button is greyed out. The input, backend and executor library only carried text. After testing nine executors, all three layers changed, and a steer can now carry images.",
+      "duration": 105,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep18-steer-with-a-picture/ep18-steer-with-a-picture.en.d29c9b86.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep18-steer-with-a-picture/ep18-steer-with-a-picture.en.7ff0f825.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep18-steer-with-a-picture/ep18-steer-with-a-picture.en.ecb49038.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep18-steer-with-a-picture/portrait/ep18-steer-with-a-picture.en.b104fe4f.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep18-steer-with-a-picture/portrait/ep18-steer-with-a-picture.en.7ddc7549.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep18-steer-with-a-picture/portrait/ep18-steer-with-a-picture.en.914f3c96.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep19-dev-read-prod",
+    "episode": 19,
+    "zh": {
+      "title": "测试环境里，看到了正式数据",
+      "description": "另起一个后端做验收，读到的却是正在用的数据。原因是子进程继承了服务端的实例配置。现在启动子进程时去掉这些配置，要查路径用只读命令。",
+      "duration": 136,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep19-dev-read-prod/ep19-dev-read-prod.zh.a8a5c877.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep19-dev-read-prod/ep19-dev-read-prod.zh.0f1c8b91.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep19-dev-read-prod/ep19-dev-read-prod.zh.18123a0c.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep19-dev-read-prod/portrait/ep19-dev-read-prod.zh.7557be25.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep19-dev-read-prod/portrait/ep19-dev-read-prod.zh.01fea7b2.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep19-dev-read-prod/portrait/ep19-dev-read-prod.zh.7a8bc104.poster.avif"
+      }
+    },
+    "en": {
+      "title": "The test run that saw live data",
+      "description": "A second backend started for testing read the live data, because child processes inherited the server's instance settings. Those settings are now removed when a child starts, and a read-only command shows the paths.",
+      "duration": 123,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep19-dev-read-prod/ep19-dev-read-prod.en.3bc0c622.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep19-dev-read-prod/ep19-dev-read-prod.en.a55f2647.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep19-dev-read-prod/ep19-dev-read-prod.en.2ed9630d.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep19-dev-read-prod/portrait/ep19-dev-read-prod.en.820fc2b0.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep19-dev-read-prod/portrait/ep19-dev-read-prod.en.9f1a1f99.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep19-dev-read-prod/portrait/ep19-dev-read-prod.en.45eb058b.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep20-bulk-start-freeze",
+    "episode": 20,
+    "zh": {
+      "title": "批量发起任务，后端卡住了",
+      "description": "三秒里发起约十八个提交任务，后端卡住了。对着日志和调用链排查，发现一把数据库写锁和会话组件互相等待，改成等别人时不拿着写锁。整批并发的复现还没有实测。",
+      "duration": 166,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep20-bulk-start-freeze/ep20-bulk-start-freeze.zh.9fb48e77.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep20-bulk-start-freeze/ep20-bulk-start-freeze.zh.e8015b3e.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep20-bulk-start-freeze/ep20-bulk-start-freeze.zh.ffd27cec.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep20-bulk-start-freeze/portrait/ep20-bulk-start-freeze.zh.74880c0b.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep20-bulk-start-freeze/portrait/ep20-bulk-start-freeze.zh.3c9750d5.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep20-bulk-start-freeze/portrait/ep20-bulk-start-freeze.zh.b59f18cf.poster.avif"
+      }
+    },
+    "en": {
+      "title": "A batch start froze the backend",
+      "description": "About eighteen commit tasks started within three seconds and the backend froze. Logs and the call chain led to a database write lock and a session component waiting on each other. The fix releases the lock before waiting. A full batch has not been rerun to confirm it.",
+      "duration": 161,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep20-bulk-start-freeze/ep20-bulk-start-freeze.en.e07ac52b.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep20-bulk-start-freeze/ep20-bulk-start-freeze.en.11a2459f.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep20-bulk-start-freeze/ep20-bulk-start-freeze.en.74cc4b18.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep20-bulk-start-freeze/portrait/ep20-bulk-start-freeze.en.64bb396d.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep20-bulk-start-freeze/portrait/ep20-bulk-start-freeze.en.d7f69ca8.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep20-bulk-start-freeze/portrait/ep20-bulk-start-freeze.en.6caecf02.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep21-ci-under-three-minutes",
+    "episode": 21,
+    "zh": {
+      "title": "流水线卡住，结果也没了",
+      "description": "流水线测试步骤卡住十六分多钟，超时且没有结果。会话读运行记录、在干净副本里复现对照、改配置，再上真实流水线，总耗时两分五十一秒。",
+      "duration": 151,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep21-ci-under-three-minutes/ep21-ci-under-three-minutes.zh.f5b46006.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep21-ci-under-three-minutes/ep21-ci-under-three-minutes.zh.eb42ff44.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep21-ci-under-three-minutes/ep21-ci-under-three-minutes.zh.14905def.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep21-ci-under-three-minutes/portrait/ep21-ci-under-three-minutes.zh.b2362ff8.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep21-ci-under-three-minutes/portrait/ep21-ci-under-three-minutes.zh.3c65eee8.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep21-ci-under-three-minutes/portrait/ep21-ci-under-three-minutes.zh.03d4694f.poster.avif"
+      }
+    },
+    "en": {
+      "title": "A stuck pipeline, no results",
+      "description": "A pipeline test step hung for over sixteen minutes and produced no results. A session read the runs, reproduced it in a clean copy, changed the configuration and ran the real pipeline, which finished in 2 minutes 51 seconds.",
+      "duration": 140,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep21-ci-under-three-minutes/ep21-ci-under-three-minutes.en.594d6342.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep21-ci-under-three-minutes/ep21-ci-under-three-minutes.en.5812ad0b.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep21-ci-under-three-minutes/ep21-ci-under-three-minutes.en.5c85b0e3.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep21-ci-under-three-minutes/portrait/ep21-ci-under-three-minutes.en.5750ed9e.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep21-ci-under-three-minutes/portrait/ep21-ci-under-three-minutes.en.b1512b03.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep21-ci-under-three-minutes/portrait/ep21-ci-under-three-minutes.en.8587877f.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep22-blame-the-wrong-app",
+    "episode": 22,
+    "zh": {
+      "title": "CPU 跑满，怪输入法？",
+      "description": "32 个核几乎跑满，以为是常驻的语音输入法。让会话按进程类别归组、隔一段时间采样算核数，发现大头在别处，问清来源后再决定停哪个。",
+      "duration": 124,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep22-blame-the-wrong-app/ep22-blame-the-wrong-app.zh.76e3f66e.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep22-blame-the-wrong-app/ep22-blame-the-wrong-app.zh.f8cdd7ca.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep22-blame-the-wrong-app/ep22-blame-the-wrong-app.zh.e33b686c.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep22-blame-the-wrong-app/portrait/ep22-blame-the-wrong-app.zh.e6d73ec3.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep22-blame-the-wrong-app/portrait/ep22-blame-the-wrong-app.zh.4063d878.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep22-blame-the-wrong-app/portrait/ep22-blame-the-wrong-app.zh.7bc2af8c.poster.avif"
+      }
+    },
+    "en": {
+      "title": "CPU maxed. Blame the input method?",
+      "description": "All 32 cores were nearly full and the voice input app looked guilty. A session grouped processes by kind and counted cores from two samples, found most of the load elsewhere, and only then was anything stopped.",
+      "duration": 121,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep22-blame-the-wrong-app/ep22-blame-the-wrong-app.en.fb051693.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep22-blame-the-wrong-app/ep22-blame-the-wrong-app.en.d76891b6.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep22-blame-the-wrong-app/ep22-blame-the-wrong-app.en.1c4a3b48.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep22-blame-the-wrong-app/portrait/ep22-blame-the-wrong-app.en.2594ec4e.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep22-blame-the-wrong-app/portrait/ep22-blame-the-wrong-app.en.50092eaa.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep22-blame-the-wrong-app/portrait/ep22-blame-the-wrong-app.en.8b0967f4.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep23-last-sentence-leaks",
+    "episode": 23,
+    "zh": {
+      "title": "语音输入里，混进了上一句话",
+      "description": "语音输入里混进了上一句话。排查发现超时丢掉的那次识别，结果迟到后被当成当前这句，最后按引擎会话号丢弃迟到结果。提交当天，这条规则还没在真实引擎上拦到过旧结果。",
+      "duration": 176,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep23-last-sentence-leaks/ep23-last-sentence-leaks.zh.71ec5614.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep23-last-sentence-leaks/ep23-last-sentence-leaks.zh.3a01fddd.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep23-last-sentence-leaks/ep23-last-sentence-leaks.zh.59d50e14.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep23-last-sentence-leaks/portrait/ep23-last-sentence-leaks.zh.24eb7a44.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep23-last-sentence-leaks/portrait/ep23-last-sentence-leaks.zh.d2af1329.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep23-last-sentence-leaks/portrait/ep23-last-sentence-leaks.zh.1203f6ab.poster.avif"
+      }
+    },
+    "en": {
+      "title": "The sentence that came back",
+      "description": "The previous sentence showed up in voice input. A recognition that had timed out returned late and was taken as the current one, so late results are now dropped by the engine session number. When it was committed, the rule had not yet caught one on a real engine.",
+      "duration": 159,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep23-last-sentence-leaks/ep23-last-sentence-leaks.en.2e1b02a4.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep23-last-sentence-leaks/ep23-last-sentence-leaks.en.8db71e5c.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep23-last-sentence-leaks/ep23-last-sentence-leaks.en.66d5b382.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep23-last-sentence-leaks/portrait/ep23-last-sentence-leaks.en.d3c1704e.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep23-last-sentence-leaks/portrait/ep23-last-sentence-leaks.en.ebb53d46.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep23-last-sentence-leaks/portrait/ep23-last-sentence-leaks.en.be7a4b94.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep24-logs-read-daily",
+    "episode": 24,
+    "zh": {
+      "title": "让它每天早上，读一遍日志",
+      "description": "让 Agent 每天早上读一遍自己软件的日志和使用计数，整理成汇报。它只读、只报告，要修哪条由人点头，一条一天报五十四次的界面警告当天就改掉了。",
+      "duration": 165,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep24-logs-read-daily/ep24-logs-read-daily.zh.67f10672.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep24-logs-read-daily/ep24-logs-read-daily.zh.668cc8a6.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep24-logs-read-daily/ep24-logs-read-daily.zh.71ea2ddd.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep24-logs-read-daily/portrait/ep24-logs-read-daily.zh.c2198035.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep24-logs-read-daily/portrait/ep24-logs-read-daily.zh.0ae2a2be.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep24-logs-read-daily/portrait/ep24-logs-read-daily.zh.71fd6645.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Let it read its own logs",
+      "description": "An agent reads its own software's logs and usage counts every morning and writes a report. It only reads and reports; a person approves each fix. A UI warning logged 54 times a day was fixed the same day.",
+      "duration": 151,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep24-logs-read-daily/ep24-logs-read-daily.en.852990e0.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep24-logs-read-daily/ep24-logs-read-daily.en.52515d82.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep24-logs-read-daily/ep24-logs-read-daily.en.294c7ad1.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep24-logs-read-daily/portrait/ep24-logs-read-daily.en.1de086ae.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep24-logs-read-daily/portrait/ep24-logs-read-daily.en.b968a46e.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep24-logs-read-daily/portrait/ep24-logs-read-daily.en.d32cdf0f.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep25-disk-full-of-builds",
+    "episode": 25,
+    "zh": {
+      "title": "磁盘快满了，从编译产物清起",
+      "description": "磁盘快满了，三个 Rust 项目的编译目录占 59G。先量清楚大头是增量缓存，列出删什么留什么，分两次清到 3.9G，两次之间改了配置，让中间产物共享一个目录。",
+      "duration": 176,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep25-disk-full-of-builds/ep25-disk-full-of-builds.zh.cd170acb.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep25-disk-full-of-builds/ep25-disk-full-of-builds.zh.0120fba8.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep25-disk-full-of-builds/ep25-disk-full-of-builds.zh.59c342da.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep25-disk-full-of-builds/portrait/ep25-disk-full-of-builds.zh.1d61c903.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep25-disk-full-of-builds/portrait/ep25-disk-full-of-builds.zh.85732176.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep25-disk-full-of-builds/portrait/ep25-disk-full-of-builds.zh.679d32ac.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Disk nearly full: clear the builds",
+      "description": "The disk was nearly full and three Rust projects held 59G of build output. Measuring showed incremental caches were a large part. After listing what to delete and keep, two passes brought it to 3.9G, and intermediate output now goes to a shared directory.",
+      "duration": 165,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep25-disk-full-of-builds/ep25-disk-full-of-builds.en.550f6891.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep25-disk-full-of-builds/ep25-disk-full-of-builds.en.f43d361b.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep25-disk-full-of-builds/ep25-disk-full-of-builds.en.520ff4d4.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep25-disk-full-of-builds/portrait/ep25-disk-full-of-builds.en.48a0b7b1.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep25-disk-full-of-builds/portrait/ep25-disk-full-of-builds.en.1a1afaa6.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep25-disk-full-of-builds/portrait/ep25-disk-full-of-builds.en.39d1fad9.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep26-docs-across-repos",
+    "episode": 26,
+    "zh": {
+      "title": "几十个仓库的说明文档，一次对齐",
+      "description": "几十个仓库的 README.md 和 AGENTS.md 常常跟不上代码。节律每天凌晨叫起一个主控会话，分批派工作会话核对，只改这两份说明，早上看汇总。",
+      "duration": 209,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep26-docs-across-repos/ep26-docs-across-repos.zh.edcfe1fd.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep26-docs-across-repos/ep26-docs-across-repos.zh.8af6f30d.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep26-docs-across-repos/ep26-docs-across-repos.zh.5642aed5.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep26-docs-across-repos/portrait/ep26-docs-across-repos.zh.fa53ba29.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep26-docs-across-repos/portrait/ep26-docs-across-repos.zh.391fbc0a.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep26-docs-across-repos/portrait/ep26-docs-across-repos.zh.fddf0365.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Docs for dozens of repositories",
+      "description": "README.md and AGENTS.md drift behind the code across dozens of repositories. Cadence wakes a controller before dawn, which sends workers in batches to check and edit only those two files, and leaves a summary for the morning.",
+      "duration": 204,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep26-docs-across-repos/ep26-docs-across-repos.en.bbd74769.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep26-docs-across-repos/ep26-docs-across-repos.en.06056012.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep26-docs-across-repos/ep26-docs-across-repos.en.2572f873.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep26-docs-across-repos/portrait/ep26-docs-across-repos.en.b4e49c75.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep26-docs-across-repos/portrait/ep26-docs-across-repos.en.6735f962.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep26-docs-across-repos/portrait/ep26-docs-across-repos.en.cce5a440.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep27-translate-only-changes",
+    "episode": 27,
+    "zh": {
+      "title": "上游改了，只翻改过的部分",
+      "description": "上游文档改了，八百篇中文文档不必全部重翻。比对原文找出这次要处理的十一篇，主控分给六个工作会话，能增量改的只动改过的行，校验通过才记账。",
+      "duration": 166,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep27-translate-only-changes/ep27-translate-only-changes.zh.c7d9e2d0.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep27-translate-only-changes/ep27-translate-only-changes.zh.b620a216.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep27-translate-only-changes/ep27-translate-only-changes.zh.ce5a88a9.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep27-translate-only-changes/portrait/ep27-translate-only-changes.zh.b13eb555.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep27-translate-only-changes/portrait/ep27-translate-only-changes.zh.d320f4de.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep27-translate-only-changes/portrait/ep27-translate-only-changes.zh.f0e81f4a.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Translate only what changed",
+      "description": "When upstream docs change, 800 translated documents do not need redoing. Comparing sources found eleven to handle, a controller gave them to six workers, edits touched only changed lines where possible, and a document was booked only after it passed the checks.",
+      "duration": 160,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep27-translate-only-changes/ep27-translate-only-changes.en.cdbecd42.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep27-translate-only-changes/ep27-translate-only-changes.en.c20d1252.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep27-translate-only-changes/ep27-translate-only-changes.en.b29d51ed.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep27-translate-only-changes/portrait/ep27-translate-only-changes.en.aafb14e0.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep27-translate-only-changes/portrait/ep27-translate-only-changes.en.1e3dabf8.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep27-translate-only-changes/portrait/ep27-translate-only-changes.en.869b629b.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep28-one-test-machine",
+    "episode": 28,
+    "zh": {
+      "title": "两个会话，一台测试机",
+      "description": "两个会话要用同一台测试机，一起动手结果会混在一起。把机器登记成资源，用之前排队，命令结束自动交还，并记下用途、范围和结论。",
+      "duration": 175,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep28-one-test-machine/ep28-one-test-machine.zh.f645f514.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep28-one-test-machine/ep28-one-test-machine.zh.7f528085.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep28-one-test-machine/ep28-one-test-machine.zh.5f3bd141.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep28-one-test-machine/portrait/ep28-one-test-machine.zh.405d12bb.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep28-one-test-machine/portrait/ep28-one-test-machine.zh.7f37cefe.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep28-one-test-machine/portrait/ep28-one-test-machine.zh.5307c99e.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Two sessions, one test machine",
+      "description": "Two sessions needed the same test machine, and running together would mix up their results. Register it as a resource, queue before using it, have it released when the command ends, and record what each use was for and how it went.",
+      "duration": 169,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep28-one-test-machine/ep28-one-test-machine.en.4faf8898.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep28-one-test-machine/ep28-one-test-machine.en.4a8123b1.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep28-one-test-machine/ep28-one-test-machine.en.1a89c54d.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep28-one-test-machine/portrait/ep28-one-test-machine.en.d4a9d46c.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep28-one-test-machine/portrait/ep28-one-test-machine.en.35365c58.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep28-one-test-machine/portrait/ep28-one-test-machine.en.68302535.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep29-wake-me-when-free",
+    "episode": 29,
+    "zh": {
+      "title": "排队时先下班，轮到了再叫我",
+      "description": "要用的资源被别的会话占着，排队的会话原来只能开着这一轮干等。现在登记一个回调，结束本轮，轮到时由系统唤醒，接着往下干。",
+      "duration": 190,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep29-wake-me-when-free/ep29-wake-me-when-free.zh.f8ea0fd8.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep29-wake-me-when-free/ep29-wake-me-when-free.zh.f265aacc.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep29-wake-me-when-free/ep29-wake-me-when-free.zh.a8a659aa.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep29-wake-me-when-free/portrait/ep29-wake-me-when-free.zh.aace992b.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep29-wake-me-when-free/portrait/ep29-wake-me-when-free.zh.b48b4a58.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep29-wake-me-when-free/portrait/ep29-wake-me-when-free.zh.1d64d325.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Off duty while queued, woken on your turn",
+      "description": "Another session holds what you need, and a queued session used to keep its turn open while it waited. Now it registers a callback, ends the turn, and the system wakes it when its turn comes.",
+      "duration": 173,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep29-wake-me-when-free/ep29-wake-me-when-free.en.1564c4c3.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep29-wake-me-when-free/ep29-wake-me-when-free.en.d6c54610.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep29-wake-me-when-free/ep29-wake-me-when-free.en.b3934ba0.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep29-wake-me-when-free/portrait/ep29-wake-me-when-free.en.7dc8e7f7.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep29-wake-me-when-free/portrait/ep29-wake-me-when-free.en.e081ceab.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep29-wake-me-when-free/portrait/ep29-wake-me-when-free.en.9364fa78.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep30-commit-many-repos",
+    "episode": 30,
+    "zh": {
+      "title": "几个仓库，一次提交",
+      "description": "一个功能改了三个仓库，逐个看差异、写提交说明很烦。在 Git 面板勾上有改动的仓库，发起超级提交，每个仓库得到一个提交任务，自己分组、写说明、提交，选了推送就推上去。",
+      "duration": 179,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep30-commit-many-repos/ep30-commit-many-repos.zh.f9edc5cb.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep30-commit-many-repos/ep30-commit-many-repos.zh.c9a36d6b.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep30-commit-many-repos/ep30-commit-many-repos.zh.22fbfbf9.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep30-commit-many-repos/portrait/ep30-commit-many-repos.zh.64d1a07b.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep30-commit-many-repos/portrait/ep30-commit-many-repos.zh.ecbed028.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep30-commit-many-repos/portrait/ep30-commit-many-repos.zh.69139822.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Several repos, one commit run",
+      "description": "One feature changed three repositories, and writing each commit message by hand gets old. Select the changed repositories in the Git panel and start Super Commit. Each repository gets its own commit task, which groups the changes, writes the messages, commits and, if you chose to, pushes.",
+      "duration": 171,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep30-commit-many-repos/ep30-commit-many-repos.en.16156556.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep30-commit-many-repos/ep30-commit-many-repos.en.0200bb40.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep30-commit-many-repos/ep30-commit-many-repos.en.f63f29bf.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep30-commit-many-repos/portrait/ep30-commit-many-repos.en.9f7bbc34.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep30-commit-many-repos/portrait/ep30-commit-many-repos.en.a10edc83.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep30-commit-many-repos/portrait/ep30-commit-many-repos.en.05c6cf1c.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep31-pick-up-where-left",
+    "episode": 31,
+    "zh": {
+      "title": "对话太长了，换个会话接着做",
+      "description": "一个会话聊到很长，事情还没做完。在原会话里点接续，服务端总结原会话，摘要和保存下来的仓库范围填进新会话，看过再发出去，新会话从下一步接着做。",
+      "duration": 158,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep31-pick-up-where-left/ep31-pick-up-where-left.zh.b45fb6ff.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep31-pick-up-where-left/ep31-pick-up-where-left.zh.46599b51.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep31-pick-up-where-left/ep31-pick-up-where-left.zh.5b4d9247.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep31-pick-up-where-left/portrait/ep31-pick-up-where-left.zh.721cddc0.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep31-pick-up-where-left/portrait/ep31-pick-up-where-left.zh.d3c6c8c0.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep31-pick-up-where-left/portrait/ep31-pick-up-where-left.zh.88155456.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Chat too long? Carry on in a new one",
+      "description": "A session has grown long and the work is not finished. Press continue, the server summarizes it, and the summary and the saved repository scope are filled into a new session. Read it, send it, and the new session takes the next step.",
+      "duration": 159,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep31-pick-up-where-left/ep31-pick-up-where-left.en.aab6aab1.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep31-pick-up-where-left/ep31-pick-up-where-left.en.504e573c.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep31-pick-up-where-left/ep31-pick-up-where-left.en.5c64eec6.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep31-pick-up-where-left/portrait/ep31-pick-up-where-left.en.7a8f94c7.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep31-pick-up-where-left/portrait/ep31-pick-up-where-left.en.2ce709d8.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep31-pick-up-where-left/portrait/ep31-pick-up-where-left.en.f043e2a2.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep32-cli-for-agents",
+    "episode": 32,
+    "zh": {
+      "title": "给后台系统补一套命令行",
+      "description": "后台接口改过之后，命令行和 Agent 技能还停在上一版。主控会话先对差距，派两个工作会话并行改，回来自己跑检查，问过要不要补做，再派第三个工作会话补上写命令。",
+      "duration": 183,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep32-cli-for-agents/ep32-cli-for-agents.zh.26943948.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep32-cli-for-agents/ep32-cli-for-agents.zh.aad428df.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep32-cli-for-agents/ep32-cli-for-agents.zh.183f1025.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep32-cli-for-agents/portrait/ep32-cli-for-agents.zh.8a80db09.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep32-cli-for-agents/portrait/ep32-cli-for-agents.zh.15f4f6c4.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep32-cli-for-agents/portrait/ep32-cli-for-agents.zh.e9e8490b.poster.avif"
+      }
+    },
+    "en": {
+      "title": "A command line for your back office",
+      "description": "The back end had moved on, while its command line and agent skills were still on the old version. A lead session listed the gaps, sent two workers in parallel, ran the checks itself, asked whether to fill what was left, and sent a third worker to add the write commands.",
+      "duration": 182,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep32-cli-for-agents/ep32-cli-for-agents.en.fc88c9ff.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep32-cli-for-agents/ep32-cli-for-agents.en.a31adc0b.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep32-cli-for-agents/ep32-cli-for-agents.en.9630125f.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep32-cli-for-agents/portrait/ep32-cli-for-agents.en.9effb668.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep32-cli-for-agents/portrait/ep32-cli-for-agents.en.a4352126.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep32-cli-for-agents/portrait/ep32-cli-for-agents.en.3008b934.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep33-one-dead-link",
+    "episode": 33,
+    "zh": {
+      "title": "一个邀请链接过期了",
+      "description": "给各站点加社区入口时，查出原来的邀请链接已经过期。先跨仓库搜旧链接，逐个仓库提交，公共页脚发新版本。上线后抓页面发现还有漏的，重搜一遍补上，第二天的巡查又带出两个停在旧版本的站点。",
+      "duration": 174,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep33-one-dead-link/ep33-one-dead-link.zh.5036aa59.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep33-one-dead-link/ep33-one-dead-link.zh.67fa83f2.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep33-one-dead-link/ep33-one-dead-link.zh.47c61c9d.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep33-one-dead-link/portrait/ep33-one-dead-link.zh.f92c9f8f.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep33-one-dead-link/portrait/ep33-one-dead-link.zh.b442d851.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep33-one-dead-link/portrait/ep33-one-dead-link.zh.cf692e40.poster.avif"
+      }
+    },
+    "en": {
+      "title": "An invite link expired",
+      "description": "While adding a community entry to the sites, the existing invite link turned out to be dead. The agent searched every repository, committed one by one and released the shared footer. A check of the live pages found leftovers, and the next daily patrol caught two sites still on the old version.",
+      "duration": 172,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep33-one-dead-link/ep33-one-dead-link.en.05e4b973.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep33-one-dead-link/ep33-one-dead-link.en.8020536b.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep33-one-dead-link/ep33-one-dead-link.en.d82ac2c9.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep33-one-dead-link/portrait/ep33-one-dead-link.en.c7bee536.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep33-one-dead-link/portrait/ep33-one-dead-link.en.d814c726.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep33-one-dead-link/portrait/ep33-one-dead-link.en.4a3d05c1.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep34-components-to-package",
+    "episode": 34,
+    "zh": {
+      "title": "应用里的组件，抽出来给别处用",
+      "description": "网页端里只负责展示的组件，先列成清单，再由一个 Loop 分批搬进共用组件库并发布，应用改用组件包。目前接进应用的只是前面一部分批次，片中也讲了还剩哪些没做完。",
+      "duration": 197,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep34-components-to-package/ep34-components-to-package.zh.4e684c14.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep34-components-to-package/ep34-components-to-package.zh.232359b3.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep34-components-to-package/ep34-components-to-package.zh.c859dbf3.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep34-components-to-package/portrait/ep34-components-to-package.zh.214a89a1.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep34-components-to-package/portrait/ep34-components-to-package.zh.88979e19.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep34-components-to-package/portrait/ep34-components-to-package.zh.92323e31.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Components out of the app",
+      "description": "Presentational components in the web app were listed first, then a Loop moved them batch by batch into a shared package, published it, and switched the app over. Only the earlier batches are wired into the app so far, and the video shows what is still open.",
+      "duration": 182,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep34-components-to-package/ep34-components-to-package.en.997e7d92.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep34-components-to-package/ep34-components-to-package.en.0e6d53a3.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep34-components-to-package/ep34-components-to-package.en.456259d8.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep34-components-to-package/portrait/ep34-components-to-package.en.bbfa736b.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep34-components-to-package/portrait/ep34-components-to-package.en.2a5bc03d.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep34-components-to-package/portrait/ep34-components-to-package.en.b1ebbb2a.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep35-same-look-everywhere",
+    "episode": 35,
+    "zh": {
+      "title": "一批站点，换成同一套外观",
+      "description": "十二个公开站点接上同一套设计令牌，各站保留自己的主色。四个 Loop 按站点类型分组同时做，每组先做一个样板站，核对对比度和不同宽度下的页面，再推到组里其余站点。",
+      "duration": 183,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep35-same-look-everywhere/ep35-same-look-everywhere.zh.5d56982d.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep35-same-look-everywhere/ep35-same-look-everywhere.zh.59ecbeac.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep35-same-look-everywhere/ep35-same-look-everywhere.zh.9ac45392.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep35-same-look-everywhere/portrait/ep35-same-look-everywhere.zh.c0397c56.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep35-same-look-everywhere/portrait/ep35-same-look-everywhere.zh.dc7206fe.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep35-same-look-everywhere/portrait/ep35-same-look-everywhere.zh.633940fe.poster.avif"
+      }
+    },
+    "en": {
+      "title": "One look for a batch of sites",
+      "description": "Twelve public sites moved to one set of design tokens, each keeping its own accent color. Four Loops worked at the same time, grouped by kind of site: a sample site first, checked for contrast and layout, then the rest of the group.",
+      "duration": 176,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep35-same-look-everywhere/ep35-same-look-everywhere.en.148a43b9.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep35-same-look-everywhere/ep35-same-look-everywhere.en.5ef8d4b3.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep35-same-look-everywhere/ep35-same-look-everywhere.en.e4f244f6.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep35-same-look-everywhere/portrait/ep35-same-look-everywhere.en.f1f56f29.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep35-same-look-everywhere/portrait/ep35-same-look-everywhere.en.b2e56275.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep35-same-look-everywhere/portrait/ep35-same-look-everywhere.en.790f419c.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep36-ask-before-tracking",
+    "episode": 36,
+    "zh": {
+      "title": "访客没同意，就不加载统计",
+      "description": "同意弹窗和拦截在站点公共组件里做一次，再把绕开它的站点逐个改掉。任务清单全打了勾，有几项其实没跑过；做这一期时只打开不点按钮地查了一遍公开站点，又查出两处漏网。",
+      "duration": 172,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep36-ask-before-tracking/ep36-ask-before-tracking.zh.1be077af.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep36-ask-before-tracking/ep36-ask-before-tracking.zh.8d151208.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep36-ask-before-tracking/ep36-ask-before-tracking.zh.d44ad91e.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep36-ask-before-tracking/portrait/ep36-ask-before-tracking.zh.274df7a6.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep36-ask-before-tracking/portrait/ep36-ask-before-tracking.zh.1df8ad73.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep36-ask-before-tracking/portrait/ep36-ask-before-tracking.zh.2df24bc7.poster.avif"
+      }
+    },
+    "en": {
+      "title": "No consent, no statistics",
+      "description": "Build the consent popup and gate once in the shared site component, then fix the sites that go around it. Every task was ticked, though some had never been run. A click-nothing visit to the public sites, made for this video, found two gaps.",
+      "duration": 128,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep36-ask-before-tracking/ep36-ask-before-tracking.en.e5828660.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep36-ask-before-tracking/ep36-ask-before-tracking.en.d1a19c7f.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep36-ask-before-tracking/ep36-ask-before-tracking.en.6d5ce32e.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep36-ask-before-tracking/portrait/ep36-ask-before-tracking.en.ea4c5b8b.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep36-ask-before-tracking/portrait/ep36-ask-before-tracking.en.7590b48e.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep36-ask-before-tracking/portrait/ep36-ask-before-tracking.en.2c82b95d.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep37-where-to-put-video",
+    "episode": 37,
+    "zh": {
+      "title": "首页视频放哪里，先查清楚再动手",
+      "description": "想在首页放自己的介绍视频，不知道能不能边下边播。先让会话做可行性调查，再转两种编码、接上播放器，链接逐个请求，删多余文件前先查引用。",
+      "duration": 179,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep37-where-to-put-video/ep37-where-to-put-video.zh.b6614aad.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep37-where-to-put-video/ep37-where-to-put-video.zh.54c9a7a9.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep37-where-to-put-video/ep37-where-to-put-video.zh.769a2d7d.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep37-where-to-put-video/portrait/ep37-where-to-put-video.zh.f84e9474.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep37-where-to-put-video/portrait/ep37-where-to-put-video.zh.8eefc275.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep37-where-to-put-video/portrait/ep37-where-to-put-video.zh.c7768410.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Where to put the homepage video",
+      "description": "We wanted our own intro video on the homepage and did not know whether it could play while downloading. A session checked first, then made two encodings and added the player, requested every link, and looked for references before deleting the leftovers.",
+      "duration": 167,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep37-where-to-put-video/ep37-where-to-put-video.en.e7744bcd.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep37-where-to-put-video/ep37-where-to-put-video.en.4968b457.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep37-where-to-put-video/ep37-where-to-put-video.en.f08ac3a8.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep37-where-to-put-video/portrait/ep37-where-to-put-video.en.e66fb068.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep37-where-to-put-video/portrait/ep37-where-to-put-video.en.bd6dcda9.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep37-where-to-put-video/portrait/ep37-where-to-put-video.en.2a0ecef2.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep38-old-shop-site",
+    "episode": 38,
+    "zh": {
+      "title": "老网站换框架，一页不能丢",
+      "description": "一个小店网站从 Gatsby 迁到 Astro，两百多篇文章和整份菜单要原样保留。动手前先记下老站的网址、数量和截图，把清单写进提案，做完逐项核对，发布前再用脚本核一遍。之后又加了四种语言和暗色主题。",
+      "duration": 163,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep38-old-shop-site/ep38-old-shop-site.zh.04886161.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep38-old-shop-site/ep38-old-shop-site.zh.59ca5490.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep38-old-shop-site/ep38-old-shop-site.zh.12fa4854.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep38-old-shop-site/portrait/ep38-old-shop-site.zh.4c27d6e6.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep38-old-shop-site/portrait/ep38-old-shop-site.zh.a195f6fd.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep38-old-shop-site/portrait/ep38-old-shop-site.zh.f07b9156.poster.avif"
+      }
+    },
+    "en": {
+      "title": "New framework, not one page lost",
+      "description": "A small shop's site moves from Gatsby to Astro with over two hundred articles and a full menu to keep. Record the old addresses, counts and screenshots first, put the list in the proposal, check each item, and run the check again on every release. Four languages and a dark theme came after.",
+      "duration": 161,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep38-old-shop-site/ep38-old-shop-site.en.c3e6b57a.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep38-old-shop-site/ep38-old-shop-site.en.3c607534.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep38-old-shop-site/ep38-old-shop-site.en.94b1a8ed.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep38-old-shop-site/portrait/ep38-old-shop-site.en.1c32a563.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep38-old-shop-site/portrait/ep38-old-shop-site.en.17fb5b77.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep38-old-shop-site/portrait/ep38-old-shop-site.en.4cb554c7.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep39-commit-then-live",
+    "episode": 39,
+    "zh": {
+      "title": "提交推上去，家里的服务器就更新了",
+      "description": "家里一台机器上跑着一批小站点。把部署方式写成技能，让会话按它建应用、配域名、挂数据目录，要写部署服务时停下来等确认。之后推送代码就部署，只改笔记和数据不重启，每天早上再收一份只读巡检日报。",
+      "duration": 209,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep39-commit-then-live/ep39-commit-then-live.zh.4d31b491.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep39-commit-then-live/ep39-commit-then-live.zh.ce2a6c72.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep39-commit-then-live/ep39-commit-then-live.zh.1eddbbfc.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep39-commit-then-live/portrait/ep39-commit-then-live.zh.847d53db.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep39-commit-then-live/portrait/ep39-commit-then-live.zh.62e35ad1.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep39-commit-then-live/portrait/ep39-commit-then-live.zh.c123d8a3.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Push a commit, the home server updates",
+      "description": "A machine at home runs a batch of small sites. The deploy steps are written as a skill: a session follows it to create the app, bind a LAN domain and mount the data, and waits for approval before writing to the deploy service. After that a push deploys, and a read-only report arrives every morning.",
+      "duration": 186,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep39-commit-then-live/ep39-commit-then-live.en.2c11ce1c.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep39-commit-then-live/ep39-commit-then-live.en.a4a6384c.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep39-commit-then-live/ep39-commit-then-live.en.faee5ad0.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep39-commit-then-live/portrait/ep39-commit-then-live.en.f0fc2733.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep39-commit-then-live/portrait/ep39-commit-then-live.en.81764499.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep39-commit-then-live/portrait/ep39-commit-then-live.en.d4f33f7d.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep40-app-updates-itself",
+    "episode": 40,
+    "zh": {
+      "title": "手机上的测试版，不用数据线装了",
+      "description": "手机应用每出一个测试包都要传到手机上。先问清安卓和苹果各能做到什么，再给安卓做内网下载页和应用内检查更新，装之前核对大小、校验值和签名，旧包按时间和版本数清理。真机装测试包被拒绝，更新流程在模拟器里验证；苹果端没有做。",
+      "duration": 212,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep40-app-updates-itself/ep40-app-updates-itself.zh.2ef96425.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep40-app-updates-itself/ep40-app-updates-itself.zh.5a3ec5d8.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep40-app-updates-itself/ep40-app-updates-itself.zh.3a827605.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep40-app-updates-itself/portrait/ep40-app-updates-itself.zh.d4bac80d.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep40-app-updates-itself/portrait/ep40-app-updates-itself.zh.d00f053b.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep40-app-updates-itself/portrait/ep40-app-updates-itself.zh.cdf3fbef.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Test builds on your phone, no cable",
+      "description": "Every test build of a mobile app had to be carried to the phone. We asked what Android and Apple each allow, then built a LAN download page and an update check inside the Android app, which verifies size, checksum and signature before installing, plus a rule for old packages. The physical devices refused the test build, so the update was checked on emulators. Nothing was built for Apple.",
+      "duration": 203,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep40-app-updates-itself/ep40-app-updates-itself.en.73089de1.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep40-app-updates-itself/ep40-app-updates-itself.en.08f13e66.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep40-app-updates-itself/ep40-app-updates-itself.en.c64af732.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep40-app-updates-itself/portrait/ep40-app-updates-itself.en.0824c0d7.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep40-app-updates-itself/portrait/ep40-app-updates-itself.en.db0347b6.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep40-app-updates-itself/portrait/ep40-app-updates-itself.en.e73d3d1c.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep41-release-without-checklist",
+    "episode": 41,
+    "zh": {
+      "title": "发一次版，要改的地方太多",
+      "description": "第一个正式版要发，版本号、发布通道、镜像标签和各端的版本判断分在好几个仓库。先用一个提案列成二十项逐项核对，两天后发版，发布说明由每天的定时任务按提交记录起草。最后对一遍成品，发现 latest 标签没有跟着动。",
+      "duration": 201,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep41-release-without-checklist/ep41-release-without-checklist.zh.10605eda.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep41-release-without-checklist/ep41-release-without-checklist.zh.0d5a202a.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep41-release-without-checklist/ep41-release-without-checklist.zh.6868f5c9.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep41-release-without-checklist/portrait/ep41-release-without-checklist.zh.e13851c8.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep41-release-without-checklist/portrait/ep41-release-without-checklist.zh.adae4dd2.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep41-release-without-checklist/portrait/ep41-release-without-checklist.zh.5a4e97d8.poster.avif"
+      }
+    },
+    "en": {
+      "title": "One release, too many places",
+      "description": "The first stable release touches version numbers, channels, image tags and version checks across several repositories. One proposal listed twenty tasks, the release went out two days later, and a daily task drafted the notes from the commits. A last look at what shipped found that the latest tag had not moved.",
+      "duration": 213,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep41-release-without-checklist/ep41-release-without-checklist.en.71701e2b.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep41-release-without-checklist/ep41-release-without-checklist.en.1a8a6b33.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep41-release-without-checklist/ep41-release-without-checklist.en.1c3a50ad.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep41-release-without-checklist/portrait/ep41-release-without-checklist.en.d853d141.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep41-release-without-checklist/portrait/ep41-release-without-checklist.en.a9c69828.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep41-release-without-checklist/portrait/ep41-release-without-checklist.en.d312374f.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep42-too-many-skills",
+    "episode": 42,
+    "zh": {
+      "title": "技能装了一堆，这次按任务带",
+      "description": "技能套件绑在 Agent 上，绑什么带什么，和任务无关。现在开会话时按仓库文件和第一句话另外挑套件，对话里写明挑了哪几套、为什么，实际调用过的技能记进会话统计。片里也讲了实测时一套都没挑出来，以及后来改过的几处规则。",
+      "duration": 233,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep42-too-many-skills/ep42-too-many-skills.zh.a7e05488.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep42-too-many-skills/ep42-too-many-skills.zh.e05fea28.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep42-too-many-skills/ep42-too-many-skills.zh.60f60b74.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep42-too-many-skills/portrait/ep42-too-many-skills.zh.a7cbb285.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep42-too-many-skills/portrait/ep42-too-many-skills.zh.6c70d419.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep42-too-many-skills/portrait/ep42-too-many-skills.zh.1e88aa4c.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Too many skills? Load them by task",
+      "description": "Skill Kits bound to an agent came with every session, whatever the job. Now a session picks extra kits from the repository files and your first message, the chat says which and why, and the skills actually called are kept in session statistics. Also: the first live test picked nothing, and the rules changed since.",
+      "duration": 216,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep42-too-many-skills/ep42-too-many-skills.en.6b8e4032.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep42-too-many-skills/ep42-too-many-skills.en.71641775.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep42-too-many-skills/ep42-too-many-skills.en.6ada8887.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep42-too-many-skills/portrait/ep42-too-many-skills.en.41dc5370.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep42-too-many-skills/portrait/ep42-too-many-skills.en.d48e515e.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep42-too-many-skills/portrait/ep42-too-many-skills.en.7afc5230.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep43-a-kit-per-role",
+    "episode": 43,
+    "zh": {
+      "title": "写前端和写后端，带不同的技能",
+      "description": "一个项目里做页面和做接口，注意事项各不相同。自己建两个技能套件，用目录规则把团队技能归进去，再装给两个 Agent。开跑时各带各的，核心套件两边都有。片里也讲了哪一项实测还没做。",
+      "duration": 172,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep43-a-kit-per-role/ep43-a-kit-per-role.zh.e963f39c.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep43-a-kit-per-role/ep43-a-kit-per-role.zh.bc0c1170.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep43-a-kit-per-role/ep43-a-kit-per-role.zh.892fa7fe.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep43-a-kit-per-role/portrait/ep43-a-kit-per-role.zh.945f904c.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep43-a-kit-per-role/portrait/ep43-a-kit-per-role.zh.d9f2bda8.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep43-a-kit-per-role/portrait/ep43-a-kit-per-role.zh.a93c09cb.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Front end, back end, different skills",
+      "description": "Pages and endpoints in one project come with different rules. Build two Skill Kits of your own, sort the team's skills into them with folder rules, and give each to its own agent. A run carries its own kits, plus the core kit on both sides. Also: which live check has not been done yet.",
+      "duration": 157,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep43-a-kit-per-role/ep43-a-kit-per-role.en.1e4367e3.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep43-a-kit-per-role/ep43-a-kit-per-role.en.74a1ca30.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep43-a-kit-per-role/ep43-a-kit-per-role.en.1d924da3.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep43-a-kit-per-role/portrait/ep43-a-kit-per-role.en.ab4653ce.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep43-a-kit-per-role/portrait/ep43-a-kit-per-role.en.e0c2d715.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep43-a-kit-per-role/portrait/ep43-a-kit-per-role.en.9dec939b.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep44-correct-it-once",
+    "episode": 44,
+    "zh": {
+      "title": "纠正过的事，下次别再犯",
+      "description": "同一条规矩在一个又一个新会话里重说。用一个回顾任务读最近的会话，把反复纠正的内容写成技能，可以手动开，也可以挂到节律上定期跑。之后的会话带着它启动。片里也讲清楚：写入前没有人工确认，技能没有开关，照不照做还没有回放评测。",
+      "duration": 215,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep44-correct-it-once/ep44-correct-it-once.zh.dead113e.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep44-correct-it-once/ep44-correct-it-once.zh.ec6653e0.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep44-correct-it-once/ep44-correct-it-once.zh.a34ac997.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep44-correct-it-once/portrait/ep44-correct-it-once.zh.b7d7f0c7.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep44-correct-it-once/portrait/ep44-correct-it-once.zh.7b6af8c6.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep44-correct-it-once/portrait/ep44-correct-it-once.zh.416c38ab.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Correct it once",
+      "description": "The same rule gets repeated in one new session after another. A review task reads recent sessions and writes repeated corrections down as skills, started by hand or on a Cadence trigger, and later sessions start with them. Also covered: there is no approval step, no off switch, and no replay evaluation of whether the rule is followed.",
+      "duration": 198,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep44-correct-it-once/ep44-correct-it-once.en.9eeb6823.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep44-correct-it-once/ep44-correct-it-once.en.cf4777b6.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep44-correct-it-once/ep44-correct-it-once.en.7be82b5c.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep44-correct-it-once/portrait/ep44-correct-it-once.en.8fd8784a.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep44-correct-it-once/portrait/ep44-correct-it-once.en.239ed1e8.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep44-correct-it-once/portrait/ep44-correct-it-once.en.2e8b29c4.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep45-archived-not-built",
+    "episode": 45,
+    "zh": {
+      "title": "归了档，不等于做完",
+      "description": "归档的任务勾满了，代码里却找不到它写的东西。这一期讲一条巡检登记的待办怎么收口：登记时写两条验收标准，核对两次，第二次补齐测试的退出码后才关闭。顺带看了看看板、里程碑、到期日、动态和认领。",
+      "duration": 110,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep45-archived-not-built/ep45-archived-not-built.zh.8571f4fc.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep45-archived-not-built/ep45-archived-not-built.zh.ac900172.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep45-archived-not-built/ep45-archived-not-built.zh.a9333a39.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep45-archived-not-built/portrait/ep45-archived-not-built.zh.7f059b89.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep45-archived-not-built/portrait/ep45-archived-not-built.zh.93f19004.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep45-archived-not-built/portrait/ep45-archived-not-built.zh.8fba7146.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Archived is not done",
+      "description": "The archived task was fully ticked, yet the code had none of what it described. This episode follows one routine-check bug from filing to closing: write two acceptance checks when filing, check twice, and close only once the test exit codes are on record. It also tours the board, milestones, due dates, the feed and claiming.",
+      "duration": 118,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep45-archived-not-built/ep45-archived-not-built.en.40ffc9fa.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep45-archived-not-built/ep45-archived-not-built.en.18c03189.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep45-archived-not-built/ep45-archived-not-built.en.6284d0b1.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep45-archived-not-built/portrait/ep45-archived-not-built.en.90e93f3f.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep45-archived-not-built/portrait/ep45-archived-not-built.en.63dd859d.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep45-archived-not-built/portrait/ep45-archived-not-built.en.d1c01575.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep46-screenshots-every-night",
+    "episode": 46,
+    "zh": {
+      "title": "每晚截一遍图，早上看哪里坏了",
+      "description": "节律任务每天凌晨把界面逐页截图并量一遍，问题写进当晚会话的报告。这一期是对话页在小窗口里被一张提醒卡片挤矮的那次：查下来一半是检查用的假数据，一半是界面自己的问题，上午在同一个会话里改掉，第二晚的报告写着已解决。也讲了巡检靠规则查不到、要看图才发现的小毛病。",
+      "duration": 164,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep46-screenshots-every-night/ep46-screenshots-every-night.zh.d9738dbf.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep46-screenshots-every-night/ep46-screenshots-every-night.zh.4116728d.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep46-screenshots-every-night/ep46-screenshots-every-night.zh.d42add30.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep46-screenshots-every-night/portrait/ep46-screenshots-every-night.zh.795739ef.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep46-screenshots-every-night/portrait/ep46-screenshots-every-night.zh.d25d71e3.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep46-screenshots-every-night/portrait/ep46-screenshots-every-night.zh.b0beaa6b.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Screenshot every page, every night",
+      "description": "A Cadence task screenshots and measures every page before dawn and writes what is wrong into that night's session. This time a notice card squeezed the conversation in a small window: half of it was the check's own test data, half the app. It was fixed in the same session that morning, and the next night's report marked it resolved. Also: the flaws rules miss and only the pictures show.",
+      "duration": 155,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep46-screenshots-every-night/ep46-screenshots-every-night.en.4321ae69.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep46-screenshots-every-night/ep46-screenshots-every-night.en.ccc28d30.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep46-screenshots-every-night/ep46-screenshots-every-night.en.acf62e5b.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep46-screenshots-every-night/portrait/ep46-screenshots-every-night.en.a2acb322.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep46-screenshots-every-night/portrait/ep46-screenshots-every-night.en.d904565e.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep46-screenshots-every-night/portrait/ep46-screenshots-every-night.en.5cd779e5.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep47-traffic-spike-ban",
+    "episode": 47,
+    "zh": {
+      "title": "流量突然涨了，让它自己拦",
+      "description": "站点每天的总流量有上限，少数来源大量下载，发现时已经用掉了。这一期讲一套自己拦的做法：总量分两级开访问验证，单个来源一天超过 150 MB 封 14 天并记下理由，节律任务每天清晨交一份报表。片里也讲了中间那次失灵：流量又超了，查下来监控进程早就停了。",
+      "duration": 162,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep47-traffic-spike-ban/ep47-traffic-spike-ban.zh.3e5ae207.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep47-traffic-spike-ban/ep47-traffic-spike-ban.zh.63dcaedc.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep47-traffic-spike-ban/ep47-traffic-spike-ban.zh.230c52a8.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep47-traffic-spike-ban/portrait/ep47-traffic-spike-ban.zh.3896279f.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep47-traffic-spike-ban/portrait/ep47-traffic-spike-ban.zh.5c8e448a.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep47-traffic-spike-ban/portrait/ep47-traffic-spike-ban.zh.7d28c610.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Traffic spikes, and it blocks them itself",
+      "description": "Sites have a daily traffic cap, a few sources download a lot, and you notice after it is spent. A monitor that acts on it: two levels of visitor checks for the total, a 14-day ban with a recorded reason for any source over 150 MB in a day, and a report opened by Cadence every morning. Also: the time it went over again because the monitor had stopped.",
+      "duration": 156,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep47-traffic-spike-ban/ep47-traffic-spike-ban.en.3b853522.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep47-traffic-spike-ban/ep47-traffic-spike-ban.en.6ca7b21f.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep47-traffic-spike-ban/ep47-traffic-spike-ban.en.d06eea57.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep47-traffic-spike-ban/portrait/ep47-traffic-spike-ban.en.716f0afd.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep47-traffic-spike-ban/portrait/ep47-traffic-spike-ban.en.bb3c63c3.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep47-traffic-spike-ban/portrait/ep47-traffic-spike-ban.en.8d0e03f3.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep48-hands-on-keyboard",
+    "episode": 48,
+    "zh": {
+      "title": "切会话、开项目，手不离键盘",
+      "description": "同时做几件事时，回一句话也要用鼠标找页面。这一期讲网页端的键盘快捷键和命令面板：按问号看本页能用的键，Ctrl K 输项目名找会话，g 加字母换视图，小键盘勾下一步建议，c 开新会话。也照实讲了现在还没做到的一处，以及和浏览器撞键后改掉的组合。最后带一下桌面端的键盘命令台。",
+      "duration": 186,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep48-hands-on-keyboard/ep48-hands-on-keyboard.zh.fa4880a9.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep48-hands-on-keyboard/ep48-hands-on-keyboard.zh.f5a67c10.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep48-hands-on-keyboard/ep48-hands-on-keyboard.zh.fb7e1963.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep48-hands-on-keyboard/portrait/ep48-hands-on-keyboard.zh.ef8a0ef6.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep48-hands-on-keyboard/portrait/ep48-hands-on-keyboard.zh.2b45cf34.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep48-hands-on-keyboard/portrait/ep48-hands-on-keyboard.zh.2cf7faf9.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Hands on the keyboard",
+      "description": "With several things on the go, even a one-line answer means hunting for the page with the mouse. The web app's keyboard shortcuts and command palette: ? shows the keys for this screen, Ctrl K finds a session by project name, g plus a letter switches views, the number pad ticks a suggested next step and c starts a session. Also what does not work yet, the chord that moved off the browser's tab keys, and the desktop app's keyboard console.",
+      "duration": 177,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep48-hands-on-keyboard/ep48-hands-on-keyboard.en.aa7e6f17.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep48-hands-on-keyboard/ep48-hands-on-keyboard.en.d26fa10a.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep48-hands-on-keyboard/ep48-hands-on-keyboard.en.815b246f.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep48-hands-on-keyboard/portrait/ep48-hands-on-keyboard.en.0c8f04ed.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep48-hands-on-keyboard/portrait/ep48-hands-on-keyboard.en.689ce8a5.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep48-hands-on-keyboard/portrait/ep48-hands-on-keyboard.en.c90a7361.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep49-ten-projects-one-screen",
+    "episode": 49,
+    "zh": {
+      "title": "十来个项目，一屏盯着",
+      "description": "十来个项目同时开着工，做完的结果没人收，停下来提问的要一个个点进去才发现。这一期换成项目状态矩阵：一个项目一行，会话按状态分列，行首亮铃铛的在等你回话。点进去答一个，在指挥视图的磁贴上再答一个，回到矩阵两个铃铛都清了。也讲了归档列开关、项目行的新建按钮和磁贴设置。",
+      "duration": 154,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep49-ten-projects-one-screen/ep49-ten-projects-one-screen.zh.31bb3d7a.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep49-ten-projects-one-screen/ep49-ten-projects-one-screen.zh.cee3daab.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep49-ten-projects-one-screen/ep49-ten-projects-one-screen.zh.546feb36.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep49-ten-projects-one-screen/portrait/ep49-ten-projects-one-screen.zh.abcc5168.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep49-ten-projects-one-screen/portrait/ep49-ten-projects-one-screen.zh.48caa1ab.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep49-ten-projects-one-screen/portrait/ep49-ten-projects-one-screen.zh.e3757f7c.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Ten projects, one screen",
+      "description": "With ten or so projects at work, finished results sit uncollected and you only find a waiting question by clicking into each one. This episode switches to the Project by Status Matrix: one row per project, sessions in columns by status, and a bell on the rows waiting for you. One question is answered in its drawer, another on a Command View tile, and both bells are gone. Also: hiding the Archived column, project row buttons and tile settings.",
+      "duration": 142,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep49-ten-projects-one-screen/ep49-ten-projects-one-screen.en.e688bbe9.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep49-ten-projects-one-screen/ep49-ten-projects-one-screen.en.e73fe731.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep49-ten-projects-one-screen/ep49-ten-projects-one-screen.en.4a3ccb3d.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep49-ten-projects-one-screen/portrait/ep49-ten-projects-one-screen.en.991c8c90.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep49-ten-projects-one-screen/portrait/ep49-ten-projects-one-screen.en.822c1226.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep49-ten-projects-one-screen/portrait/ep49-ten-projects-one-screen.en.7cc98d5c.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep50-where-quota-went",
+    "episode": 50,
+    "zh": {
+      "title": "这周的额度花在哪了",
+      "description": "这周还没过完，额度就快见底。这一期先看额度窗口下面那行速率，它拿现在的速度和你平时这个时段比。然后打开用量报表，按天、按钟点找出用得多的时段。报表不按任务分，要拿钟点去对节律的触发记录，找到下午那个翻译任务，把它挪到深夜。挪时间只能错开高峰，总量不会变少，想少用得换模型或少跑。",
+      "duration": 160,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep50-where-quota-went/ep50-where-quota-went.zh.861fee9f.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep50-where-quota-went/ep50-where-quota-went.zh.fff25f55.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep50-where-quota-went/ep50-where-quota-went.zh.2fd13236.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep50-where-quota-went/portrait/ep50-where-quota-went.zh.765a3a7e.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep50-where-quota-went/portrait/ep50-where-quota-went.zh.fa2c07da.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep50-where-quota-went/portrait/ep50-where-quota-went.zh.4e7fefd4.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Where did this week's quota go",
+      "description": "The week is not over and the quota is nearly gone. Start with the rate line under each quota window, which compares your speed now with your own usual for that part of the day. Then the usage report finds the heavy days and hours. It does not split by task, so match the hour to the Cadence firing log, find the translation run in the afternoon and move it into the night. Moving only shifts the load: to use less, change the model or run it less.",
+      "duration": 146,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep50-where-quota-went/ep50-where-quota-went.en.e95bfd4e.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep50-where-quota-went/ep50-where-quota-went.en.4bde8662.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep50-where-quota-went/ep50-where-quota-went.en.cc439543.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep50-where-quota-went/portrait/ep50-where-quota-went.en.e1decaa3.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep50-where-quota-went/portrait/ep50-where-quota-went.en.1b13634a.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep50-where-quota-went/portrait/ep50-where-quota-went.en.ac326c4b.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep52-write-scope-first",
+    "episode": 52,
+    "zh": {
+      "title": "只让它改这几个仓库",
+      "description": "一个项目分成好几个仓库，让它改一处，担心别处也被顺手改掉。这一期在新建会话时把仓库分成可编辑和参考，别的项目也能带进来。这份名单是写给 Agent 看的约定，文件本身不上锁。Agent Loop 这边多一道服务端检查：子会话要写的仓库超出 Loop 的可写范围，就会被拒收。",
+      "duration": 176,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep52-write-scope-first/ep52-write-scope-first.zh.cc5eac56.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep52-write-scope-first/ep52-write-scope-first.zh.8d940386.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep52-write-scope-first/ep52-write-scope-first.zh.b7e7a195.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep52-write-scope-first/portrait/ep52-write-scope-first.zh.f45da7fe.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep52-write-scope-first/portrait/ep52-write-scope-first.zh.642cd457.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep52-write-scope-first/portrait/ep52-write-scope-first.zh.e3128a4e.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Only these repositories",
+      "description": "One project holds several repositories, and a change meant for one can spill into the others. This episode marks each repository as editable or reference when the session is created, and brings other projects along. The list is an instruction to the agent: nothing locks the files. Agent Loop adds a server check: a child session that asks to write outside the Loop's writable repositories is refused.",
+      "duration": 162,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep52-write-scope-first/ep52-write-scope-first.en.ed17e4a5.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep52-write-scope-first/ep52-write-scope-first.en.6814e07a.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep52-write-scope-first/ep52-write-scope-first.en.0ac597c8.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep52-write-scope-first/portrait/ep52-write-scope-first.en.d952689f.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep52-write-scope-first/portrait/ep52-write-scope-first.en.4b7afcb0.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep52-write-scope-first/portrait/ep52-write-scope-first.en.83d50501.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep53-each-repo-its-own-git",
+    "episode": 53,
+    "zh": {
+      "title": "每个仓库的提交规矩不一样",
+      "description": "一个项目里有好几个仓库：有的提交到主分支就能推，有的要先拉再推，分叉的不能往上游推，只读的连改都不该改。这一期让每个仓库在自己的项目清单里写明工作流，会话按选中的仓库逐个读取，各按各的规矩提交。这是写给 Agent 的规矩，git 命令本身不会被拦下。也讲了在仓库抽屉里新建项目清单、查看同步状态。",
+      "duration": 160,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep53-each-repo-its-own-git/ep53-each-repo-its-own-git.zh.c0fae8d4.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep53-each-repo-its-own-git/ep53-each-repo-its-own-git.zh.4cd47fc4.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep53-each-repo-its-own-git/ep53-each-repo-its-own-git.zh.51124fb0.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep53-each-repo-its-own-git/portrait/ep53-each-repo-its-own-git.zh.c7d6369b.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep53-each-repo-its-own-git/portrait/ep53-each-repo-its-own-git.zh.2b61b1bd.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep53-each-repo-its-own-git/portrait/ep53-each-repo-its-own-git.zh.54abf0d2.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Every repo commits its own way",
+      "description": "One project holds several repositories. Some push straight from main, some have to pull first, a fork must not push upstream, and a read-only clone should not be edited at all. In this episode each repository states its workflow in its own manifest, and a session reads the ones it picked and commits each accordingly. The rule is an instruction to the agent. It does not block Git commands. Also: creating a manifest in the repository drawer and reading the sync status.",
+      "duration": 147,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep53-each-repo-its-own-git/ep53-each-repo-its-own-git.en.941b20c0.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep53-each-repo-its-own-git/ep53-each-repo-its-own-git.en.37e2ca69.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep53-each-repo-its-own-git/ep53-each-repo-its-own-git.en.5829e80f.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep53-each-repo-its-own-git/portrait/ep53-each-repo-its-own-git.en.b5c9395a.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep53-each-repo-its-own-git/portrait/ep53-each-repo-its-own-git.en.82e3f716.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep53-each-repo-its-own-git/portrait/ep53-each-repo-its-own-git.en.6be12f7c.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep54-one-word-one-thing",
+    "episode": 54,
+    "zh": {
+      "title": "同一个东西，别起三个名字",
+      "description": "同一个东西，文档里写过 Agent、智能体和英雄。文档站的中文源文要翻成九种语言，翻译交给会话分批做。这一期每种语言放一份术语表提交进项目，翻译会话开工先读再动笔，拿不准的词由人定下并锁住，改过的叫法在提交记录里能对上。术语表是写给 Agent 看的，系统不会拦。也讲了项目的标准用语页，以及在输入框里用 @ 挑定好的写法。",
+      "duration": 145,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep54-one-word-one-thing/ep54-one-word-one-thing.zh.d78fcd01.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep54-one-word-one-thing/ep54-one-word-one-thing.zh.92453b80.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep54-one-word-one-thing/ep54-one-word-one-thing.zh.2ceb322a.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep54-one-word-one-thing/portrait/ep54-one-word-one-thing.zh.53befc73.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep54-one-word-one-thing/portrait/ep54-one-word-one-thing.zh.e05a6aae.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep54-one-word-one-thing/portrait/ep54-one-word-one-thing.zh.1f91e512.poster.avif"
+      }
+    },
+    "en": {
+      "title": "One thing, one name",
+      "description": "The same thing was written as Agent, as a Chinese word for agent, and as Hero. A documentation site is translated from Chinese into nine languages by sessions working in batches. In this episode each language keeps a glossary committed to the project, a translation session reads it before writing, a person settles and locks the disputed words, and the commit history shows the renames. The glossary is written for the agent; nothing enforces it. Also: the Standard Words tab of a project, and picking a set phrase with @ in the input.",
+      "duration": 136,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep54-one-word-one-thing/ep54-one-word-one-thing.en.307834e7.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep54-one-word-one-thing/ep54-one-word-one-thing.en.5fb88011.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep54-one-word-one-thing/ep54-one-word-one-thing.en.7013e58a.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep54-one-word-one-thing/portrait/ep54-one-word-one-thing.en.2dbc2073.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep54-one-word-one-thing/portrait/ep54-one-word-one-thing.en.024c9b94.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep54-one-word-one-thing/portrait/ep54-one-word-one-thing.en.b94f5ae7.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep55-prompts-in-the-project",
+    "episode": 55,
+    "zh": {
+      "title": "常用的那段话，存进项目里",
+      "description": "定时任务和会话常要用同一段长要求。我每天凌晨两点让会话对照代码盘点内容台账，目标、步骤和边界写成项目里的一个提示词文件，任务的消息只让它按位置去读。要改，改这一个文件，下一次运行读到的就是新版。也讲了建会话时用文件模式点选提示词，索引对不上时怎么看出来。",
+      "duration": 173,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep55-prompts-in-the-project/ep55-prompts-in-the-project.zh.04a5e6c5.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep55-prompts-in-the-project/ep55-prompts-in-the-project.zh.9409dbb9.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep55-prompts-in-the-project/ep55-prompts-in-the-project.zh.a8d65313.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep55-prompts-in-the-project/portrait/ep55-prompts-in-the-project.zh.0891bf17.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep55-prompts-in-the-project/portrait/ep55-prompts-in-the-project.zh.7ab0831f.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep55-prompts-in-the-project/portrait/ep55-prompts-in-the-project.zh.4da5888c.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Keep the brief you reuse in the project",
+      "description": "Scheduled tasks and sessions often need the same long brief. At two every night I have a session compare the code with a content list. The goal, steps and limits live in one prompt file in the project, and the task's message only says where to read it. Edit that file and the next run reads the new version. Also: picking a prompt in File mode for a new session, and spotting a file that no longer matches the index.",
+      "duration": 155,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep55-prompts-in-the-project/ep55-prompts-in-the-project.en.a5237d9f.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep55-prompts-in-the-project/ep55-prompts-in-the-project.en.3d003e4b.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep55-prompts-in-the-project/ep55-prompts-in-the-project.en.b5e5aacb.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep55-prompts-in-the-project/portrait/ep55-prompts-in-the-project.en.e4626c22.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep55-prompts-in-the-project/portrait/ep55-prompts-in-the-project.en.af45d29c.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep55-prompts-in-the-project/portrait/ep55-prompts-in-the-project.en.32fd995a.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep57-an-icon-per-repo",
+    "episode": 57,
+    "zh": {
+      "title": "仓库多了，给每个配一张图标",
+      "description": "仓库一多，项目页里就是一列名字和差不多的线条图标。这一期给每个仓库配一张自己的图：先让图标这一栏能填项目里的图片文件，再用一个技能按每个仓库的用途批量画好，逐张缩到 24 像素检查，最后用脚本写进仓库清单再核对一遍。实际那次头一批画了十八张，现在六十九个仓库都有。同一段描述再画一次，出来的图不会一模一样。图片读不出来时，界面退回按名字配的线条图标。另外还有项目自己的自定义头像。",
+      "duration": 156,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep57-an-icon-per-repo/ep57-an-icon-per-repo.zh.75882f02.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep57-an-icon-per-repo/ep57-an-icon-per-repo.zh.5b44bfd3.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep57-an-icon-per-repo/ep57-an-icon-per-repo.zh.82fb38a3.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep57-an-icon-per-repo/portrait/ep57-an-icon-per-repo.zh.434262ea.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep57-an-icon-per-repo/portrait/ep57-an-icon-per-repo.zh.31c87b75.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep57-an-icon-per-repo/portrait/ep57-an-icon-per-repo.zh.48851022.poster.avif"
+      }
+    },
+    "en": {
+      "title": "An icon for every repository",
+      "description": "With many repositories, the project page turns into a column of names and look-alike line icons. This episode gives each repository a picture of its own. The icon field first learns to take an image file from the project. A skill then draws the pictures in one batch from what each repository is for, every one is checked at 24 pixels, and a script writes them into the repository list and verifies it. The real run drew eighteen in the first batch, and all sixty-nine repositories have one today. The same description never draws the same picture twice, and if a picture fails to load the app falls back to a line icon. Also: a custom picture for the project itself.",
+      "duration": 138,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep57-an-icon-per-repo/ep57-an-icon-per-repo.en.e7517c7d.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep57-an-icon-per-repo/ep57-an-icon-per-repo.en.8b01f6ef.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep57-an-icon-per-repo/ep57-an-icon-per-repo.en.c684f9e4.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep57-an-icon-per-repo/portrait/ep57-an-icon-per-repo.en.f2f5c2d7.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep57-an-icon-per-repo/portrait/ep57-an-icon-per-repo.en.f3a5661e.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep57-an-icon-per-repo/portrait/ep57-an-icon-per-repo.en.f3d70ae4.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep58-repo-about-lines",
+    "episode": 58,
+    "zh": {
+      "title": "几十个仓库的简介，一次对齐",
+      "description": "仓库一多，GitHub 上的简介、主页链接和标签就和自己清单里写的对不上了。这一期把这些内容收进仓库清单一处维护：有一次每周核对报出十二个仓库、十五处不一样，定下以 GitHub 为准后改清单，再比一次差异为零。也讲了脚本的空跑模式只打印清单里要写的值、并不读 GitHub，所以看差异要另外比；批量写回 GitHub 的命令这次没有运行。",
+      "duration": 158,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep58-repo-about-lines/ep58-repo-about-lines.zh.97f629e5.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep58-repo-about-lines/ep58-repo-about-lines.zh.71f53c83.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep58-repo-about-lines/ep58-repo-about-lines.zh.216d4476.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep58-repo-about-lines/portrait/ep58-repo-about-lines.zh.54d2aa11.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep58-repo-about-lines/portrait/ep58-repo-about-lines.zh.386ee23a.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep58-repo-about-lines/portrait/ep58-repo-about-lines.zh.5d8e5fa2.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Dozens of repo descriptions, aligned in one pass",
+      "description": "With many repositories, the descriptions, home page links and topics on GitHub drift from what your own list says. This episode keeps them in the repository list. One weekly check reported fifteen differences in twelve repositories; with GitHub declared the winner, the list was updated and a second comparison found none. Also: the script's dry run only prints what the list would write and never reads GitHub, so differences need a separate comparison, and the bulk write was not run this time.",
+      "duration": 148,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep58-repo-about-lines/ep58-repo-about-lines.en.234293f3.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep58-repo-about-lines/ep58-repo-about-lines.en.de5f6a04.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep58-repo-about-lines/ep58-repo-about-lines.en.1b7b768b.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep58-repo-about-lines/portrait/ep58-repo-about-lines.en.d56e4012.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep58-repo-about-lines/portrait/ep58-repo-about-lines.en.df5ddc64.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep58-repo-about-lines/portrait/ep58-repo-about-lines.en.7e232a27.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep59-a-saga-for-a-course",
+    "episode": 59,
+    "zh": {
+      "title": "一套教程缺课，分项补齐",
+      "description": "一个编程教程站要按设计稿排成十二门课、九十七个课时，动手前大部分课时还只是提纲。这一期用一个 Saga 来补：目标、验收和进展各是一份文件，每一项配一条命令，退出码为零才算完成，主控按依赖分项派 Worker 实现和验收。中途停下来问了三次：学习路径模型表达不了单个课时，有些事实官方页面没写，链接联网校验两次没过。修订一次后，十七项全部通过。课文讲得清不清楚、官方页面有没有读对，不在验收里。也讲了项目的 Sagas 标签页和内置的 Saga 任务。",
+      "duration": 182,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep59-a-saga-for-a-course/ep59-a-saga-for-a-course.zh.d63136d1.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep59-a-saga-for-a-course/ep59-a-saga-for-a-course.zh.edf87aea.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep59-a-saga-for-a-course/ep59-a-saga-for-a-course.zh.a4e2094f.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep59-a-saga-for-a-course/portrait/ep59-a-saga-for-a-course.zh.b09291a2.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep59-a-saga-for-a-course/portrait/ep59-a-saga-for-a-course.zh.888bcc10.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep59-a-saga-for-a-course/portrait/ep59-a-saga-for-a-course.zh.1807fd3f.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Filling a course, item by item",
+      "description": "A coding tutorial had to become twelve courses and ninety-seven lessons, and most lessons were still outlines. This episode does it as one Saga: goal, acceptance and progress are files, every item has a command that must exit 0, and the orchestrator sends Workers to write and to verify in dependency order. It stopped to ask three times: the learning path model could not point to a single lesson, some facts were not on the official pages, and the live link check failed twice. After one amendment all seventeen items passed. Whether the lessons read clearly, and whether official pages were read correctly, was not part of acceptance. Also: the Sagas tab of a project and the built-in Saga task.",
+      "duration": 161,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep59-a-saga-for-a-course/ep59-a-saga-for-a-course.en.d51f2b85.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep59-a-saga-for-a-course/ep59-a-saga-for-a-course.en.ccdcc4d4.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep59-a-saga-for-a-course/ep59-a-saga-for-a-course.en.0a377839.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep59-a-saga-for-a-course/portrait/ep59-a-saga-for-a-course.en.84b54738.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep59-a-saga-for-a-course/portrait/ep59-a-saga-for-a-course.en.ea51cccd.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep59-a-saga-for-a-course/portrait/ep59-a-saga-for-a-course.en.34c8e50b.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep60-density-group-by-group",
+    "episode": 60,
+    "zh": {
+      "title": "大屏上太松散，一组一组收紧",
+      "description": "界面在 1920 宽的屏幕上偏松：内边距宽、卡片之间的空隙大，同样的写法散在很多页面里。这一期先写一个检查脚本，认三种写法，按目录分成八组列出来，改之前一共四百四十六处；再用一个 Saga 拆成十四项，每项一条命令，改的会话和验收的会话分开。中途为四百多条早就有的代码警告停下来问过一次；界面检查第一遍设置页没过，原因没查清，第二遍全部通过。最后检查脚本留在仓库里，再写老断点上的放大会直接报错。好不好看脚本判断不了，要靠人看截图。也讲了顶栏的 Saga 状态和设置项搜索。",
+      "duration": 193,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep60-density-group-by-group/ep60-density-group-by-group.zh.26cbbc40.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep60-density-group-by-group/ep60-density-group-by-group.zh.f5d32ba7.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep60-density-group-by-group/ep60-density-group-by-group.zh.245db901.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep60-density-group-by-group/portrait/ep60-density-group-by-group.zh.e74028b6.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep60-density-group-by-group/portrait/ep60-density-group-by-group.zh.fcf6d29a.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep60-density-group-by-group/portrait/ep60-density-group-by-group.zh.786c74ac.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Too loose on big screens, tightened group by group",
+      "description": "On a 1920 px wide screen the interface was too loose: wide padding and big gaps, written the same way on many pages. This episode writes an audit script first, which knows three things, sorts them into eight groups by folder and counts 446 hits before any change. A Saga then does the work as fourteen items, each with one command, with separate sessions to change and to verify. It stopped once to ask about over four hundred old lint warnings. The interface check failed on the settings screen the first time, cause unknown, and passed in full the second time. The check stays in the repository, so a step on the old breakpoint now fails it. A script cannot judge looks; people read the screenshots. Also: Saga status in the header and search in the settings.",
+      "duration": 175,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep60-density-group-by-group/ep60-density-group-by-group.en.64e1fb62.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep60-density-group-by-group/ep60-density-group-by-group.en.5f960826.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep60-density-group-by-group/ep60-density-group-by-group.en.e4a8a471.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep60-density-group-by-group/portrait/ep60-density-group-by-group.en.aa098ee9.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep60-density-group-by-group/portrait/ep60-density-group-by-group.en.a2c9fe7f.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep60-density-group-by-group/portrait/ep60-density-group-by-group.en.b9ea71f4.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep61-scan-before-recolor",
+    "episode": 61,
+    "zh": {
+      "title": "两百套主题里，哪儿的字看不清",
+      "description": "网页端有两百套主题，哪一套里的字看不清，靠眼睛查不过来。这一期先写静态扫描器，找出写死的配色，再立一条只降不升的基线，然后分项修掉高风险的部分。扫描器报零的地方，浏览器里仍可能看不清，所以最后抽几套主题真渲染了一遍。剩下的中危留在基线里继续往下降。",
+      "duration": 194,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep61-scan-before-recolor/ep61-scan-before-recolor.zh.45f0fc83.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep61-scan-before-recolor/ep61-scan-before-recolor.zh.2b4f3044.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep61-scan-before-recolor/ep61-scan-before-recolor.zh.2db93587.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep61-scan-before-recolor/portrait/ep61-scan-before-recolor.zh.d810254f.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep61-scan-before-recolor/portrait/ep61-scan-before-recolor.zh.3264f190.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep61-scan-before-recolor/portrait/ep61-scan-before-recolor.zh.3e9e009d.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Hard to read in 200 themes",
+      "description": "The web app has two hundred themes, too many to check for unreadable text by eye. This episode writes a static scanner for hard-coded colours, holds the result with a baseline that only goes down, then fixes the high findings item by item. A scanner at zero can still miss things in a browser, so the last step renders a sample of themes. The medium findings stay in the baseline and keep coming down.",
+      "duration": 176,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep61-scan-before-recolor/ep61-scan-before-recolor.en.c19e944d.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep61-scan-before-recolor/ep61-scan-before-recolor.en.93fb2d8c.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep61-scan-before-recolor/ep61-scan-before-recolor.en.39d00e8a.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep61-scan-before-recolor/portrait/ep61-scan-before-recolor.en.8bd6da6a.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep61-scan-before-recolor/portrait/ep61-scan-before-recolor.en.68800d5f.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep61-scan-before-recolor/portrait/ep61-scan-before-recolor.en.083a0993.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep62-tests-found-bugs",
+    "episode": 62,
+    "zh": {
+      "title": "补单元测试，顺手揪出缺陷",
+      "description": "一个游戏模组管理器的桌面应用，很多模块没有测试。这一期建一个 Saga，每一项配一条验收命令，写测试和验收分给不同的会话。约定里不改产品代码，测出的缺陷按正确行为写成预期失败的测试，之后另开提案修。大部分修好了，还有几项要先定规则。",
+      "duration": 205,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep62-tests-found-bugs/ep62-tests-found-bugs.zh.82f85798.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep62-tests-found-bugs/ep62-tests-found-bugs.zh.ccfcbe7a.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep62-tests-found-bugs/ep62-tests-found-bugs.zh.29c22611.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep62-tests-found-bugs/portrait/ep62-tests-found-bugs.zh.a19642d7.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep62-tests-found-bugs/portrait/ep62-tests-found-bugs.zh.ceb183a3.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep62-tests-found-bugs/portrait/ep62-tests-found-bugs.zh.7cfd2bd7.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Unit tests that found defects",
+      "description": "A game mod manager desktop app with many untested modules. This episode sets up a Saga with one acceptance command per item, and gives writing the tests and verifying them to different sessions. Product code stays untouched, so each defect is recorded as an expected-failure test that asserts the correct behaviour, then fixed through a proposal. Most are fixed; a few need a rule first.",
+      "duration": 183,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep62-tests-found-bugs/ep62-tests-found-bugs.en.e46e55c0.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep62-tests-found-bugs/ep62-tests-found-bugs.en.e3792452.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep62-tests-found-bugs/ep62-tests-found-bugs.en.12cb171f.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep62-tests-found-bugs/portrait/ep62-tests-found-bugs.en.b55d0174.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep62-tests-found-bugs/portrait/ep62-tests-found-bugs.en.e909732c.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep62-tests-found-bugs/portrait/ep62-tests-found-bugs.en.f96961f7.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep63-clear-the-phone-bugs",
+    "episode": 63,
+    "zh": {
+      "title": "手机上攒下的毛病，列单清一遍",
+      "description": "手机应用的一批毛病先做调研记成清单，再建一个 Saga 逐项修。关闭条件是修复、回归测试和手机平板上的真机结果三样齐全。这一期有一次平板上偶发的真缺陷，一份每项都有结论的收尾记录，还有几项照实开着。",
+      "duration": 215,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep63-clear-the-phone-bugs/ep63-clear-the-phone-bugs.zh.5d71364f.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep63-clear-the-phone-bugs/ep63-clear-the-phone-bugs.zh.10d69baf.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep63-clear-the-phone-bugs/ep63-clear-the-phone-bugs.zh.8a7bcb48.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep63-clear-the-phone-bugs/portrait/ep63-clear-the-phone-bugs.zh.f100f22d.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep63-clear-the-phone-bugs/portrait/ep63-clear-the-phone-bugs.zh.5b700c17.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep63-clear-the-phone-bugs/portrait/ep63-clear-the-phone-bugs.zh.880346c5.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Clearing a backlog of phone app bugs",
+      "description": "The faults of a phone app are researched into a list and worked through as one Saga. An entry counts as closed only with a fix, a regression test and a result on a real phone and tablet. This episode covers an intermittent bug found on the tablet, a closing record with a verdict for every entry, and the entries left open.",
+      "duration": 199,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep63-clear-the-phone-bugs/ep63-clear-the-phone-bugs.en.ccac3cca.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep63-clear-the-phone-bugs/ep63-clear-the-phone-bugs.en.7e5410a5.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep63-clear-the-phone-bugs/ep63-clear-the-phone-bugs.en.d1361c29.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep63-clear-the-phone-bugs/portrait/ep63-clear-the-phone-bugs.en.e1f2860f.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep63-clear-the-phone-bugs/portrait/ep63-clear-the-phone-bugs.en.e6783a8d.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep63-clear-the-phone-bugs/portrait/ep63-clear-the-phone-bugs.en.c777cefc.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep64-one-core-two-apps",
+    "episode": 64,
+    "zh": {
+      "title": "网页和手机各写一遍的逻辑，收成一份",
+      "description": "一个应用的网页端和手机端已经有共享库，还是有几处判断各写各的，同一件事两端结果不同。这一期用一个 Saga 分十项收拾：两端不一样时以网页端的行为为准，先在共享库写测试钉住旧输出，再搬代码。扫描报出 21 处同名，逐个看下来真正复制的只有 1 处。手机端有三处看得见的变化，没有上真机看。手机端独有的实时更新保留为例外。最后加了只减不增的检查。十项全部通过验收，最后一项第三次才过。共享库没有单独发布。也讲了提案的下一步按钮和项目的 Sagas 标签页。",
+      "duration": 181,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep64-one-core-two-apps/ep64-one-core-two-apps.zh.f11873ef.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep64-one-core-two-apps/ep64-one-core-two-apps.zh.89fb2f42.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep64-one-core-two-apps/ep64-one-core-two-apps.zh.3f9f41e5.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep64-one-core-two-apps/portrait/ep64-one-core-two-apps.zh.051e7b26.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep64-one-core-two-apps/portrait/ep64-one-core-two-apps.zh.3e26d2d0.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep64-one-core-two-apps/portrait/ep64-one-core-two-apps.zh.5274d470.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Web and phone logic, kept once",
+      "description": "An app's web and phone clients already shared a library, yet a few rules were still written twice and gave different answers. This episode handles it as one Saga of ten items: where the two differ the web wins, a test in the shared library pins the old output first, then the code moves. A scan reported 21 matching names, and only one was a real copy. The phone has three visible changes, not checked on a device, and its live updates stay as an exception. A new check lets the match count only go down. All ten items passed, the last on the third try, and the library is not published on its own. Also: the next-step button of a proposal and the Sagas tab of a project.",
+      "duration": 159,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep64-one-core-two-apps/ep64-one-core-two-apps.en.426bc7af.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep64-one-core-two-apps/ep64-one-core-two-apps.en.bf264bc6.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep64-one-core-two-apps/ep64-one-core-two-apps.en.8b877b15.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep64-one-core-two-apps/portrait/ep64-one-core-two-apps.en.1097cba2.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep64-one-core-two-apps/portrait/ep64-one-core-two-apps.en.700a5556.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep64-one-core-two-apps/portrait/ep64-one-core-two-apps.en.b0925c0b.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep65-running-dot-on-projects",
+    "episode": 65,
+    "zh": {
+      "title": "哪个项目在跑，列表上一眼看见",
+      "description": "手上几个项目，哪个有会话正在跑，原来只能一个个点进去看。后端一直知道哪些会话在跑，但推给前端的汇总里只有会话编号。这一期补上所属项目：展开的项目卡片和收起后的头像上直接显示运行中的会话数。只数正在运行的会话，超过 99 写成 99+，和后端断开时不显示旧数字。不加接口，不改数据库。也看了矩阵视图和状态通知。",
+      "duration": 141,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep65-running-dot-on-projects/ep65-running-dot-on-projects.zh.6b81458f.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep65-running-dot-on-projects/ep65-running-dot-on-projects.zh.5ac11c1d.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep65-running-dot-on-projects/ep65-running-dot-on-projects.zh.cfcdc4c9.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep65-running-dot-on-projects/portrait/ep65-running-dot-on-projects.zh.19ef4f8e.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep65-running-dot-on-projects/portrait/ep65-running-dot-on-projects.zh.a9b04d89.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep65-running-dot-on-projects/portrait/ep65-running-dot-on-projects.zh.b25c149a.poster.avif"
+      }
+    },
+    "en": {
+      "title": "See which project is running",
+      "description": "With several projects open, the only way to find the running one was to open each. The backend knew which sessions were running, but the summary it pushed held only session ids. This episode adds the project, so expanded cards and collapsed avatars show how many sessions run. Only running sessions count, a large number reads 99+, and nothing stale stays when the connection drops. No new endpoint, no database change. Also: the matrix view and status notifications.",
+      "duration": 128,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep65-running-dot-on-projects/ep65-running-dot-on-projects.en.263a2728.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep65-running-dot-on-projects/ep65-running-dot-on-projects.en.451bf5c2.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep65-running-dot-on-projects/ep65-running-dot-on-projects.en.0c2ad231.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep65-running-dot-on-projects/portrait/ep65-running-dot-on-projects.en.4e15d67c.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep65-running-dot-on-projects/portrait/ep65-running-dot-on-projects.en.636e1f02.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep65-running-dot-on-projects/portrait/ep65-running-dot-on-projects.en.d917b5a0.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep66-mobile-catches-up",
+    "episode": 66,
+    "zh": {
+      "title": "桌面端有的，手机上也要能用",
+      "description": "手机端落后桌面端一大截，定时发送、看改了哪些文件都做不到，也说不清先补哪个。这一期用一个 Loop：先给 140 项功能逐项定结论，问过一次取舍，再一批批补，做完另派会话复核，装到平板上核对。前两批能用了，只在一台平板上核对过。手机本身没试过。做到第三批中途停用，第四、五批只写了简报。也看了出错自动重试和状态通知。",
+      "duration": 154,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep66-mobile-catches-up/ep66-mobile-catches-up.zh.89f32660.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep66-mobile-catches-up/ep66-mobile-catches-up.zh.56df0fd4.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep66-mobile-catches-up/ep66-mobile-catches-up.zh.acda2cbb.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep66-mobile-catches-up/portrait/ep66-mobile-catches-up.zh.b7cb8d20.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep66-mobile-catches-up/portrait/ep66-mobile-catches-up.zh.1bd7e09e.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep66-mobile-catches-up/portrait/ep66-mobile-catches-up.zh.eece9f16.poster.avif"
+      }
+    },
+    "en": {
+      "title": "If the desktop can, the phone should too",
+      "description": "The phone app was far behind the desktop: no scheduled send, no list of changed files, and no clear idea what to build first. This episode follows a Loop that gave 140 features a verdict each, asked once about the trade-offs, built batch by batch, had other sessions review the work and checked it on a tablet. Two batches work and were checked on one tablet. The phone itself was never tried, the Loop was stopped during batch three, and batches four and five are briefs only. Also: retry on error and status notifications.",
+      "duration": 137,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep66-mobile-catches-up/ep66-mobile-catches-up.en.1513d03f.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep66-mobile-catches-up/ep66-mobile-catches-up.en.d3872593.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep66-mobile-catches-up/ep66-mobile-catches-up.en.e10a9164.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep66-mobile-catches-up/portrait/ep66-mobile-catches-up.en.bfbb6ce6.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep66-mobile-catches-up/portrait/ep66-mobile-catches-up.en.a855daa4.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep66-mobile-catches-up/portrait/ep66-mobile-catches-up.en.10743efd.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep67-docs-fill-the-gaps",
+    "episode": 67,
+    "zh": {
+      "title": "文档缺哪页，一轮轮补哪页",
+      "description": "功能越做越多，文档没跟上，缺多少也说不清。这一期用一个 Loop：先列功能和场景清单，每一项写明源码依据、对应页面和状态，再一轮轮补页面和翻译。第一轮只做成一半，第二轮发现翻译检查通过不代表译文是新的。最后两份清单状态全部一致，依据是对照源码，没有逐项实际运行产品。还有三个待决定没人答复。也看了节律的人工确认和状态通知。",
+      "duration": 173,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep67-docs-fill-the-gaps/ep67-docs-fill-the-gaps.zh.fae374a0.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep67-docs-fill-the-gaps/ep67-docs-fill-the-gaps.zh.b74a4769.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep67-docs-fill-the-gaps/ep67-docs-fill-the-gaps.zh.35f768d6.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep67-docs-fill-the-gaps/portrait/ep67-docs-fill-the-gaps.zh.cf592bed.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep67-docs-fill-the-gaps/portrait/ep67-docs-fill-the-gaps.zh.41937823.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep67-docs-fill-the-gaps/portrait/ep67-docs-fill-the-gaps.zh.a5e32ceb.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Find the missing page, round by round",
+      "description": "Features kept coming and the docs fell behind, with no count of what was missing. This episode follows a Loop that listed every feature and scenario, noted the source, page and state for each, then filled pages and translations round by round. Round one was only half done, and round two found that a passing translation check does not mean the translations are fresh. Both lists ended up matching, judged by reading the source; the product was not run item by item. Three decisions are still unanswered. Also: manual confirmation on a Cadence trigger and status notifications.",
+      "duration": 152,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep67-docs-fill-the-gaps/ep67-docs-fill-the-gaps.en.57396f5e.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep67-docs-fill-the-gaps/ep67-docs-fill-the-gaps.en.da9ffba0.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep67-docs-fill-the-gaps/ep67-docs-fill-the-gaps.en.c36be202.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep67-docs-fill-the-gaps/portrait/ep67-docs-fill-the-gaps.en.cb30bf22.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep67-docs-fill-the-gaps/portrait/ep67-docs-fill-the-gaps.en.2cce177e.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep67-docs-fill-the-gaps/portrait/ep67-docs-fill-the-gaps.en.c97554bd.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep68-a-video-per-feature",
+    "episode": 68,
+    "zh": {
+      "title": "每个功能配一段演示视频",
+      "description": "功能有几十个，手录视频录不过来，界面一改还得重录。这一期把拍摄写成脚本，场景排成队列，写和检验分给不同的工作会话。检验挑出过没拍到要讲的步骤、文案和代码对不上的问题。现在有 77 条功能视频，中英文、横竖屏各一版；队列里还有没人领和停在半路的条目，另有 8 个场景放弃了。也看了错误重试和状态通知。",
+      "duration": 165,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep68-a-video-per-feature/ep68-a-video-per-feature.zh.e89b7110.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep68-a-video-per-feature/ep68-a-video-per-feature.zh.4c3abd08.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep68-a-video-per-feature/ep68-a-video-per-feature.zh.45a12981.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep68-a-video-per-feature/portrait/ep68-a-video-per-feature.zh.26693fcd.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep68-a-video-per-feature/portrait/ep68-a-video-per-feature.zh.d74c2ba4.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep68-a-video-per-feature/portrait/ep68-a-video-per-feature.zh.ca5ba369.poster.avif"
+      }
+    },
+    "en": {
+      "title": "A demo video for every feature",
+      "description": "Dozens of features are too many to record by hand, and every UI change means recording again. This episode follows the shoot written as scripts, the scenarios put in a queue, and writing and checking given to different worker sessions. Checks caught key steps that never made it on screen and wording that disagreed with the code. There are now 77 feature videos, in Chinese and English, landscape and portrait. The queue still has unclaimed and stalled items, and 8 scenarios were dropped. Also: error retry and status notifications.",
+      "duration": 146,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep68-a-video-per-feature/ep68-a-video-per-feature.en.485efb97.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep68-a-video-per-feature/ep68-a-video-per-feature.en.968a7029.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep68-a-video-per-feature/ep68-a-video-per-feature.en.5bcb5847.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep68-a-video-per-feature/portrait/ep68-a-video-per-feature.en.d3c32c8a.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep68-a-video-per-feature/portrait/ep68-a-video-per-feature.en.a0c29e54.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep68-a-video-per-feature/portrait/ep68-a-video-per-feature.en.d6fe4058.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep69-it-asks-you-pick",
+    "episode": 69,
+    "zh": {
+      "title": "它拿不准，就出一道选择题",
+      "description": "需求只有一句话，让它猜着做，做完才发现方向错了。这一期按一次真实任务走一遍：它先出一张提问卡，四个问题逐个点选项，列出的不合适可以选“其他”自己写，复核后提交，它按选定的方向做完。也看命令行读问题、答问题，以及状态通知。",
+      "duration": 106,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep69-it-asks-you-pick/ep69-it-asks-you-pick.zh.41545590.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep69-it-asks-you-pick/ep69-it-asks-you-pick.zh.591614af.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep69-it-asks-you-pick/ep69-it-asks-you-pick.zh.b5b0159e.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep69-it-asks-you-pick/portrait/ep69-it-asks-you-pick.zh.51348fd5.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep69-it-asks-you-pick/portrait/ep69-it-asks-you-pick.zh.7757f241.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep69-it-asks-you-pick/portrait/ep69-it-asks-you-pick.zh.a23e6b15.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Not sure? It asks you to pick",
+      "description": "With a one-line request, an agent that guesses shows you it guessed wrong only when the work is done. This episode follows a real task: the agent puts up a question card with four questions, you pick an option for each or write your own under Other, review, submit, and it works the way you chose. Also: reading and answering questions from the command line, and status notifications.",
+      "duration": 100,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep69-it-asks-you-pick/ep69-it-asks-you-pick.en.2473c998.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep69-it-asks-you-pick/ep69-it-asks-you-pick.en.32eefa57.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep69-it-asks-you-pick/ep69-it-asks-you-pick.en.f006b7ce.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep69-it-asks-you-pick/portrait/ep69-it-asks-you-pick.en.a2e79c6b.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep69-it-asks-you-pick/portrait/ep69-it-asks-you-pick.en.6aa73762.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep69-it-asks-you-pick/portrait/ep69-it-asks-you-pick.en.1682f57d.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep70-park-the-question",
+    "episode": 70,
+    "zh": {
+      "title": "夜里拿不准的事，先记下，活别停",
+      "description": "无人值守的任务停下来问一句，早上才看到，一夜没动。这一期按一次真实任务走一遍：Loop 把要人决定的事连同背景记进账本的待决定里，下一轮照常做第二批内容；有空时回答一句，再下一轮照答复推送上线。也看提案实施暂停时的推荐项，以及在 Loop 监控面板里直接回答。",
+      "duration": 101,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep70-park-the-question/ep70-park-the-question.zh.4b659aab.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep70-park-the-question/ep70-park-the-question.zh.3817c080.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep70-park-the-question/ep70-park-the-question.zh.159b5a19.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep70-park-the-question/portrait/ep70-park-the-question.zh.56ad5811.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep70-park-the-question/portrait/ep70-park-the-question.zh.a1cd8c85.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep70-park-the-question/portrait/ep70-park-the-question.zh.2a73d421.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Not sure at night? Note it, keep going",
+      "description": "An unattended task stops to ask one question, you see it in the morning, and nothing has moved. This episode follows a real task: the Loop writes the question and its background into the ledger, the next round builds the next batch as usual, you answer when you have time, and the round after that pushes as you said. Also: the recommended option on a paused proposal run, and answering from the Loop monitor.",
+      "duration": 96,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep70-park-the-question/ep70-park-the-question.en.5d550da0.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep70-park-the-question/ep70-park-the-question.en.82d2f1e0.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep70-park-the-question/ep70-park-the-question.en.9ad58a4f.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep70-park-the-question/portrait/ep70-park-the-question.en.ed62f7f9.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep70-park-the-question/portrait/ep70-park-the-question.en.caf00426.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep70-park-the-question/portrait/ep70-park-the-question.en.bf9154ee.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep71-what-did-it-change",
+    "episode": 71,
+    "zh": {
+      "title": "它到底改了哪些文件",
+      "description": "会话说改完了，改了哪些文件还得去终端查。这一期看会话里的“文件”页签：这次改过的文件一个一行，编辑过的带增删行数。行尾按钮打开 Git 差异页，嵌套仓库里的文件和那个仓库自己的 HEAD 比较。还有完整文件视图和按左方括号换文件。命令行改的、删掉和改名的文件不在列表里，提交前仍要看一眼 git status。",
+      "duration": 112,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep71-what-did-it-change/ep71-what-did-it-change.zh.36615254.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep71-what-did-it-change/ep71-what-did-it-change.zh.e0bf0fe6.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep71-what-did-it-change/ep71-what-did-it-change.zh.f1f9abdc.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep71-what-did-it-change/portrait/ep71-what-did-it-change.zh.ca58a269.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep71-what-did-it-change/portrait/ep71-what-did-it-change.zh.f0ed5c85.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep71-what-did-it-change/portrait/ep71-what-did-it-change.zh.d47a0202.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Which files did it change?",
+      "description": "The session says it is done, and you go to the terminal to find out what changed. This episode shows the Files tab in the session: one row per changed file, with lines added and removed for edits, and a button that opens its Git diff, including files in a nested repository, compared with that repository’s own HEAD. Also: the full file view and the left bracket key to switch files. Shell edits, deletions and renames are not listed, so still run git status before a commit.",
+      "duration": 107,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep71-what-did-it-change/ep71-what-did-it-change.en.12aa669f.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep71-what-did-it-change/ep71-what-did-it-change.en.635e09db.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep71-what-did-it-change/ep71-what-did-it-change.en.edded9f4.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep71-what-did-it-change/portrait/ep71-what-did-it-change.en.2abd9af9.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep71-what-did-it-change/portrait/ep71-what-did-it-change.en.b0c5cc1c.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep71-what-did-it-change/portrait/ep71-what-did-it-change.en.a5ecf96e.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep72-queue-tonight",
+    "episode": 72,
+    "zh": {
+      "title": "睡前把下一句话排好",
+      "description": "下一步要做什么很清楚，只是这一轮还没做完。这一期看两个办法：直接发出去让它排队，或者用定时发送选一个时间。队列里分开列出待发送和定时的消息，会话列表上带时钟和时间的会话就是排了定时消息的。还有取消排好的消息。",
+      "duration": 87,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep72-queue-tonight/ep72-queue-tonight.zh.988c283f.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep72-queue-tonight/ep72-queue-tonight.zh.41cec7f8.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep72-queue-tonight/ep72-queue-tonight.zh.7a9ff5ac.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep72-queue-tonight/portrait/ep72-queue-tonight.zh.29820bb1.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep72-queue-tonight/portrait/ep72-queue-tonight.zh.9f7ceaaf.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep72-queue-tonight/portrait/ep72-queue-tonight.zh.429efd0c.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Line up the next message",
+      "description": "You know the next step, but the current turn is not finished. This episode shows two ways: send it and let it queue, or pick a time with Send later. The queue lists pending and scheduled messages apart, and the session list marks the sessions that hold scheduled ones with a clock and a time. Also: cancelling a queued message.",
+      "duration": 80,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep72-queue-tonight/ep72-queue-tonight.en.dc7991ef.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep72-queue-tonight/ep72-queue-tonight.en.25cca429.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep72-queue-tonight/ep72-queue-tonight.en.98d40a26.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep72-queue-tonight/portrait/ep72-queue-tonight.en.dfe0e665.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep72-queue-tonight/portrait/ep72-queue-tonight.en.5dfe57fb.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep72-queue-tonight/portrait/ep72-queue-tonight.en.338629c9.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep73-loop-survives-restart",
+    "episode": 73,
+    "zh": {
+      "title": "重启之后，接着做",
+      "description": "一轮长任务跑到一半，服务器重启，这一轮停在已中断。几分钟后下一轮开始：读账本，先核对还在跑的四个工作会话，再查已经做完的五集，记为完成并换上新的下一步。账本里的下一步当时是旧的，所以开工前的核对少不了。还有按轮次翻看主控记录。",
+      "duration": 82,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep73-loop-survives-restart/ep73-loop-survives-restart.zh.154f2a47.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep73-loop-survives-restart/ep73-loop-survives-restart.zh.b201cf15.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep73-loop-survives-restart/ep73-loop-survives-restart.zh.50851615.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep73-loop-survives-restart/portrait/ep73-loop-survives-restart.zh.b327e9cf.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep73-loop-survives-restart/portrait/ep73-loop-survives-restart.zh.81a8aed3.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep73-loop-survives-restart/portrait/ep73-loop-survives-restart.zh.f8430559.poster.avif"
+      }
+    },
+    "en": {
+      "title": "After the server restart",
+      "description": "A long round was cut off by a server restart and marked interrupted. Minutes later the next round started: it read the ledger, checked the four workers still running, then reviewed five finished episodes, recorded them and wrote a new next step. The next step in the ledger was out of date at that point, so the check before acting mattered. Also: reading the controller's record of any round.",
+      "duration": 80,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep73-loop-survives-restart/ep73-loop-survives-restart.en.a0a24d86.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep73-loop-survives-restart/ep73-loop-survives-restart.en.1a784b3b.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep73-loop-survives-restart/ep73-loop-survives-restart.en.26389055.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep73-loop-survives-restart/portrait/ep73-loop-survives-restart.en.c4808894.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep73-loop-survives-restart/portrait/ep73-loop-survives-restart.en.371766d7.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep73-loop-survives-restart/portrait/ep73-loop-survives-restart.en.59fc95cf.poster.avif"
+      }
+    }
+  },
+  {
+    "id": "ep100-share-task-packages",
+    "episode": 100,
+    "zh": {
+      "title": "常干的活打成任务包，拿去分享",
+      "description": "调顺手的任务配置只在自己手里，换一台机器又得从头配。这一期讲怎么把常干的活写成 HagiTask 任务包：用离线编写工具生成骨架、做校验，改版本号发版，别人在社区市场里点安装。片里用一次七个包一起升版本号的发版做例子，也讲了校验管不到版本号写法，有些包装之前要先备好命令行工具。",
+      "duration": 130,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep100-share-task-packages/ep100-share-task-packages.zh.4b5db311.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep100-share-task-packages/ep100-share-task-packages.zh.d71616e1.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep100-share-task-packages/ep100-share-task-packages.zh.b8b739d6.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep100-share-task-packages/portrait/ep100-share-task-packages.zh.2c08649a.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep100-share-task-packages/portrait/ep100-share-task-packages.zh.60423221.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep100-share-task-packages/portrait/ep100-share-task-packages.zh.4faef556.poster.avif"
+      }
+    },
+    "en": {
+      "title": "Package your routine work and share it",
+      "description": "A task setup you have tuned stays with you, and another machine starts from zero. This episode shows how a routine job becomes a HagiTask package: create the skeleton with the offline toolkit, validate it, bump the version to release, and let others install it from the community gallery. The example is one release that bumped seven packages. It also covers what validation does not check (how the version is written) and the command line tools some packages need.",
+      "duration": 142,
+      "landscape": {
+        "av1": "https://video.hagicode.com/series/ep100-share-task-packages/ep100-share-task-packages.en.a51a879f.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep100-share-task-packages/ep100-share-task-packages.en.9216e365.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep100-share-task-packages/ep100-share-task-packages.en.61b69a68.poster.avif"
+      },
+      "portrait": {
+        "av1": "https://video.hagicode.com/series/ep100-share-task-packages/portrait/ep100-share-task-packages.en.7973a6a4.av1.mp4",
+        "h264": "https://video.hagicode.com/series/ep100-share-task-packages/portrait/ep100-share-task-packages.en.0fe4ec99.h264.mp4",
+        "poster": "https://video.hagicode.com/series/ep100-share-task-packages/portrait/ep100-share-task-packages.en.e65ef8a2.poster.avif"
+      }
+    }
+  }
+]
