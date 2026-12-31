@@ -765,7 +765,7 @@
 .posterFrame {
   position: relative;
   box-sizing: border-box;
-  overflow: hidden;
+  overflow: clip;
   display: grid;
   gap: 1rem;
   width: 100%;

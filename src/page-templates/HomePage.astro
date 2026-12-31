@@ -4,7 +4,7 @@ import HeroSection from '@/components/home/HeroSection';
 import WorkflowStepsSection from '@/components/home/WorkflowStepsSection.astro';
 import FeaturesShowcase from '@/components/home/FeaturesShowcase';
 import ShowcaseSection from '@/components/home/ShowcaseSection';
-import VideoShowcase from '@/components/home/VideoShowcase';
+import FieldNotesSection from '@/components/home/FieldNotesSection.astro';
 import ProofStrip from '@/components/home/ProofStrip.astro';
 import UseCasesSection from '@/components/home/UseCasesSection.astro';
 import CapabilitiesSection from '@/components/home/CapabilitiesSection.astro';
@@ -43,6 +43,13 @@ import {
 import { getHomepageCliProfiles } from '@/lib/structured-articles.mjs';
 import { getHomepageInteractiveCopy } from '@/lib/homepage-runtime-copy';
 import { getHomePageCopy } from '@/lib/site-page-copy';
+import { BRAND_FILM_ID, getSeriesVideo } from '@/data/series';
+import {
+  getHomepageBrandFilmCopy,
+  getHomepageBrandReplayLink,
+  getHomepageCapabilityEpisodes,
+  getHomepageFieldNotes,
+} from '@/lib/homepage-video-copy';
 
 interface Props {
   locale: SiteLocale;
@@ -191,8 +198,9 @@ const socialImageAlt = showcaseAlt('commandWall');
         locale={locale}
         copy={interactiveCopy.hero}
         wallCopy={interactiveCopy.commandWall}
-        productOverviewVideo={{
-          copy: pageCopy.productOverviewVideoCopy,
+        brandFilm={{
+          video: getSeriesVideo(BRAND_FILM_ID, locale),
+          copy: getHomepageBrandFilmCopy(locale),
         }}
       />
       <ShowcaseSection copy={showcaseCopy} images={showcaseImages} client:visible />
@@ -201,20 +209,14 @@ const socialImageAlt = showcaseAlt('commandWall');
         cliProfiles={cliProfiles}
         client:visible
       />
-      <CapabilitiesSection copy={capabilitiesCopy} captures={capabilityCaptures} />
+      <CapabilitiesSection copy={capabilitiesCopy} captures={capabilityCaptures} episodes={getHomepageCapabilityEpisodes(locale)} />
       <UseCasesSection copy={useCasesCopy} />
+      <FieldNotesSection copy={getHomepageFieldNotes(locale)} />
       <CompareArena locale={locale} />
       <ProofStrip copy={proofCopy} />
       <WorkflowStepsSection copy={workflowStepsCopy} />
-      <VideoShowcase
-        eyebrow={pageCopy.supportingSection.eyebrow}
-        title={pageCopy.supportingSection.title}
-        description={pageCopy.supportingSection.description}
-        supportingLabel={pageCopy.supportingSection.supportingLabel}
-        supportingVideos={pageCopy.supportingHomepageVideos}
-      />
       <FaqSection copy={faqCopy} />
-      <FinalCtaSection copy={finalCtaCopy} />
+      <FinalCtaSection copy={finalCtaCopy} replay={getHomepageBrandReplayLink(locale)} />
     </main>
 
     <PromotoBanner locale={locale} />

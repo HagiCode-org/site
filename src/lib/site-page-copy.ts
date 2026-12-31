@@ -1,6 +1,5 @@
 import { requireLocaleResourceString } from '@/i18n/resource-lookup'
 import { DEFAULT_LOCALE, getSiteLocaleFallbackChain, resolveSiteLocale, type SiteLocale } from '@/i18n/locale-metadata'
-import type { VideoShowcaseItem } from '@/components/home/VideoShowcase'
 
 type LocalizedSitePageCopy<T> = Partial<Record<SiteLocale, T>>
 
@@ -134,33 +133,6 @@ export function getHomePageCopy(locale: SiteLocale) {
   return {
     title: pageCopy.title,
     description: pageCopy.description,
-    supportingHomepageVideos: [
-      {
-        provider: 'bilibili',
-        embedId: 'BV1KxwMzxEVK',
-        title: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.supporting.first.title'),
-        description: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.supporting.first.description'),
-        watchUrl: 'https://www.bilibili.com/video/BV1KxwMzxEVK/',
-        ctaLabel: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.supporting.first.ctaLabel'),
-      },
-      {
-        provider: 'bilibili',
-        embedId: 'BV1yqPmzTEqP',
-        title: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.supporting.second.title'),
-        description: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.supporting.second.description'),
-        watchUrl: 'https://www.bilibili.com/video/BV1yqPmzTEqP/',
-        ctaLabel: requireLocaleResourceString(resolvedLocale, 'home', 'homepageVideos.supporting.second.ctaLabel'),
-      },
-    ] satisfies VideoShowcaseItem[],
-    productOverviewVideoCopy: {
-      title: requireLocaleResourceString(resolvedLocale, 'home', 'productOverviewVideo.title'),
-    },
-    supportingSection: {
-      eyebrow: requireLocaleResourceString(resolvedLocale, 'home', 'videoShowcase.eyebrow'),
-      title: requireLocaleResourceString(resolvedLocale, 'home', 'videoShowcase.title'),
-      description: requireLocaleResourceString(resolvedLocale, 'home', 'videoShowcase.description'),
-      supportingLabel: requireLocaleResourceString(resolvedLocale, 'home', 'videoShowcase.supportingLabel'),
-    },
   }
 }
 

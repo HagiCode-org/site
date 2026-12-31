@@ -2,43 +2,14 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vite-plus/test'
 
-const rootDir = fileURLToPath(new URL('../../..', import.meta.url)).replace(/\/$/, '')
+const source = readFileSync(fileURLToPath(new URL('../../page-templates/HomePage.astro', import.meta.url)), 'utf8')
 
-function readHomepage(relativePath: string) {
-  return readFileSync(`${rootDir}/${relativePath}`, 'utf8')
-}
+describe('homepage video section order', () => {
+  it('puts the brand film in the hero and the field notes right after the use cases', () => {
+    const hero = source.slice(source.indexOf('<HeroSection'), source.indexOf('/>', source.indexOf('<HeroSection')))
 
-function readVideoShowcaseUsage(source: string) {
-  const start = source.indexOf('<VideoShowcase')
-  const end = source.indexOf('/>', start)
-
-  return source.slice(start, end)
-}
-
-describe('localized homepage video section order', () => {
-  it('places the English product overview video inside Hero before later homepage sections', () => {
-    const source = readHomepage('src/page-templates/HomePage.astro')
-
-    const heroUsage = source.slice(source.indexOf('<HeroSection'), source.indexOf('/>', source.indexOf('<HeroSection')))
-
-    expect(heroUsage).toContain('productOverviewVideo')
-    expect(heroUsage).toContain('copy: pageCopy.productOverviewVideoCopy')
-    expect(source).not.toContain('<ProductOverviewVideoSection')
-    expect(source.indexOf('<HeroSection')).toBeLessThan(source.indexOf('<FeaturesShowcase'))
-    expect(source.indexOf('<ShowcaseSection')).toBeLessThan(source.indexOf('<VideoShowcase'))
-    expect(readVideoShowcaseUsage(source)).not.toContain('featuredVideos={featuredHomepageVideos}')
-  })
-
-  it('places the Chinese product overview video inside Hero before later homepage sections', () => {
-    const source = readHomepage('src/page-templates/HomePage.astro')
-
-    const heroUsage = source.slice(source.indexOf('<HeroSection'), source.indexOf('/>', source.indexOf('<HeroSection')))
-
-    expect(heroUsage).toContain('productOverviewVideo')
-    expect(heroUsage).toContain('copy: pageCopy.productOverviewVideoCopy')
-    expect(source).not.toContain('<ProductOverviewVideoSection')
-    expect(source.indexOf('<HeroSection')).toBeLessThan(source.indexOf('<FeaturesShowcase'))
-    expect(source.indexOf('<ShowcaseSection')).toBeLessThan(source.indexOf('<VideoShowcase'))
-    expect(readVideoShowcaseUsage(source)).not.toContain('featuredVideos={featuredHomepageVideos}')
+    expect(hero).toContain('brandFilm=')
+    expect(source).toMatch(/<UseCasesSection [^\n]*\/>\s*<FieldNotesSection /)
+    expect(source).not.toContain('VideoShowcase')
   })
 })

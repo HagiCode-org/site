@@ -95,23 +95,35 @@ features:
       skills: このマシンで使えるスキルを 1 か所に。ダッシュボード、ライブラリ、ソースの 3 タブ。
       superCommit: 関連する変更を Conventional Commits にまとめ、正しいリポジトリにコミットします。
     note: 実績、日報、Token 指標は任意の補助機能です。使わなくても HagiCode は通常の開発ツールとして使えます。
-productOverviewVideo:
-  title: 機能紹介の前に HagiCode の全体像を把握しましょう
-videoShowcase:
-  eyebrow: 補足プロダクトデモ
-  title: 実際のコーディングセッションで HagiCode をさらに見る
-  description: メイン紹介のあとに、遊び心のあるケースやモデル別シナリオでの挙動を確認できる補足デモです。
-  supportingLabel: 補足デモ
+brandFilm:
+  title: "HagiCode ブランド映像"
+  play: "ブランド映像を再生"
+  soundOn: "音声をオンにする"
+  soundOff: "ミュート"
+  replay: "もう一度見る"
+  caption: "ブランド映像 {duration}"
+fieldNotes:
+  title: "実践録"
+  description: "実際の作業を録画したシリーズです。気になる課題を選んで、解決の流れを確かめられます。"
+  episodeNumber: "第 {number} 回"
+  play: "再生：{title}"
+  watchOnGallery: "ギャラリーで見る"
+  allEpisodes: "全エピソードを見る"
+  groups:
+    proposals: "プロポーザル"
+    quota: "利用枠"
+    cadence: "Cadence"
+    unattended: "無人運転"
+  episodes:
+    ep11-one-big-five-small: "大きな機能を 1 つのセッションに詰めると進み具合が見えない"
+    ep13-review-by-talking: "計画にずれがあるが、手で直したくはない"
+    ep07-my-session-first: "長時間の裏タスクが自分用の利用枠を使い切る"
+    ep06-spend-the-leftover: "利用枠の期間末に残りが無駄になる"
+    ep26-docs-across-repos: "数十のリポジトリの文書がコードに追いつかない"
+    ep46-screenshots-every-night: "画面の崩れは誰かが開くまで気づかれない"
+    ep70-park-the-question: "夜中の質問ひとつで全体が止まる"
+    ep73-loop-survives-restart: "サーバー再起動で長い処理が中断する"
 homepageVideos:
-  supporting:
-    first:
-      title: AI がゲームをしながらコードを書く？
-      description: 単なる無機質なコード生成ではなく、実際のセッションでも軽快で驚きのある体験を見せる補助クリップです。
-      ctaLabel: Bilibili で開く
-    second:
-      title: HagiCode で GPT Codex を実地検証
-      description: ローカライズ済みのメイン紹介を見たあとに、GPT Codex が実製品内でどう動くかを判断できる検証デモです。
-      ctaLabel: Bilibili で開く
   hero:
     windowsStoreLabel: Microsoft Store
     windowsStoreAriaLabel: Microsoft Store で HagiCode を開く
@@ -196,6 +208,7 @@ useCases:
       title: "離席中も作業は続く"
       description: "Cadence と Backlog で、Agent は夜通し働きます。翌朝、ウォールが完了したものと対応が必要なものを示します。"
 capabilities:
+  watch: "進め方を見る · {duration}"
   title: "多数の Agent を扱いやすくする仕組み"
   description: "並列セッションを毎日使える形にする 3 つの機能です。"
   items:
@@ -238,5 +251,6 @@ faq:
       q: "HagiCode はどんなデータを収集しますか？"
       a: "プライバシーポリシーに、hagicode.com とそのサブドメインで扱うデータの種類と保持期間を記載しています。モデルへのリクエストは、選んだ Agent CLI と提供元の規約に従って処理されます。"
 finalCta:
+  replayFilm: "ブランド映像をもう一度見る"
   title: "複数のエージェントを同時に動かしてみませんか？"
   description: "HagiCode をインストールし、いつもの Agent CLI をそのまま使って、最初のセッションを走らせましょう。"

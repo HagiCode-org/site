@@ -6,6 +6,9 @@ import { getHomepageInteractiveCopy } from '@/lib/homepage-runtime-copy'
 import { SUPPORTED_AGENT_CLIS } from '@/lib/supported-agent-clis'
 import HeroSection from './HeroSection'
 
+import { BRAND_FILM_ID, getSeriesVideo } from '@/data/series'
+import { getHomepageBrandFilmCopy } from '@/lib/homepage-video-copy'
+
 describe('HeroSection', () => {
   it('has no Steam button and leads with the Microsoft Store badge', () => {
     const copy = getHomepageInteractiveCopy('en-US')
@@ -81,24 +84,20 @@ describe('HeroSection', () => {
     }
   })
 
-  it('keeps the command wall above the product video and leaves the agent entry to the compare arena', () => {
+  it('keeps the command wall above the brand film, whose poster links to the watch page without scripts', () => {
     const copy = getHomepageInteractiveCopy('en-US')
+    const video = getSeriesVideo(BRAND_FILM_ID, 'en-US')
     const markup = renderToStaticMarkup(
-      <HeroSection
-        locale="en-US"
-        copy={copy.hero}
-        wallCopy={copy.commandWall}
-        productOverviewVideo={{
-          copy: { title: 'Hagicode video' },
-        }}
-      />,
+      <HeroSection locale="en-US" copy={copy.hero} wallCopy={copy.commandWall} brandFilm={{ video, copy: getHomepageBrandFilmCopy('en-US') }} />,
     )
 
-    expect(markup.indexOf('data-command-wall')).toBeLessThan(markup.indexOf('data-video-placement="hero"'))
+    expect(markup.indexOf('data-command-wall')).toBeLessThan(markup.indexOf('data-brand-film'))
+    expect(markup).toContain(`href="${video.watchUrl}"`)
+    expect(markup).toContain(video.landscape.poster)
+    expect(markup).toContain(video.portrait.poster)
+    expect(markup).not.toContain('<video')
+    expect(markup).not.toContain('<iframe')
     expect(markup).not.toContain('-vs-hagicode/')
-    expect(markup).toContain('.en.1cf61ae7.h264.mp4')
-    expect(markup).not.toContain('Open on YouTube')
-    expect(markup).not.toContain('Open on Bilibili')
   })
 
   it('renders the command wall in the hero stage as a figure: six sessions, two waiting for an answer', () => {

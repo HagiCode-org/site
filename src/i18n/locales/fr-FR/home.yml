@@ -95,23 +95,35 @@ features:
       skills: "Un seul panneau pour les skills de cette machine : tableau de bord, bibliothèque et sources."
       superCommit: Regroupe les changements liés en Conventional Commits, dans le bon dépôt.
     note: Les succès, les rapports quotidiens et les indicateurs de tokens sont facultatifs. HagiCode reste un outil de développement ordinaire sans eux.
-productOverviewVideo:
-  title: Comprendre HagiCode avant la visite des fonctionnalités
-videoShowcase:
-  eyebrow: Démonstrations produit complémentaires
-  title: Continuez à explorer HagiCode dans de vraies sessions de code
-  description: Après la présentation principale, ces démos ciblées montrent comment HagiCode se comporte dans des scénarios plus ludiques et plus spécifiques aux modèles, sans répéter l'introduction produit principale.
-  supportingLabel: Démo ciblée
+brandFilm:
+  title: "Film de marque HagiCode"
+  play: "Lire le film de marque"
+  soundOn: "Activer le son"
+  soundOff: "Couper le son"
+  replay: "Revoir"
+  caption: "Film de marque, {duration}"
+fieldNotes:
+  title: "Sur le terrain"
+  description: "Des sessions de travail réelles, enregistrées. Choisissez un problème et voyez comment il a été traité."
+  episodeNumber: "Épisode {number}"
+  play: "Lire : {title}"
+  watchOnGallery: "Regarder dans la galerie"
+  allEpisodes: "Voir tous les épisodes"
+  groups:
+    proposals: "Propositions"
+    quota: "Quota"
+    cadence: "Cadence"
+    unattended: "Sans surveillance"
+  episodes:
+    ep11-one-big-five-small: "Une grosse fonctionnalité dans une seule session est difficile à suivre"
+    ep13-review-by-talking: "Le plan ne convient pas et vous ne voulez pas le réécrire à la main"
+    ep07-my-session-first: "Les longues tâches de fond consomment le quota dont vous avez besoin"
+    ep06-spend-the-leftover: "Le quota restant en fin de période est perdu"
+    ep26-docs-across-repos: "La documentation de dizaines de dépôts prend du retard sur le code"
+    ep46-screenshots-every-night: "Un écran cassé passe inaperçu tant que personne ne l’ouvre"
+    ep70-park-the-question: "Une question posée la nuit bloque toute l’exécution"
+    ep73-loop-survives-restart: "Un redémarrage du serveur interrompt une longue exécution"
 homepageVideos:
-  supporting:
-    first:
-      title: L'IA joue pendant qu'elle code
-      description: Ce clip complémentaire plus léger montre que l'assistant reste vivant et surprenant pendant de vraies sessions de code, au lieu de ressembler à un générateur de code trop mécanique.
-      ctaLabel: Ouvrir sur Bilibili
-    second:
-      title: 'GPT Codex dans HagiCode : essai en direct'
-      description: Après la présentation principale localisée, cette validation ciblée aide les visiteurs à juger comment GPT Codex se comporte dans le produit réel.
-      ctaLabel: Ouvrir sur Bilibili
   hero:
     windowsStoreLabel: Microsoft Store
     windowsStoreAriaLabel: Ouvrir HagiCode dans le Microsoft Store
@@ -196,6 +208,7 @@ useCases:
       title: "Le travail continue en votre absence"
       description: "Cadence et le Backlog occupent les agents toute la nuit. Le matin, le mur montre ce qui est terminé et ce qui a besoin de vous."
 capabilities:
+  watch: "Voir comment faire · {duration}"
   title: "Ce qui garde de nombreux agents maîtrisables"
   description: "Trois éléments qui rendent les sessions parallèles utilisables au quotidien."
   items:
@@ -238,5 +251,6 @@ faq:
       q: "Quelles données HagiCode collecte-t-il ?"
       a: "La politique de confidentialité liste les catégories de données pour hagicode.com et ses sous-domaines, ainsi que leur durée de conservation. Les requêtes vers un modèle relèvent des conditions de la CLI d'agent et du fournisseur que vous choisissez."
 finalCta:
+  replayFilm: "Revoir le film de marque"
   title: "Prêt à lancer plusieurs agents à la fois ?"
   description: "Installez HagiCode, gardez l'Agent CLI que vous utilisez déjà et lancez vos premières sessions."

@@ -95,23 +95,35 @@ features:
       skills: "One panel for the skills on this machine: dashboard, library and sources."
       superCommit: Groups related changes into Conventional Commits, in the right repository.
     note: Achievements, daily reports and token metrics are optional extras. HagiCode works as an ordinary dev tool without them.
-productOverviewVideo:
-  title: Understand HagiCode before the feature tour
-videoShowcase:
-  eyebrow: Supporting Product Demos
-  title: Keep exploring HagiCode in real coding sessions
-  description: After the main overview, these focused demos show how HagiCode behaves in playful and model-specific scenarios without repeating the primary product introduction.
-  supportingLabel: Focused demo
+brandFilm:
+  title: "HagiCode brand film"
+  play: "Play the brand film"
+  soundOn: "Turn sound on"
+  soundOff: "Mute"
+  replay: "Replay"
+  caption: "{duration} brand film"
+fieldNotes:
+  title: "Field notes"
+  description: "Recorded sessions of real work. Pick a problem and watch how it was handled."
+  episodeNumber: "Episode {number}"
+  play: "Play: {title}"
+  watchOnGallery: "Watch on the gallery"
+  allEpisodes: "See every episode"
+  groups:
+    proposals: "Proposals"
+    quota: "Quota"
+    cadence: "Cadence"
+    unattended: "Unattended work"
+  episodes:
+    ep11-one-big-five-small: "A big feature is hard to track inside one session"
+    ep13-review-by-talking: "The plan is off and you do not want to edit it by hand"
+    ep07-my-session-first: "Long background tasks can use up the quota you need yourself"
+    ep06-spend-the-leftover: "Quota left at the end of a window goes to waste"
+    ep26-docs-across-repos: "Docs across dozens of repositories fall behind the code"
+    ep46-screenshots-every-night: "Broken screens go unnoticed until someone opens them"
+    ep70-park-the-question: "A question at night stops the whole run"
+    ep73-loop-survives-restart: "A server restart interrupts a long run"
 homepageVideos:
-  supporting:
-    first:
-      title: AI Playing Games While Coding
-      description: A playful supporting clip that shows the assistant staying lively and surprising during real coding sessions instead of feeling like a dry code generator.
-      ctaLabel: Open on Bilibili
-    second:
-      title: 'GPT Codex in HagiCode: Live Trial'
-      description: A focused validation run that lets prospective users judge how GPT Codex behaves inside the actual product after they've seen the main localized introduction.
-      ctaLabel: Open on Bilibili
   hero:
     windowsStoreLabel: Microsoft Store
     windowsStoreAriaLabel: Open HagiCode on Microsoft Store
@@ -196,6 +208,7 @@ useCases:
       title: "Work that continues while you are away"
       description: "Cadence and the Backlog keep agents busy overnight. In the morning the wall shows what finished and what needs you."
 capabilities:
+  watch: "See how it is done · {duration}"
   title: "What keeps many agents manageable"
   description: "Three pieces that turn parallel sessions into something you can run every day."
   items:
@@ -238,5 +251,6 @@ faq:
       q: "What data does HagiCode collect?"
       a: "The Privacy Policy lists the categories for hagicode.com and its subdomains and how long they are kept. Requests to a model are handled under the terms of the Agent CLI and provider you choose."
 finalCta:
+  replayFilm: "Rewatch the brand film"
   title: "Ready to run several agents at once?"
   description: "Install HagiCode, bring the Agent CLI you already use, and dispatch your first sessions."

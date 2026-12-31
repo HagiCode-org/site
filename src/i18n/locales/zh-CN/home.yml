@@ -95,23 +95,35 @@ features:
       skills: 这台机器上可用的技能集中在一个入口：Dashboard、Library 与 Sources。
       superCommit: 把相关改动按 Conventional Commits 分组，提交到正确的仓库。
     note: 成就、日报和 Token 指标只是可选的辅助反馈；不使用它们，HagiCode 仍是普通的开发工具。
-productOverviewVideo:
-  title: HagiCode video
-videoShowcase:
-  eyebrow: 补充视频演示
-  title: 继续看看 HagiCode 的真实使用片段
-  description: 主介绍之外，这些补充视频能帮助你继续观察 HagiCode 在真实编码中的表现。
-  supportingLabel: 补充演示
+brandFilm:
+  title: "HagiCode 品牌片"
+  play: "播放品牌片"
+  soundOn: "开启声音"
+  soundOff: "静音"
+  replay: "重播"
+  caption: "{duration} 品牌片"
+fieldNotes:
+  title: "实战录"
+  description: "真实工作的录屏。挑一个问题，看它是怎么处理的。"
+  episodeNumber: "第 {number} 集"
+  play: "播放：{title}"
+  watchOnGallery: "在 gallery 观看"
+  allEpisodes: "查看全部剧集"
+  groups:
+    proposals: "提案"
+    quota: "额度"
+    cadence: "节律"
+    unattended: "无人值守"
+  episodes:
+    ep11-one-big-five-small: "大功能塞进一个会话，看不清做到哪了"
+    ep13-review-by-talking: "方案哪里不对，又不想自己动手改"
+    ep07-my-session-first: "后台长任务把自己要用的额度吃掉了"
+    ep06-spend-the-leftover: "额度窗口末尾剩下的部分白白作废"
+    ep26-docs-across-repos: "几十个仓库的说明文档跟不上代码"
+    ep46-screenshots-every-night: "界面哪里坏了，没人打开就发现不了"
+    ep70-park-the-question: "夜里一个问题让整轮任务停住"
+    ep73-loop-survives-restart: "服务器重启，长任务中断在半路"
 homepageVideos:
-  supporting:
-    first:
-      title: AI 居然 写代码时 玩游戏
-      description: 作为补充演示，这条视频更偏趣味互动，帮助你快速感受 HagiCode 在真实编码过程里的节奏和氛围。
-      ctaLabel: 打开 Bilibili
-    second:
-      title: GPT Codex in HagiCode 实测
-      description: 聚焦 GPT Codex 在 HagiCode 中的实际表现，帮助你在主介绍之外继续判断模型接入后的真实效果。
-      ctaLabel: 打开 Bilibili
   hero:
     windowsStoreLabel: Windows 商店
     windowsStoreAriaLabel: 打开 HagiCode Windows 商店页
@@ -196,6 +208,7 @@ useCases:
       title: "你不在时，工作继续"
       description: "节律和 Backlog 让 Agent 通宵工作。第二天早上，指挥视图告诉你哪些完成了、哪些需要你。"
 capabilities:
+  watch: "看这件事怎么做的 · {duration}"
   title: "让许多 Agent 保持可控的几样东西"
   description: "三个功能，让并行会话成为你每天都能用的工作方式。"
   items:
@@ -238,5 +251,6 @@ faq:
       q: "HagiCode 会收集哪些数据？"
       a: "隐私政策列出了 hagicode.com 及其子域名涉及的数据类别和保存期限。向模型发出的请求，按你所选 Agent CLI 和服务商的条款处理。"
 finalCta:
+  replayFilm: "重看品牌片"
   title: "准备好同时跑多个 Agent 了吗？"
   description: "安装 HagiCode，沿用你已有的 Agent CLI，派出第一批会话。"

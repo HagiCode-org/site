@@ -8,7 +8,7 @@ import { getBundledWindowsStoreLink, loadWindowsStoreLink } from '@/lib/shared/w
 import MicrosoftStoreBadge from '@/components/common/MicrosoftStoreBadge'
 import HeroInfographic from './HeroInfographic'
 import CommandWall from './CommandWall'
-import ProductOverviewVideoSection from './ProductOverviewVideoSection'
+import BrandFilm, { type BrandFilmProps } from './BrandFilm'
 import type { HomepageHeroCopy, HomepageCommandWallCopy } from '@/lib/homepage-runtime-copy'
 
 interface HeroSectionProps {
@@ -20,11 +20,7 @@ interface HeroSectionProps {
   locale: string
   copy: HomepageHeroCopy
   wallCopy: HomepageCommandWallCopy
-  productOverviewVideo?: {
-    copy: {
-      title: string
-    }
-  }
+  brandFilm?: BrandFilmProps
 }
 
 interface IconProps {
@@ -79,7 +75,7 @@ export default function HeroSection({
   locale,
   copy,
   wallCopy,
-  productOverviewVideo,
+  brandFilm,
 }: HeroSectionProps) {
   const [windowsStoreLink, setWindowsStoreLink] = useState(() => getBundledWindowsStoreLink())
   const [windowsStoreBadgeSize, setWindowsStoreBadgeSize] = useState<'small' | 'large'>('large')
@@ -259,9 +255,9 @@ export default function HeroSection({
             <div className={styles.posterFrame}>
               <CommandWall copy={wallCopy} />
 
-              {productOverviewVideo && (
+              {brandFilm && (
                 <div className={styles.videoSlot}>
-                  <ProductOverviewVideoSection locale={locale} copy={productOverviewVideo.copy} placement="hero" />
+                  <BrandFilm {...brandFilm} />
                 </div>
               )}
             </div>

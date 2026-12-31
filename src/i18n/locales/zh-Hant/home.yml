@@ -95,23 +95,35 @@ features:
       skills: 這台機器上可用的技能集中在一個入口：Dashboard、Library 與 Sources。
       superCommit: 把相關改動依 Conventional Commits 分組，提交到正確的儲存庫。
     note: 成就、日報與 Token 指標只是選用的輔助回饋；不使用它們，HagiCode 仍是一般的開發工具。
-productOverviewVideo:
-  title: 在深入功能導覽前先認識 HagiCode
-videoShowcase:
-  eyebrow: 延伸產品示範
-  title: 在真實程式碼工作階段中繼續探索 HagiCode
-  description: 看完主介紹後，這些聚焦示範會在不重複主要產品介紹的前提下，展示 HagiCode 在更有趣、也更貼近特定模型場景中的實際表現。
-  supportingLabel: 聚焦示範
+brandFilm:
+  title: "HagiCode 品牌片"
+  play: "播放品牌片"
+  soundOn: "開啟聲音"
+  soundOff: "靜音"
+  replay: "重播"
+  caption: "{duration} 品牌片"
+fieldNotes:
+  title: "實戰錄"
+  description: "真實工作的錄影。挑一個問題，看它是怎麼處理的。"
+  episodeNumber: "第 {number} 集"
+  play: "播放：{title}"
+  watchOnGallery: "在 gallery 觀看"
+  allEpisodes: "查看全部劇集"
+  groups:
+    proposals: "提案"
+    quota: "額度"
+    cadence: "節律"
+    unattended: "無人值守"
+  episodes:
+    ep11-one-big-five-small: "大功能塞進一個工作階段，看不清做到哪了"
+    ep13-review-by-talking: "方案哪裡不對，又不想自己動手改"
+    ep07-my-session-first: "背景長任務把自己要用的額度吃掉了"
+    ep06-spend-the-leftover: "額度視窗結束前剩下的部分白白作廢"
+    ep26-docs-across-repos: "幾十個儲存庫的說明文件跟不上程式碼"
+    ep46-screenshots-every-night: "介面哪裡壞了，沒人打開就發現不了"
+    ep70-park-the-question: "夜裡一個問題讓整輪任務停住"
+    ep73-loop-survives-restart: "伺服器重新啟動，長任務中斷在半路"
 homepageVideos:
-  supporting:
-    first:
-      title: AI 一邊寫程式一邊打遊戲
-      description: 這支較有趣的補充影片，展示助理在真實程式碼工作階段中依然保持靈活與驚喜，而不只是乾巴巴的程式碼生成器。
-      ctaLabel: 在 Bilibili 開啟
-    second:
-      title: GPT Codex 在 HagiCode 中：實機試用
-      description: 在看完主要的本地化介紹之後，這段更聚焦的驗證流程能幫助潛在使用者判斷 GPT Codex 在實際產品中的表現。
-      ctaLabel: 在 Bilibili 開啟
   hero:
     windowsStoreLabel: Microsoft Store
     windowsStoreAriaLabel: 在 Microsoft Store 上開啟 HagiCode
@@ -196,6 +208,7 @@ useCases:
       title: "你不在時，工作繼續"
       description: "節律與 Backlog 讓 Agent 通宵工作。隔天早上，一面牆告訴你哪些完成了、哪些需要你。"
 capabilities:
+  watch: "看這件事怎麼做的 · {duration}"
   title: "讓許多 Agent 保持可控的幾樣東西"
   description: "三個功能，讓並行會話成為你每天都能用的工作方式。"
   items:
@@ -238,5 +251,6 @@ faq:
       q: "HagiCode 會收集哪些資料？"
       a: "隱私權政策列出了 hagicode.com 及其子網域涉及的資料類別與保存期限。向模型發出的請求，依你所選 Agent CLI 與服務商的條款處理。"
 finalCta:
+  replayFilm: "重看品牌片"
   title: "準備好同時跑多個 Agent 了嗎？"
   description: "安裝 HagiCode，沿用你已有的 Agent CLI，派出第一批會話。"

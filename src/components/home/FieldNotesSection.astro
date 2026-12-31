@@ -1,0 +1,329 @@
+---
+/**
+ * 《HagiCode 实战录》 on the homepage: one large player beside an episode list grouped by theme. Every entry is a
+ * link to the watch page on the gallery; `src/scripts/site-video.ts` turns a click into playback on the stage.
+ * Nothing here plays by itself.
+ */
+import { gaEventAttributes } from '@hagicode/hagilight-core/analytics-events';
+import { PORTRAIT_QUERY, videoDataAttributes } from '@/data/series-media';
+import type { FieldNotesCopy } from '@/lib/homepage-video-copy';
+
+interface Props {
+  copy: FieldNotesCopy;
+}
+
+const { copy } = Astro.props;
+const notes = copy.groups.flatMap((group) => group.notes);
+const first = notes[0];
+const ga = (label: string) => gaEventAttributes({ category: 'navigation', label, location: 'home_field_notes' });
+---
+
+<section class="notes" aria-labelledby="field-notes-title" data-homepage-section="field-notes">
+  <div class="notes__inner" data-video-stage-root>
+    <header class="notes__header">
+      <h2 id="field-notes-title" class="notes__title">{copy.title}</h2>
+      <p class="notes__description">{copy.description}</p>
+    </header>
+
+    <div class="notes__stage">
+      <div class="notes__screen" data-video-screen>
+        <a class="notes__poster" href={first.video.watchUrl} data-episode={first.video.id} aria-label={first.playLabel} {...videoDataAttributes(first.video)} {...ga(`episodePlay_${first.video.id}`)}>
+          <picture>
+            <source media={PORTRAIT_QUERY} srcset={first.video.portrait.poster} />
+            <img src={first.video.landscape.poster} alt="" width="1920" height="1080" loading="lazy" decoding="async" />
+          </picture>
+          <span class="notes__play" aria-hidden="true">▶</span>
+        </a>
+      </div>
+
+      {
+        notes.map((note, index) => (
+          <div class="notes__detail" data-episode-detail={note.video.id} hidden={index > 0}>
+            <h3 class="notes__problem">{note.problem}</h3>
+            <p class="notes__meta">
+              {note.number} · <span lang={note.video.language}>{note.video.title}</span> · {note.duration}
+            </p>
+            <a class="notes__link" href={note.video.watchUrl} {...ga(`episodeGallery_${note.video.id}`)}>{copy.watchOnGallery} →</a>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="notes__list">
+      {
+        copy.groups.map((group) => (
+          <div class="notes__group" data-theme-group={group.key}>
+            <h3 class="notes__group-title">{group.title}</h3>
+            <ul>
+              {group.notes.map((note) => (
+                <li>
+                  <a
+                    class="notes__item"
+                    href={note.video.watchUrl}
+                    data-episode={note.video.id}
+                    data-episode-item
+                    aria-current={note.video.id === first.video.id ? 'true' : undefined}
+                    {...videoDataAttributes(note.video)}
+                    {...ga(`episodePlay_${note.video.id}`)}
+                  >
+                    <span class="notes__item-title">{note.problem}</span>
+                    <span class="notes__item-time">{note.duration}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+      <a class="notes__link notes__all" href={copy.allEpisodes.href} {...ga('galleryAllEpisodes')}>{copy.allEpisodes.label} →</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { installVideoLinks } from '@/scripts/site-video';
+  installVideoLinks();
+</script>
+
+<style>
+  .notes {
+    width: 100%;
+    padding: 4.5rem 0 3rem;
+    background: var(--color-background);
+    color: var(--color-text);
+  }
+
+  .notes__inner {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: 2rem 2.5rem;
+    align-items: start;
+    width: 100%;
+    max-width: var(--site-content-max, 1200px);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .notes__header {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 0.75rem;
+    max-width: 48rem;
+  }
+
+  .notes__title {
+    text-align: left;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .notes__description {
+    margin: 0;
+    max-width: 60ch;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+  }
+
+  .notes__stage {
+    position: sticky;
+    top: 6rem;
+    display: grid;
+    gap: 0.6rem;
+    min-width: 0;
+  }
+
+  .notes__screen {
+    position: relative;
+    overflow: clip;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--color-border);
+    border-radius: 0.9rem;
+    background: #000;
+  }
+
+  .notes__poster,
+  .notes__poster img,
+  .notes__screen :global(video) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .notes__poster picture {
+    display: contents;
+  }
+
+  /* In a corner: the episode posters carry their title in the middle. */
+  .notes__play {
+    position: absolute;
+    bottom: 0.9rem;
+    inset-inline-start: 0.9rem;
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    padding-inline-start: 0.25rem;
+    border-radius: 999px;
+    font-size: 1.35rem;
+    color: #fff;
+    background: rgb(0 0 0 / 80%);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 55%);
+  }
+
+  .notes__poster:focus-visible,
+  .notes__screen :global(video:focus-visible) {
+    outline: 3px solid var(--color-primary);
+    outline-offset: -3px;
+  }
+
+  .notes__detail:not([hidden]) {
+    display: grid;
+    gap: 0.35rem;
+    justify-items: start;
+  }
+
+  .notes__problem {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  .notes__meta {
+    margin: 0;
+    color: var(--color-text-secondary);
+  }
+
+  .notes__link {
+    font-weight: 600;
+    color: var(--primary-text);
+    text-decoration: none;
+  }
+
+  .notes__link:hover,
+  .notes__link:focus-visible {
+    text-decoration: underline;
+  }
+
+  .notes__list {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+  }
+
+  .notes__group-title {
+    margin: 0 0 0.25rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--primary-text);
+  }
+
+  .notes__group ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .notes__group li {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .notes__item {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    align-items: baseline;
+    min-height: 2.75rem;
+    padding: 0.65rem 0.6rem;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .notes__item:hover {
+    background: var(--color-surface);
+  }
+
+  .notes__item[aria-current='true'] {
+    background: var(--color-surface);
+    font-weight: 700;
+  }
+
+  .notes__item[aria-current='true'] .notes__item-title::before {
+    content: '▶ ';
+    color: var(--primary-text);
+    font-size: 0.75em;
+  }
+
+  .notes__item:focus-visible,
+  .notes__link:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 1px;
+  }
+
+  .notes__item-time {
+    font-family: var(--font-code);
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+  }
+
+  .notes__all {
+    justify-self: start;
+  }
+
+  @media (max-width: 1023px) {
+    .notes__inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .notes__stage {
+      position: static;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .notes {
+      padding: 3rem 0 2rem;
+    }
+
+    .notes__inner {
+      padding: 0 1rem;
+    }
+
+    .notes__screen {
+      justify-self: center;
+      width: min(100%, 24rem);
+      aspect-ratio: 9 / 16;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .notes__poster img {
+        animation: notesRise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 40%;
+      }
+    }
+  }
+
+  @keyframes notesRise {
+    from {
+      transform: scale(1.14);
+      opacity: 0.4;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+</style>

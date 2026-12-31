@@ -10,14 +10,7 @@ describe('site page copy', () => {
 
       expect(homeCopy.title).toBeTruthy()
       expect(homeCopy.description).toBeTruthy()
-      expect(homeCopy.productOverviewVideoCopy.title).toBeTruthy()
-      expect(homeCopy.supportingSection.eyebrow).toBeTruthy()
-      expect(homeCopy.supportingSection.title).toBeTruthy()
-      expect(homeCopy.supportingSection.description).toBeTruthy()
-      expect(homeCopy.supportingSection.supportingLabel).toBeTruthy()
-      expect(homeCopy.supportingHomepageVideos).toHaveLength(2)
-      expect(homeCopy.supportingHomepageVideos[0]?.title).toBeTruthy()
-      expect(homeCopy.supportingHomepageVideos[1]?.title).toBeTruthy()
+
 
       expect(desktopCopy.title).toBeTruthy()
       expect(desktopCopy.description).toBeTruthy()

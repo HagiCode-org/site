@@ -95,23 +95,35 @@ features:
       skills: 이 컴퓨터의 스킬을 한곳에서. 대시보드, 라이브러리, 소스 세 탭.
       superCommit: 관련 변경을 Conventional Commits로 묶어 올바른 저장소에 커밋합니다.
     note: 업적, 일일 리포트, 토큰 지표는 선택 사항입니다. 쓰지 않아도 HagiCode는 일반 개발 도구로 쓸 수 있습니다.
-productOverviewVideo:
-  title: 기능 투어 전에 HagiCode를 먼저 살펴보세요
-videoShowcase:
-  eyebrow: 추가 제품 데모
-  title: 실제 코딩 세션에서 HagiCode를 계속 탐색해 보세요
-  description: 메인 소개를 본 뒤, 이 집중 데모들은 주요 제품 소개를 반복하지 않으면서도 더 장난기 있고 모델별 특성이 드러나는 상황에서 HagiCode가 어떻게 동작하는지 보여줍니다.
-  supportingLabel: 집중 데모
+brandFilm:
+  title: "HagiCode 브랜드 영상"
+  play: "브랜드 영상 재생"
+  soundOn: "소리 켜기"
+  soundOff: "음소거"
+  replay: "다시 보기"
+  caption: "브랜드 영상 {duration}"
+fieldNotes:
+  title: "실전 기록"
+  description: "실제 작업을 녹화한 영상입니다. 문제를 고르면 처리 과정을 볼 수 있습니다."
+  episodeNumber: "{number}화"
+  play: "재생: {title}"
+  watchOnGallery: "갤러리에서 보기"
+  allEpisodes: "전체 에피소드 보기"
+  groups:
+    proposals: "제안서"
+    quota: "사용 한도"
+    cadence: "Cadence"
+    unattended: "무인 작업"
+  episodes:
+    ep11-one-big-five-small: "큰 기능을 한 세션에 넣으면 진행 상황이 보이지 않습니다"
+    ep13-review-by-talking: "계획이 어긋났는데 직접 고치고 싶지는 않습니다"
+    ep07-my-session-first: "오래 도는 백그라운드 작업이 내 몫의 한도를 씁니다"
+    ep06-spend-the-leftover: "한도 기간이 끝나면 남은 양이 버려집니다"
+    ep26-docs-across-repos: "수십 개 저장소의 문서가 코드를 따라가지 못합니다"
+    ep46-screenshots-every-night: "깨진 화면은 누가 열어 보기 전까지 모릅니다"
+    ep70-park-the-question: "밤에 나온 질문 하나가 전체 작업을 멈춥니다"
+    ep73-loop-survives-restart: "서버 재시작으로 긴 작업이 중간에 끊깁니다"
 homepageVideos:
-  supporting:
-    first:
-      title: 코딩하면서 게임하는 AI
-      description: 이 가벼운 보조 영상은 실제 코딩 세션에서도 도우미가 단순한 코드 생성기에 머무르지 않고 생동감 있고 의외성을 유지하는 모습을 보여줍니다.
-      ctaLabel: Bilibili에서 열기
-    second:
-      title: 'HagiCode에서 GPT Codex: 실전 테스트'
-      description: 주요 현지화 소개를 본 뒤, 이 집중 검증 영상은 GPT Codex가 실제 제품 안에서 어떻게 동작하는지 잠재 사용자 스스로 판단할 수 있게 도와줍니다.
-      ctaLabel: Bilibili에서 열기
   hero:
     windowsStoreLabel: Microsoft Store
     windowsStoreAriaLabel: Microsoft Store에서 HagiCode 열기
@@ -196,6 +208,7 @@ useCases:
       title: "자리를 비워도 작업은 계속됩니다"
       description: "Cadence와 Backlog로 Agent가 밤새 일합니다. 아침에 벽이 끝난 것과 내가 필요한 것을 보여 줍니다."
 capabilities:
+  watch: "어떻게 처리하는지 보기 · {duration}"
   title: "많은 Agent를 다루기 쉽게 하는 기능"
   description: "병렬 세션을 매일 쓸 수 있게 만드는 세 가지 기능입니다."
   items:
@@ -238,5 +251,6 @@ faq:
       q: "HagiCode는 어떤 데이터를 수집하나요?"
       a: "개인정보 처리방침에 hagicode.com과 하위 도메인에서 다루는 데이터 범주와 보관 기간이 나와 있습니다. 모델로 가는 요청은 선택한 Agent CLI와 제공자의 약관에 따라 처리됩니다."
 finalCta:
+  replayFilm: "브랜드 영상 다시 보기"
   title: "여러 에이전트를 동시에 돌려볼 준비가 되셨나요?"
   description: "HagiCode를 설치하고, 쓰던 Agent CLI를 그대로 연결해 첫 세션을 시작하세요."

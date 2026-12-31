@@ -4,6 +4,8 @@
  * real product capture beside it. Static markup; copy is `home.capabilities.*`, images and alt text are the
  * same captures the showcase uses.
  */
+import { gaEventAttributes } from '@hagicode/hagilight-core/analytics-events';
+import { videoDataAttributes, type SeriesVideo } from '@/data/series-media';
 import type { HomepageCapabilitiesCopy, HomepageCapabilityKey } from '@/lib/homepage-extra-copy';
 
 interface CaptureVariant {
@@ -22,9 +24,10 @@ interface CaptureSources {
 interface Props {
   copy: HomepageCapabilitiesCopy;
   captures: Record<HomepageCapabilityKey, { image: CaptureSources; alt: string }>;
+  episodes: Record<HomepageCapabilityKey, { video: SeriesVideo; label: string }>;
 }
 
-const { copy, captures } = Astro.props;
+const { copy, captures, episodes } = Astro.props;
 const SIZES = '(min-width: 64rem) 560px, 100vw';
 ---
 
@@ -39,6 +42,7 @@ const SIZES = '(min-width: 64rem) 560px, 100vw';
       {
         copy.items.map((item) => {
           const capture = captures[item.key];
+          const episode = episodes[item.key];
           return (
             <li class="caps__item" data-capability={item.key}>
               <div class="caps__text">
@@ -46,7 +50,7 @@ const SIZES = '(min-width: 64rem) 560px, 100vw';
                 <p class="caps__problem">{item.problem}</p>
                 <p class="caps__solution">{item.description}</p>
               </div>
-              <figure class="caps__figure">
+              <figure class="caps__figure" data-video-frame>
                 {(['dark', 'light'] as const).map((theme) => (
                   <picture class={`caps__shot caps__shot--${theme}`}>
                     <source type="image/avif" srcset={capture.image[theme].avif} sizes={SIZES} />
@@ -60,6 +64,15 @@ const SIZES = '(min-width: 64rem) 560px, 100vw';
                     />
                   </picture>
                 ))}
+                <a
+                  class="caps__watch"
+                  href={episode.video.watchUrl}
+                  data-video-inline
+                  {...videoDataAttributes(episode.video)}
+                  {...gaEventAttributes({ category: 'navigation', label: `episodePlay_${episode.video.id}`, location: 'home_capabilities' })}
+                >
+                  <span class="caps__watch-label"><span aria-hidden="true">▶</span> {episode.label}</span>
+                </a>
               </figure>
             </li>
           );
@@ -190,6 +203,60 @@ const SIZES = '(min-width: 64rem) 560px, 100vw';
     display: block;
     width: 100%;
     height: auto;
+  }
+
+  .caps__figure {
+    position: relative;
+  }
+
+  /* The whole capture is the target; the label says what a click does. */
+  .caps__watch {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 0.9rem;
+    text-decoration: none;
+  }
+
+  .caps__watch-label {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1.1rem;
+    border-radius: 999px;
+    font-weight: 700;
+    color: #fff;
+    background: rgb(3 7 18 / 86%);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 40%);
+  }
+
+  .caps__watch:hover .caps__watch-label {
+    background: #000;
+  }
+
+  .caps__watch:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: -3px;
+  }
+
+  .caps__figure :global(video) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+  }
+
+  .caps__figure[data-playing] picture.caps__shot {
+    display: none;
+  }
+
+  .caps__figure[data-playing='portrait'] :global(video) {
+    max-width: 24rem;
+    margin: 0 auto;
+    aspect-ratio: 9 / 16;
   }
 
   .caps__also {

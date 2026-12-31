@@ -95,23 +95,35 @@ features:
       skills: "Un único panel para las skills de este equipo: panel, biblioteca y fuentes."
       superCommit: Agrupa los cambios relacionados en Conventional Commits, en el repositorio correcto.
     note: Los logros, los informes diarios y las métricas de tokens son extras opcionales. HagiCode funciona como una herramienta de desarrollo normal sin ellos.
-productOverviewVideo:
-  title: Conoce HagiCode antes del recorrido de funciones
-videoShowcase:
-  eyebrow: Demos complementarias del producto
-  title: Sigue explorando HagiCode en sesiones reales de código
-  description: Después de la presentación principal, estas demos enfocadas muestran cómo se comporta HagiCode en escenarios más lúdicos y específicos por modelo, sin repetir la introducción principal del producto.
-  supportingLabel: Demo enfocada
+brandFilm:
+  title: "Vídeo de marca de HagiCode"
+  play: "Reproducir el vídeo de marca"
+  soundOn: "Activar sonido"
+  soundOff: "Silenciar"
+  replay: "Volver a ver"
+  caption: "Vídeo de marca, {duration}"
+fieldNotes:
+  title: "Casos reales"
+  description: "Sesiones de trabajo real grabadas. Elige un problema y mira cómo se resolvió."
+  episodeNumber: "Episodio {number}"
+  play: "Reproducir: {title}"
+  watchOnGallery: "Ver en la galería"
+  allEpisodes: "Ver todos los episodios"
+  groups:
+    proposals: "Propuestas"
+    quota: "Cuota"
+    cadence: "Cadence"
+    unattended: "Sin supervisión"
+  episodes:
+    ep11-one-big-five-small: "Una función grande en una sola sesión es difícil de seguir"
+    ep13-review-by-talking: "El plan falla y no quieres reescribirlo a mano"
+    ep07-my-session-first: "Las tareas largas en segundo plano gastan la cuota que necesitas"
+    ep06-spend-the-leftover: "La cuota que sobra al final del periodo se pierde"
+    ep26-docs-across-repos: "La documentación de decenas de repositorios se queda atrás"
+    ep46-screenshots-every-night: "Una pantalla rota pasa inadvertida hasta que alguien la abre"
+    ep70-park-the-question: "Una pregunta de noche detiene toda la ejecución"
+    ep73-loop-survives-restart: "Un reinicio del servidor interrumpe una ejecución larga"
 homepageVideos:
-  supporting:
-    first:
-      title: IA jugando mientras programa
-      description: Este clip complementario, más lúdico, muestra que el asistente sigue siendo vivo y sorprendente en sesiones reales de código, en lugar de parecer un generador de código rígido.
-      ctaLabel: Abrir en Bilibili
-    second:
-      title: 'GPT Codex en HagiCode: prueba en vivo'
-      description: Después de ver la presentación principal localizada, esta validación más enfocada ayuda a los posibles usuarios a juzgar cómo se comporta GPT Codex dentro del producto real.
-      ctaLabel: Abrir en Bilibili
   hero:
     windowsStoreLabel: Microsoft Store
     windowsStoreAriaLabel: Abrir HagiCode en Microsoft Store
@@ -196,6 +208,7 @@ useCases:
       title: "El trabajo sigue cuando no estás"
       description: "Cadence y el Backlog mantienen a los agentes ocupados toda la noche. Por la mañana, el muro muestra qué terminó y qué te necesita."
 capabilities:
+  watch: "Ver cómo se hace · {duration}"
   title: "Lo que mantiene manejables a muchos agentes"
   description: "Tres piezas que hacen utilizables a diario las sesiones en paralelo."
   items:
@@ -238,5 +251,6 @@ faq:
       q: "¿Qué datos recoge HagiCode?"
       a: "La política de privacidad enumera las categorías de datos de hagicode.com y sus subdominios y cuánto se conservan. Las solicitudes a un modelo se rigen por las condiciones del Agent CLI y del proveedor que elijas."
 finalCta:
+  replayFilm: "Volver a ver el vídeo de marca"
   title: "¿Listo para ejecutar varios agentes a la vez?"
   description: "Instala HagiCode, trae el Agent CLI que ya usas y lanza tus primeras sesiones."
