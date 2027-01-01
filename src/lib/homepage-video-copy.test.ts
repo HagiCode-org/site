@@ -1,19 +1,19 @@
 import { describe, expect, it } from 'vite-plus/test'
 
 import { SUPPORTED_SITE_LOCALES } from '@/i18n/locale-metadata'
-import { getHomepageBrandFilmCopy, getHomepageBrandReplayLink, getHomepageCapabilityEpisodes, getHomepageFieldNotes } from './homepage-video-copy'
+import { getHomepageOverviewFilmTitle, getHomepageOverviewReplayLink, getHomepageCapabilityEpisodes, getHomepageFieldNotes } from './homepage-video-copy'
 
 describe('homepage video copy', () => {
   it.each(SUPPORTED_SITE_LOCALES)('has every string for %s', (locale) => {
     const copy = [
-      getHomepageBrandFilmCopy(locale),
+      getHomepageOverviewFilmTitle(locale),
       getHomepageCapabilityEpisodes(locale),
       getHomepageFieldNotes(locale),
-      getHomepageBrandReplayLink(locale),
+      getHomepageOverviewReplayLink(locale),
     ]
 
     // An unresolved key is returned as is.
-    expect(JSON.stringify(copy)).not.toMatch(/"(brandFilm|fieldNotes|capabilities|finalCta)\./)
+    expect(JSON.stringify(copy)).not.toMatch(/"(overviewFilm|fieldNotes|capabilities|finalCta)\./)
   })
 
   it('shows eight episodes and the capability episodes with their durations', () => {

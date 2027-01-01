@@ -95,13 +95,8 @@ features:
       skills: このマシンで使えるスキルを 1 か所に。ダッシュボード、ライブラリ、ソースの 3 タブ。
       superCommit: 関連する変更を Conventional Commits にまとめ、正しいリポジトリにコミットします。
     note: 実績、日報、Token 指標は任意の補助機能です。使わなくても HagiCode は通常の開発ツールとして使えます。
-brandFilm:
-  title: "HagiCode ブランド映像"
-  play: "ブランド映像を再生"
-  soundOn: "音声をオンにする"
-  soundOff: "ミュート"
-  replay: "もう一度見る"
-  caption: "ブランド映像 {duration}"
+overviewFilm:
+  title: "HagiCode 製品紹介（完全版）"
 fieldNotes:
   title: "実践録"
   description: "実際の作業を録画したシリーズです。気になる課題を選んで、解決の流れを確かめられます。"
@@ -251,6 +246,6 @@ faq:
       q: "HagiCode はどんなデータを収集しますか？"
       a: "プライバシーポリシーに、hagicode.com とそのサブドメインで扱うデータの種類と保持期間を記載しています。モデルへのリクエストは、選んだ Agent CLI と提供元の規約に従って処理されます。"
 finalCta:
-  replayFilm: "ブランド映像をもう一度見る"
+  replayFilm: "製品紹介をもう一度見る"
   title: "複数のエージェントを同時に動かしてみませんか？"
   description: "HagiCode をインストールし、いつもの Agent CLI をそのまま使って、最初のセッションを走らせましょう。"

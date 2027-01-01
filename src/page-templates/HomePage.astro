@@ -1,7 +1,6 @@
 ---
 import Navbar from '@/components/home/Navbar';
 import HeroSection from '@/components/home/HeroSection';
-import ProductOverviewFilm from '@/components/home/ProductOverviewFilm.astro';
 import WorkflowStepsSection from '@/components/home/WorkflowStepsSection.astro';
 import FeaturesShowcase from '@/components/home/FeaturesShowcase';
 import ShowcaseSection from '@/components/home/ShowcaseSection';
@@ -44,10 +43,13 @@ import {
 import { getHomepageCliProfiles } from '@/lib/structured-articles.mjs';
 import { getHomepageInteractiveCopy } from '@/lib/homepage-runtime-copy';
 import { getHomePageCopy } from '@/lib/site-page-copy';
-import { BRAND_FILM_ID, getSeriesVideo } from '@/data/series';
+import overviewPosterEn from '../assets/video/overview-film.en.jpg';
+import overviewPosterZh from '../assets/video/overview-film.zh.jpg';
+import overviewPortraitPosterEn from '../assets/video/overview-film.en.portrait.jpg';
+import overviewPortraitPosterZh from '../assets/video/overview-film.zh.portrait.jpg';
 import {
-  getHomepageBrandFilmCopy,
-  getHomepageBrandReplayLink,
+  getHomepageOverviewFilmTitle,
+  getHomepageOverviewReplayLink,
   getHomepageCapabilityEpisodes,
   getHomepageFieldNotes,
 } from '@/lib/homepage-video-copy';
@@ -136,6 +138,13 @@ const capabilityCaptures = {
 const socialImage = await getImage({ src: getShowcaseFile('commandWall', 'dark', 'en'), format: 'jpeg', width: 1200, height: 630, fit: 'cover', position: 'left top' });
 const socialImageUrl = new URL(socialImage.src, SITE_ORIGIN).toString();
 const socialImageAlt = showcaseAlt('commandWall');
+const filmLanguage = locale.startsWith('zh') ? 'zh' : 'en';
+const overviewFiles = async (orientation: 'landscape' | 'portrait', image: ImageMetadata) => {
+  const base = `https://video.hagicode.com/long-film/A.${filmLanguage}.${orientation}`;
+  return { av1: `${base}.mp4`, h264: `${base}.h264.mp4`, poster: (await getImage({ src: image, format: 'webp' })).src };
+};
+const overviewLandscape = await overviewFiles('landscape', filmLanguage === 'zh' ? overviewPosterZh : overviewPosterEn);
+const overviewPortrait = await overviewFiles('portrait', filmLanguage === 'zh' ? overviewPortraitPosterZh : overviewPortraitPosterEn);
 ---
 
 <!doctype html>
@@ -198,12 +207,12 @@ const socialImageAlt = showcaseAlt('commandWall');
         client:idle
         locale={locale}
         copy={interactiveCopy.hero}
-        brandFilm={{
-          video: getSeriesVideo(BRAND_FILM_ID, locale),
-          copy: getHomepageBrandFilmCopy(locale),
+        overviewFilm={{
+          title: getHomepageOverviewFilmTitle(locale),
+          landscape: overviewLandscape,
+          portrait: overviewPortrait,
         }}
       />
-      <ProductOverviewFilm locale={locale} />
       <ShowcaseSection copy={showcaseCopy} images={showcaseImages} client:visible />
       <FeaturesShowcase
         copy={featuresCopy}
@@ -217,7 +226,7 @@ const socialImageAlt = showcaseAlt('commandWall');
       <ProofStrip copy={proofCopy} />
       <WorkflowStepsSection copy={workflowStepsCopy} />
       <FaqSection copy={faqCopy} />
-      <FinalCtaSection copy={finalCtaCopy} replay={getHomepageBrandReplayLink(locale)} />
+      <FinalCtaSection copy={finalCtaCopy} replay={getHomepageOverviewReplayLink(locale)} />
     </main>
 
     <PromotoBanner locale={locale} />

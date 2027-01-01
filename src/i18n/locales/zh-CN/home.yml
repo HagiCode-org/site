@@ -95,13 +95,8 @@ features:
       skills: 这台机器上可用的技能集中在一个入口：Dashboard、Library 与 Sources。
       superCommit: 把相关改动按 Conventional Commits 分组，提交到正确的仓库。
     note: 成就、日报和 Token 指标只是可选的辅助反馈；不使用它们，HagiCode 仍是普通的开发工具。
-brandFilm:
-  title: "HagiCode 品牌片"
-  play: "播放品牌片"
-  soundOn: "开启声音"
-  soundOff: "静音"
-  replay: "重播"
-  caption: "{duration} 品牌片"
+overviewFilm:
+  title: "HagiCode 完整介绍"
 fieldNotes:
   title: "实战录"
   description: "真实工作的录屏。挑一个问题，看它是怎么处理的。"
@@ -251,6 +246,6 @@ faq:
       q: "HagiCode 会收集哪些数据？"
       a: "隐私政策列出了 hagicode.com 及其子域名涉及的数据类别和保存期限。向模型发出的请求，按你所选 Agent CLI 和服务商的条款处理。"
 finalCta:
-  replayFilm: "重看品牌片"
+  replayFilm: "重看完整介绍"
   title: "准备好同时跑多个 Agent 了吗？"
   description: "安装 HagiCode，沿用你已有的 Agent CLI，派出第一批会话。"

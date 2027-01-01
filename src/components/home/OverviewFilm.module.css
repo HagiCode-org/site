@@ -1,0 +1,30 @@
+.overviewFilm {
+  min-width: 0;
+  scroll-margin-top: 6rem;
+}
+
+.media {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: var(--fx-black);
+}
+
+@media (max-width: 767px) {
+  .overviewFilm {
+    justify-self: center;
+    width: min(100%, 24rem);
+  }
+
+  .media {
+    aspect-ratio: 9 / 16;
+  }
+}
+
+.media:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}

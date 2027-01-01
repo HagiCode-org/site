@@ -95,13 +95,8 @@ features:
       skills: "Un seul panneau pour les skills de cette machine : tableau de bord, bibliothèque et sources."
       superCommit: Regroupe les changements liés en Conventional Commits, dans le bon dépôt.
     note: Les succès, les rapports quotidiens et les indicateurs de tokens sont facultatifs. HagiCode reste un outil de développement ordinaire sans eux.
-brandFilm:
-  title: "Film de marque HagiCode"
-  play: "Lire le film de marque"
-  soundOn: "Activer le son"
-  soundOff: "Couper le son"
-  replay: "Revoir"
-  caption: "Film de marque, {duration}"
+overviewFilm:
+  title: "Présentation complète de HagiCode"
 fieldNotes:
   title: "Sur le terrain"
   description: "Des sessions de travail réelles, enregistrées. Choisissez un problème et voyez comment il a été traité."
@@ -251,6 +246,6 @@ faq:
       q: "Quelles données HagiCode collecte-t-il ?"
       a: "La politique de confidentialité liste les catégories de données pour hagicode.com et ses sous-domaines, ainsi que leur durée de conservation. Les requêtes vers un modèle relèvent des conditions de la CLI d'agent et du fournisseur que vous choisissez."
 finalCta:
-  replayFilm: "Revoir le film de marque"
+  replayFilm: "Revoir la présentation"
   title: "Prêt à lancer plusieurs agents à la fois ?"
   description: "Installez HagiCode, gardez l'Agent CLI que vous utilisez déjà et lancez vos premières sessions."

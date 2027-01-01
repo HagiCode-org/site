@@ -22,22 +22,10 @@ const ga = (label: string) => gaEventAttributes({ category: 'navigation', label,
     <div class="final-cta__actions">
       <a class="final-cta__primary" href={copy.primary.href} {...ga('installDesktop')}>{copy.primary.label}</a>
       <a class="final-cta__link" href={copy.docs.href} {...ga('productDocs')}>{copy.docs.label}</a>
-      <a class="final-cta__link" href={replay.href} data-brand-replay {...ga('brandFilmRewatch')}>{replay.label}</a>
+      <a class="final-cta__link" href={replay.href} {...ga('overviewFilmRewatch')}>{replay.label}</a>
     </div>
   </div>
 </section>
-
-<script>
-  import { BRAND_FILM_REPLAY_EVENT } from '@/components/home/brand-film-event';
-
-  // With the film on this page, replay it there; without it, the link opens the watch page.
-  document.querySelector('[data-brand-replay]')?.addEventListener('click', (event) => {
-    const click = event as MouseEvent;
-    if (!document.querySelector('[data-brand-film]') || click.button !== 0 || click.metaKey || click.ctrlKey || click.shiftKey || click.altKey) return;
-    click.preventDefault();
-    window.dispatchEvent(new Event(BRAND_FILM_REPLAY_EVENT));
-  });
-</script>
 
 <style>
   .final-cta {

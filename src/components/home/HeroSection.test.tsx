@@ -6,8 +6,6 @@ import { getHomepageInteractiveCopy } from '@/lib/homepage-runtime-copy'
 import { SUPPORTED_AGENT_CLIS } from '@/lib/supported-agent-clis'
 import HeroSection from './HeroSection'
 
-import { BRAND_FILM_ID, getSeriesVideo } from '@/data/series'
-import { getHomepageBrandFilmCopy } from '@/lib/homepage-video-copy'
 
 describe('HeroSection', () => {
   it('has no Steam button and leads with the Microsoft Store badge', () => {
@@ -84,21 +82,18 @@ describe('HeroSection', () => {
     }
   })
 
-  it('shows only the brand film in the hero stage, with a poster link that works without scripts', () => {
+  it('shows the full introduction in the hero stage, playable without scripts and never autoplaying', () => {
     const copy = getHomepageInteractiveCopy('en-US')
-    const video = getSeriesVideo(BRAND_FILM_ID, 'en-US')
-    const markup = renderToStaticMarkup(
-      <HeroSection locale="en-US" copy={copy.hero} brandFilm={{ video, copy: getHomepageBrandFilmCopy('en-US') }} />,
-    )
+    const files = (name: string) => ({ av1: `/${name}.mp4`, h264: `/${name}.h264.mp4`, poster: `/${name}.webp` })
+    const overviewFilm = { title: 'Overview', landscape: files('wide'), portrait: files('tall') }
+    const markup = renderToStaticMarkup(<HeroSection locale="en-US" copy={copy.hero} overviewFilm={overviewFilm} />)
+    const video = markup.match(/<video[^>]*>/)?.[0] ?? ''
+    const sources = markup.match(/<source[^>]*>/g) ?? []
 
-    expect(markup).toContain('data-brand-film')
-    expect(markup).not.toContain('data-command-wall')
-    expect(markup).not.toContain('Six sessions, one wall')
-    expect(markup).toContain(`href="${video.watchUrl}"`)
-    expect(markup).toContain(video.landscape.poster)
-    expect(markup).toContain(video.portrait.poster)
-    expect(markup).not.toContain('<video')
-    expect(markup).not.toContain('<iframe')
-    expect(markup).not.toContain('-vs-hagicode/')
+    expect(video).toContain('poster="/wide.webp"')
+    expect(video).toContain('controls')
+    expect(video).not.toContain('autoplay')
+    expect(sources.map((source) => source.match(/src="([^"]+)"/)?.[1])).toEqual(['/tall.mp4', '/tall.h264.mp4', '/wide.mp4', '/wide.h264.mp4'])
+    expect(sources.map((source) => source.includes('media="(max-width: 767px)"'))).toEqual([true, true, false, false])
   })
 })

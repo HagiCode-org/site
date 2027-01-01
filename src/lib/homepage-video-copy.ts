@@ -1,10 +1,9 @@
-/** Copy and data of the homepage videos: brand film, capability episodes, field notes and the closing replay link. */
+/** Copy and data of the homepage videos: product overview, capability episodes, field notes and the closing replay link. */
 import { resolveSiteLocale } from '@/i18n/locale-metadata'
 import { getLocaleResourceValue } from '@/i18n/resource-lookup'
 import { fillTemplate, type HomepageCapabilityKey } from '@/lib/homepage-extra-copy'
 import { BRAND_FILM_ID, formatDuration, getGallerySeriesUrl, getSeriesVideo, type SeriesVideo } from '@/data/series'
 import { CAPABILITY_EPISODES, FIELD_NOTE_GROUPS } from '@/data/series-selection'
-import type { BrandFilmCopy } from '@/components/home/BrandFilm'
 
 type LocaleInput = string | null | undefined
 
@@ -17,16 +16,8 @@ function reader(localeInput: LocaleInput) {
   return { locale, text }
 }
 
-export function getHomepageBrandFilmCopy(localeInput: LocaleInput): BrandFilmCopy {
-  const { text } = reader(localeInput)
-  return {
-    title: text('brandFilm.title'),
-    play: text('brandFilm.play'),
-    soundOn: text('brandFilm.soundOn'),
-    soundOff: text('brandFilm.soundOff'),
-    replay: text('brandFilm.replay'),
-    caption: text('brandFilm.caption'),
-  }
+export function getHomepageOverviewFilmTitle(localeInput: LocaleInput): string {
+  return reader(localeInput).text('overviewFilm.title')
 }
 
 export function getHomepageCapabilityEpisodes(localeInput: LocaleInput): Record<HomepageCapabilityKey, { video: SeriesVideo; label: string }> {
@@ -81,7 +72,6 @@ export function getHomepageFieldNotes(localeInput: LocaleInput): FieldNotesCopy 
   }
 }
 
-export function getHomepageBrandReplayLink(localeInput: LocaleInput): { label: string; href: string } {
-  const { locale, text } = reader(localeInput)
-  return { label: text('finalCta.replayFilm'), href: getSeriesVideo(BRAND_FILM_ID, locale).watchUrl }
+export function getHomepageOverviewReplayLink(localeInput: LocaleInput): { label: string; href: string } {
+  return { label: reader(localeInput).text('finalCta.replayFilm'), href: '#overview-film' }
 }

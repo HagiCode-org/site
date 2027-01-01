@@ -85,7 +85,7 @@ Images from the img-gen library on R2 (`https://img-gen.hagicode.com`) follow `r
 - Test a new tracked control with `setupGaClickHarness()` from `src/lib/analytics/test-harness.ts` (jsdom): it installs the listener and the tracker over one stub `gtag`, so assert exactly one `gtag('event', …)` call per click.
 - `src/components/GoogleAnalytics.astro` stays a thin wrapper around `@hagicode/hagilight-core/GoogleAnalytics`; do not add an inline `gtag` snippet. Google Analytics, 51LA and PostHog load only after the visitor grants consent (popup and footer entry live in `src/components/SiteFooter.astro`); `pnpm run verify:ga` (part of `pnpm run build`) checks each template carries one inert descriptor and no loader.
 
-- Homepage videos report clicks with `data-ga-*` (`navigation`): `brandFilmPlay`, `brandFilmSound`, `brandFilmReplay` (`home_hero`), `episodePlay_<id>` (`home_capabilities`, `home_field_notes`), `episodeGallery_<id>` and `galleryAllEpisodes` (`home_field_notes`), `brandFilmRewatch` (`home_final_cta`). Muted autoplay is not counted.
+- Homepage videos report clicks with `data-ga-*` (`navigation`): `episodePlay_<id>` (`home_capabilities`, `home_field_notes`), `episodeGallery_<id>` and `galleryAllEpisodes` (`home_field_notes`), `overviewFilmRewatch` (`home_final_cta`). The hero plays the full introduction (`OverviewFilm.tsx`, `video.hagicode.com/long-film/A.<zh|en>.<landscape|portrait>.mp4` (AV1) and `.h264.mp4`, portrait below 768px; upload all of them to the `hagicode-video` bucket from `video-go/out/long-film/A/` after a new render; posters in `src/assets/video/` taken from the `video-go` covers); its native controls send no event.
 
 ## PostHog Events
 
