@@ -36,8 +36,8 @@
     "@astrojs/mdx": "^8.0.2",
     "@astrojs/partytown": "^2.1.5",
     "@astrojs/react": "^7.0.0",
-    "@hagicode/hagilight": "0.39.0",
-    "@hagicode/hagilight-core": "0.39.0",
+    "@hagicode/hagilight": "0.40.2",
+    "@hagicode/hagilight-core": "0.40.2",
     "@hagicode/ui": "0.19.0",
     "astro": "^7.3.8",
     "date-fns": "^4.1.0",
@@ -54,7 +54,7 @@
     "sharp": "^0.34.2"
   },
   "devDependencies": {
-    "@hagicode/hagi18n": "^0.3.4",
+    "@hagicode/hagi18n": "^0.3.5",
     "@types/react": "^19.2.10",
     "@types/react-dom": "^19.2.3",
     "@types/semver": "^7.7.1",
