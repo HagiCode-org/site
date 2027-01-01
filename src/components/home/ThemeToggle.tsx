@@ -4,6 +4,7 @@
  */
 import { useState, useEffect } from 'react'
 import { Sun, Moon } from 'lucide-react'
+import { readThemeMode, resolveTheme, restoreTheme, setThemeMode, watchSystemTheme, type Theme } from '@hagicode/hagilight-core/theme'
 import styles from './ThemeToggle.module.css'
 import type { HomepageThemeToggleCopy } from '@/lib/homepage-runtime-copy'
 
@@ -13,54 +14,39 @@ interface ThemeToggleProps {
   copy: HomepageThemeToggleCopy
 }
 
-type Theme = 'light' | 'dark' | undefined
-
-// The tokens in theme.css key off the `dark` class; the site's own CSS keys off data-theme. Set both.
-function applyTheme(theme: 'light' | 'dark') {
-  document.documentElement.setAttribute('data-theme', theme)
-  document.documentElement.classList.toggle('dark', theme === 'dark')
-}
+// Starlight's storage key, so a choice made on a docs page carries over here. Unset follows the system.
+const THEME_OPTIONS = { storageKey: 'starlight-theme', defaultMode: 'system' as const }
 
 export default function ThemeToggle({ className = '', locale: _locale, copy }: ThemeToggleProps) {
-  const [theme, setTheme] = useState<Theme>(undefined)
+  const [theme, setTheme] = useState<Theme | undefined>(undefined)
 
   // 初始化主题 - 与 Starlight 同步
   useEffect(() => {
-    const storedValue = localStorage.getItem('starlight-theme')
-    const stored: Theme | null = storedValue === 'light' || storedValue === 'dark' ? storedValue : null
-    const system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-    let initialTheme: Theme
+    // Apply the stored choice (or the system's) to <html>, then mirror it into state for the icon.
+    restoreTheme(THEME_OPTIONS)
+    setTheme(resolveTheme(readThemeMode(THEME_OPTIONS) ?? 'system'))
 
-    if (stored) {
-      // 用户已有主题偏好,使用其选择
-      initialTheme = stored
-    } else {
-      // 用户无主题偏好,应用智能默认
-      initialTheme = system
-    }
-
-    setTheme(initialTheme)
-    applyTheme(initialTheme)
+    // 跟随系统（未设置偏好时）
+    const stopWatching = watchSystemTheme(THEME_OPTIONS)
+    const syncTheme = () => setTheme(resolveTheme(readThemeMode(THEME_OPTIONS) ?? 'system'))
 
     // 监听 Starlight 主题变化（从其他页面切换回来时）
     const handleStorageChange = (e: StorageEvent) => {
-      if (e.key === 'starlight-theme' && (e.newValue === 'light' || e.newValue === 'dark')) {
-        const newTheme: Exclude<Theme, undefined> = e.newValue
-        setTheme(newTheme)
-        applyTheme(newTheme)
-      }
+      if (e.key === THEME_OPTIONS.storageKey) syncTheme()
     }
 
     window.addEventListener('storage', handleStorageChange)
-    return () => window.removeEventListener('storage', handleStorageChange)
+    return () => {
+      stopWatching()
+      window.removeEventListener('storage', handleStorageChange)
+    }
   }, [])
 
   // 切换主题 - 与 Starlight 同步
   const toggleTheme = () => {
-    const newTheme: Exclude<Theme, undefined> = theme === 'dark' ? 'light' : 'dark'
+    const newTheme: Theme = theme === 'dark' ? 'light' : 'dark'
+    setThemeMode(newTheme, THEME_OPTIONS)
     setTheme(newTheme)
-    localStorage.setItem('starlight-theme', newTheme)
-    applyTheme(newTheme)
   }
 
   return (
