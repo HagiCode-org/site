@@ -20,7 +20,7 @@ const { gtag } = harness
 
 async function renderHero() {
   const copy = getHomepageInteractiveCopy('en-US')
-  return await harness.render(<HeroSection locale="en-US" copy={copy.hero} wallCopy={copy.commandWall} />)
+  return await harness.render(<HeroSection locale="en-US" copy={copy.hero} />)
 }
 
 function expectOneEvent(action: string, params: Record<string, string>) {

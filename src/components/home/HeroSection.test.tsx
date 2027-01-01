@@ -12,7 +12,7 @@ import { getHomepageBrandFilmCopy } from '@/lib/homepage-video-copy'
 describe('HeroSection', () => {
   it('has no Steam button and leads with the Microsoft Store badge', () => {
     const copy = getHomepageInteractiveCopy('en-US')
-    const markup = renderToStaticMarkup(<HeroSection locale="en-US" copy={copy.hero} wallCopy={copy.commandWall} />)
+    const markup = renderToStaticMarkup(<HeroSection locale="en-US" copy={copy.hero} />)
 
     expect(markup).toContain('data-windows-store-entry="site-home-hero"')
     expect(markup).toContain('<ms-store-badge')
@@ -28,7 +28,7 @@ describe('HeroSection', () => {
 
   it('keeps the wordmark readable as one "Hagicode" heading with a decorative outline layer', () => {
     const copy = getHomepageInteractiveCopy('en-US')
-    const markup = renderToStaticMarkup(<HeroSection locale="en-US" copy={copy.hero} wallCopy={copy.commandWall} />)
+    const markup = renderToStaticMarkup(<HeroSection locale="en-US" copy={copy.hero} />)
     const heading = markup.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? ''
     const readable = heading.replace(/<span[^>]*aria-hidden="true"[^>]*>(?:<span[^>]*><\/span>)*<\/span>/g, '').replace(/<[^>]+>/g, '')
 
@@ -39,7 +39,7 @@ describe('HeroSection', () => {
 
   it('leads with the parallel-agents headline instead of generic taglines', () => {
     const copy = getHomepageInteractiveCopy('en-US')
-    const markup = renderToStaticMarkup(<HeroSection locale="en-US" copy={copy.hero} wallCopy={copy.commandWall} />)
+    const markup = renderToStaticMarkup(<HeroSection locale="en-US" copy={copy.hero} />)
 
     expect(markup).toContain('Run several agents in parallel. You direct, you accept')
     expect(markup).toContain('run many sessions in parallel')
@@ -49,7 +49,7 @@ describe('HeroSection', () => {
 
   it('shows the pitch in words and draws the four steps as a live HTML infographic', () => {
     const copy = getHomepageInteractiveCopy('en-US')
-    const markup = renderToStaticMarkup(<HeroSection locale="en-US" copy={copy.hero} wallCopy={copy.commandWall} />)
+    const markup = renderToStaticMarkup(<HeroSection locale="en-US" copy={copy.hero} />)
 
     expect(markup).not.toContain('data-has-visual')
     expect(markup).toContain('data-hero-infographic')
@@ -66,7 +66,7 @@ describe('HeroSection', () => {
 
   it('lists every supported Agent CLI in the infographic without stating a count', () => {
     const copy = getHomepageInteractiveCopy('en-US')
-    const markup = renderToStaticMarkup(<HeroSection locale="en-US" copy={copy.hero} wallCopy={copy.commandWall} />)
+    const markup = renderToStaticMarkup(<HeroSection locale="en-US" copy={copy.hero} />)
 
     for (const cli of SUPPORTED_AGENT_CLIS) {
       expect(markup).toContain(cli.name)
@@ -78,38 +78,27 @@ describe('HeroSection', () => {
   it('renders localized infographic text for every locale', () => {
     for (const locale of ['zh-CN', 'ja-JP', 'ru-RU'] as const) {
       const copy = getHomepageInteractiveCopy(locale)
-      const markup = renderToStaticMarkup(<HeroSection locale={locale} copy={copy.hero} wallCopy={copy.commandWall} />)
+      const markup = renderToStaticMarkup(<HeroSection locale={locale} copy={copy.hero} />)
       expect(markup).toContain(copy.hero.infographic.stages[0].title)
       expect(markup).toContain(copy.hero.infographic.agentsLabel)
     }
   })
 
-  it('keeps the command wall above the brand film, whose poster links to the watch page without scripts', () => {
+  it('shows only the brand film in the hero stage, with a poster link that works without scripts', () => {
     const copy = getHomepageInteractiveCopy('en-US')
     const video = getSeriesVideo(BRAND_FILM_ID, 'en-US')
     const markup = renderToStaticMarkup(
-      <HeroSection locale="en-US" copy={copy.hero} wallCopy={copy.commandWall} brandFilm={{ video, copy: getHomepageBrandFilmCopy('en-US') }} />,
+      <HeroSection locale="en-US" copy={copy.hero} brandFilm={{ video, copy: getHomepageBrandFilmCopy('en-US') }} />,
     )
 
-    expect(markup.indexOf('data-command-wall')).toBeLessThan(markup.indexOf('data-brand-film'))
+    expect(markup).toContain('data-brand-film')
+    expect(markup).not.toContain('data-command-wall')
+    expect(markup).not.toContain('Six sessions, one wall')
     expect(markup).toContain(`href="${video.watchUrl}"`)
     expect(markup).toContain(video.landscape.poster)
     expect(markup).toContain(video.portrait.poster)
     expect(markup).not.toContain('<video')
     expect(markup).not.toContain('<iframe')
     expect(markup).not.toContain('-vs-hagicode/')
-  })
-
-  it('renders the command wall in the hero stage as a figure: six sessions, two waiting for an answer', () => {
-    const copy = getHomepageInteractiveCopy('en-US')
-    const markup = renderToStaticMarkup(<HeroSection locale="en-US" copy={copy.hero} wallCopy={copy.commandWall} />)
-
-    expect(markup).toContain('Six sessions, one wall')
-    expect(markup.match(/data-tile="/g)).toHaveLength(6)
-    expect(markup.match(/data-state="ask"/g)?.length).toBeGreaterThanOrEqual(2)
-    expect(markup).not.toContain('Round each line')
-    expect(markup).not.toContain('Many agents, every stage, always running')
-    expect(markup).not.toContain('Archive feeds the next proposal')
-    expect(markup).not.toContain('10x Parallel Management Efficiency')
   })
 })

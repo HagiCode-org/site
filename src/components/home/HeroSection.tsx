@@ -7,9 +7,8 @@ import { getLinkWithLocale } from '@/lib/shared/links'
 import { getBundledWindowsStoreLink, loadWindowsStoreLink } from '@/lib/shared/windows-store-link'
 import MicrosoftStoreBadge from '@/components/common/MicrosoftStoreBadge'
 import HeroInfographic from './HeroInfographic'
-import CommandWall from './CommandWall'
 import BrandFilm, { type BrandFilmProps } from './BrandFilm'
-import type { HomepageHeroCopy, HomepageCommandWallCopy } from '@/lib/homepage-runtime-copy'
+import type { HomepageHeroCopy } from '@/lib/homepage-runtime-copy'
 
 interface HeroSectionProps {
   desktopVersion?: unknown
@@ -19,7 +18,6 @@ interface HeroSectionProps {
   [key: string]: unknown
   locale: string
   copy: HomepageHeroCopy
-  wallCopy: HomepageCommandWallCopy
   brandFilm?: BrandFilmProps
 }
 
@@ -74,7 +72,6 @@ export default function HeroSection({
   desktopChannels,
   locale,
   copy,
-  wallCopy,
   brandFilm,
 }: HeroSectionProps) {
   const [windowsStoreLink, setWindowsStoreLink] = useState(() => getBundledWindowsStoreLink())
@@ -251,17 +248,11 @@ export default function HeroSection({
             </div>
           </div>
 
-          <div className={styles.heroStage}>
-            <div className={styles.posterFrame}>
-              <CommandWall copy={wallCopy} />
-
-              {brandFilm && (
-                <div className={styles.videoSlot}>
-                  <BrandFilm {...brandFilm} />
-                </div>
-              )}
+          {brandFilm && (
+            <div className={styles.heroStage}>
+              <BrandFilm {...brandFilm} />
             </div>
-          </div>
+          )}
 
         </div>
 
