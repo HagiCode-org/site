@@ -1,6 +1,7 @@
 ---
 import Navbar from '@/components/home/Navbar';
 import HeroSection from '@/components/home/HeroSection';
+import ProductOverviewFilm from '@/components/home/ProductOverviewFilm.astro';
 import WorkflowStepsSection from '@/components/home/WorkflowStepsSection.astro';
 import FeaturesShowcase from '@/components/home/FeaturesShowcase';
 import ShowcaseSection from '@/components/home/ShowcaseSection';
@@ -202,6 +203,7 @@ const socialImageAlt = showcaseAlt('commandWall');
           copy: getHomepageBrandFilmCopy(locale),
         }}
       />
+      <ProductOverviewFilm locale={locale} />
       <ShowcaseSection copy={showcaseCopy} images={showcaseImages} client:visible />
       <FeaturesShowcase
         copy={featuresCopy}
